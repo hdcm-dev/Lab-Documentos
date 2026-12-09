@@ -16,7 +16,8 @@
 # Su equivalente local, con los mismos pasos en el mismo orden: scripts/ci-local.sh
 #
 # Seguridad: permissions contents: read; sin pull_request_target; actions fijadas por SHA; un PR desde un fork no
-# corre en el runner propio (guarda «if:»); ningún secreto; ningún agente LLM en el job (AK-5).
+# corre (guarda «if:»); ningún secreto; ningún agente LLM en el job (AK-5). Runner de GitHub (ubuntu-latest): el
+# repositorio es público.
 #
 # Reutilizable: otro repositorio lo llama con «uses: <dueño>/Lab-Documentos/.github/workflows/docs-guard.yml@<SHA>»
 # y pasa «ruta» y «herramientas-ref» (el mismo SHA, para que scripts y configuración coincidan con el workflow).
@@ -57,7 +58,7 @@ concurrency:
 jobs:
   docs-guard:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       RUTA: ${{ inputs.ruta || 'Guides/Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion' }}

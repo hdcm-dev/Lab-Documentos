@@ -3,6 +3,17 @@
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 
+## 2026-12-09 (la CI pasa al runner de GitHub)
+
+### .github/workflows/
+
+#### Cambiado
+
+- **Runner:** `framework-concept-demo`, `mini-demo-movilidad`, `docs-guard` y `docs-enlaces-semanal` corren en `ubuntu-latest`, el runner de GitHub, y ya no en un runner propio. El repositorio es público: un runner propio dejaría correr en una máquina propia el código de un pull request de terceros. La guarda de mismo repositorio se conserva.
+- **Cadena de herramientas fija en el workflow:** antes la ponía el runner; ahora la fija el workflow, con las mismas versiones del último verde. El SDK de .NET 10.0.403 se instala con `actions/setup-dotnet` (fijada por SHA) en una carpeta propia del job, para que la imagen no cuele otro parche. El job del APK suma el workload set 10.0.403 con `maui-android` y el JDK 21 de la imagen.
+- **Sin cambiar:** `framework-concept-ios` ya corría en `macos-15` de GitHub.
+
+
 ## 2026-11-27 (guía de desarrollo y demo: servicio de subas reanudables con tus en .NET 10)
 
 ### Guides/Media-File/Tus-Service/

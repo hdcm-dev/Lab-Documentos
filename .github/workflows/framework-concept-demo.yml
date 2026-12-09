@@ -4,16 +4,15 @@
 #   P6.2  un solo workflow de PR, SIN «paths» en el «on:»: el alcance lo decide un paso del job «alcance».
 #   P6.3  «fw-ok» es el único check requerido de main, y es estricto: un job omitido cuenta como rojo, salvo
 #         la omisión declarada (el PR no toca la demo), que se informa con su motivo.
-#   P6.4  runs-on [self-hosted, ci-hdcm] con guarda de mismo repositorio (un PR desde un fork no corre en
-#         el runner propio), permissions: contents: read y ningún secreto.
+#   P6.4  guarda de mismo repositorio (un PR desde un fork no corre), permissions: contents: read y ningún
+#         secreto. Desde 2026-12-09 corre en ubuntu-latest, el runner de GitHub: el repositorio es público.
 #   P8    la compuerta mínima: build sin MAUI con avisos como error, Core.Tests, Update.Tests, Gate.Tests,
 #         publish y empaquetado del contenido, APK del cascarón.
 #
-# El runner propio (etiqueta ci-hdcm) no tiene docker.sock ni KVM:
-# los pasos corren dotnet directo, no contenedores.
-# Trae SDK 10.0.402, maui-android 10.0.110 y JDK 21 (relevamiento R2 §5). El SDK lo fija global.json de la
-# demo (10.0.400 con rollForward latestPatch: acepta 10.0.402); la versión de MAUI la fija MauiVersion en
-# Directory.Build.props, no el runner.
+# Cadena de herramientas fijada en el workflow, igual a la del último verde en el runner anterior: SDK 10.0.403
+# (setup-dotnet en una carpeta propia del job, así la imagen no cuela otro parche) y workload set 10.0.403 con
+# maui-android. El JDK es el 21 de la imagen: queda fija sólo la versión mayor. global.json de la demo pide 10.0.400 con rollForward latestPatch y
+# acepta 10.0.403; la versión de MAUI la fija MauiVersion en Directory.Build.props.
 #
 # Su equivalente local, con los mismos pasos en el mismo orden: Concepts/Framework-Concept/Demo/scripts/ci-local.sh
 
@@ -35,12 +34,14 @@ env:
   DOTNET_NOLOGO: "1"
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   CI: "true"
+  DOTNET_SDK: "10.0.403"
+  DOTNET_WORKLOAD_SET: "10.0.403"
 
 jobs:
   # ¿El PR toca la demo? Se decide acá (P6.2) para que un PR de Guides/ no espere la compilación de Android.
   alcance:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       demo: ${{ steps.decidir.outputs.demo }}
@@ -85,7 +86,7 @@ jobs:
   compuerta:
     needs: alcance
     if: needs.alcance.outputs.demo == 'true'
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -95,6 +96,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: SDK de .NET (parche fijo, en una carpeta propia del job)
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK }}
 
       - name: Cadena de herramientas
         run: |
@@ -146,7 +154,7 @@ jobs:
   apk:
     needs: [alcance, compuerta]
     if: needs.alcance.outputs.demo == 'true'
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
@@ -155,6 +163,22 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+
+      - name: SDK de .NET (parche fijo, en una carpeta propia del job)
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        env:
+          DOTNET_INSTALL_DIR: ${{ runner.temp }}/dotnet
+        with:
+          dotnet-version: ${{ env.DOTNET_SDK }}
+
+      - name: Workload maui-android fijo y JDK 21 de la imagen
+        run: |
+          set -euo pipefail
+          test -n "${JAVA_HOME_21_X64:-}" || { echo "::error::la imagen no trae el JDK 21 (JAVA_HOME_21_X64)"; exit 1; }
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          dotnet workload install maui-android --version "$DOTNET_WORKLOAD_SET"
+          dotnet --version
+          dotnet workload list
 
       - name: "6. APK del cascarón (android-arm64)"
         run: |
@@ -166,7 +190,7 @@ jobs:
   fw-ok:
     needs: [alcance, compuerta, apk]
     if: always()
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Agregador estricto
@@ -182,7 +206,7 @@ jobs:
 
           if [ "$ALCANCE" != "success" ]; then
             # Con la guarda de mismo repositorio, un PR desde un fork deja «alcance» en skipped: es rojo.
-            echo "::error::fw-ok en rojo: el job «alcance» terminó en «$ALCANCE» (un PR desde un fork no corre en el runner propio; una falla del paso de alcance tampoco cuenta como verde)."
+            echo "::error::fw-ok en rojo: el job «alcance» terminó en «$ALCANCE» (un PR desde un fork no corre; una falla del paso de alcance tampoco cuenta como verde)."
             exit 1
           fi
 

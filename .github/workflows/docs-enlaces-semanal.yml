@@ -40,7 +40,7 @@ concurrency:
 jobs:
   enlaces-semanal:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, ci-hdcm]
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       RUTA: ${{ inputs.ruta || 'Guides' }}

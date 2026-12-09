@@ -10,7 +10,7 @@ Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Chang
 #### Cambiado
 
 - **Runner:** `framework-concept-demo`, `mini-demo-movilidad`, `docs-guard` y `docs-enlaces-semanal` corren en `ubuntu-latest`, el runner de GitHub, y ya no en un runner propio. El repositorio es público: un runner propio dejaría correr en una máquina propia el código de un pull request de terceros. La guarda de mismo repositorio se conserva.
-- **Cadena de herramientas fija en el workflow:** antes la ponía el runner; ahora la fija el workflow, con las mismas versiones del último verde. El SDK de .NET 10.0.403 se instala con `actions/setup-dotnet` (fijada por SHA) en una carpeta propia del job, para que la imagen no cuele otro parche. El job del APK suma el workload set 10.0.403 con `maui-android` y el JDK 21 de la imagen.
+- **Cadena de herramientas en el workflow:** antes la ponía el runner. Ahora el SDK de .NET 10.0.403 se instala con `actions/setup-dotnet` (fijada por SHA) en una carpeta propia del job, para que la imagen no cuele otro parche, y el job del APK suma el workload set 10.0.403 con `maui-android`: son las versiones del último verde de la compuerta y del APK. La mini demo, que no tiene `global.json`, tomaba el SDK más alto del runner (10.0.404) y ahora usa el 10.0.403. Siguen saliendo de la imagen el JDK 21 (sólo queda fija la versión mayor), el Android SDK, Python y Node.js.
 - **Sin cambiar:** `framework-concept-ios` ya corría en `macos-15` de GitHub.
 
 

@@ -10,8 +10,8 @@
 #         publish y empaquetado del contenido, APK del cascarón.
 #
 # Cadena de herramientas fijada en el workflow, igual a la del último verde en el runner anterior: SDK 10.0.403
-# (setup-dotnet en una carpeta propia del job, así la imagen no cuela otro parche), workload set 10.0.403 con
-# maui-android, y el JDK 21 de la imagen. global.json de la demo pide 10.0.400 con rollForward latestPatch y
+# (setup-dotnet en una carpeta propia del job, así la imagen no cuela otro parche) y workload set 10.0.403 con
+# maui-android. El JDK es el 21 de la imagen: queda fija sólo la versión mayor. global.json de la demo pide 10.0.400 con rollForward latestPatch y
 # acepta 10.0.403; la versión de MAUI la fija MauiVersion en Directory.Build.props.
 #
 # Su equivalente local, con los mismos pasos en el mismo orden: Concepts/Framework-Concept/Demo/scripts/ci-local.sh
@@ -171,7 +171,7 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_SDK }}
 
-      - name: JDK 21 y workload maui-android (fijos)
+      - name: Workload maui-android fijo y JDK 21 de la imagen
         run: |
           set -euo pipefail
           test -n "${JAVA_HOME_21_X64:-}" || { echo "::error::la imagen no trae el JDK 21 (JAVA_HOME_21_X64)"; exit 1; }

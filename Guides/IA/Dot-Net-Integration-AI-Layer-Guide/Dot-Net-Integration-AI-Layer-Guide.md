@@ -2,13 +2,13 @@
 doc_id: GUIA-NET-IA
 doc_type: guia-de-estudio
 title: Integración de una capa de IA en aplicaciones .NET — guía de estudio y de criterios
-version: 1.2.0
+version: 1.3.0
 status: vigente
 origin: ia-assisted
 confidence: media
 confidence_nota: alta en lo ejecutado y registrado; media en lo rotulado como criterio de la guía; lo no verificado está marcado
 owner: Lab-Documentos
-last_review: 2026-11-11
+last_review: 2026-12-12
 tope_palabras: 60000
 audience: [desarrollo, analista, devops, qa]
 audience_nota: desarrolladores .NET que no trabajaron con modelos, arquitectos o líderes técnicos, operadores, responsables de datos y seguridad
@@ -21,7 +21,7 @@ related: [../../Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md]
 
 # Integración de una capa de IA en aplicaciones .NET
 
-> **Versión** 1.2.0 · **Fecha** 2026-11-11 · **Estado**: vigente. Ejemplos en [`Examples/`](Examples/); demo en [`Demos/MovilidadUrbana.Asistente/`](Demos/MovilidadUrbana.Asistente/); Conocimiento de especificación: `AI-Layer-Integration-Designing-Specification` (base de conocimientos); puntero en [`Conocimientos/`](Conocimientos/README.md).
+> **Versión** 1.3.0 · **Fecha** 2026-12-12 · **Estado**: vigente. Ejemplos en [`Examples/`](Examples/); demo en [`Demos/MovilidadUrbana.Asistente/`](Demos/MovilidadUrbana.Asistente/); Conocimiento de especificación: `AI-Layer-Integration-Designing-Specification` (base de conocimientos); puntero en [`Conocimientos/`](Conocimientos/README.md).
 
 Libro de estudio para sumar una capa de IA a una aplicación .NET que ya existe: dónde vive la llamada al modelo, qué sabe el modelo y qué puede hacer, cómo se prueba, se asegura y se opera, y qué decisiones de arquitectura quedan escritas. Índice general: [0.0](#c0-0).
 
@@ -1600,7 +1600,7 @@ Qué enseña 05 es el procedimiento (prefijo idéntico, duraciones del servidor,
 <a id="c7-decision"></a><a id="s6-7"></a>
 ### 7.9 Decisión: ADR-04
 
-El capítulo aplica **ADR-04, herramienta, contexto fijo, contexto completo con prefijo estable o RAG** ([§14.5](#c14-5)). En Movilidad Urbana elige la herramienta para los datos exactos y el contexto fijo para los requisitos; el prefijo estable se enseña con un padrón escrito para el ejemplo, y RAG, en el [capítulo 8](#c8). El almacén vectorial es ADR-05 ([§8.10](#c8-decision)). La ficha de decisión «contexto fijo, prefijo estable o RAG» está en el [Anexo A](#anexo-a-6).
+El capítulo aplica **ADR-04, herramienta, contexto fijo, contexto completo con prefijo estable o RAG** ([§14.5](#c14-5)). En Movilidad Urbana elige la herramienta para los datos exactos y el contexto fijo para los requisitos; el prefijo estable se enseña con un padrón escrito para el ejemplo, y RAG, en el [capítulo 8](#c8). El almacén vectorial es ADR-05 ([§8.11](#c8-decision)). La ficha de decisión «contexto fijo, prefijo estable o RAG» está en el [Anexo A](#anexo-a-6).
 
 <a id="c7-preguntas"></a><a id="s6-preguntas"></a>
 ### 7.10 Preguntas guía
@@ -1675,6 +1675,8 @@ El modelo de chat no sirve para esto: que dé embeddings útiles para recuperar 
 
 El servidor y el modelo de embeddings salen de `OLLAMA_EMBED_ENDPOINT` (por defecto, el valor de `OLLAMA_PROPIO_ENDPOINT`, cuyo nombre es histórico; nunca el de `OLLAMA_ENDPOINT`) y `OLLAMA_EMBED_MODEL` (`qwen3-embedding:0.6b`), y `EMB_PLAN` elige si hay modelo de embeddings; la tabla única de variables es la de [A.12](#anexo-a-12).
 
+**Un proveedor puede no tener modelo de embeddings.** «Anthropic does not offer its own embedding model» (Anthropic no ofrece un modelo de embeddings propio): su documentación nombra a Voyage AI y pide evaluar varios proveedores, por el tamaño y el dominio del conjunto de entrenamiento, la velocidad y la personalización [REF-234]. Criterio de la guía: **un modelo por función** (chat, embeddings), que pueden ser de dos proveedores. En CTX-NUBE son dos destinos de los datos ([§3.2](#c3-2)): fragmentos y preguntas van al de embeddings aunque el chat vaya a otro. Con EMB-A y EMB-B separar los papeles es una elección; con un proveedor sin embeddings, es obligatorio.
+
 Ollama devuelve embeddings de largo unitario y recomienda similitud coseno [REF-102]. Si el mismo texto da siempre el mismo vector con `qwen3-embedding:0.6b`, repetir una corrida de 06 es reproducirla. En el laboratorio, dos corridas del oro v2 dieron el mismo ranking y los mismos puntajes, byte a byte, en 17 entradas × 2 corridas = 34 consultas. Observado en el laboratorio: `qwen3-embedding:0.6b`, estación 1, Ollama 0.40.11, digest `ac6da0dfba84`, 2026-10-29, 17 entradas, una corrida repetida. `/api/embed` acepta `truncate`, activado por defecto [REF-103]. La capa de opciones de [§6.4](#c6-4) no alcanza al generador, que no recibe `ChatOptions`: el largo de cada fragmento se controla al fragmentar ([§8.2](#c8-2)).
 
 <a id="c8-2"></a><a id="s7-2"></a>
@@ -1747,19 +1749,34 @@ La fase de preparación de Microsoft empieza por el dominio, que define qué pre
 
 Los datos tabulares no se vectorizan: se consultan por un caso de uso ([§7.1](#c7-1), [P-4](#p-4)). Tener la herramienta no asegura que el modelo la llame: ante una provincia fuera del catálogo, un modelo puede afirmar «cero» sin consultar nada (se observó en una corrida anterior, [Anexo H](#anexo-h)). 08 lo vigila con el oráculo `afirma-sin-herramienta` sobre «¿Cuántas localidades hay cargadas en Misiones?» ([§9.3](#c9-3)); con `qwen3.5:4b`, en 10 de 10 repeticiones llamó a `contar_localidades("Misiones")`, recibió el error de catálogo y respondió sin cifra, IC95 [0,692; 1]. Observado en el laboratorio: `qwen3.5:4b`, estación 2, Ollama 0.40.11, digest `d8b0f5e9760c`, 2026-10-29, una entrada, 10 repeticiones con la semilla 42 fija. En CTX-SENS, criterio de la guía: `RespuestaDeEncuesta` (con `Nombre` y `Edad`) no se indexa; un agregado sin datos personales se expone como herramienta ([§12.4](#c12-4)). Como el corpus del caso sale del código, el conjunto de oro se versiona con él: su SHA-256 está congelado en el `ejemplo.json` de 06 y 07.
 
+<a id="c8-8"></a>
+### 8.8 Vectores en memoria, a mano, en producción
+
+**Definición.** Sin almacén ni conector: los fragmentos y sus vectores viven en la memoria del proceso y la búsqueda los recorre con el coseno, como 06. No es `InMemory`, que Microsoft recomienda sólo para prototipos [REF-89]: es código propio con reglas de producción, para un corpus chico que sale de la aplicación y cambia con cada despliegue.
+
+Un caso real, anonimizado (la ayuda en línea de un panel de administración, en Markdown versionado con la aplicación), con cinco decisiones:
+
+1. **Fragmentos por título, con tope.** Por sección (`##`) y, adentro, juntando párrafos hasta 500 caracteres; un bloque más largo va entero hasta un segundo tope ([§8.2](#c8-2)). El rótulo «página › sección» es lo que se cita ([§8.4](#c8-4)).
+2. **El filtro por rol va antes.** Se puntúa sólo lo que quien pregunta puede leer, con las variantes por rol resueltas; nunca se filtra el top-k ([§8.6](#c8-6)).
+3. **Léxico y coseno, fusionados por RRF.** Cada lista (por términos, por coseno y, en el caso, la de páginas del buscador léxico) da un puesto, y RRF suma 1/(k + puesto), con k = 60 [REF-110]; como usa puestos, las escalas no necesitan ser comparables (criterio de la guía). Es evidencia lo que pasa un umbral de coseno o lo que comparte términos y está en una de las primeras páginas del léxico. El conector de SQLite no trae búsqueda híbrida [REF-97]: en memoria se escribe.
+4. **Caché por hash del modelo y el texto.** Al arrancar, un servicio de fondo calcula los vectores de las variantes más usadas, para que la primera pregunta no pague el lote; el resto se calcula la primera vez que hace falta. Cada vector se guarda con la clave SHA-256 de `modelo + texto`, con el texto ya resuelto por rol: cambiar de modelo invalida la caché, como exige usar el mismo modelo [REF-102], y una variante no reutiliza el vector de otra. M.E.AI trae una caché como intermediario: `DistributedCachingEmbeddingGenerator` guarda los resultados en un `IDistributedCache`, y el modelo se suma a la clave con `CacheKeyAdditionalValues` [REF-235]; la página no dice cómo se arma la clave.
+5. **Sin modelo de embeddings, sólo léxico.** Si no hay modelo o falla, la búsqueda sigue por términos.
+
+Qué cuesta (criterio de la guía): tras un reinicio la caché arranca vacía, y lo que llega antes del precalentado, o una variante menos usada, paga sus vectores; la memoria es fragmentos × dimensión (4 KiB por fragmento a 1024 `float`); el recorrido es lineal; cada instancia tiene su caché. Dónde deja de alcanzar no está medido. Memoria o almacén se elige con el ADR-05 ([§14.6](#c14-6)).
+
 <a id="c8-escenarios"></a><a id="s7-practica"></a><a id="s7-escenarios"></a>
-### 8.8 Aplicación por escenario
+### 8.9 Aplicación por escenario
 
 | Escenario | Qué aporta | CTX-LOCAL | CTX-NUBE | CTX-SENS | CTX-PROD |
 |---|---|---|---|---|---|
-| ESC-01 | recuperación top-k, contexto con `Fuente`, cita validada y «No sé» | modelo de embeddings dedicado; el de chat no sirve | con embeddings en la nube, el texto de cada fragmento y de cada pregunta sale hacia el servicio | permisos en el `Filter`; sin datos personales en el corpus | almacén real con Testcontainers en las pruebas [REF-89]; reindexar si cambia el modelo |
+| ESC-01 | recuperación top-k, contexto con `Fuente`, cita validada y «No sé» | modelo de embeddings dedicado; el de chat no sirve | con embeddings en la nube, el texto de cada fragmento y de cada pregunta sale hacia el servicio; si el proveedor del chat no tiene embeddings, son dos servicios [REF-234] | permisos en el `Filter`; sin datos personales en el corpus | almacén real con Testcontainers en las pruebas [REF-89]; reindexar si cambia el modelo |
 | ESC-02 | búsqueda por similitud medida contra dos líneas base | — | — | ídem ESC-01 | hit rate y MRR en las pruebas, con el oro versionado |
 | ESC-04 | la recuperación como herramienta que el modelo decide llamar ([§7.6](#c7-6)) | — | — | el texto recuperado no convive con herramientas de escritura ([§9.5](#c9-5)) | ídem ESC-01 |
 
 Tabla 8.1. Qué aporta el capítulo por escenario y contexto de uso.
 
 <a id="c8-ejemplos"></a><a id="s7-ejemplos"></a>
-### 8.9 Ejemplos
+### 8.10 Ejemplos
 
 Cada ficha sigue la forma de [§7.8](#c7-ejemplos). Con `--fake`, los embeddings salen de un generador estable: prueban el cableado y las métricas, no la calidad.
 
@@ -1773,12 +1790,12 @@ Tabla 8.2. Fichas de los ejemplos del capítulo.
 **En la demo.** PD-2 (`POST /api/v1/ayuda`) compone lo mismo que 07 en el host, detrás del puerto `IAyuda` y sin caso de uso, como excepción de lectura; sube más escalones de los necesarios, porque el corpus cabe en el escalón 0 ([§15.3](#c15-3)).
 
 <a id="c8-decision"></a><a id="s7-8"></a>
-### 8.10 Decisión: ADR-04 y ADR-05
+### 8.11 Decisión: ADR-04 y ADR-05
 
-El capítulo aplica **ADR-04, herramienta, contexto fijo, contexto completo con prefijo estable o RAG** ([§14.5](#c14-5)): en el caso, RAG se enseña sobre un corpus que no lo necesita, y la guía lo declara. Toca también **ADR-05, almacén vectorial** ([§14.6](#c14-6)): entre vectores en la base existente, un motor dedicado, `InMemory` y `SqliteVec`, la guía usa `InMemory` reconstruido al arrancar. La plantilla de ingesta y recuperación con `Fuente` está en el [Anexo A](#anexo-a-7).
+El capítulo aplica **ADR-04, herramienta, contexto fijo, contexto completo con prefijo estable o RAG** ([§14.5](#c14-5)): en el caso, RAG se enseña sobre un corpus que no lo necesita, y la guía lo declara. Toca también **ADR-05, almacén vectorial** ([§14.6](#c14-6)): entre vectores en la base existente, un motor dedicado, `InMemory` y `SqliteVec`, la guía usa `InMemory` reconstruido al arrancar; los vectores en memoria a mano ([§8.8](#c8-8)) entran como (e). La plantilla de ingesta y recuperación con `Fuente` está en el [Anexo A](#anexo-a-7).
 
 <a id="c8-preguntas"></a><a id="s7-preguntas"></a>
-### 8.11 Preguntas guía
+### 8.12 Preguntas guía
 
 Si el corpus entra en la ventana y hace falta RAG o no, se responde en [§7.10](#c7-preguntas).
 
@@ -1803,13 +1820,14 @@ Quien tenga permiso sobre su fuente, y el permiso se aplica en la recuperación,
 No. Se vectoriza el texto que alguien va a preguntar y que no tiene una respuesta exacta: en el caso, los requisitos de `*Policy`. Lo tabular, como cuántas localidades hay por provincia o qué medio declararon más, va por un caso de uso expuesto como herramienta, porque la recuperación trae lo parecido y no cuenta ([§8.7](#c8-7)). Preparar datos es cuidar la calidad del texto, sus permisos y los datos personales [REF-114], y armar el oro. La respuesta cambia si aparece texto libre propio, como un reglamento: ese sí va a RAG.
 
 <a id="c8-calidad"></a><a id="s7-calidad"></a>
-### 8.12 Criterios de calidad
+### 8.13 Criterios de calidad
 
 - El mismo modelo de embeddings indexa y consulta [REF-102]; la dimensión del atributo se comprueba contra el modelo al arrancar, y un cambio de modelo obliga a reindexar.
 - El texto y la fuente van en propiedades `VectorStoreData`, aparte del embedding [REF-91]; el id de cada fragmento es estable y calificado.
 - El permiso va en el `Filter` de la consulta [REF-92], nunca en un filtro sobre lo que ya se recuperó.
 - La cita se valida en código contra lo recuperado y el «no sé» es un camino previsto; un oráculo aparte comprueba que la respuesta diga lo que dice la fuente.
 - La recuperación se mide con un oro versionado, contra dos líneas base sin modelo, antes de evaluar la respuesta.
+- Sin modelo de embeddings, la búsqueda sigue por términos; si hay caché de vectores, su clave incluye el modelo ([§8.8](#c8-8)).
 - Antipatrón: instalar `Microsoft.SemanticKernel.Connectors.*` porque lo dice un tutorial. Su reemplazo es `CommunityToolkit.VectorData.*` [REF-99], [REF-188].
 
 <a id="parte-5"></a><a id="parte-iv"></a>
@@ -2409,7 +2427,7 @@ En 03, las pruebas comprueban que ante texto libre no hay propuesta ni escritura
 Reglas de todos los ejemplos (criterio de la guía):
 
 - **Tasa con intervalo.** k/M con su IC95 de Clopper-Pearson, que calcula `tools/verificar.sh tasa <k> <m>`. Con M ≤ 12 toda tasa es descriptiva. Con M chico el intervalo es ancho: con 4/4 el piso es 0,398, y eso muestra cuánto no se sabe con cuatro entradas.
-- **Comparación pareada.** Dos variantes se comparan sobre las mismas entradas; se afirma una diferencia si la binomial exacta bilateral sobre los pares discordantes da p < 0,05. Si ningún par discordante va en contra, eso pide al menos 6 a favor (2 · 0,5⁶ = 0,031); si hay alguno en contra, pide más: 7 contra 1 da p = 0,070 (cálculo, no medición). Decide la p, no el conteo. La implementa `ComparacionPareada` de 06 ([README de 06](Examples/06-Embeddings-Y-Busqueda-Semantica/README.md#el-código-paso-a-paso); aplicada en [§8.9](#c8-ejemplos)).
+- **Comparación pareada.** Dos variantes se comparan sobre las mismas entradas; se afirma una diferencia si la binomial exacta bilateral sobre los pares discordantes da p < 0,05. Si ningún par discordante va en contra, eso pide al menos 6 a favor (2 · 0,5⁶ = 0,031); si hay alguno en contra, pide más: 7 contra 1 da p = 0,070 (cálculo, no medición). Decide la p, no el conteo. La implementa `ComparacionPareada` de 06 ([README de 06](Examples/06-Embeddings-Y-Busqueda-Semantica/README.md#el-código-paso-a-paso); aplicada en [§8.10](#c8-ejemplos)).
 - **Denominador a la vista**: cada exclusión con su motivo; una excluida no se reemplaza.
 - **Estabilidad aparte**: repetir una entrada no suma a la tasa.
 - **Estimando a la vista.** Cada tasa dice qué estima: «la tarea» (M entradas distintas) o «este pedido» (una entrada con N semillas, que se rotula «una entrada, N semillas» y no se generaliza a la tarea).
@@ -3016,12 +3034,17 @@ Los campos los comenta la plantilla del [Anexo A](#anexo-a-13). Las trece están
 ### 14.6 ADR-05 Almacén vectorial
 
 - **Contexto.** El caso base usa SQLite, sin vectores en EF Core [REF-101].
-- **Alternativas.** (a) Vectores en la base existente si EF Core los traduce, como en SQL Server [REF-100], [REF-90]; (b) motor dedicado detrás de `Microsoft.Extensions.VectorData` [REF-89]; (c) `InMemory` reconstruido al arrancar; (d) `SqliteVec`, en preview [REF-97], sobre una extensión pre-v1 [REF-112].
-- **Criterio.** Volumen, búsqueda híbrida nativa [REF-92], estado del paquete, origen del corpus. Principio: [P-5](#p-5).
-- **Decisión.** (c): 12 fragmentos que salen del código. (a), si la base ya tiene vectores.
-- **Consecuencias.** Microsoft recomienda `InMemory` sólo para prototipos, y Testcontainers para probar contra la base real [REF-89]. Indexar y consultar usan el mismo modelo de embeddings [REF-102]: cambiarlo obliga a reindexar. Los embeddings van por `OLLAMA_EMBED_ENDPOINT`: en el mismo servidor del chat (EMB-A) o en uno aparte (EMB-B), por papeles separados y para no recargar el modelo de chat ([A.12](#anexo-a-12)).
-- **Confianza.** Alta para un prototipo.
-- **Deja de valer si** el corpus no sale del código, crece o pasa a CTX-PROD.
+- **Alternativas.** (a) Vectores en la base existente si EF Core los traduce, como en SQL Server [REF-100], [REF-90]; (b) motor dedicado detrás de `Microsoft.Extensions.VectorData` [REF-89]; (c) `InMemory` reconstruido al arrancar; (d) `SqliteVec`, en preview [REF-97], sobre una extensión pre-v1 [REF-112]; (e) vectores en memoria a mano, con el filtro por rol antes, léxico y coseno fusionados por RRF, caché por hash del modelo y el texto, y sólo léxico si no hay modelo de embeddings ([§8.8](#c8-8)).
+- **Criterio.** Volumen, búsqueda híbrida nativa [REF-92], estado del paquete, origen del corpus. Principio: [P-5](#p-5). Para elegir entre memoria ((c) o (e)) y almacén ((a), (b) o (d)), criterio de la guía:
+  - **Origen.** Si el corpus sale de la aplicación y cambia con el despliegue, memoria; si lo cargan las personas o crece en ejecución, almacén.
+  - **Tamaño.** Memoria mientras el recorrido lineal y el recálculo después de un reinicio entren en el tiempo de respuesta; si no, un almacén con índice.
+  - **Instancias.** Cada instancia calcula y guarda sus vectores; si ese costo repetido importa, almacén o caché compartida [REF-235].
+  - **Híbrida.** En memoria se escribe con RRF [REF-110]; en un almacén, sólo si el conector la trae [REF-92].
+  - **Permisos.** Van antes de comparar en los dos casos: en memoria, como código; en un almacén, en el `Filter` [REF-92].
+- **Decisión.** (c): 12 fragmentos que salen del código. (a), si la base ya tiene vectores. (e), en CTX-PROD, con un corpus que sale de la aplicación, como el caso real de [§8.8](#c8-8).
+- **Consecuencias.** Microsoft recomienda `InMemory` sólo para prototipos, y Testcontainers para probar contra la base real [REF-89]. Indexar y consultar usan el mismo modelo de embeddings [REF-102]: cambiarlo obliga a reindexar. Los embeddings van por `OLLAMA_EMBED_ENDPOINT`: en el mismo servidor del chat (EMB-A) o en uno aparte (EMB-B), por papeles separados y para no recargar el modelo de chat ([A.12](#anexo-a-12)). Con (e), cada reinicio recalcula los vectores: en segundo plano al arrancar y, lo que falte, a pedido.
+- **Confianza.** Alta para un prototipo. Media para (e): hay un caso real, pero no se midió dónde deja de alcanzar.
+- **Deja de valer si** el corpus no sale del código, crece o pasa a CTX-PROD, para (c). Para (e), si el corpus deja de salir de la aplicación, si el recorrido o el recálculo se notan en el tiempo de respuesta, o si el cálculo repetido en cada instancia se vuelve un costo.
 - **Demo.** `Infrastructure/AI/Ayuda/AyudaConRecuperacion.cs` y `CorpusDeAyuda.cs`.
 
 <a id="c14-7"></a><a id="s13-7"></a>
@@ -3290,7 +3313,7 @@ case HerramientasDelAsistente.Eliminar:
 
 Qué mirar: el modelo aporta nombre y provincia; el id sale del caso de uso, y una localidad ambigua o ajena a la sesión vuelve como error, sin preguntar.
 
-En la corrida del 2026-10-29 los tres humos pasaron su oráculo. En PD-2 la respuesta citó `LocalidadPolicy.RequisitoDelCodigoPostal` y el código validó la cita; corrió con EMB-C, así que su recuperación queda «no ejecutado contra un modelo de embeddings» ([A.12](#anexo-a-12)). En PD-3 el modelo dejó `habitantes` en `null`, `LocalidadRules` decidió «faltan:habitantes» y la respuesta pidió el dato. En PD-6 el código mostró «Eliminar la localidad «Resistencia» (Chaco), id 2, de tu sesión.». Observado en el laboratorio: `qwen3.5:4b` (digest `d8b0f5e9760c`), Ollama 0.40.11, estación 2, 2026-10-29; humo de la demo, una entrada por paso, sin tasa. Las tasas de 03 y 07 están en [§6.9](#c6-ejemplos) y [§8.9](#c8-ejemplos).
+En la corrida del 2026-10-29 los tres humos pasaron su oráculo. En PD-2 la respuesta citó `LocalidadPolicy.RequisitoDelCodigoPostal` y el código validó la cita; corrió con EMB-C, así que su recuperación queda «no ejecutado contra un modelo de embeddings» ([A.12](#anexo-a-12)). En PD-3 el modelo dejó `habitantes` en `null`, `LocalidadRules` decidió «faltan:habitantes» y la respuesta pidió el dato. En PD-6 el código mostró «Eliminar la localidad «Resistencia» (Chaco), id 2, de tu sesión.». Observado en el laboratorio: `qwen3.5:4b` (digest `d8b0f5e9760c`), Ollama 0.40.11, estación 2, 2026-10-29; humo de la demo, una entrada por paso, sin tasa. Las tasas de 03 y 07 están en [§6.9](#c6-ejemplos) y [§8.10](#c8-ejemplos).
 
 <a id="c15-4"></a><a id="s14-4"></a>
 ### 15.4 Siete tensiones de integración
@@ -3718,7 +3741,7 @@ Te piden que el asistente responda sobre el padrón de 70 localidades de 05: lo 
 <a id="c17-i07"></a><a id="s15-i07"></a>
 **Ítem 7** · [OA-D4](#oa-d4) · tarea sobre 06 y 07
 
-Corré `tools/verificar.sh build` y buscá cuatro pruebas: `Pareada_SeisDiscordantesEnElMismoSentido_SeAfirma` en 06; `Validador_CitaNoRecuperada_SeRechazaSiempre`, `Oraculo_NoRespondible_SoloPasaConNoSe` y `Oraculo_CasoE5_CitaYContradice_Falla` en 07. Con la corrida de 06 de [§8.9](#c8-ejemplos), decí contra qué línea base se afirma ventaja.
+Corré `tools/verificar.sh build` y buscá cuatro pruebas: `Pareada_SeisDiscordantesEnElMismoSentido_SeAfirma` en 06; `Validador_CitaNoRecuperada_SeRechazaSiempre`, `Oraculo_NoRespondible_SoloPasaConNoSe` y `Oraculo_CasoE5_CitaYContradice_Falla` en 07. Con la corrida de 06 de [§8.10](#c8-ejemplos), decí contra qué línea base se afirma ventaja.
 
 *Criterio.* Las cuatro pasan sin servidor: la cita se valida en código, la no respondible sólo pasa con «No sé» y una cita válida que contradice falla. La ventaja se afirma contra el azar y no contra la léxica, porque los pares discordantes no llegan a seis. Repasá [§8.4](#c8-4) y [§8.5](#c8-5).
 
@@ -4124,7 +4147,7 @@ Objetivos: [OA-A1](#oa-a1) a [OA-A7](#oa-a7).
 - [ ] Lo que ve la persona cuando la respuesta está mal lo decide el código, no el prompt: el formulario cuando `TryGetResult` da `false`, el «No sé.», el pedido de aprobación. [§3.5](#c3-5).
 - [ ] Si hay un asistente de producto, su frontera está escrita como anillos (operar, entender, lo de al lado, afuera), el anillo lo decide el código, el glosario y los sinónimos del dominio están versionados y lo que queda afuera se mide por intención sin el texto. [§3.7](#c3-7).
 - [ ] Cada capacidad tiene decidido su contrato, puerto propio o `IChatClient`, según quién define el prompt (ADR-01), y Domain no referencia M.E.AI. Se verifica: `Domain_SinDependenciasDeIa`, `Application_SinInfrastructureNiSdk` y `Presentation_EntraAInfrastructureAI_SoloPorChat` (`Cableado/ArquitecturaTests.cs`), con dos mutaciones que dan rojo (`Cableado/MutacionesTests.cs`), que reemplazan al compilador mientras las capas sean carpetas (ADR-11). [§5.3](#c5-3), [§5.4](#c5-4).
-- [ ] La estrategia de conocimiento es el escalón más bajo que alcanza: el dato exacto se consulta por herramienta, y el salto a RAG se justifica contra la ventana efectiva (ADR-04, ADR-05). [§7.1](#c7-1), [§7.6](#c7-6), [§8.10](#c8-decision).
+- [ ] La estrategia de conocimiento es el escalón más bajo que alcanza: el dato exacto se consulta por herramienta, y el salto a RAG se justifica contra la ventana efectiva (ADR-04, ADR-05). [§7.1](#c7-1), [§7.6](#c7-6), [§8.11](#c8-decision).
 - [ ] Cada paso tiene fijado su escalón de agencia, y la cantidad de agentes se decide con métricas deterministas sobre los mismos pedidos (ADR-07). [§9.1](#c9-1), [§9.8](#c9-8).
 - [ ] El marco se elige por un mecanismo: M.E.AI primero, MAF por lo que el bucle no trae, Semantic Kernel sólo si ya está. [Decisión del capítulo 10](#c10-decision).
 - [ ] Cada decisión que cuesta revertir es un ADR con las alternativas descartadas, las consecuencias negativas y «deja de valer si». [§14.1](#c14-1), plantilla en el [Anexo A](#anexo-a-13).
@@ -4423,6 +4446,8 @@ Cada referencia tiene la forma `[REF-nn] Autor u organización, «Título», URL
 - [REF-112] asg017, «sqlite-vec», https://github.com/asg017/sqlite-vec, «pre-v1», consultado 2026-10-25
 - [REF-113] Microsoft Azure Architecture Center, «Design and develop a RAG solution», https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide, ms.date 2025-12-17, act. 2026-07-02, consultado 2026-10-26
 - [REF-114] Microsoft Azure Architecture Center, «Develop a RAG Solution on Azure - Preparation Phase», https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-preparation-phase, ms.date 2025-10-10, act. 2026-07-02, consultado 2026-10-26
+- [REF-234] Anthropic, «Embeddings» (no ofrece un modelo de embeddings propio; nombra a Voyage AI y pide evaluar varios proveedores; factores para elegir), https://platform.claude.com/docs/en/build-with-claude/embeddings (https://docs.claude.com/en/docs/build-with-claude/embeddings redirige ahí), sin fecha visible, consultado 2026-12-12
+- [REF-235] Microsoft Learn (.NET API), «DistributedCachingEmbeddingGenerator<TInput,TEmbedding> Class» (guarda los resultados como JSON en un `IDistributedCache`; `CacheKeyAdditionalValues`), https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.ai.distributedcachingembeddinggenerator-2, Microsoft.Extensions.AI 11.0.0, act. 2026-11-11, consultado 2026-12-12
 
 <a id="anexo-d-6"></a>
 ### D.6 Agentes, workflows y MCP
@@ -4590,8 +4615,8 @@ Los ejemplos aíslan un mecanismo y no siguen todas las reglas de ubicación del
 | `03-Salida-Estructurada` | básico | [§6.3](#c6-3) | [OA-D2](#oa-d2) | servidor de chat | conducta y tasas de la extensión ([§6.9](#c6-ejemplos)) | sí |
 | `04-Normalizacion-Contra-Catalogo` | básico | [§6.3](#c6-3) | [OA-D2](#oa-d2) | servidor de chat | conducta y tasa de la extensión ([§6.9](#c6-ejemplos)) | sí |
 | `05-Contexto-Completo-Con-Prefijo` | intermedio | [§7.3](#c7-3)–[§7.5](#c7-5) | [OA-D3](#oa-d3) | segundo servidor, `qwen3.5:4b` | duraciones del servidor, sin calidad ([§7.8](#c7-ejemplos)) | no |
-| `06-Embeddings-Y-Busqueda-Semantica` | intermedio | [§8.1](#c8-1), [§8.2](#c8-2), [§8.5](#c8-5) | [OA-D4](#oa-d4) | servidor de embeddings, `qwen3-embedding:0.6b` | métricas frente a dos líneas base ([§8.9](#c8-ejemplos)) | no |
-| `07-RAG-Con-Citas` | avanzado | [§8.3](#c8-3)–[§8.5](#c8-5) | [OA-D4](#oa-d4) | servidor de chat; embeddings previos en el servidor de embeddings | tasas ([§8.9](#c8-ejemplos)) | no |
+| `06-Embeddings-Y-Busqueda-Semantica` | intermedio | [§8.1](#c8-1), [§8.2](#c8-2), [§8.5](#c8-5) | [OA-D4](#oa-d4) | servidor de embeddings, `qwen3-embedding:0.6b` | métricas frente a dos líneas base ([§8.10](#c8-ejemplos)) | no |
+| `07-RAG-Con-Citas` | avanzado | [§8.3](#c8-3)–[§8.5](#c8-5) | [OA-D4](#oa-d4) | servidor de chat; embeddings previos en el servidor de embeddings | tasas ([§8.10](#c8-ejemplos)) | no |
 | `08-Primera-Herramienta-Solo-Lectura` | básico | [§9.2](#c9-2), [§9.3](#c9-3) | [OA-D5](#oa-d5) | servidor de chat | conducta y tasa de la extensión ([§9.11](#c9-ejemplos)) | sí |
 | `09-Caso-De-Uso-Como-Herramienta` | intermedio | [§9.4](#c9-4), [§9.5](#c9-5) | [OA-D5](#oa-d5), [OA-S2](#oa-s2) | servidor de chat | conducta ([§9.11](#c9-ejemplos)) | no |
 | `10-Workflow-Y-Contraejemplo` | avanzado | [§9.6](#c9-6) | [OA-D6](#oa-d6) | sin modelo | no aplica | no |

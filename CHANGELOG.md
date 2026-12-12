@@ -3,6 +3,31 @@
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 
+## 2026-12-12 (guía de la capa de IA en .NET 1.3.0: panorama de embeddings y vectores en memoria)
+
+### Guides/IA/Dot-Net-Integration-AI-Layer-Guide/
+
+#### Agregado
+
+- **§8.8 «Vectores en memoria, a mano, en producción»:** la alternativa sin almacén para un corpus chico que sale de la aplicación, con un caso real anonimizado y sus cinco decisiones. Fragmentos por título con tope de caracteres, filtro por rol antes de puntuar, léxico y coseno fusionados por RRF (k = 60), caché por SHA-256 del modelo y el texto, y sólo léxico si no hay modelo de embeddings. Suma lo que cuesta y lo que no se midió.
+- **§8.1, proveedor sin modelo de embeddings:** Anthropic no ofrece uno propio, nombra a Voyage AI y pide evaluar varios proveedores (REF-234). De ahí sale un modelo por función, a veces de dos proveedores, con su efecto en CTX-NUBE.
+- **Referencias:** REF-234 (Anthropic, «Embeddings») y REF-235 (`DistributedCachingEmbeddingGenerator` de M.E.AI), verificadas en la fuente el 2026-12-12.
+
+#### Cambiado
+
+- **ADR-05 (§14.6):** alternativa (e), vectores en memoria a mano, y criterios explícitos para elegir entre memoria y almacén (origen del corpus, tamaño, instancias, búsqueda híbrida y permisos). La decisión del caso no cambia: (c); (e) queda para CTX-PROD con un corpus que sale de la aplicación y una sola instancia.
+- **Capítulo 8:** la tabla 8.1 suma el caso de dos servicios en CTX-NUBE; la decisión del capítulo y los criterios de calidad nombran la §8.8. Las secciones 8.8 a 8.12 pasan a ser 8.9 a 8.13: sus anclas no cambian y las referencias que mostraban el número viejo se corrigen.
+- **Versión 1.3.0**, `last_review` 2026-12-12.
+- **Extensión** (`tools/contar.sh`, contra `main`): la Parte IV pasa de 5.861 a 6.443 palabras, sobre su tope de 6.000 (107 %); la Parte VII, de 10.823 a 11.069 (de 144 % a 148 %); los Anexos, de 13.638 a 13.692; el total, de 67.809 a 68.691 (de 113 % a 114 %). En `main` ya superaban su tope las Partes II (207 %) y VII, el Cierre, los Anexos y el total.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-12. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (panorama de embeddings en la guía de la capa de IA).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`; la rama remota se borra tras fusionar.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-09 (la CI pasa al runner de GitHub)
 
 ### .github/workflows/

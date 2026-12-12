@@ -253,7 +253,7 @@ Lab-Documentos es la de `.github/workflows/docs-guard.yml:60` [Compilado: 00-Mar
 
 ##### 9.2.2 Seguridad del runner
 
-El runner es propio (`self-hosted`) y efímero. El workflow declara permisos de sólo lectura; no usa
+El runner es el de GitHub (`ubuntu-latest`), efímero por construcción. El workflow declara permisos de sólo lectura; no usa
 `pull_request_target`, el disparador que corre con los permisos y secretos del repositorio destino aunque el código
 venga de un fork; fija cada action por SHA, para que una etiqueta movida no cambie lo que corre; y tiene una guarda
 `if:` que no corre pull requests que vienen de un fork [Compilado: TEM-06-Compuertas-Y-CI.md, l. 196–199].

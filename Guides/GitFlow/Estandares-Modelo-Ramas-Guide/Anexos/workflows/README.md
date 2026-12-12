@@ -37,7 +37,7 @@ protege además las ramas `release/**`, que es precisamente donde el equipo ten�
   pruebas de extremo a extremo en el proyecto **.NET** `tests/MovilidadUrbana.E2ETests`, que se
   ejecutan con `dotnet test` y `pruebas.runsettings`. No hay `package.json`, ni `e2e/`, ni
   `playwright.config.js`: el binding usado es el de .NET.
-- Existe el runner autoalojado con las etiquetas `self-hosted` e `i7infra-dev`. Sobre un runner
+- Existe un runner autoalojado con las etiquetas `self-hosted` y `mi-runner`. Sobre un runner
   alojado de GitHub alcanza con cambiar el `runs-on:` por `ubuntu-latest`.
 - El repositorio de práctica es **privado y sin colaboradores externos**, o bien tiene activada la
   aprobación manual de corridas provenientes de forks. Un runner autoalojado es una máquina
@@ -57,7 +57,7 @@ sed -n '/workflow_call:/,/outputs:/p' ../../../../Lab-E2E.WebBlazor/.github/work
 
 **Ejecución directa sobre el runner, sin `container:`.** El aislamiento en contenedor sería
 preferible —**[F: PW-1]** Playwright publica su imagen precisamente para eso—, pero no es una opción
-sobre el runner exigido por el contrato: `e2e.yml` documenta que `i7infra-dev` es él mismo un
+sobre el runner exigido por el contrato: `e2e.yml` documenta que el runner autoalojado es él mismo un
 contenedor, sin acceso al demonio de Docker, y que ya trae el SDK de .NET 10 sobre Ubuntu 24.04. Por
 eso los tres workflows de esta carpeta corren directo sobre el runner, igual que `e2e.yml`, y los
 navegadores los instala el CLI de Playwright que viene dentro del paquete de .NET. La contrapartida
@@ -85,7 +85,7 @@ el declarado: la marcada con `Convergencia:` se excluyó, la otra se reportó co
 contador del resumen dio `1` y el job terminó en `exit 1`. El camino en verde —una rama de release
 sin divergencias— dio contador `0` y salida `0`.
 
-`ci.yml` **sí corrió en GitHub Actions**, sobre el runner `i7infra-dev` y con la aplicación sembrada
+`ci.yml` **sí corrió en GitHub Actions**, sobre un runner autoalojado y con la aplicación sembrada
 en `Lab-GitFlow`. **[E: corrida del 2026-08-25]** Terminó en verde y encadenó lo que declara: la
 verificación rápida, la publicación de la aplicación, la matriz de pruebas con sus cuatro
 configuraciones de navegador, el reporte unificado y el job resumen `CI aprobada`. El disparador fue

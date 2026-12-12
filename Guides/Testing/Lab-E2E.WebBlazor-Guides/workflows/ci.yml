@@ -36,9 +36,9 @@ jobs:
     # Corre también con el pull request en borrador: 08 declara que el pull request se abre en
     # borrador y que la verificación empieza ahí. Si este job se saltea, `e2e` se saltea por
     # `needs` y el check obligatorio quedaría en verde sin haber verificado nada.
-    runs-on: [self-hosted, i7infra-dev]
+    runs-on: [self-hosted, mi-runner]
     timeout-minutes: 10
-    # Sin `container:`: el runner `i7infra-dev` es él mismo un contenedor y no tiene acceso al
+    # Sin `container:`: el runner autoalojado es él mismo un contenedor y no tiene acceso al
     # demonio de Docker. Ya trae el SDK de .NET 10 sobre Ubuntu 24.04.
     steps:
       - uses: actions/checkout@v7
@@ -74,7 +74,7 @@ jobs:
     name: CI aprobada
     needs: [verificacion-rapida, e2e]
     if: always()
-    runs-on: [self-hosted, i7infra-dev]
+    runs-on: [self-hosted, mi-runner]
     steps:
       - name: Comprobar que todos los jobs previos terminaron en éxito
         shell: bash

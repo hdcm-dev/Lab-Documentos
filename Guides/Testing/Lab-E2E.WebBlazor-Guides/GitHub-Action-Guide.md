@@ -677,7 +677,7 @@ jobs:
 
 ```yaml
     # runs-on: ubuntu-latest
-    runs-on: [self-hosted, i7infra-dev]
+    runs-on: [self-hosted, mi-runner]
 ```
 
 **[E: W-PT-CI]** La convención de dejar comentada la alternativa —el runner alojado arriba, el propio

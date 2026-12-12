@@ -102,7 +102,7 @@ justamente lo que se quería practicar.
 ### 1.4 Qué hace falta
 
 - Acceso de escritura al repositorio de práctica y permiso para configurar protección de rama.
-- El runner autoalojado `i7infra-dev` disponible, o un runner alojado sustituyendo el `runs-on:` de
+- Un runner autoalojado con la etiqueta `mi-runner` disponible, o un runner alojado sustituyendo el `runs-on:` de
   los workflows.
 - Docker en la máquina de cada integrante, para correr las pruebas sin instalar .NET ni Node.
 
@@ -295,7 +295,7 @@ primera emergencia alguien la levante sin dejar rastro. Queda escrito:
 | A-AUT | Write, más la autorización registrada fuera del repositorio |
 
 La única vía de excepción es que **A-OPS** desactive temporalmente la regla, y solo si el pipeline no
-puede correr por una causa de infraestructura —el runner apagado o sin la etiqueta `i7infra-dev`—
+puede correr por una causa de infraestructura —el runner apagado o sin la etiqueta `mi-runner`—
 durante una emergencia en curso. Se registra en el incidente antes de hacerlo: quién, qué regla, por
 qué y hasta cuándo. La regla se vuelve a activar el mismo día, y el pull request afectado se
 reverifica cuando el runner vuelve. Esto entra en la lista de emergencia y en la revisión posterior
@@ -340,7 +340,7 @@ datos.
 
 | Síntoma | Causa habitual |
 |---|---|
-| Los jobs quedan en cola para siempre | El runner autoalojado no tiene la etiqueta `i7infra-dev`, o está apagado |
+| Los jobs quedan en cola para siempre | El runner autoalojado no tiene la etiqueta `mi-runner`, o está apagado |
 | Las pruebas pasan localmente y fallan en el runner | La aplicación no se publicó antes de correr; el artefacto no llegó al job |
 | El check obligatorio nunca aparece en la lista | El nombre configurado no coincide **exactamente** con el `name:` del job |
 

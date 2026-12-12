@@ -18,7 +18,7 @@ corre la demo y en qué estado está.
   ensayo E01). Un emulador con WebView 83 sólo llega a la pantalla «WebView viejo» del contenedor nativo. La integración se
   corrió en un emulador Android 13 x86_64 con WebView 155 (ver «Recorrido en el dispositivo»).
 - `adb` contra el dispositivo, y que el dispositivo alcance por IP a la máquina que corre el receptor. Ese es el
-  único camino de red medido (P11), y se midió sólo con el emulador `fc-android-emu-hpdev` (por Tailscale).
+  único camino de red medido (P11), y se midió sólo con el emulador de Android del laboratorio (por Tailscale).
 - **Desvío declarado de P11 con el teléfono de medida.** El moto g42 no alcanza por red a la máquina del receptor.
   Con él, el único medio que funcionó (E01) es `guion.sh tunel`: un túnel efímero de cloudflared, que P11 excluye
   como camino de la demo y que acá queda como **medio de laboratorio** (sólo el contenido de la demo, sin secretos,
@@ -369,7 +369,7 @@ workflow). Los detalles y sus rojos provocados están en el expediente (E02-Demo
 **Verificado** (contenedor de la receta, 2026-10-26): `ci-local.sh` en verde (0/0, Core.Tests 65/65, Update.Tests
 102/102, Gate.Tests 47/47, contenido empaquetado, APK arm64 0/0); `guion.sh humo` 47 OK sin tocar
 `claves/publica-demo.pem`; los rojos de `etapas/` (M-13: 6 pruebas de `Core.Tests` en rojo y `ci-local.sh` con
-rc 1; aviso: 1 error con `CI=true`, 1 aviso sin `CI`; contenedor nativo: CS0029). En el emulador `fc-android-emu-hpdev`: la
+rc 1; aviso: 1 error con `CI=true`, 1 aviso sin `CI`; contenedor nativo: CS0029). En el emulador de Android del laboratorio: la
 semilla ya no se carga después del primer arranque; dos arranques cortados antes de cargar no cuentan; dos cargas
 sin «Listo» llevan a `previous`. Los detalles, en el expediente (E02-Demo-Integracion, `correcciones.md`).
 
@@ -487,7 +487,7 @@ esta app.»: `infra/keycloak/keycloak.sh parar` y `levantar` para reimportarlo.
 
 - `ci-local.sh` en verde con `rc=0`: Core 202, Update 102, Gate 52 y el APK;
 - el contenido headless, 76/76;
-- el recorrido completo en el emulador `fc-android-emu-hpdev`: primer ingreso, huella, PIN, sin conexión, sin
+- el recorrido completo en el emulador de Android del laboratorio: primer ingreso, huella, PIN, sin conexión, sin
   servidor, reconexión automática con el dueño registrado, cierre de sesión que conserva pendientes, y clave
   invalidada al quitar el bloqueo.
 
@@ -523,7 +523,7 @@ Qué cambió:
   buscados sigan siendo los que escriben `puente.js` y el contenedor nativo.
 
 **Verificado** (2026-10-27): `ci-local.sh` en verde con `rc=0`: Core 211, Update 102, Gate 56 y el APK. En el emulador
-`fc-android-emu-hpdev`, con el APK Release x64 sin depuración: 5 de 5 arranques `COLD` con marca y TPR de 9 641 a
+de Android del laboratorio, con el APK Release x64 sin depuración: 5 de 5 arranques `COLD` con marca y TPR de 9 641 a
 12 451 ms. Las cifras del emulador no juzgan el umbral de P1.
 
 

@@ -1459,7 +1459,7 @@ quedó comentada la línea del runner autoalojado del laboratorio
 **[E: .github/workflows/ci.yml, líneas 38-41]**:
 
 ```yaml
-    # runs-on: [self-hosted, i7infra-dev]
+    # runs-on: [self-hosted, mi-runner]
     runs-on: ubuntu-latest
 ```
 

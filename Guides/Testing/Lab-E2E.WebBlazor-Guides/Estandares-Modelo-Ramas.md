@@ -1528,7 +1528,7 @@ Los workflows concretos, listos para copiar, están en
 Todos los jobs corren en el runner autoalojado del equipo:
 
 ```yaml
-runs-on: [self-hosted, i7infra-dev]
+runs-on: [self-hosted, mi-runner]
 ```
 
 Los jobs que ejecutan las pruebas lo hacen **dentro del contenedor oficial de Playwright**, que trae

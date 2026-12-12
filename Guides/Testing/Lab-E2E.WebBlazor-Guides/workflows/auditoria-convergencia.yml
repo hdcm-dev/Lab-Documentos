@@ -23,7 +23,7 @@ permissions:
 jobs:
   auditar:
     name: Convergencia release → main
-    runs-on: [self-hosted, i7infra-dev]
+    runs-on: [self-hosted, mi-runner]
     timeout-minutes: 10
     steps:
       - name: Descargar el código con historia completa

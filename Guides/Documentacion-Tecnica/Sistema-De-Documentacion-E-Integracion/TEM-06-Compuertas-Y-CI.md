@@ -194,7 +194,7 @@ dónde corre la compuerta.
 | `CTX-SDEI-4` dentro de la organización del runner | El repositorio llama `uses: <dueño>/Lab-Documentos/.github/workflows/docs-guard.yml@<SHA>` y pasa `ruta` (la carpeta a verificar) y `herramientas-ref`. El workflow baja los scripts de Lab-Documentos en `herramientas-ref`; por eso va el mismo SHA que en `uses:`, para que el workflow y sus scripts sean de la misma versión |
 | `CTX-SDEI-4` fuera de ella | Copia sólo el `.yml` (los scripts los sigue bajando de Lab-Documentos, que es público, por SHA) y anota su SHA-256 como pieza fijada; `PR-7` comprueba en ese repositorio que la copia no cambió, y el carril programado de su organización avisa si el original avanzó |
 
-**Seguridad del runner.** El runner es propio (`self-hosted`) y efímero. El workflow declara permisos de sólo lectura;
+**Seguridad del runner.** El runner es el de GitHub (`ubuntu-latest`), efímero por construcción. El workflow declara permisos de sólo lectura;
 no usa `pull_request_target`, el disparador que corre con los permisos y secretos del repositorio destino aunque el
 código venga de un fork; fija cada action por SHA, para que una etiqueta movida no cambie lo que corre; y tiene una
 guarda `if:` que no corre pull requests que vienen de un fork. Un job salteado no es una corrida en éxito para la

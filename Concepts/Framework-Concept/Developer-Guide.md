@@ -191,7 +191,7 @@ Cada paso dice qué se ve y en qué tema se explica. Dos gestos se repiten:
   ([`ContenidoPage.xaml`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Concept/Demo/src/FrameworkConcept.Shell/Pages/ContenidoPage.xaml) L9,
   [`WebViewViejoPage.xaml`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Concept/Demo/src/FrameworkConcept.Shell/Pages/WebViewViejoPage.xaml) L23,
   [`EstadoTerminalPage.xaml`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Concept/Demo/src/FrameworkConcept.Shell/Pages/EstadoTerminalPage.xaml) L16). Los resultados citados son corridas reales: las del emulador
-`fc-android-emu-hpdev` (Android 13, WebView 155) en los ensayos
+de Android del laboratorio (Android 13, WebView 155) en los ensayos
 [E02](/LAB/Lab-Documentos/Lab-Documentos.Documentacion/PROMPTs/Concepts/01-Framework-Concept/OUTPUTs/Ensayos/E02-Demo-Integracion/INFORME.md)
 y [E03](/LAB/Lab-Documentos/Lab-Documentos.Documentacion/PROMPTs/Concepts/01-Framework-Concept/OUTPUTs/Ensayos/E03-Red-Y-Autenticacion/INFORME.md),
 y las de esta guía sobre una copia de la demo.
@@ -248,7 +248,7 @@ desde el 2026-10-30. Para repetir E03 tal cual: `-p:FcModoDeIngreso=Navegador`.
 
 `scripts/ci-local.sh` corre los mismos pasos, en el mismo orden, que el workflow
 [`framework-concept-demo.yml`](/LAB/Lab-Documentos/Lab-Documentos/.github/workflows/framework-concept-demo.yml) en el
-runner `[self-hosted, i7infra-dev]`. Los parches de `etapas/` provocan rojos. Se explica en
+runner de GitHub (`ubuntu-latest`). Los parches de `etapas/` provocan rojos. Se explica en
 [`FC-TEM-04`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Concept/04-Estrategia-De-Pruebas.md) y
 [`FC-TEM-06`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Concept/06-Procedimientos-PR-Integracion-Versionado.md).
 

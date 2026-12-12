@@ -3,6 +3,25 @@
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 
+## 2026-12-12 (guías sin nombres de host: el runner de GitHub y una etiqueta de ejemplo)
+
+El repositorio es público: en sus guías no van nombres de host ni IP de la casa. Desde el 2026-12-09 la CI del repositorio corre en `ubuntu-latest`, y las guías que describen esa CI todavía prescribían el runner propio.
+
+#### Cambiado
+
+- **`Concepts/Framework-Concept/`** (`00-Marco.md`, `03-Integracion-Y-Versionado.md`, `04-Estrategia-De-Pruebas.md`, `06-Procedimientos-PR-Integracion-Versionado.md`, `99-Anexos.md`, `Developer-Guide.md`): la compuerta corre en el runner de GitHub (`ubuntu-latest`). Los hechos de octubre conservan sus cifras y su fecha, y los runners propios de entonces dejan de nombrarse por su host. El emulador de las mediciones pasa a ser «el emulador de Android del laboratorio», también en `Demo/README.md`, `Demo/DISENO-RED-Y-AUTENTICACION.md` y dos comentarios de `Demo/` (`scripts/guion.sh` e `infra/keycloak/keycloak.sh`).
+- **`Guides/Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion/`** (`TEM-06-Compuertas-Y-CI.md` y `DocsAsCode-Developer-Guide-Parte-IV.md`): `docs-guard` corre en el runner de GitHub, efímero por construcción. Antes decía que el runner era propio.
+- **Guías de GitFlow, de GitHub Actions y de pruebas E2E** (`Guides/GitFlow/`, `Guides/Despliegue/GitHub-Action-Guide/`, `Guides/Testing/`): los ejemplos que enseñan a usar un runner autoalojado usan la etiqueta de ejemplo `mi-runner` en lugar de la etiqueta con el nombre de un host. No cambia lo que enseñan: siguen siendo un runner autoalojado, con las mismas condiciones.
+- **Sin cambiar:** las entradas anteriores de este CHANGELOG, que son registro.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-12. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (guías sin nombres de host).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`; la rama remota se borra tras fusionar.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-12 (guía de la capa de IA en .NET 1.3.0: panorama de embeddings y vectores en memoria)
 
 ### Guides/IA/Dot-Net-Integration-AI-Layer-Guide/

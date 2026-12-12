@@ -175,7 +175,7 @@ la ventana de estabilización.
 ### 1.6 Qué hace falta
 
 - Acceso de escritura al repositorio de práctica y permiso para configurar protección de rama.
-- El runner autoalojado `i7infra-dev` disponible, o un runner alojado sustituyendo el `runs-on:` de
+- Un runner autoalojado con la etiqueta `mi-runner` disponible, o un runner alojado sustituyendo el `runs-on:` de
   los workflows.
 - Docker en la máquina de cada integrante, para correr las pruebas sin instalar .NET ni Node.
 
@@ -325,7 +325,7 @@ del flujo, porque no hay ninguna otra etapa entre el merge y el despliegue.
 
 | Síntoma | Causa habitual |
 |---|---|
-| Los jobs quedan en cola para siempre | El runner no tiene la etiqueta `i7infra-dev`, o está apagado |
+| Los jobs quedan en cola para siempre | El runner no tiene la etiqueta `mi-runner`, o está apagado |
 | El check obligatorio nunca aparece en la lista | El nombre configurado no coincide exactamente con el `name:` del job |
 | Las 22 pruebas fallan en `OneTimeSetUp` con código 150 | Se corrió `publicar.sh` antes de `pruebas.sh` sin `PUBLICAR_ANTES_DE_PROBAR=false` |
 

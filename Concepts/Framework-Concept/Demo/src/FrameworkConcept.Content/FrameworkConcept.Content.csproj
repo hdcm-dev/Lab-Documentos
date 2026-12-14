@@ -73,6 +73,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="$(VersionAspNetCore)" />
+    <!-- Parche de una dependencia transitiva (GHSA-rqwp-67g9-2w53), ver Directory.Build.props. -->
+    <PackageReference Include="Microsoft.Extensions.Validation" Version="$(VersionExtensionsValidation)" />
   </ItemGroup>
 
   <ItemGroup>

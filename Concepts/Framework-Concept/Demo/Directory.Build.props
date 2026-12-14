@@ -37,4 +37,17 @@
     <VersionNUnitAdapter>5.0.0</VersionNUnitAdapter>
   </PropertyGroup>
 
+  <!-- Parches de seguridad de dependencias transitivas (2026-12-14). Ningún proyecto usa estos paquetes en
+       forma directa: los traen otros paquetes, en versiones con una vulnerabilidad alta conocida, y la auditoría
+       de NuGet lo informa como NU1903, que en CI es error. Cada uno se fija con una referencia directa en el
+       proyecto que lo trae. La referencia se quita cuando el paquete que lo trae ya pida esta versión o una mayor. -->
+  <PropertyGroup>
+    <!-- GHSA-jhxf-6qff-p2jg (CVE-2026-128145): Microsoft.AspNetCore.Authentication.JwtBearer trae la 10.0.2.
+         Corregida desde la 10.0.16. Lo usa tools/FrameworkConcept.Receptor. -->
+    <VersionBclCryptography>10.0.16</VersionBclCryptography>
+    <!-- GHSA-rqwp-67g9-2w53 (CVE-2026-136568): Microsoft.AspNetCore.Components.WebAssembly trae la 10.0.11.
+         Corregida desde la 10.0.16. Lo usa src/FrameworkConcept.Content. -->
+    <VersionExtensionsValidation>10.0.16</VersionExtensionsValidation>
+  </PropertyGroup>
+
 </Project>

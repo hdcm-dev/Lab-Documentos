@@ -97,7 +97,7 @@ Según el contexto: en `CTX-3` (iOS) no hay job `macos-*` ni compuerta (P9); en 
   fw-ok:
     needs: [alcance, compuerta, apk]
     if: always()
-    runs-on: [self-hosted, i7infra-dev]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
 ```
 
@@ -227,7 +227,7 @@ flowchart LR
 | `apk` | Después de `compuerta` | Paso 6: APK `android-arm64` |
 | `fw-ok` | Siempre | El agregador de 4.2 |
 
-Todos con `runs-on: [self-hosted, i7infra-dev]`, `permissions: contents: read`, `persist-credentials: false` y ningún
+Todos con `runs-on: ubuntu-latest`, `permissions: contents: read`, `persist-credentials: false` y ningún
 secreto. `concurrency` cancela la corrida anterior del mismo PR.
 
 #### Entradas — 8.2
@@ -241,8 +241,8 @@ secreto. `concurrency` cancela la corrida anterior del mismo PR.
 #### Validaciones — 8.2
 
 - En la API de corridas (`actions/runs/{id}/jobs`), los jobs corrieron en el runner propio (criterio de aceptación 1
-  de P11): `hpdev-runner-dev` desde el 2026-10-28; antes, `i7infra-runner-dev`, que conserva la etiqueta, así que el
-  campo `runner_name` dice cuál fue. NO VERIFICADO al 2026-10-26.
+  de P11): hasta el 2026-12-09 hubo dos runners propios con la misma etiqueta, así que el
+  campo `runner_name` dice cuál fue; desde esa fecha los jobs corren en `ubuntu-latest`. NO VERIFICADO al 2026-10-26.
 
 ### 8.3 Proteger `main` (tramo A5)
 
@@ -325,8 +325,8 @@ r06 de `rojos-compuerta.md`).
   de la corrida, entrada 22).
 - **Hecho.** Al 2026-10-29, `main` exige `fw-ok` como check obligatorio, estricto (la rama tiene que estar al día) y
   también para administradores (API de protección de ramas). La corrida completa del workflow, con compuerta y APK, tiene
-  `run_id` `40847315104` en `hpdev-runner-dev` (folio 048). Falta la prueba de un PR en rojo con M-13 que no se pueda fusionar.
-- **Hecho.** El runner no tiene `docker.sock` ni KVM: los pasos corren `dotnet` directo (comentario del workflow).
+  `run_id` `40847315104` en el runner propio de entonces (folio 048). Falta la prueba de un PR en rojo con M-13 que no se pueda fusionar.
+- **Hecho.** El runner propio de entonces no tenía `docker.sock` ni KVM: los pasos corren `dotnet` directo (comentario del workflow).
 - **Interpretación.** El paso «base del PR» (`git archive` de la demo en `main`) es lo que permite a `Gate.Tests`
   comparar contrato y definiciones con lo ya publicado; sin base, con `CI=true`, la compuerta falla en lugar de omitir
   (r18 de `rojos-compuerta.md`).

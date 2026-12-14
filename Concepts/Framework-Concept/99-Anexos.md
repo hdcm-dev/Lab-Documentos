@@ -54,7 +54,7 @@ las del resto, en el tema que cita cada fila.
 | **Carta muerta** | Respuesta rechazada que queda visible al usuario | No se descarta | *dead letter* | P5, P13 |
 | **Compuerta** | Pruebas que un PR debe pasar; se resumen en `fw-ok` | No es la cobertura | *gate* | P8 |
 | **`fw-ok`** | Job agregador estricto, único check requerido de `main` | No es un job de pruebas | — | P6 |
-| **Runner** | Máquina que corre el workflow; acá `[self-hosted, i7infra-dev]`; desde el 2026-10-28 la lleva `hpdev-runner-dev` (antes, `i7infra-runner-dev`, que la conserva: leer `runner_name` en la API de jobs) | No tiene `docker.sock` ni KVM | — | P6, R2 |
+| **Runner** | Máquina que corre el workflow; acá, el runner de GitHub `ubuntu-latest` desde el 2026-12-09 (antes, runners propios con la etiqueta `self-hosted`: leer `runner_name` en la API de jobs) | El runner propio de entonces no tenía `docker.sock` ni KVM | — | P6, R2 |
 | **Rojo provocado** | Cambio mínimo que debe hacer fallar una suite | No es un error real | — | P8 |
 | **TPR** | Tiempo al primer render del contenido: marca `primer-render` desde el inicio del proceso | No es TTFD | — | P1 |
 | **Estado de red combinado** | `EnLinea`, `EnLineaMedida`, `RedSinServidor`, `SinRed` | No es sólo `Connectivity` | — | Folio 038 |
@@ -199,7 +199,7 @@ repositorio publicado de la guía, estos enlaces se resuelven contra el espacio 
 | **Apartamiento H-1**: una huella nueva no invalida la clave | Decisión de mesa: se mantiene P4 (PIN o patrón), avisado al PO | E03 §5 H-1 |
 | **iOS** — NO VERIFICADO | Sin Mac, sin cuenta de Apple Developer, sin job `macos-*` (folio 023) | P9 |
 | `.wasm` ante Apple y ante Play — NO VERIFICADO | Ninguna política nombra WebAssembly | P1, N1 §4.1 |
-| Corrida completa del workflow (compuerta y APK) con `run_id` en `hpdev-runner-dev` — hecho | Run `40847315104` (2026-10-29, Lab-Documentos #34): `alcance`, `compuerta` y `apk` en `hpdev-runner-dev`, en verde. `fw-ok` cayó en `i7infra-runner-dev`, que sigue escuchando con la misma etiqueta | Folios 046 y 048 |
+| Corrida completa del workflow (compuerta y APK) con `run_id` en un runner propio — hecho | Run `40847315104` (2026-10-29, Lab-Documentos #34): `alcance`, `compuerta` y `apk` en un runner propio, en verde. `fw-ok` cayó en el otro runner propio, que escuchaba con la misma etiqueta | Folios 046 y 048 |
 | Prueba de la protección de `main` con M-13 (un PR en rojo que no se puede fusionar) — NO VERIFICADO | La protección ya está: `fw-ok` obligatorio, estricto y también para administradores (API, 2026-10-29) | Folios 037 (P6.1) y 048 |
 | Operación sin red en el teléfono de medida (criterio 3 de P11) — NO VERIFICADO | Sólo emulador | E02 §7, P0 premisas |
 | `guion.sh demo` como un solo comando — NO VERIFICADO | Se corrieron sus pasos uno por uno | E02 §7 |

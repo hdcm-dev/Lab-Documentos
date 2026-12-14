@@ -130,7 +130,7 @@ la acepta como v1; la próxima encuesta ya usa v2.
 ### `ESC-5` PR y release
 
 **Qué pasa.** Alguien cambia el código y abre un PR contra `main`. El workflow corre la compuerta en el runner
-`[self-hosted, i7infra-dev]`; si `fw-ok` está en rojo, el PR no se debería poder fusionar. Después del merge, lo que
+de GitHub (`ubuntu-latest`); si `fw-ok` está en rojo, el PR no se debería poder fusionar. Después del merge, lo que
 cambió se publica (contenido, definición o cascarón por tienda) según su línea de versión.
 
 **En la demo.** `scripts/ci-local.sh` reproduce la compuerta en local; los parches de `etapas/` provocan los rojos. La
@@ -159,7 +159,7 @@ recorrido. `ParametrosDeProducto.ArranquesHastaAplicarUnaObligatoria = 1` fija l
 
 | Id | Contexto | Qué cambia en las respuestas | Estado |
 | --- | --- | --- | --- |
-| `CTX-1` | **Android con WebView ≥ 94** | Todo el recorrido funciona; es el contexto de referencia | Verificado en el emulador `fc-android-emu-hpdev` (Android 13, WebView 155). En teléfono físico (moto g42): contenido descargado y servido en E01, y un intento anterior de E02 con mediciones de TPR (E02 §4.3), y TPR medido con APK Release el 2026-10-29: 6,9–7,3 s en régimen y 9,2 s en el primer arranque; NO CUMPLE el umbral de 5 s (folio 049). Sin recorrido completo |
+| `CTX-1` | **Android con WebView ≥ 94** | Todo el recorrido funciona; es el contexto de referencia | Verificado en el emulador de Android del laboratorio (Android 13, WebView 155). En teléfono físico (moto g42): contenido descargado y servido en E01, y un intento anterior de E02 con mediciones de TPR (E02 §4.3), y TPR medido con APK Release el 2026-10-29: 6,9–7,3 s en régimen y 9,2 s en el primer arranque; NO CUMPLE el umbral de 5 s (folio 049). Sin recorrido completo |
 | `CTX-2` | **Android con WebView < 94** | El contenido Blazor no arranca: el cascarón muestra su pantalla «WebView viejo» | Medido en E01 (WebView 83 no arranca el runtime de .NET 10) |
 | `CTX-3` | **iOS** | Mismo diseño, otras API (Keychain, `app://`), otras reglas de tienda | Diseño sin ensayo, NO VERIFICADO — no hay Mac ni cuenta de Apple Developer (folio 023) |
 | `CTX-4` | **Modo Dispositivo** (APK sin emisor OIDC) | No hay cuenta: el dueño del outbox es el id de instalación | Verificado en E02 |

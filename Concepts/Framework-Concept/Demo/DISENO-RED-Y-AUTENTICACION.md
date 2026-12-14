@@ -602,7 +602,7 @@ simultáneos sobre el mismo `obj/` no son seguros; no se midió acá]**.
 `code_challenge_methods_supported` `S256`; JWKS con clave `RS256`; `probar` recorre ingreso → redirect al esquema
 privado con el mismo `state` → canje **sin** `code_verifier` rechazado (`400 invalid_grant «PKCE code verifier not
 specified»`) → canje con verificador: `aud = [fc-receptor]`, `iss` = el emisor, mismo `sub` en access e id token,
-`refresh_expires_in = 1799`; igual con `supervisora`. Desde el emulador `fc-android-emu-hpdev`: el puerto 8443 de
+`refresh_expires_in = 1799`; igual con `supervisora`. Desde el emulador de Android del laboratorio: el puerto 8443 de
 `203.0.113.10` acepta conexión y responde una alerta TLS a un saludo inválido (servidor TLS vivo); el 8444 rechaza.
 **NO VERIFICADO:** que Chrome del emulador acepte el certificado (§3.3).
 
@@ -646,9 +646,9 @@ agrega las suyas en su sección: aviso de red con cada `estado` (`puenteSimulado
 deshabilitado con motivo, encuesta pendiente sin red; puerta de sesión en `?sesion=oidc-sinCuenta`, `oidc-bloqueada`,
 `oidc-vencida`, `dispositivo`.
 
-### 10.4 Recorrido en el emulador `fc-android-emu-hpdev`
+### 10.4 Recorrido en el emulador de Android del laboratorio
 
-`adb` siempre como en `~/fc-work/demo/a3/emulador-hpdev.txt` (`-H 203.0.113.20 -P 5042 -s emulator-5554`,
+`adb` siempre como en el archivo de conexión del emulador, en `~/fc-work/demo/a3/` (`-H 203.0.113.20 -P 5042 -s emulator-5554`,
 por `docker exec adb-contenedor`; nunca `adb connect` ni `kill-server`). Sólo el paquete `com.frameworkconcept.demo`.
 Cada paso deja captura (`exec-out screencap -p`) con su `.txt` de tres líneas y el logcat `-s FC`.
 

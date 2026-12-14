@@ -32,7 +32,7 @@ Sigue en: [`FC-TEM-05`](/LAB/Lab-Documentos/Lab-Documentos/Concepts/Framework-Co
 
 Una compuerta que nadie vio fallar no prueba nada. Por eso cada suite que bloquea un PR en este repositorio entra con
 un **rojo provocado**: un cambio pequeño y deliberado que la tiene que poner en rojo. La compuerta mínima tiene ocho
-capas, todas en el runner `[self-hosted, i7infra-dev]`, detrás de `fw-ok`: build sin MAUI con avisos como error,
+capas, todas en el runner de GitHub (`ubuntu-latest`), detrás de `fw-ok`: build sin MAUI con avisos como error,
 unitarias de dominio, unitarias del actualizador, instantánea del contrato, definiciones contra su esquema, catálogo
 frente al manifiesto, contenido sin AOT ni API web con permisos, y APK. El dispositivo y el emulador no son compuerta:
 son pruebas manuales con registro. Este documento dice qué mira cada capa, cómo provocar su rojo y qué queda afuera.

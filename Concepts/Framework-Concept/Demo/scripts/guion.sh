@@ -54,7 +54,7 @@
 # P11 — «Un solo camino de red, medido antes de escribirlo; el túnel público queda excluido». El camino medido
 # (E02, 2026-10-26): el dispositivo llega al receptor por la IP de Tailscale de la máquina que lo corre, en HTTPS con
 # la CA de demostración de «tls» (FC_URL_CANAL=https://<ip>:8099, FC_TLS_IPS=<ip>). Se midió SÓLO con el emulador
-# fc-android-emu-hpdev.
+# de Android del laboratorio.
 # DESVÍO DECLARADO DE P11 — El teléfono de medida (moto g42) NO alcanza por red a la máquina del receptor. Con él, el
 # único medio que funcionó (E01) es «tunel»: un túnel efímero de cloudflared, MEDIO DE LABORATORIO, sólo con el
 # contenido de la demo y sin secretos, que se baja con «parar». El candidato de P11, el reenvío inverso de puertos de

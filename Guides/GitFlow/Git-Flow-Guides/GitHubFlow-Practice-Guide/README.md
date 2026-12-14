@@ -130,7 +130,7 @@ Cada fila enlaza a su sección dentro de [la guía completa](Guia-Practica-GitHu
 ## Qué hace falta
 
 - Acceso de escritura al repositorio de práctica y permiso para configurar protección de rama.
-- El runner autoalojado `i7infra-dev` disponible, o un runner alojado sustituyendo el `runs-on:` de
+- Un runner autoalojado con la etiqueta `mi-runner` disponible, o un runner alojado sustituyendo el `runs-on:` de
   los workflows.
 - Docker en la máquina de cada integrante, para correr las pruebas sin instalar .NET ni Node.
 

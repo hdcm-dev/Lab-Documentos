@@ -27,7 +27,7 @@
 # Emisor (issuer) resultante: https://$FC_KC_IP:$FC_KC_PUERTO/realms/fc-demo  → -p:FcOidcAutoridad del APK y
 # --oidc-emisor del receptor.
 #
-# Variables: FC_KC_IP (203.0.113.10, la IP de la máquina que sirve Keycloak, por la que llega el emulador fc-android-emu-hpdev),
+# Variables: FC_KC_IP (203.0.113.10, la IP de la máquina que sirve Keycloak, por la que llega el emulador de Android del laboratorio),
 #            FC_KC_PUERTO (8443), FC_KC_NOMBRE (fc-keycloak).
 #            FC_KC_HOSTNAME: URL pública con la que se anuncia el emisor si llega por un túnel (p. ej. un teléfono real
 #            que no alcanza la máquina); vacía = https://$FC_KC_IP:$FC_KC_PUERTO.

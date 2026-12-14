@@ -2,6 +2,27 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-14 (demo de Framework Concept: parches de dos dependencias transitivas)
+
+El 2026-12-10 se publicaron dos vulnerabilidades altas en paquetes que la demo usa en forma indirecta. La auditoría de NuGet las informa como NU1903, y como en CI los avisos son error, la compuerta `fw-ok` quedó en rojo para todo PR que toque `Concepts/Framework-Concept/Demo/`. El código de la demo no cambia.
+
+### Concepts/Framework-Concept/Demo/
+
+#### Corregido
+
+- **`Microsoft.Bcl.Cryptography` 10.0.16** (GHSA-jhxf-6qff-p2jg, CVE-2026-128145, denegación de servicio): `Microsoft.AspNetCore.Authentication.JwtBearer` traía la 10.0.2. Se fija con una referencia directa en `tools/FrameworkConcept.Receptor`.
+- **`Microsoft.Extensions.Validation` 10.0.16** (GHSA-rqwp-67g9-2w53, CVE-2026-136568, denegación de servicio en ASP.NET Core): `Microsoft.AspNetCore.Components.WebAssembly` traía la 10.0.11. Se fija con una referencia directa en `src/FrameworkConcept.Content`.
+- **Dónde:** las dos versiones van en `Directory.Build.props`, en un bloque propio de parches, fuera del bloque de la cadena de herramientas. No cambian el SDK, el workload ni `MauiVersion`. Cada referencia se quita cuando el paquete que trae la dependencia pida la versión corregida o una mayor.
+- **Sin cambiar:** las demás versiones de paquetes y la versión del contenido (`versionado/contenido.json`, 1.0.0). La demo v1 → v2 sigue publicando la 1.1.0 con `-p:ContenidoVersion`.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-14. **Decidió:** el responsable del producto (PO), que el 2026-12-12 aceptó fijar estas dos versiones y fusionar después, tal cual, el PR de las guías sin nombres de host. **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (parches de dos dependencias transitivas de la demo).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`; la rama remota se borra tras fusionar.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 
 ## 2026-12-12 (guía de la capa de IA en .NET 1.3.0: panorama de embeddings y vectores en memoria)
 

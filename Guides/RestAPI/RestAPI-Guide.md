@@ -2,7 +2,7 @@
 doc_id: GUIA-RESTAPI-JWT
 doc_type: guia-de-estudio
 title: API REST con JWT Bearer en .NET 10 — guía para quien se inicia, con ejemplo de tres servicios
-version: 1.0.1
+version: 1.1.0
 status: borrador
 origin: ia-assisted
 confidence: alta
@@ -96,14 +96,10 @@ Todo lo que la guía muestra como "Compilado" o "Capturado" se ejecutó en este 
 | Formato de solución | `.slnx` (el que genera `dotnet new sln` en el SDK 10.0.403) |
 | Paquetes (versiones fijas) | `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.14, `Microsoft.AspNetCore.OpenApi` 10.0.14, `Scalar.AspNetCore` 2.18.0, `Microsoft.Extensions.Hosting` 10.0.14, `Microsoft.Extensions.Http` 10.0.14; y `Microsoft.Bcl.Cryptography` 10.0.16, fijado como parche de seguridad (ver [4.4.2](#442-directorypackagesprops-versiones-fijas-en-un-solo-lugar)) |
 
-[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28]
+[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28, sin los comentarios XML]
 
 ```xml
 <Project>
-  <!--
-    Central Package Management (CPM): las versiones de TODOS los paquetes se declaran aquí, con número fijo
-    (sin comodines). Los .csproj solo escriben <PackageReference Include="..." /> sin Version.
-  -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
@@ -114,12 +110,6 @@ Todo lo que la guía muestra como "Compilado" o "Capturado" se ejecutó en este 
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.14" />
   </ItemGroup>
-  <!--
-    Parche de seguridad (2026-12-15): JwtBearer 10.0.14 trae Microsoft.Bcl.Cryptography 10.0.2, con una
-    vulnerabilidad alta (GHSA-jhxf-6qff-p2jg); NuGet la informa como NU1903 y aquí los avisos son error.
-    Con el pinning transitivo de CPM, la versión de abajo reemplaza a la transitiva sin tocar los .csproj.
-    Se quita cuando JwtBearer pida la 10.0.16 o una mayor.
-  -->
   <PropertyGroup>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
@@ -842,10 +832,12 @@ RestApiJwt/
 ├── nuget.config                 # origen de paquetes
 ├── README.md
 ├── capturas/                    # salidas reales de comandos
-└── src/
-    ├── RestApiJwt.Auth/         # servicio de autenticación
-    ├── RestApiJwt.Api/          # servicio REST (ABM de productos)
-    └── RestApiJwt.Client/       # cliente de consola
+├── src/
+│   ├── RestApiJwt.Auth/         # servicio de autenticación
+│   ├── RestApiJwt.Api/          # servicio REST (ABM de productos)
+│   └── RestApiJwt.Client/       # cliente de consola
+└── tools/
+    └── RestApiJwt.Concurrencia/ # comprobación de la sección 9 (fuera de la solución)
 ```
 
 Procedencia: lista de archivos del ejemplo [Compilado: Ejemplos/RestApiJwt/RestApiJwt.slnx, l. 1–7] y estructura de carpetas observada en el repositorio.
@@ -937,20 +929,14 @@ Se ha agregado el proyecto "src/RestApiJwt.Client/RestApiJwt.Client.csproj" a la
 
 MSBuild (el motor de compilación) busca `Directory.Build.props` subiendo por la estructura de carpetas desde cada proyecto, importa el primero que encuentra y se detiene (Microsoft, 2026l). Sirve para dar valores por defecto a todos los proyectos. En Linux, el nombre distingue mayúsculas (Microsoft, 2026l).
 
-[Compilado: Ejemplos/RestApiJwt/Directory.Build.props, l. 1–14]
+[Compilado: Ejemplos/RestApiJwt/Directory.Build.props, l. 1–14, sin los comentarios XML]
 
 ```xml
 <Project>
-  <!--
-    Propiedades comunes a los tres proyectos (se aplican solas: MSBuild busca este archivo hacia arriba).
-    Estándar .NET 10: net10.0, C# 14 (versión por defecto de net10.0; por eso NO se fija LangVersion),
-    tipos referencia que no admiten null y usings implícitos.
-  -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <!-- Cero advertencias: cualquier warning rompe la compilación. -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 </Project>
@@ -971,14 +957,10 @@ MSBuild (el motor de compilación) busca `Directory.Build.props` subiendo por la
 
 *Central Package Management* (CPM, "administración central de paquetes") consiste en declarar la versión de cada paquete NuGet una sola vez, en `Directory.Packages.props`, con `ManagePackageVersionsCentrally` en `true`; cada `.csproj` escribe `<PackageReference Include="..." />` **sin** `Version` (Microsoft, 2025).
 
-[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28]
+[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28, sin los comentarios XML]
 
 ```xml
 <Project>
-  <!--
-    Central Package Management (CPM): las versiones de TODOS los paquetes se declaran aquí, con número fijo
-    (sin comodines). Los .csproj solo escriben <PackageReference Include="..." /> sin Version.
-  -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
@@ -989,12 +971,6 @@ MSBuild (el motor de compilación) busca `Directory.Build.props` subiendo por la
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.14" />
   </ItemGroup>
-  <!--
-    Parche de seguridad (2026-12-15): JwtBearer 10.0.14 trae Microsoft.Bcl.Cryptography 10.0.2, con una
-    vulnerabilidad alta (GHSA-jhxf-6qff-p2jg); NuGet la informa como NU1903 y aquí los avisos son error.
-    Con el pinning transitivo de CPM, la versión de abajo reemplaza a la transitiva sin tocar los .csproj.
-    Se quita cuando JwtBearer pida la 10.0.16 o una mayor.
-  -->
   <PropertyGroup>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
@@ -1011,16 +987,11 @@ MSBuild (el motor de compilación) busca `Directory.Build.props` subiendo por la
 
 #### 4.4.3 `nuget.config`: un único origen
 
-[Compilado: Ejemplos/RestApiJwt/nuget.config, l. 1–12]
+[Compilado: Ejemplos/RestApiJwt/nuget.config, l. 1–12, sin los comentarios XML]
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <!--
-    Un único origen de paquetes (nuget.org). Con Central Package Management, NuGet emite la advertencia NU1507
-    si hay varios orígenes sin "package source mapping"; como el ejemplo compila con TreatWarningsAsErrors,
-    esa advertencia rompería la restauración en equipos con más de un origen configurado.
-  -->
   <packageSources>
     <clear />
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
@@ -1028,7 +999,7 @@ MSBuild (el motor de compilación) busca `Directory.Build.props` subiendo por la
 </configuration>
 ```
 
-Con CPM, NuGet emite la advertencia `NU1507` si hay más de un origen de paquetes configurado; la solución propuesta es el *package source mapping* o dejar un único origen (Microsoft, 2025). Como el ejemplo trata las advertencias como errores, en una máquina con dos orígenes la restauración falló con ese error y con este `nuget.config` restaura bien (observación hecha al construir el ejemplo; la captura del fallo no se conservó, por lo que se rotula como **No verificado**).
+Con CPM, NuGet emite la advertencia `NU1507` si hay más de un origen de paquetes configurado; la solución propuesta es el *package source mapping* o dejar un único origen (Microsoft, 2025). Como el ejemplo trata las advertencias como errores, en una máquina con dos orígenes la restauración falló con ese error y con este `nuget.config` restaura bien (observación hecha al construir el ejemplo; la captura del fallo no se conservó, por lo que se rotula como **No verificado**). Un intento posterior de reproducirlo, con un segundo origen local, no mostró el aviso [Capturado: Ejemplos/RestApiJwt/capturas/24-nu1507.txt, l. 1–10].
 
 **Error típico:** `NU1507` al restaurar en una máquina con varios orígenes.
 
@@ -1038,13 +1009,12 @@ Un `.csproj` describe un proyecto. Los tres del ejemplo son cortos porque las pr
 
 **Auth.** Usa el SDK `Microsoft.NET.Sdk.Web`, el que generó la plantilla de ASP.NET Core [Capturado: Ejemplos/RestApiJwt/capturas/01-plantillas-generadas.txt, l. 76].
 
-[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Auth/RestApiJwt.Auth.csproj, l. 1–8]
+[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Auth/RestApiJwt.Auth.csproj, l. 1–8, sin los comentarios XML]
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <!-- Trae Microsoft.IdentityModel.JsonWebTokens (JsonWebTokenHandler), usado para firmar y validar JWT. -->
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
   </ItemGroup>
 
@@ -1069,7 +1039,7 @@ Un `.csproj` describe un proyecto. Los tres del ejemplo son cortos porque las pr
 
 **Client.** SDK base `Microsoft.NET.Sdk` (no es un servicio web), `OutputType` `Exe` y copia de `appsettings.json` junto al ejecutable:
 
-[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj, l. 1–17]
+[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj, l. 1–17, sin los comentarios XML]
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -1084,7 +1054,6 @@ Un `.csproj` describe un proyecto. Los tres del ejemplo son cortos porque las pr
   </ItemGroup>
 
   <ItemGroup>
-    <!-- appsettings.json debe copiarse junto al ejecutable. -->
     <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
@@ -1143,7 +1112,7 @@ El `appsettings.json` del Auth:
 }
 ```
 
-- `Urls` fija el puerto. Se repite en `launchSettings.json` para que el puerto sea el mismo desde Visual Studio y desde `dotnet run`. Cuál de los dos prevalece cuando ambos existen: No verificado.
+- `Urls` fija el puerto. Se repite en `launchSettings.json` para que el puerto sea el mismo desde Visual Studio y desde `dotnet run`. Cuando los dos existen, rige `Urls` de `appsettings.json`: con `applicationUrl` cambiado a 5112 en una copia, `dotnet run` (que usa el perfil de `launchSettings.json`) escuchó igual en 5102 [Capturado: Ejemplos/RestApiJwt/capturas/23-urls-y-launchsettings.txt, l. 1–9]. Para cambiar el puerto hay que cambiar `Urls`.
 - `Jwt` agrupa la configuración del token (ver [5.3](#53-las-opciones-tipadas-jwtoptions)). La `SigningKey` empieza con `SOLO-DESARROLLO` para que no se confunda con un secreto real.
 - `DemoUsers` contiene los usuarios de demostración con el **hash** de la contraseña, no la contraseña (ver [5.7](#57-los-usuarios-y-la-verificación-de-contraseñas)).
 
@@ -2192,7 +2161,7 @@ app.MapControllers();
 - `UseExceptionHandler()` y `UseStatusCodePages()` van **antes** de autenticar. Con `AddProblemDetails()` (línea 40), el middleware de códigos de estado genera una respuesta *Problem Details* para respuestas de error sin cuerpo, y el de excepciones hace lo mismo con las excepciones no controladas (Microsoft, 2026i). Por eso el 401 y el 403, que el framework produce vacíos, llegan al cliente con cuerpo `application/problem+json` (captura en [6.7](#67-qué-responde-401-y-qué-responde-403-y-por-qué)).
 - `MapControllers()` conecta los controladores como *endpoints*; autenticar y autorizar actúan sobre ellos.
 
-**Error típico del principiante.** Poner `[Authorize]` en el controlador y no llamar `UseAuthentication()`/`UseAuthorization()`. *No verificado* en esta guía el síntoma exacto; la regla práctica es declarar ambos, en ese orden, como hace la plantilla y el ejemplo.
+**Error típico del principiante.** Poner `[Authorize]` en el controlador y no llamar `UseAuthentication()`/`UseAuthorization()`. En .NET 10, quitar `app.UseAuthentication()` del ejemplo no cambió nada visible: sin token, 401; con token, 200 [Capturado: Ejemplos/RestApiJwt/capturas/18-sin-useauthentication.txt, l. 1–11]. La explicación probable es que `WebApplication` agrega el *middleware* de autenticación por su cuenta cuando el servicio está registrado; **No verificado** en la documentación. *Criterio de esta guía:* declarar los dos, en ese orden, como hacen la plantilla y el ejemplo, para que el orden del *pipeline* quede a la vista y no dependa de un comportamiento implícito.
 
 ### 6.6 Proteger acciones: [Authorize], roles y políticas
 
@@ -3319,7 +3288,7 @@ El cliente es un proyecto de consola (`RestApiJwt.Client`) con seis archivos fue
 
 Todo el cliente se apoya en `Microsoft.Extensions.Hosting` y `Microsoft.Extensions.Http`, que son los dos paquetes que declara su proyecto:
 
-*[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj, l. 1–17]*
+*[Compilado: Ejemplos/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj, l. 1–17, sin los comentarios XML]*
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
@@ -3334,7 +3303,6 @@ Todo el cliente se apoya en `Microsoft.Extensions.Hosting` y `Microsoft.Extensio
   </ItemGroup>
 
   <ItemGroup>
-    <!-- appsettings.json debe copiarse junto al ejecutable. -->
     <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
@@ -3646,7 +3614,7 @@ Tres detalles que merecen explicación:
 2. **Por qué la exclusión mutua importa con rotación.** El Auth de este ejemplo entrega un refresh token nuevo en cada renovación e invalida el anterior (rotación; ver [sección 5](#5-el-servicio-de-autenticación-restapijwtauth) y la captura de la [sección 10](#109-rotación-del-refresh-token)). Usar dos veces el mismo refresh haría fallar a la segunda llamada; el comentario de la clase (l. 11–13) lo dice. El RFC 9700 describe esa rotación: se emite un refresh token nuevo en cada respuesta de refresco y se invalida el anterior (IETF, 2025, sección 4.14.2).
 3. **Cuántos intentos.** Si el login falla, `GetAccessTokenAsync` deja `_tokens` sin modificar y propaga la excepción (`EnsureSuccessStatusCode`, l. 138); no hay reintentos automáticos ni espera creciente. Añadirlos sería una mejora (**Criterio de esta guía**).
 
-**No verificado.** El ejemplo no incluye una prueba con varias peticiones simultáneas: la garantía de "una sola renovación a la vez" se deduce de la lectura del código (el semáforo envuelve cada acceso a `_tokens`), pero no se midió.
+**Comprobado con diez peticiones simultáneas.** La herramienta `tools/RestApiJwt.Concurrencia` (fuera de la solución, para no tocar el código citado) usa el mismo `TokenProvider`: inicia sesión, espera 16 s, hasta que el token queda dentro del margen de 5 s, y lanza diez `GetAccessTokenAsync` a la vez. Un contador en el `HttpClient` del Auth registra una sola llamada a `/auth/refresh`, y los diez pedidos reciben el mismo token nuevo [Capturado: Ejemplos/RestApiJwt/capturas/17-concurrencia.txt, l. 1–18].
 
 ### 9.6 Margen de seguridad y reloj
 
@@ -3936,7 +3904,7 @@ La demostración se ejecutó contra los dos servicios levantados localmente. La 
 - **Dónde guardar los tokens.** Este ejemplo los mantiene solo en memoria del proceso; al cerrar el programa se pierden y se vuelve a iniciar sesión. Una aplicación de escritorio o móvil necesitaría un almacén seguro del sistema operativo (**Criterio de esta guía**; este ejemplo no lo evalúa).
 - **Credenciales.** Las de demostración están en `appsettings.json`; en un cliente real se piden al usuario o se obtienen de un almacén seguro (comentario de `ClientOptions`).
 - **Reintentos de red y resiliencia.** El ejemplo solo reintenta tras un 401. La documentación de Microsoft menciona métodos de extensión para *middleware* de resiliencia basado en Polly sobre los *delegating handlers* (Microsoft, 2026p); el ejemplo **no** los usa ni los evaluó.
-- **Servicios caídos.** Si el Auth o la API no están en marcha, el cliente captura `HttpRequestException`, muestra un mensaje que nombra las URLs y devuelve el código de salida 1 (`Program.cs`, l. 84–88). **No verificado:** esa rama no se ejecutó en esta guía.
+- **Servicios caídos.** Si el Auth o la API no están en marcha, el cliente captura `HttpRequestException`, muestra un mensaje que nombra las URLs y devuelve el código de salida 1 (`Program.cs`, l. 84–88). Con los dos servicios apagados, el mensaje nombra la conexión rechazada y las dos URLs, y el código de salida es 1 [Capturado: Ejemplos/RestApiJwt/capturas/20-servicios-caidos.txt, l. 1–7].
 
 ### Puntos clave
 
@@ -4569,7 +4537,7 @@ WWW-Authenticate: Bearer
 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Unauthorized","status":401,"traceId":"00-be5ed025458dc1df54ff3c82c52c1059-80067f7ea72e2a2f-00"}
 ```
 
-**Solución.** Agregar la cabecera. *Error típico:* escribir `Authorization: <token>` sin la palabra `Bearer`, o poner comillas dentro del valor. **No verificado:** esas dos variantes no se reprodujeron en esta guía.
+**Solución.** Agregar la cabecera. *Error típico:* escribir `Authorization: <token>` sin la palabra `Bearer`, o poner comillas dentro del valor. Las dos variantes dan 401: sin `Bearer`, la respuesta trae `WWW-Authenticate: Bearer` sin código de error, porque la API no encuentra un token de ese esquema; con comillas, trae `error="invalid_token"`, porque las comillas pasan a ser parte del token [Capturado: Ejemplos/RestApiJwt/capturas/21-bearer-mal-escrito.txt, l. 1–10].
 
 ### 12.3 401 por token vencido
 
@@ -4647,7 +4615,7 @@ Transfer-Encoding: chunked
 {"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Name":["The field Name must be a string with a minimum length of 2 and a maximum length of 80."],"Price":["The field Price must be between 0,01 and 1000000."],"Stock":["The field Stock must be between 0 and 100000."]},"traceId":"00-37e569f8ae54ddfbda60d4a2d0859f6a-2d79bff4239a2351-00"}
 ```
 
-Se observa que el mensaje usa coma decimal (`0,01`): refleja la cultura del equipo donde se ejecutó. **No verificado** cómo se determina esa cultura en el servidor; es un detalle del entorno de captura.
+Se observa que el mensaje usa coma decimal (`0,01`): refleja la cultura del equipo donde se ejecutó. La cultura es la del proceso del servidor: con `LANG` sin definir, el mismo error dice `0.01`; lanzando la API con `LANG=es_AR.UTF-8`, dice `0,01` [Capturado: Ejemplos/RestApiJwt/capturas/22-cultura.txt, l. 1–9].
 
 ### 12.7 500 con atributos de validación en un `record`
 
@@ -4718,7 +4686,7 @@ Transfer-Encoding: chunked
 
 **Síntoma.** Con la gestión central de paquetes (`Directory.Packages.props`) y `TreatWarningsAsErrors`, la restauración falló con el error `NU1507` en una máquina con **dos orígenes de paquetes** configurados.
 **Solución aplicada.** Un `nuget.config` con un único origen (nuget.org) en la raíz del ejemplo.
-**Evidencia.** Se observó al construir el ejemplo; **no hay captura** y no se reprodujo en esta guía. **No verificado:** el texto exacto del mensaje y la documentación oficial del código `NU1507`.
+**Evidencia.** Se observó al construir el ejemplo, pero no hay captura. Al intentar reproducirlo el 2026-12-15, con un segundo origen local en `nuget.config`, el SDK 10.0.403 restauró bien y no emitió `NU1507` [Capturado: Ejemplos/RestApiJwt/capturas/24-nu1507.txt, l. 1–10]. **No verificado:** en qué condiciones aparece (por ejemplo, con dos orígenes remotos) y el texto exacto del mensaje.
 
 ### 12.12 Variables de entorno con `:`
 
@@ -4728,7 +4696,7 @@ Transfer-Encoding: chunked
 ### 12.13 El cliente avisa "¿Están corriendo el Auth y la Api?"
 
 **Síntoma.** El cliente termina con el mensaje de error de `Program.cs`, l. 86, y código de salida 1.
-**Causa.** Los servicios no están levantados, o los puertos o URLs de `appsettings.json` (`AuthBaseUrl`, `ApiBaseUrl`) no coinciden. **No verificado:** esa rama no se ejecutó.
+**Causa.** Los servicios no están levantados, o los puertos o URLs de `appsettings.json` (`AuthBaseUrl`, `ApiBaseUrl`) no coinciden. Así se ve [Capturado: Ejemplos/RestApiJwt/capturas/20-servicios-caidos.txt, l. 1–7].
 
 ### Puntos clave
 
@@ -4817,14 +4785,10 @@ Todo lo de este anexo salió de archivos del ejemplo o de capturas; lo que no se
 
 Paquetes con versión fija (gestión central):
 
-*[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28]*
+*[Compilado: Ejemplos/RestApiJwt/Directory.Packages.props, l. 1–28, sin los comentarios XML]*
 
 ```xml
 <Project>
-  <!--
-    Central Package Management (CPM): las versiones de TODOS los paquetes se declaran aquí, con número fijo
-    (sin comodines). Los .csproj solo escriben <PackageReference Include="..." /> sin Version.
-  -->
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
@@ -4835,12 +4799,6 @@ Paquetes con versión fija (gestión central):
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
     <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.14" />
   </ItemGroup>
-  <!--
-    Parche de seguridad (2026-12-15): JwtBearer 10.0.14 trae Microsoft.Bcl.Cryptography 10.0.2, con una
-    vulnerabilidad alta (GHSA-jhxf-6qff-p2jg); NuGet la informa como NU1903 y aquí los avisos son error.
-    Con el pinning transitivo de CPM, la versión de abajo reemplaza a la transitiva sin tocar los .csproj.
-    Se quita cuando JwtBearer pida la 10.0.16 o una mayor.
-  -->
   <PropertyGroup>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>

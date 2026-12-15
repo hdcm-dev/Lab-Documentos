@@ -1,0 +1,11 @@
+# 2026-12-15T16:43:30+00:00  SDK 10.0.403
+(copia de src/RestApiJwt.Api sin la línea app.UseAuthentication(); TA tiene un token válido de ana)
+$ cd /tmp/variante/src/RestApiJwt.Api && sed -i '/app.UseAuthentication();/d' Program.cs && diff /src/src/RestApiJwt.Api/Program.cs Program.cs
+51d50
+< app.UseAuthentication();
+  
+  Time Elapsed 00:00:03.63
+$ curl -s -o /dev/null -w "sin token: %{http_code}\n" http://localhost:5102/api/products
+sin token: 401
+$ curl -s -o /dev/null -w "con token: %{http_code}\n" http://localhost:5102/api/products -H "Authorization: Bearer $TA"
+con token: 200

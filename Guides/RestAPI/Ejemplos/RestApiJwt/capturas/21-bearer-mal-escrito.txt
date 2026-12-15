@@ -1,0 +1,10 @@
+# 2026-12-15T16:43:16+00:00  SDK 10.0.403
+(TA tiene un access token válido de ana)
+$ curl -si http://localhost:5102/api/products -H "Authorization: $TA" | sed -n "1p;/^WWW-Authenticate/p"
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer
+$ curl -si http://localhost:5102/api/products -H "Authorization: Bearer \"$TA\"" | sed -n "1p;/^WWW-Authenticate/p"
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer error="invalid_token"
+$ curl -si http://localhost:5102/api/products -H "Authorization: Bearer $TA" | sed -n "1p"
+HTTP/1.1 200 OK

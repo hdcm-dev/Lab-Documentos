@@ -1,0 +1,18 @@
+# 2026-12-15T16:45:11+00:00  SDK 10.0.403
+(el Auth en marcha: access token de 20 s, margen del cliente de 5 s)
+$ dotnet run --no-build -c Release --project tools/RestApiJwt.Concurrencia -- src/RestApiJwt.Client/appsettings.json; echo "código de salida: $?"
+info: RestApiJwt.Client.Auth.TokenProvider[0]
+      Sin token: se solicita uno nuevo con usuario y clave.
+info: RestApiJwt.Client.Auth.TokenProvider[0]
+      Login correcto: token OBTENIDO (vence en 20 s).
+Login: 1 pedido(s) a /auth/token.
+Esperando 16 s para que el token quede dentro del margen de vencimiento...
+info: RestApiJwt.Client.Auth.TokenProvider[0]
+      El access token vence en menos de 5 s (o ya venció): se renueva de forma PROACTIVA.
+info: RestApiJwt.Client.Auth.TokenProvider[0]
+      Token RENOVADO con refresh token (vence en 20 s).
+Pedidos simultáneos: 10.
+Renovaciones: 1 pedido(s) a /auth/refresh.
+Tokens distintos entre los 10 resultados: 1.
+El token nuevo es distinto del primero: sí.
+código de salida: 0

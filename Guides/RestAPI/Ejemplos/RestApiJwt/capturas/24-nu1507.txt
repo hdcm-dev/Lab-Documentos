@@ -1,0 +1,10 @@
+# 2026-12-15T16:44:34+00:00  SDK 10.0.403
+(copia del ejemplo con un segundo origen de paquetes en nuget.config)
+$ cd /tmp/variante3 && sed -i 's#</packageSources>#  <add key="local" value="/tmp/origen-local" />\n  </packageSources>#' nuget.config && grep -A4 '<packageSources>' nuget.config
+  <packageSources>
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+    <add key="local" value="/tmp/origen-local" />
+  </packageSources>
+$ cd /tmp/variante3 && dotnet restore RestApiJwt.slnx 2>&1 | grep -E 'NU1507' | head -n 2; echo "código de salida de restore: ${PIPESTATUS[0]}"
+código de salida de restore: 0

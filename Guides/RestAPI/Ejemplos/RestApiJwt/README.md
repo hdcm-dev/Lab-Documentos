@@ -8,6 +8,12 @@ Ejemplo didáctico, **solo para aprendizaje**, de una API REST protegida con JWT
 | `src/RestApiJwt.Api` | ABM de productos (`/api/products`) en un controller (clase `ProductsController`). Valida los JWT del Auth. Documentación con OpenAPI nativo + Scalar. | 5102 |
 | `src/RestApiJwt.Client` | Consola: pide token, consume la API, renueva antes del vencimiento, reacciona a 401 (reintento único) y vuelve a iniciar sesión si el refresh falla. | n/a |
 
+Aparte de la solución, `tools/RestApiJwt.Concurrencia` comprueba que diez pedidos simultáneos con el token por vencer producen una sola renovación (captura `17-concurrencia.txt`):
+
+```bash
+dotnet run --project tools/RestApiJwt.Concurrencia -- src/RestApiJwt.Client/appsettings.json   # con el Auth en marcha
+```
+
 ## Requisitos
 
 SDK de .NET 10 (`global.json` fija 10.0.403 con `rollForward: latestPatch`). El formato de solución es `.slnx`, el que genera `dotnet new sln` en el SDK 10 (ver `capturas/00-entorno.txt`). Los paquetes (versiones fijas, Central Package Management en `Directory.Packages.props`) se restauran desde nuget.org.

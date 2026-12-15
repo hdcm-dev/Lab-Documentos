@@ -2,6 +2,33 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-15 (guía de API REST con JWT Bearer 1.1.0: lo que faltaba comprobar)
+
+Siete afirmaciones que la guía rotulaba como «No verificado» pasan a tener una captura. En una se confirma que el fallo de la guía no se reproduce, y en otra se corrige lo que se suponía.
+
+### Guides/RestAPI/
+
+#### Agregado
+
+- **`tools/RestApiJwt.Concurrencia`:** herramienta fuera de la solución. Comprueba que diez pedidos simultáneos con el token por vencer producen una sola renovación (captura 17, §9).
+- **Capturas 18 y 20 a 24:**
+  - quitar `UseAuthentication()` no cambia nada visible en .NET 10 (§6);
+  - el cliente con los servicios caídos (§9 y §12);
+  - `Authorization` sin `Bearer` o con comillas (§12);
+  - la cultura del mensaje de validación, que sale de `LANG` (§12);
+  - qué puerto rige cuando hay `Urls` y `applicationUrl` (§4.6);
+  - un intento de reproducir `NU1507` que no lo mostró (§4.4.3 y §12).
+
+#### Corregido
+
+- **§4.6:** cuando `appsettings.json` trae `Urls`, ese puerto rige también con el perfil de `launchSettings.json`. Antes figuraba como «No verificado».
+- **Control anti-inyección (AI-1):** los bloques citados de `.csproj` y `.props` se muestran sin los comentarios XML, y su cita lo dice.
+
+#### Pendiente
+
+- **Comandos de §10** rotulados como ilustrativos: usan `jq`, que la imagen del SDK no trae, así que no se capturaron.
+- **Windows, macOS y Visual Studio:** siguen sin verificar.
+
 ## 2026-12-15 (guía de API REST con JWT Bearer: primera publicación, en borrador)
 
 Se publica la guía `Guides/RestAPI/` (1.0.1, `status: borrador`), con su ejemplo de tres servicios `Ejemplos/RestApiJwt/`: un servicio de autenticación, una API REST con ABM y un cliente de consola, en .NET 10. Antes del primer envío se revisó que no tuviera secretos, direcciones, nombres de equipos ni rutas locales: las únicas claves son de demostración y lo dicen.

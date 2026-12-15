@@ -1,0 +1,7 @@
+# 2026-12-15T16:43:28+00:00  SDK 10.0.403
+(ni el Auth ni la Api están en marcha)
+$ dotnet run --no-build -c Release --project src/RestApiJwt.Client; echo "código de salida: $?"
+16:43:29 info: Program[0] === 1. Primera llamada: no hay token, el cliente inicia sesión solo ===
+16:43:29 info: RestApiJwt.Client.Auth.TokenProvider[0] Sin token: se solicita uno nuevo con usuario y clave.
+16:43:29 fail: Program[0] Falló una llamada HTTP: Connection refused (localhost:5101). ¿Están corriendo el Auth (http://localhost:5101) y la Api (http://localhost:5102)?
+código de salida: 1

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RestApiJwt.Api/RestApiJwt.Api.csproj" />
+    <Project Path="src/RestApiJwt.Auth/RestApiJwt.Auth.csproj" />
+    <Project Path="src/RestApiJwt.Client/RestApiJwt.Client.csproj" />
+  </Folder>
+</Solution>

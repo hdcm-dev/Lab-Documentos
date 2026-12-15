@@ -1,0 +1,14 @@
+# 2026-11-24T15:21:00-03:00  SDK 10.0.403
+$ (login) y llamada inmediata:
+15:21:01 GET /api/products -> 200
+Esperando 27 s (vida 20 s + ClockSkew 5 s de la Api)...
+$ curl -si http://localhost:5102/api/products -H 'Authorization: Bearer <token vencido>'
+15:21:28
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json; charset=utf-8
+WWW-Authenticate: Bearer error="invalid_token", error_description="The token expired at '11/24/2026 18:21:21'"
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Unauthorized","status":401,"traceId":"00-b6289a173afb98b0a7e1fde4c2b349f9-fe31b935ba7ff25b-00"}
+
+$ POST /auth/validate con el token vencido
+{"valid":false,"error":"SecurityTokenExpiredException","subject":null,"roles":null,"expiresAt":null,"claims":null}

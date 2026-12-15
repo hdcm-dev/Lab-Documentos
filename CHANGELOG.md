@@ -2,6 +2,26 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-15 (guía de API REST con JWT Bearer: primera publicación, en borrador)
+
+Se publica la guía `Guides/RestAPI/` (1.0.1, `status: borrador`), con su ejemplo de tres servicios `Ejemplos/RestApiJwt/`: un servicio de autenticación, una API REST con ABM y un cliente de consola, en .NET 10. Antes del primer envío se revisó que no tuviera secretos, direcciones, nombres de equipos ni rutas locales: las únicas claves son de demostración y lo dicen.
+
+### Guides/RestAPI/
+
+#### Agregado
+
+- **La guía y el ejemplo**, con las capturas que respaldan cada salida citada.
+- **Entrada en `Guides/README.md`**, en la categoría «APIs REST».
+
+#### Corregido
+
+- **`Microsoft.Bcl.Cryptography` 10.0.16** (GHSA-jhxf-6qff-p2jg): `JwtBearer` 10.0.14 traía la 10.0.2 y, con los avisos como error, el ejemplo dejó de compilar (NU1903). Se fija con *pinning* transitivo en `Directory.Packages.props`, sin tocar los `.csproj`. La guía cita el archivo nuevo y suma la captura `16-parche-nu1903.txt`.
+- **Metadatos:** `doc_type`, `origin`, `confidence` y `audience` pasan al vocabulario del esquema, y se agregan `traces` y `description`.
+
+#### Pendiente
+
+- **Control anti-inyección (PR-3):** quedan 12 comentarios XML dentro de bloques citados (AI-1), que se resuelven citando los tramos sin comentarios. También quedan 35 direcciones de dominios fuera de la lista (AI-4): casi todas salen de capturas literales, como el campo `type` que escribe ASP.NET y el emisor de demostración del token, y su alta en `tools/docs-guard/dominios.txt` necesita la aprobación de una persona.
+
 ## 2026-12-14 (demo de Framework Concept: parches de dos dependencias transitivas)
 
 El 2026-12-10 se publicaron dos vulnerabilidades altas en paquetes que la demo usa en forma indirecta. La auditoría de NuGet las informa como NU1903, y como en CI los avisos son error, la compuerta `fw-ok` quedó en rojo para todo PR que toque `Concepts/Framework-Concept/Demo/`. El código de la demo no cambia.

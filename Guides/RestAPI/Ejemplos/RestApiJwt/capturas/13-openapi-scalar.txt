@@ -1,0 +1,56 @@
+# 2026-11-24T15:21:49-03:00  SDK 10.0.403
+$ curl -s http://localhost:5102/openapi/v1.json | jq (extractos)
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "RestApiJwt.Api | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5102/"
+    }
+  ],
+  "paths": [
+    "/api/products",
+    "/api/products/{id}"
+  ],
+  "components_securitySchemes": {
+    "Bearer": {
+      "type": "http",
+      "description": "Pegar el access token emitido por RestApiJwt.Auth (sin el prefijo 'Bearer ').",
+      "scheme": "bearer",
+      "bearerFormat": "JWT"
+    }
+  },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ]
+}
+
+$ respuestas declaradas por operacion
+["/api/products","get",["200","401"]]
+["/api/products","post",["201","400","401","403"]]
+["/api/products/{id}","get",["200","401","404"]]
+["/api/products/{id}","put",["200","400","401","403","404"]]
+["/api/products/{id}","delete",["204","401","403","404"]]
+
+$ curl http://localhost:5102/scalar  /scalar/v1  /scalar/scalar.js  /openapi/v1.json
+scalar -> 302  redirect=http://localhost:5102/scalar/
+scalar/v1 -> 200 text/html redirect=
+scalar/scalar.js -> 200 text/javascript redirect=
+openapi/v1.json -> 200 application/json;charset=utf-8 redirect=
+
+$ curl -si http://localhost:5102/scalar/v1 (inicializacion)
+        import { initialize } from './scalar.aspnetcore.js'
+        initialize(
+        {"authentication":{"preferredSecurityScheme":["Bearer"]},"favicon":"favicon.svg","_integration":"dotnet","sources":[{"title":"v1","url":"openapi/v1.json"}]},
+
+# Comprobacion en navegador real (Chrome, via herramienta de automatizacion) de http://localhost:5102/scalar/v1
+- La pagina cargo (titulo "RestApiJwt.Api"); la unica peticion fetch fue GET /openapi/v1.json [200].
+- Menu: GET/POST /api/products, GET/PUT/DELETE /api/products/{id}.
+- Seccion "Authentication: Required" con la descripcion del esquema y el campo "Bearer Token" (donde se pega el JWT);
+  el ejemplo curl generado por Scalar usa "Authorization: Bearer YOUR_SECRET_TOKEN".
+- Captura de pantalla: capturas/14-scalar.png

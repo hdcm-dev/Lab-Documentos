@@ -1,0 +1,216 @@
+$ dotnet new webapi -n RestApiJwt.Auth -o src/RestApiJwt.Auth --no-https
+La plantilla "ASP.NET Core Web API" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+Restaurando <raiz>/RestApiJwt/src/RestApiJwt.Auth/RestApiJwt.Auth.csproj:
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado <raiz>/RestApiJwt/src/RestApiJwt.Auth/RestApiJwt.Auth.csproj (en 3,08 s).
+Restauración realizada correctamente.
+
+
+$ dotnet new webapi --use-controllers -n RestApiJwt.Api -o src/RestApiJwt.Api --no-https
+La plantilla "ASP.NET Core Web API" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+Restaurando <raiz>/RestApiJwt/src/RestApiJwt.Api/RestApiJwt.Api.csproj:
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado <raiz>/RestApiJwt/src/RestApiJwt.Api/RestApiJwt.Api.csproj (en 312 ms).
+Restauración realizada correctamente.
+
+
+$ dotnet new console -n RestApiJwt.Client -o src/RestApiJwt.Client
+La plantilla "Aplicación de consola" se creó correctamente.
+
+Procesando acciones posteriores a la creación...
+Restaurando <raiz>/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj:
+  Determinando los proyectos que se van a restaurar...
+  Se ha restaurado <raiz>/RestApiJwt/src/RestApiJwt.Client/RestApiJwt.Client.csproj (en 91 ms).
+Restauración realizada correctamente.
+
+
+$ dotnet sln add
+Se ha agregado el proyecto "src/RestApiJwt.Auth/RestApiJwt.Auth.csproj" a la solución.
+Se ha agregado el proyecto "src/RestApiJwt.Api/RestApiJwt.Api.csproj" a la solución.
+Se ha agregado el proyecto "src/RestApiJwt.Client/RestApiJwt.Client.csproj" a la solución.
+$ find src (plantilla generada)
+src/RestApiJwt.Api/appsettings.Development.json
+src/RestApiJwt.Api/appsettings.json
+src/RestApiJwt.Api/Controllers/WeatherForecastController.cs
+src/RestApiJwt.Api/obj/project.assets.json
+src/RestApiJwt.Api/obj/project.nuget.cache
+src/RestApiJwt.Api/obj/RestApiJwt.Api.csproj.nuget.dgspec.json
+src/RestApiJwt.Api/obj/RestApiJwt.Api.csproj.nuget.g.props
+src/RestApiJwt.Api/obj/RestApiJwt.Api.csproj.nuget.g.targets
+src/RestApiJwt.Api/Program.cs
+src/RestApiJwt.Api/Properties/launchSettings.json
+src/RestApiJwt.Api/RestApiJwt.Api.csproj
+src/RestApiJwt.Api/RestApiJwt.Api.http
+src/RestApiJwt.Api/WeatherForecast.cs
+src/RestApiJwt.Auth/appsettings.Development.json
+src/RestApiJwt.Auth/appsettings.json
+src/RestApiJwt.Auth/obj/project.assets.json
+src/RestApiJwt.Auth/obj/project.nuget.cache
+src/RestApiJwt.Auth/obj/RestApiJwt.Auth.csproj.nuget.dgspec.json
+src/RestApiJwt.Auth/obj/RestApiJwt.Auth.csproj.nuget.g.props
+src/RestApiJwt.Auth/obj/RestApiJwt.Auth.csproj.nuget.g.targets
+src/RestApiJwt.Auth/Program.cs
+src/RestApiJwt.Auth/Properties/launchSettings.json
+src/RestApiJwt.Auth/RestApiJwt.Auth.csproj
+src/RestApiJwt.Auth/RestApiJwt.Auth.http
+src/RestApiJwt.Client/obj/project.assets.json
+src/RestApiJwt.Client/obj/project.nuget.cache
+src/RestApiJwt.Client/obj/RestApiJwt.Client.csproj.nuget.dgspec.json
+src/RestApiJwt.Client/obj/RestApiJwt.Client.csproj.nuget.g.props
+src/RestApiJwt.Client/obj/RestApiJwt.Client.csproj.nuget.g.targets
+src/RestApiJwt.Client/Program.cs
+src/RestApiJwt.Client/RestApiJwt.Client.csproj
+
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RestApiJwt.Api/RestApiJwt.Api.csproj" />
+    <Project Path="src/RestApiJwt.Auth/RestApiJwt.Auth.csproj" />
+    <Project Path="src/RestApiJwt.Client/RestApiJwt.Client.csproj" />
+  </Folder>
+</Solution>
+--- Auth csproj
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+  </ItemGroup>
+
+</Project>
+--- Api csproj
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+  </ItemGroup>
+
+</Project>
+--- Client csproj
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
+--- Api Program.cs generado
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddControllers();
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();
+--- Api Controllers generados
+using Microsoft.AspNetCore.Mvc;
+
+namespace RestApiJwt.Api.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public class WeatherForecastController : ControllerBase
+{
+    private static readonly string[] Summaries =
+    [
+        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    ];
+
+    [HttpGet(Name = "GetWeatherForecast")]
+    public IEnumerable<WeatherForecast> Get()
+    {
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        })
+        .ToArray();
+    }
+}
+--- Auth Program.cs generado
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+var summaries = new[]
+{
+    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+};
+
+app.MapGet("/weatherforecast", () =>
+{
+    var forecast =  Enumerable.Range(1, 5).Select(index =>
+        new WeatherForecast
+        (
+            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            Random.Shared.Next(-20, 55),
+            summaries[Random.Shared.Next(summaries.Length)]
+        ))
+        .ToArray();
+    return forecast;
+})
+.WithName("GetWeatherForecast");
+
+app.Run();
+
+record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+{
+    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+}
+--- launchSettings
+﻿{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5025",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

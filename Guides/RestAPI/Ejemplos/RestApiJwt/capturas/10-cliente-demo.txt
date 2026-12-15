@@ -1,0 +1,28 @@
+# 2026-11-24T15:20:41-03:00 SDK 10.0.403
+$ dotnet run --no-build --project src/RestApiJwt.Client
+15:20:42 info: Program[0] === 1. Primera llamada: no hay token, el cliente inicia sesión solo ===
+15:20:42 info: RestApiJwt.Client.Auth.TokenProvider[0] Sin token: se solicita uno nuevo con usuario y clave.
+15:20:43 info: RestApiJwt.Client.Auth.TokenProvider[0] Login correcto: token OBTENIDO (vence en 20 s).
+15:20:43 info: Program[0] Listado: 2 productos -> Teclado mecánico, Monitor 27"
+15:20:43 info: Program[0] === 2. Alta, consulta, modificación y baja (ABM) ===
+15:20:43 info: Program[0] Creado: Id=3 Mouse inalámbrico $19.50
+15:20:43 info: Program[0] Consultado: Mouse inalámbrico, stock 40
+15:20:43 info: Program[0] Modificado: precio ahora $17.90, stock 35
+15:20:43 info: Program[0] Borrado el producto 3
+15:20:43 info: Program[0] === 3. Esperar a que el access token esté por vencer: la renovación es automática y previa ===
+15:20:43 info: Program[0] Esperando 16 s sin hacer llamadas...
+15:20:59 info: RestApiJwt.Client.Auth.TokenProvider[0] El access token vence en menos de 5 s (o ya venció): se renueva de forma PROACTIVA.
+15:20:59 info: RestApiJwt.Client.Auth.TokenProvider[0] Token RENOVADO con refresh token (vence en 20 s).
+15:20:59 info: Program[0] Listado tras la espera: 2 productos (la llamada funcionó sin errores visibles)
+15:20:59 info: Program[0] === 4. Provocar un 401: token inválido -> el cliente renueva y reintenta UNA vez (en un PUT con cuerpo) ===
+15:20:59 warn: RestApiJwt.Client.Auth.TokenProvider[0] La API respondió 401: se renueva el token.
+15:20:59 info: RestApiJwt.Client.Auth.TokenProvider[0] Token RENOVADO con refresh token (vence en 20 s).
+15:20:59 info: Program[0] PUT correcto tras el reintento: precio 61.00
+15:20:59 info: Program[0] === 5. Refresh token revocado + 401: el cliente vuelve a iniciar sesión con usuario y clave ===
+15:20:59 info: RestApiJwt.Client.Auth.TokenProvider[0] Demo: refresh token revocado en el servidor (204).
+15:20:59 warn: RestApiJwt.Client.Auth.TokenProvider[0] La API respondió 401: se renueva el token.
+15:20:59 warn: RestApiJwt.Client.Auth.TokenProvider[0] El refresh token fue rechazado: se vuelve a iniciar sesión con usuario y clave.
+15:20:59 info: RestApiJwt.Client.Auth.TokenProvider[0] Login correcto: token OBTENIDO (vence en 20 s).
+15:20:59 info: Program[0] Listado correcto tras re-login: 2 productos
+15:20:59 info: Program[0] === Fin de la demostración ===
+exit=0

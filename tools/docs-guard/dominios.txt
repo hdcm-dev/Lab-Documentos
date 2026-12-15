@@ -67,3 +67,7 @@ martinfowler.com                 # artículo «Feature Toggles» de Pete Hodgson
 www.nngroup.com                  # heurísticas de usabilidad de Nielsen Norman Group
 developers.google.com            # guía «Conversation Design» de Google
 plato.stanford.edu               # Stanford Encyclopedia of Philosophy, entrada «Paul Grice» (Guía DC REF-022)
+tools.ietf.org                   # campo «type» que ASP.NET Core escribe en ProblemDetails; aparece en capturas literales de la guía RestAPI
+auth.ejemplo.local               # emisor ficticio del ejemplo RestApiJwt (no resuelve); aparece en tokens capturados de la guía RestAPI
+json.schemastore.org             # «$schema» de launchSettings.json que genera la plantilla de .NET; citado literal en la guía RestAPI
+scalar.com                       # documentación de Scalar.AspNetCore citada en el Anexo C de la guía RestAPI

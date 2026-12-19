@@ -2,6 +2,17 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-19 (guía de la capa de IA en .NET 1.3.1: nombra a IA.Knowledge.Base)
+
+La guía hablaba de «la base de conocimientos» sin decir cuál. Desde ahora la primera mención la nombra: IA.Knowledge.Base, el repositorio de conocimientos que usan los agentes de la casa; después sigue como «la base de conocimientos». Lo aprobó el PO el 2026-12-19.
+
+### Guides/IA/Dot-Net-Integration-AI-Layer-Guide/
+
+#### Cambiado
+
+- **`Dot-Net-Integration-AI-Layer-Guide.md`** (1.3.1): la cabecera nombra a IA.Knowledge.Base con su explicación. El capítulo 0 ya no repite «(base de conocimientos)» después de decirlo.
+- **`Conocimientos/README.md`** y **`Laminas/LEEME.md`**: la primera mención nombra a IA.Knowledge.Base con la misma explicación.
+
 ## 2026-12-14 (demo de Framework Concept: parches de dos dependencias transitivas)
 
 El 2026-12-10 se publicaron dos vulnerabilidades altas en paquetes que la demo usa en forma indirecta. La auditoría de NuGet las informa como NU1903, y como en CI los avisos son error, la compuerta `fw-ok` quedó en rojo para todo PR que toque `Concepts/Framework-Concept/Demo/`. El código de la demo no cambia.

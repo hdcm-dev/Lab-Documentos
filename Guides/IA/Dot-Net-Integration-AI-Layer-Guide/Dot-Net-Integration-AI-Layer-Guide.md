@@ -16,7 +16,7 @@ traces: []
 description: Guía de estudio para sumar una capa de IA a una aplicación .NET existente, con ejemplos compilables y criterios.
 prerequisites: ["C# y .NET 10", "inyección de dependencias, ASP.NET Core, EF Core con SQLite y NUnit en lo básico", "capas Domain/Application/Infrastructure"]
 sdk_validado: ".NET SDK 10.0.403 en la imagen mcr.microsoft.com/dotnet/sdk:10.0"
-related: [../../Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md]
+related: [../../Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md]
 ---
 
 # Integración de una capa de IA en aplicaciones .NET

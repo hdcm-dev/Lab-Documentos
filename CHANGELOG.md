@@ -38,6 +38,67 @@ La guía hablaba de «la base de conocimientos» sin decir cuál. Desde ahora la
 - **`Dot-Net-Integration-AI-Layer-Guide.md`** (1.3.1): la cabecera nombra a IA.Knowledge.Base con su explicación. El capítulo 0 ya no repite «(base de conocimientos)» después de decirlo.
 - **`Conocimientos/README.md`** y **`Laminas/LEEME.md`**: la primera mención nombra a IA.Knowledge.Base con la misma explicación.
 
+## 2026-12-15 (guía de API REST con JWT Bearer 1.1.0: lo que faltaba comprobar)
+
+Siete afirmaciones que la guía rotulaba como «No verificado» pasan a tener una captura. En una se confirma que el fallo de la guía no se reproduce, y en otra se corrige lo que se suponía.
+
+### Guides/RestAPI/
+
+#### Agregado
+
+- **`tools/RestApiJwt.Concurrencia`:** herramienta fuera de la solución. Comprueba que diez pedidos simultáneos con el token por vencer producen una sola renovación (captura 17, §9).
+- **Capturas 18 y 20 a 24:**
+  - quitar `UseAuthentication()` no cambia nada visible en .NET 10 (§6);
+  - el cliente con los servicios caídos (§9 y §12);
+  - `Authorization` sin `Bearer` o con comillas (§12);
+  - la cultura del mensaje de validación, que sale de `LANG` (§12);
+  - qué puerto rige cuando hay `Urls` y `applicationUrl` (§4.6);
+  - un intento de reproducir `NU1507` que no lo mostró (§4.4.3 y §12).
+
+#### Corregido
+
+- **§4.6:** cuando `appsettings.json` trae `Urls`, ese puerto rige también con el perfil de `launchSettings.json`. Antes figuraba como «No verificado».
+- **Control anti-inyección (AI-1):** los bloques citados de `.csproj` y `.props` se muestran sin los comentarios XML, y su cita lo dice.
+
+#### Pendiente
+
+- **Comandos de §10** rotulados como ilustrativos: usan `jq`, que la imagen del SDK no trae, así que no se capturaron.
+- **Windows, macOS y Visual Studio:** siguen sin verificar.
+
+#### Integración a main (2026-12-22)
+
+- **Un solo PR:** las dos entradas del 2026-12-15 llegan juntas a `main` (los PR #86 y #87, que iban apilados), con `main` fusionado en la rama: el índice de guías conserva la fila «Arquitectura» con la ruta nueva de la guía de arquitectura .NET y suma la fila «APIs REST».
+- **`RestAPI-Guide.md`:** el `related` apuntaba a `Dot-NET-Arquitectura-Guide.md` como si estuviera en la misma carpeta. Ahora apunta a `../Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md`.
+- **`tools/docs-guard/dominios.txt` (clase P):** los cuatro dominios que suma esta guía (`tools.ietf.org`, `auth.ejemplo.local`, `json.schemastore.org` y `scalar.com`) necesitan la aprobación explícita de una persona en el PR. Sin esa aprobación, el PR no se fusiona.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-22. **Decidió:** el responsable del producto (PO), que pidió llevar a `main` por conformación automática los PR abiertos del repositorio. **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (guía de API REST con JWT Bearer, 1.0.1 y 1.1.0).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual. Los dominios de clase P se fusionan sólo con la aprobación de una persona asentada en el PR.
+
+## 2026-12-15 (guía de API REST con JWT Bearer: primera publicación, en borrador)
+
+Se publica la guía `Guides/RestAPI/` (1.0.1, `status: borrador`), con su ejemplo de tres servicios `Ejemplos/RestApiJwt/`: un servicio de autenticación, una API REST con ABM y un cliente de consola, en .NET 10. Antes del primer envío se revisó que no tuviera secretos, direcciones, nombres de equipos ni rutas locales: las únicas claves son de demostración y lo dicen.
+
+### Guides/RestAPI/
+
+#### Agregado
+
+- **La guía y el ejemplo**, con las capturas que respaldan cada salida citada.
+- **Entrada en `Guides/README.md`**, en la categoría «APIs REST».
+
+#### Corregido
+
+- **`Microsoft.Bcl.Cryptography` 10.0.16** (GHSA-jhxf-6qff-p2jg): `JwtBearer` 10.0.14 traía la 10.0.2 y, con los avisos como error, el ejemplo dejó de compilar (NU1903). Se fija con *pinning* transitivo en `Directory.Packages.props`, sin tocar los `.csproj`. La guía cita el archivo nuevo y suma la captura `16-parche-nu1903.txt`.
+- **Metadatos:** `doc_type`, `origin`, `confidence` y `audience` pasan al vocabulario del esquema, y se agregan `traces` y `description`.
+
+#### Pendiente
+
+- **Control anti-inyección (PR-3):** quedan 12 comentarios XML dentro de bloques citados (AI-1), que se resuelven citando los tramos sin comentarios. También quedan 35 direcciones de dominios fuera de la lista (AI-4): casi todas salen de capturas literales, como el campo `type` que escribe ASP.NET y el emisor de demostración del token, y su alta en `tools/docs-guard/dominios.txt` necesita la aprobación de una persona.
+
 ## 2026-12-14 (demo de Framework Concept: parches de dos dependencias transitivas)
 
 El 2026-12-10 se publicaron dos vulnerabilidades altas en paquetes que la demo usa en forma indirecta. La auditoría de NuGet las informa como NU1903, y como en CI los avisos son error, la compuerta `fw-ok` quedó en rojo para todo PR que toque `Concepts/Framework-Concept/Demo/`. El código de la demo no cambia.

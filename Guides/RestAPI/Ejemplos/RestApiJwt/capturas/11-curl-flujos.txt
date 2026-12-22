@@ -1,0 +1,165 @@
+# 2026-11-24T15:20:59-03:00  SDK 10.0.403
+## Login de ana (Admin) y luis (Reader)
+$ curl -s -X POST http://localhost:5101/auth/token -H 'Content-Type: application/json' -d '{"username":"ana","password":"Ana-solo-desarrollo-1"}'
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6ImF0K2p3dCJ9.eyJhdWQiOiJyZXN0YXBpand0LWFwaSIsImlzcyI6Imh0dHBzOi8vYXV0aC5lamVtcGxvLmxvY2FsIiwiZXhwIjoxNzk1NTQ0NDgwLCJpYXQiOjE3OTU1NDQ0NjAsIm5iZiI6MTc5NTU0NDQ2MCwic3ViIjoiYW5hIiwibmFtZSI6ImFuYSIsInJvbGUiOlsiUmVhZGVyIiwiQWRtaW4iXSwianRpIjoiNjc1OWY2ZTU4YzVmNGE0YTg4ODRlNTE5N2YyNGUwNTIifQ.Kq4nQo2mKpz3wi_-0bGrAR-oYfGQGEJ0HC7WQD7X_fI",
+  "refreshToken": "y1Lp14TOaNC6gXzlPNR8mrBTJMpVwGa0raiPCnHaiMY",
+  "tokenType": "Bearer",
+  "expiresIn": 20,
+  "refreshExpiresIn": 120
+}
+
+## Cabecera y cuerpo del JWT de ana (decodificados; el token es legible por cualquiera)
+$ jwt decode
+{"alg":"HS256","typ":"at+jwt"}
+{"aud":"restapijwt-api","iss":"https://auth.ejemplo.local","exp":1795544480,"iat":1795544460,"nbf":1795544460,"sub":"ana","name":"ana","role":["Reader","Admin"],"jti":"6759f6e58c5f4a4a8884e5197f24e052"}
+
+## Credenciales incorrectas
+$ curl -si -X POST http://localhost:5101/auth/token -d '{"username":"ana","password":"mala"}' -H 'Content-Type: application/json'
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json
+Date: Tue, 24 Nov 2026 18:20:59 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Credenciales inválidas.","status":401,"traceId":"00-88f5689f94ade9df3d1a2d4259ffd0f9-6c0d8b73b968c41f-00"}
+
+## Cuerpo incompleto -> 400
+$ curl -si -X POST http://localhost:5101/auth/token -H 'Content-Type: application/json' -d '{}'
+HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json
+Date: Tue, 24 Nov 2026 18:20:59 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Username":["The Username field is required."],"Password":["The Password field is required."]},"traceId":"00-e76dfbb635dc581666265e523779e4f5-5d67cb01a7aa7120-00"}
+
+## /auth/validate con token valido
+$ curl -s -X POST http://localhost:5101/auth/validate -H 'Content-Type: application/json' -d '{"accessToken":"<TA>"}'
+{
+  "valid": true,
+  "error": null,
+  "subject": "ana",
+  "roles": [
+    "Reader",
+    "Admin"
+  ],
+  "expiresAt": "2026-11-24T18:21:20+00:00",
+  "claims": {
+    "aud": "restapijwt-api",
+    "iss": "https://auth.ejemplo.local",
+    "exp": "1795544480",
+    "iat": "1795544460",
+    "nbf": "1795544460",
+    "sub": "ana",
+    "name": "ana",
+    "jti": "6759f6e58c5f4a4a8884e5197f24e052"
+  }
+}
+## /auth/validate con token manipulado (se altera la firma)
+{
+  "valid": false,
+  "error": "SecurityTokenSignatureKeyNotFoundException",
+  "subject": null,
+  "roles": null,
+  "expiresAt": null,
+  "claims": null
+}
+
+## API sin token -> 401
+$ curl -si http://localhost:5102/api/products
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+WWW-Authenticate: Bearer
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Unauthorized","status":401,"traceId":"00-be5ed025458dc1df54ff3c82c52c1059-80067f7ea72e2a2f-00"}
+## API con token valido -> 200
+$ curl -si http://localhost:5102/api/products -H 'Authorization: Bearer <TA>'
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"id":1,"name":"Teclado mecánico","description":"Layout español","price":61.00,"stock":25},{"id":2,"name":"Monitor 27\"","description":null,"price":249.00,"stock":8}]
+
+## API con token manipulado -> 401
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+WWW-Authenticate: Bearer error="invalid_token", error_description="The signature key was not found"
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Unauthorized","status":401,"traceId":"00-e2aa8d486e3ed1a972f84cf742c0a932-04d2ff67e954f4b1-00"}
+## luis (Reader) lee -> 200
+GET status=200
+## luis (Reader) intenta crear -> 403
+$ curl -si -X POST http://localhost:5102/api/products -H 'Authorization: Bearer <TL>' -H 'Content-Type: application/json' -d '{...}'
+HTTP/1.1 403 Forbidden
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.4","title":"Forbidden","status":403,"traceId":"00-4dc2713d236afe43b5aac7ce1013d30e-d25bb074b53ffa5c-00"}
+
+## ana (Admin) crea -> 201 con Location
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Location: http://localhost:5102/api/products/4
+Transfer-Encoding: chunked
+
+{"id":4,"name":"Cable HDMI","description":"2 m","price":3.5,"stock":10}
+
+
+## ana crea con datos invalidos -> codigo real que genera el framework
+HTTP/1.1 400 Bad Request
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.1","title":"One or more validation errors occurred.","status":400,"errors":{"Name":["The field Name must be a string with a minimum length of 2 and a maximum length of 80."],"Price":["The field Price must be between 0,01 and 1000000."],"Stock":["The field Stock must be between 0 and 100000."]},"traceId":"00-37e569f8ae54ddfbda60d4a2d0859f6a-2d79bff4239a2351-00"}
+
+## GET inexistente -> 404
+HTTP/1.1 404 Not Found
+Content-Type: application/problem+json; charset=utf-8
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.5","title":"Not Found","status":404,"traceId":"00-fcd7d73d1a00887baff7c731d4ff7da6-c474b69d4f30446b-00"}
+
+## PUT y DELETE
+{"id":4,"name":"Cable HDMI 2.1","description":"3 m","price":4.9,"stock":8}
+PUT status=200
+HTTP/1.1 204 No Content
+Date: Tue, 24 Nov 2026 18:21:00 GMT
+Server: Kestrel
+
+DELETE repetido status=404
+
+## Refresh con rotacion: primer uso OK
+$ curl -s -X POST http://localhost:5101/auth/refresh -d '{"refreshToken":"<RA>"}'
+{
+  "tokenType": "Bearer",
+  "expiresIn": 20,
+  "refreshExpiresIn": 120,
+  "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+  "refreshToken": "J2BSY4rf..."
+}
+## Refresh REUTILIZADO (ya rotado) -> 401
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json
+Date: Tue, 24 Nov 2026 18:20:59 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"type":"https://tools.ietf.org/html/rfc9110#section-15.5.2","title":"Refresh token inválido, vencido o ya usado.","status":401,"traceId":"00-b2e9faf31159cf9aa60f91fde8b5ee23-3887fb5e3968d3fe-00"}
+

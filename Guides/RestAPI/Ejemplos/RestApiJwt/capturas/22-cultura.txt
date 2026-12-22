@@ -1,0 +1,9 @@
+# 2026-12-15T16:43:16+00:00  SDK 10.0.403
+(TA tiene un access token válido de ana, rol Admin)
+--- Api con la cultura del contenedor (LANG sin definir)
+$ echo "LANG=${LANG:-<sin definir>}"; curl -s -X POST http://localhost:5102/api/products -H "Authorization: Bearer $TA" -H "Content-Type: application/json" -d "{\"name\":\"X\",\"description\":\"\",\"price\":0,\"stock\":1}" | grep -o "\"Price\":\[[^]]*\]"
+LANG=<sin definir>
+"Price":["The field Price must be between 0.01 and 1000000."]
+--- Api lanzada con LANG=es_AR.UTF-8 dotnet run --no-build -c Release --project src/RestApiJwt.Api
+$ curl -s -X POST http://localhost:5102/api/products -H "Authorization: Bearer $TA" -H "Content-Type: application/json" -d "{\"name\":\"X\",\"description\":\"\",\"price\":0,\"stock\":1}" | grep -o "\"Price\":\[[^]]*\]"
+"Price":["The field Price must be between 0,01 and 1000000."]

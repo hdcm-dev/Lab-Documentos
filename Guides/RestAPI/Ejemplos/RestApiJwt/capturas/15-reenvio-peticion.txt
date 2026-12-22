@@ -1,0 +1,4 @@
+# 2026-11-24  SDK 10.0.403
+# Programa de prueba (fuera del repo): se envia dos veces el mismo HttpRequestMessage con un HttpClient contra un HttpListener local.
+$ dotnet run
+InvalidOperationException: The request message was already sent. Cannot send the same request message multiple times.

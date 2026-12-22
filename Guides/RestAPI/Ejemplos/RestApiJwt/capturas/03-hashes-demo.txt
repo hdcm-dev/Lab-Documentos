@@ -1,0 +1,5 @@
+# Generacion de los hashes de contrasena de demo (PasswordHasher<string> de Microsoft.Extensions.Identity.Core, framework compartido)
+# Programa temporal fuera del repo: new PasswordHasher<string>().HashPassword(user, password)
+ana  AQAAAAIAAYagAAAAEA5X7jWut7kRKKADupaHUmE8iMmx11eiiZVp7W1PsySnhk+PrAoUQC3sb17wUEzunw==
+luis AQAAAAIAAYagAAAAEF5pIFvob+N2iKV9AS8rVNy08xeppVRLBLeqRoPAWgyeYFsCHm9vw5bIq5B/EjbNEQ==
+# (la sal es aleatoria: cada ejecucion produce hashes distintos para la misma clave; ambos verifican)

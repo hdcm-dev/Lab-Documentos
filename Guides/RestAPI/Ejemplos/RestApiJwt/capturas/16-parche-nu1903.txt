@@ -1,0 +1,14 @@
+# fecha: 2026-12-15T16:36:27+00:00
+$ dotnet build RestApiJwt.slnx -c Release --no-incremental 2>&1 | tail -n 4
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.84
+
+$ dotnet list src/RestApiJwt.Api package --include-transitive | grep -E "Bcl.Cryptography|JwtBearer"
+   > Microsoft.AspNetCore.Authentication.JwtBearer      10.0.14     10.0.14 
+   > Microsoft.Bcl.Cryptography                           10.0.16 
+
+$ dotnet list src/RestApiJwt.Auth package --include-transitive | grep -E "Bcl.Cryptography|JwtBearer"
+   > Microsoft.AspNetCore.Authentication.JwtBearer      10.0.14     10.0.14 
+   > Microsoft.Bcl.Cryptography                           10.0.16 

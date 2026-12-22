@@ -1,0 +1,9 @@
+# 2026-12-15T16:43:41+00:00  SDK 10.0.403
+(copia de src/RestApiJwt.Api con applicationUrl cambiado a 5112; appsettings.json sigue con Urls = http://localhost:5102)
+$ cd /tmp/variante2/src/RestApiJwt.Api && sed -i 's#"applicationUrl": "http://localhost:5102"#"applicationUrl": "http://localhost:5112"#' Properties/launchSettings.json && grep -h -E 'applicationUrl|"Urls"' Properties/launchSettings.json appsettings.json
+      "applicationUrl": "http://localhost:5112",
+  "Urls": "http://localhost:5102",
+$ cd /tmp/variante2/src/RestApiJwt.Api && (timeout 25 dotnet run --no-build -c Release 2>&1 | grep -m1 'Now listening on')
+      Now listening on: http://localhost:5102
+$ cd /tmp/variante2/src/RestApiJwt.Api && (timeout 25 dotnet run --no-build -c Release --no-launch-profile 2>&1 | grep -m1 'Now listening on')
+      Now listening on: http://localhost:5102

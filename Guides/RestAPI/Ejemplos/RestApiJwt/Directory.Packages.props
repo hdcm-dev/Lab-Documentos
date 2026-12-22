@@ -1,0 +1,28 @@
+<Project>
+  <!--
+    Central Package Management (CPM): las versiones de TODOS los paquetes se declaran aquí, con número fijo
+    (sin comodines). Los .csproj solo escriben <PackageReference Include="..." /> sin Version.
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="2.18.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.Extensions.Http" Version="10.0.14" />
+  </ItemGroup>
+  <!--
+    Parche de seguridad (2026-12-15): JwtBearer 10.0.14 trae Microsoft.Bcl.Cryptography 10.0.2, con una
+    vulnerabilidad alta (GHSA-jhxf-6qff-p2jg); NuGet la informa como NU1903 y aquí los avisos son error.
+    Con el pinning transitivo de CPM, la versión de abajo reemplaza a la transitiva sin tocar los .csproj.
+    Se quita cuando JwtBearer pida la 10.0.16 o una mayor.
+  -->
+  <PropertyGroup>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+  </ItemGroup>
+</Project>

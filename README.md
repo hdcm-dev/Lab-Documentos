@@ -6,7 +6,7 @@ status: vigente
 origin: ia-generated
 confidence: alta
 owner: ACT-09 Technical Writer
-last_review: 2026-10-28
+last_review: 2026-12-22
 audience: [humano, agente]
 traces: [GUIAS-INDICE, IDX-SDEI]
 ---
@@ -19,8 +19,9 @@ metodologías, despliegue, pruebas e IA. Todo está escrito en Markdown y se lee
 ## Índice
 
 1. [Ruta de lectura mínima](#ruta-de-lectura-mínima)
-2. [Estructura](#estructura)
-3. [Compuerta de documentación](#compuerta-de-documentación)
+2. [Guía de arquitectura .NET](#guía-de-arquitectura-net)
+3. [Estructura](#estructura)
+4. [Compuerta de documentación](#compuerta-de-documentación)
 
 ## Ruta de lectura mínima
 
@@ -30,6 +31,21 @@ metodologías, despliegue, pruebas e IA. Todo está escrito en Markdown y se lee
 3. [Sistema documentador e integración (cuerpo `SDEI`)](Guides/Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion/README.md):
    siete temas, mapa, anexos, la mini demo y el proceso «Cómo intervenir». Un agente de IA empieza por
    [`AGENTS.md`](AGENTS.md).
+
+## Guía de arquitectura .NET
+
+La guía de arquitectura .NET y todo su material práctico están juntos en
+[`Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/`](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/).
+
+| Pieza | Qué es |
+| --- | --- |
+| [Arquitectura de soluciones .NET](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md) | El apunte principal: guía de estudio y de criterios para diseñar una solución .NET en capas |
+| [La Estancia — actividad interactiva](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquiectura-Interactive-Guide.md) | La actividad que pone a prueba la guía sobre un caso único, la estancia «La Ana» |
+| [Taller: del requerimiento a la arquitectura](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Interactive-Activities/README.md) | Las cuatro actividades del taller, sus contextos y la solución `LaEstancia` |
+| [Laboratorio de la guía](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Examples/Dot-NET-Arquitectura-Lab/) | El guion `lab.sh` y las capturas que respaldan cada paso del apunte |
+| [Microservicios y estrategias de frontend](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Microservicios-Guide.md) | Guía complementaria sobre arquitectura de microservicios |
+| [Archivos, multimedia y video en microservicios](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Manejo-Archivos-Guide.md) | Guía complementaria sobre gestión de archivos |
+| [`Exercices/`](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Exercices/) | Ejercicios de práctica sobre los conceptos de la guía |
 
 ## Estructura
 

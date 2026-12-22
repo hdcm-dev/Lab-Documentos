@@ -1,7 +1,7 @@
 # Conocimientos de la capa de IA en .NET: mudados
 
-Los ocho conocimientos que vivían en esta carpeta se mudaron el 2026-11-19 a la base de conocimientos de la
-organización (repositorio privado), con versión 2.0. Acá no queda copia. Los libros siguen
+Los ocho conocimientos que vivían en esta carpeta se mudaron el 2026-11-19 a IA.Knowledge.Base, el repositorio de
+conocimientos que usan los agentes de la casa (privado; en adelante, «la base de conocimientos»), con versión 2.0. Acá no queda copia. Los libros siguen
 acá: [`Dot-Net-Integration-AI-Layer-Guide.md`](../Dot-Net-Integration-AI-Layer-Guide.md) y
 [`Conversational-Design-Framework-Guide.md`](../Conversational-Design-Framework-Guide.md).
 

@@ -68,7 +68,7 @@ flowchart LR
 
 ## 3. Mapa de archivos
 
-Base A: `LAB/Lab-Documentos/Guides/Dot-NET-Arquitectura-Guide/`
+Base A: `LAB/Lab-Documentos/Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/`
 Base B: `LAB/Lab-Documentos.Documentacion/PROMPTs/Guides/06-Crear-Dot-NET-Arquitectura-Guide/OUTPUTs/`
 
 ### Del PO — **no se escriben** salvo pedido explícito
@@ -317,7 +317,7 @@ Reglas que rigen y que no hay que volver a descubrir:
 **No hay `dotnet` en el host.** Todo por contenedor:
 
 ```bash
-cd LAB/Lab-Documentos/Guides/Dot-NET-Arquitectura-Guide/Interactive-Activities
+cd LAB/Lab-Documentos/Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Interactive-Activities
 docker run --rm --user "$(id -u):$(id -g)" \
   -e HOME=/tmp/home -e DOTNET_CLI_HOME=/tmp/home -e DOTNET_NOLOGO=1 \
   -v "$PWD":/w -w /w mcr.microsoft.com/dotnet/sdk:10.0 \

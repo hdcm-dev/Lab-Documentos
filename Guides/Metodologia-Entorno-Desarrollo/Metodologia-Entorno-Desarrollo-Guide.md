@@ -13,7 +13,7 @@ prerequisites: ["uso de git (commit, rama, PR)", "uso de una terminal", "nocione
 entorno_validado: "Linux x86_64 con Docker; .NET SDK 8.0.425 y 10.0.400 (11.0.100-rc.1 para paquetes deterministas); Node 22.23.2 y 24.21.0; Python 3.12.14/3.12.15; uv 0.12.23; git 2.39.5 y 2.47.3"
 fuentes_consultadas: "2026-10-07; B194–B223: 2026-10-09"
 traces: [P-01, P-02, P-03, P-04, P-05, P-06, P-07, P-08, P-09, P-10, R-01, R-02, R-03, R-06, R-07, R-PROF, R-PRIV]
-related: [../GitFlow, ../Despliegue, ../Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md]
+related: [../GitFlow, ../Despliegue, ../Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md]
 laboratorio: Examples/
 ---
 

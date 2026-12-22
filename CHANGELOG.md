@@ -2,6 +2,42 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-22 (guía de arquitectura .NET: el material pasa a `Guia-Interactiva/`)
+
+Por pedido del responsable del producto (PO), la guía de arquitectura .NET y todo su material práctico bajan un nivel, a `Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/`. La carpeta `Dot-NET-Arquitectura-Guide/` queda como raíz del tema, para alojar otros documentos al lado de la guía. El contenido de los archivos no cambia: sólo su ubicación y las rutas que los nombran.
+
+### Guides/Dot-NET-Arquitectura-Guide/
+
+#### Movido
+
+- **A `Guia-Interactiva/`, con `git mv`** (164 archivos, la historia de cada uno se conserva): `Dot-NET-Arquitectura-Guide.md`, `Dot-NET-Arquiectura-Interactive-Guide.md`, `Manejo-Archivos-Guide.md`, `Microservicios-Guide.md` y las carpetas `Interactive-Activities/`, `Exercices/` y `Examples/`. Los enlaces relativos entre estas piezas siguen valiendo, porque se mueven juntas.
+
+#### Cambiado
+
+- **Rutas que nombran la guía:** el `related` de la guía de la capa de IA (`Guides/IA/Dot-Net-Integration-AI-Layer-Guide/`) y el de la guía de metodología del entorno de desarrollo (`Guides/Metodologia-Entorno-Desarrollo/`); la fila «Arquitectura» del índice de guías (`Guides/README.md`); el mapa de archivos y el `cd` de `Interactive-Activities/Contextos/Contexto.md`, y las dos rutas de `Interactive-Activities/Contextos/README.md`.
+- **`Guides/Testing/Lab-E2E.WebBlazor-Guides/Nomenclatura-Convensiones-Arquitecture-Dot-Net.md`:** la ruta al criterio general apuntaba a `Guides/Arquitectura/Dot-NET-Arquitectura-Guide.md`, que no existe; ahora apunta a la guía en su nueva ubicación.
+- **`README.md`:** nueva sección «Guía de arquitectura .NET», con cada pieza de `Guia-Interactiva/` y qué es.
+- **Sin cambiar:** las entradas anteriores de este CHANGELOG, que son registro y conservan las rutas de su fecha.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-22. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (mudanza de la guía de arquitectura .NET a `Guia-Interactiva/`).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
+## 2026-12-19 (guía de la capa de IA en .NET 1.3.1: nombra a IA.Knowledge.Base)
+
+La guía hablaba de «la base de conocimientos» sin decir cuál. Desde ahora la primera mención la nombra: IA.Knowledge.Base, el repositorio de conocimientos que usan los agentes de la casa; después sigue como «la base de conocimientos». Lo aprobó el PO el 2026-12-19.
+
+### Guides/IA/Dot-Net-Integration-AI-Layer-Guide/
+
+#### Cambiado
+
+- **`Dot-Net-Integration-AI-Layer-Guide.md`** (1.3.1): la cabecera nombra a IA.Knowledge.Base con su explicación. El capítulo 0 ya no repite «(base de conocimientos)» después de decirlo.
+- **`Conocimientos/README.md`** y **`Laminas/LEEME.md`**: la primera mención nombra a IA.Knowledge.Base con la misma explicación.
+
 ## 2026-12-15 (guía de API REST con JWT Bearer 1.1.0: lo que faltaba comprobar)
 
 Siete afirmaciones que la guía rotulaba como «No verificado» pasan a tener una captura. En una se confirma que el fallo de la guía no se reproduce, y en otra se corrige lo que se suponía.
@@ -28,6 +64,20 @@ Siete afirmaciones que la guía rotulaba como «No verificado» pasan a tener un
 
 - **Comandos de §10** rotulados como ilustrativos: usan `jq`, que la imagen del SDK no trae, así que no se capturaron.
 - **Windows, macOS y Visual Studio:** siguen sin verificar.
+
+#### Integración a main (2026-12-22)
+
+- **Un solo PR:** las dos entradas del 2026-12-15 llegan juntas a `main` (los PR #86 y #87, que iban apilados), con `main` fusionado en la rama: el índice de guías conserva la fila «Arquitectura» con la ruta nueva de la guía de arquitectura .NET y suma la fila «APIs REST».
+- **`RestAPI-Guide.md`:** el `related` apuntaba a `Dot-NET-Arquitectura-Guide.md` como si estuviera en la misma carpeta. Ahora apunta a `../Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md`.
+- **`tools/docs-guard/dominios.txt` (clase P):** los cuatro dominios que suma esta guía (`tools.ietf.org`, `auth.ejemplo.local`, `json.schemastore.org` y `scalar.com`) necesitan la aprobación explícita de una persona en el PR. Sin esa aprobación, el PR no se fusiona.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-22. **Decidió:** el responsable del producto (PO), que pidió llevar a `main` por conformación automática los PR abiertos del repositorio. **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`».
+- **Alcance:** este PR (guía de API REST con JWT Bearer, 1.0.1 y 1.1.0).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual. Los dominios de clase P se fusionan sólo con la aprobación de una persona asentada en el PR.
 
 ## 2026-12-15 (guía de API REST con JWT Bearer: primera publicación, en borrador)
 

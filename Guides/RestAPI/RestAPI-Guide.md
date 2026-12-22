@@ -11,7 +11,7 @@ last_review: 2026-12-15
 audience: [estudiante, desarrollo]
 prerequisites: ["C# básico (clases, records, interfaces, async/await)", "uso de una terminal"]
 sdk_validado: ".NET SDK 10.0.403, runtimes Microsoft.NETCore.App y Microsoft.AspNetCore.App 10.0.14 (el equipo tiene además 8.0.33)"
-related: [Dot-NET-Arquitectura-Guide.md, Ejemplos/RestApiJwt/README.md]
+related: [../Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md, Ejemplos/RestApiJwt/README.md]
 traces: [GUIA-NET-ARQ]
 description: "Guía de estudio de APIs REST con autenticación JWT Bearer en .NET 10, construida sobre un ejemplo de tres servicios que compila y cuyas salidas se capturaron."
 ---

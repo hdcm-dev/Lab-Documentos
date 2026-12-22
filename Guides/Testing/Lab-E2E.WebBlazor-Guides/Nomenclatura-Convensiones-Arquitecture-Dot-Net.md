@@ -202,5 +202,5 @@ clase:
 
 - Aplicación en `Lab-E2E.WebBlazor`: commits `946d023` (migración) y `e9dea2a` (los `cref`), y su
   `README.md`, sección «Convención de nombres».
-- Criterio general para arquitecturas .NET: `LAB/Lab-Documentos/Guides/Arquitectura/Dot-NET-Arquitectura-Guide.md`.
+- Criterio general para arquitecturas .NET: `LAB/Lab-Documentos/Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Dot-NET-Arquitectura-Guide.md`.
 - Las guías que citan el código renombrado: [`E2E-Guide/`](E2E-Guide/) y [`Test-Guide/`](Test-Guide/).

@@ -21,7 +21,7 @@ traces: [LAB-DOCUMENTOS-README, IDX-SDEI]
 | Categoría | Guías |
 | --- | --- |
 | Documentación técnica | [Guía de estudio — Documentación técnica](Documentacion-Tecnica/Creacion-Guias-Tecnicas/README.md) · [Sistema documentador e integración](Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion/README.md) |
-| Arquitectura | [`Arquitectura/`](Arquitectura/) · [`Dot-NET-Arquitectura-Guide/`](Dot-NET-Arquitectura-Guide/) |
+| Arquitectura | [`Arquitectura/`](Arquitectura/) · [`Dot-NET-Arquitectura-Guide/Guia-Interactiva/`](Dot-NET-Arquitectura-Guide/Guia-Interactiva/) |
 | Despliegue | [`Despliegue/`](Despliegue/) |
 | Control de versiones | [`GitFlow/`](GitFlow/) |
 | IA | [`IA/`](IA/) |

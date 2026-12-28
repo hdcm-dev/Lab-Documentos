@@ -2,6 +2,26 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: AR-S04, pregunta, respuesta y ejemplo)
+
+El responsable del producto (PO) pidió que el slice AR-S04 («La necesidad no es el artefacto») trabaje con la pregunta, la respuesta y el ejemplo. El slice pasa a tres filas, una por cada pregunta de §1.2. En cada una, la pregunta lleva a su respuesta (el pedido, la necesidad, el requisito) y la respuesta a su ejemplo del caso del Excel. Al pie va la síntesis de «En una línea».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **`Capitulo-1/AR-S04-la-necesidad-no-es-el-artefacto`** (definición, SVG y PNG): el nuevo diseño. Pasa el tope de 40 palabras por decisión del PO (`tope_motivo`).
+- **`Generadores/slices.py`:** una cifra con separador de miles («50 000») no se corta entre dos líneas. Los demás slices no cambian.
+- **`Capitulo-1-Analisis.md` y `../Perfil-Y-Propuesta-De-Trabajo.md`** (decisión D-58): el apartamiento de AR-S04.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «aqui tambien, juga con la pregunta, la respuesta, y el ejemplo, sintentico que conceptualice toda la idea».
+- **Alcance:** este PR (AR-S04).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: AR-S03 con un ejemplo en cada bloque)
 
 El responsable del producto (PO) pidió un ejemplo corto en cada bloque del slice AR-S03 (meta, objetivo y alcance). Debajo de la definición de cada bloque va, en gris, el ejemplo del ejercicio de §1.1 del documento.

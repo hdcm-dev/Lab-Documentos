@@ -1,35 +1,212 @@
 {
-  "pieza": "AR-S04",
-  "titulo": "La necesidad no es el artefacto",
-  "pregunta": "¿«Exportar a Excel» es la necesidad?",
-  "seccion": "§1.2",
-  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.21",
-  "nombre_corto": "Análisis de arquitectura .NET",
-  "fecha": "28/12/2026",
-  "elementos": [
-    {"tipo": "caja", "id": "pide", "n": 1, "x": 10, "y": 36, "w": 185, "h": 30, "zona": "Z4",
-     "titulo": "Lo que pide: una solución",
-     "texto": "«necesito la planilla de los clientes activos en Excel, como la armo ahora»",
-     "fuente": "es una solución, un *design*"},
-    {"tipo": "caja", "id": "necesidad", "n": 2, "x": 10, "y": 80, "w": 185, "h": 26, "zona": "Z1",
-     "titulo": "La necesidad: el problema",
-     "texto": "«Contabilidad necesita facturar cada mes a los clientes activos»",
-     "fuente": "La necesidad es el problema que esa solución resolvería"},
-    {"tipo": "caja", "id": "requisito", "n": 3, "x": 10, "y": 120, "w": 185, "h": 36, "zona": "Z3",
-     "titulo": "El requisito: qué tiene que cumplir, y en qué condiciones",
-     "fuente": "Requisito:    qué tiene que cumplir el sistema"},
-    {"tipo": "flecha", "desde": "pide", "hasta": "necesidad"},
-    {"tipo": "flecha", "desde": "necesidad", "hasta": "requisito"},
-    {"tipo": "caja", "id": "q1", "x": 205, "y": 36, "w": 105, "h": 30, "zona": "blanco", "sin_borde": true,
-     "tam_titulo": 4.6, "titulo": "«¿De qué se trata?»", "texto": "describe el problema",
-     "fuente": "«¿De qué se trata?» describe el problema."},
-    {"tipo": "caja", "id": "q2", "x": 205, "y": 80, "w": 105, "h": 26, "zona": "blanco", "sin_borde": true,
-     "tam_titulo": 4.6, "titulo": "«¿Para qué?»", "texto": "busca la necesidad",
-     "fuente": "«¿Para qué?» busca el valor y la necesidad que hay detrás de la solución pedida."},
-    {"tipo": "caja", "id": "q3", "x": 205, "y": 120, "w": 105, "h": 36, "zona": "blanco", "sin_borde": true,
-     "tam_titulo": 4.6, "titulo": "«¿Qué campos?, ¿con qué formato?, ¿cuántos registros?»", "texto": "definen el requisito",
-     "fuente": "«¿Qué campos?, ¿con qué formato?, ¿cuántos registros?» definen el requisito"},
-    {"tipo": "linea", "id": "separa", "puntos": [[200, 36], [200, 156]], "trazo": "continuo", "grosor": 0.2}
-  ]
+ "pieza": "AR-S04",
+ "titulo": "La necesidad no es el artefacto",
+ "pregunta": "¿«Exportar a Excel» es la necesidad?",
+ "seccion": "§1.2",
+ "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.21",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "28/12/2026",
+ "elementos": [
+  {
+   "tipo": "texto",
+   "x": 10,
+   "y": 38.5,
+   "tam": 3.8,
+   "negrita": true,
+   "color": "gris",
+   "texto": "Pregunta",
+   "no_cuenta": true
+  },
+  {
+   "tipo": "texto",
+   "x": 94,
+   "y": 38.5,
+   "tam": 3.8,
+   "negrita": true,
+   "color": "gris",
+   "texto": "Respuesta",
+   "no_cuenta": true
+  },
+  {
+   "tipo": "texto",
+   "x": 202,
+   "y": 38.5,
+   "tam": 3.8,
+   "negrita": true,
+   "color": "gris",
+   "texto": "Ejemplo (h)",
+   "no_cuenta": true
+  },
+  {
+   "tipo": "caja",
+   "id": "q1",
+   "x": 10,
+   "y": 41,
+   "w": 74,
+   "h": 30,
+   "zona": "Z4",
+   "tam_titulo": 4.4,
+   "titulo": "«¿De qué se trata?»",
+   "fuente": "«¿De qué se trata?» describe el problema."
+  },
+  {
+   "tipo": "caja",
+   "id": "pedido",
+   "n": 1,
+   "x": 94,
+   "y": 41,
+   "w": 98,
+   "h": 30,
+   "zona": "Z4",
+   "tam": 4.2,
+   "titulo": "El pedido",
+   "texto": "trae la solución que el cliente imagina",
+   "fuente": "el pedido trae la solución que el cliente imagina, no la necesidad ni sus condiciones."
+  },
+  {
+   "tipo": "caja",
+   "id": "e1",
+   "x": 202,
+   "y": 41,
+   "w": 108,
+   "h": 30,
+   "zona": "blanco",
+   "tam_ejemplo": 4.2,
+   "ejemplo": "«necesito la planilla de los clientes activos en Excel, como la armo ahora»",
+   "fuente": "contabilidad dijo: «necesito la planilla de los clientes activos en Excel, como la armo ahora»"
+  },
+  {
+   "tipo": "caja",
+   "id": "q2",
+   "x": 10,
+   "y": 77,
+   "w": 74,
+   "h": 30,
+   "zona": "Z1",
+   "tam_titulo": 4.4,
+   "titulo": "«¿Para qué?»",
+   "fuente": "«¿Para qué?» busca el valor y la necesidad que hay detrás de la solución pedida."
+  },
+  {
+   "tipo": "caja",
+   "id": "necesidad",
+   "n": 2,
+   "x": 94,
+   "y": 77,
+   "w": 98,
+   "h": 30,
+   "zona": "Z1",
+   "tam": 4.2,
+   "titulo": "La necesidad",
+   "texto": "el problema que hay que resolver",
+   "fuente": "La **necesidad** es el problema que hay que resolver"
+  },
+  {
+   "tipo": "caja",
+   "id": "e2",
+   "x": 202,
+   "y": 77,
+   "w": 108,
+   "h": 30,
+   "zona": "blanco",
+   "tam_ejemplo": 4.2,
+   "ejemplo": "Facturar cada mes sin errores.",
+   "fuente": "facturar cada mes sin errores es lo que necesita"
+  },
+  {
+   "tipo": "caja",
+   "id": "q3",
+   "x": 10,
+   "y": 113,
+   "w": 74,
+   "h": 30,
+   "zona": "Z3",
+   "tam_titulo": 4.4,
+   "titulo": "«¿Qué campos?, ¿con qué formato?, ¿cuántos registros?»",
+   "fuente": "«¿Qué campos?, ¿con qué formato?, ¿cuántos registros?» definen el requisito"
+  },
+  {
+   "tipo": "caja",
+   "id": "requisito",
+   "n": 3,
+   "x": 94,
+   "y": 113,
+   "w": 98,
+   "h": 30,
+   "zona": "Z3",
+   "tam": 4.2,
+   "titulo": "El requisito",
+   "texto": "qué tiene que cumplir, y en qué condiciones",
+   "fuente": "el **requisito** expresa la necesidad: qué tiene que cumplir lo que se construya y en qué condiciones"
+  },
+  {
+   "tipo": "caja",
+   "id": "e3",
+   "x": 202,
+   "y": 113,
+   "w": 108,
+   "h": 30,
+   "zona": "blanco",
+   "tam_ejemplo": 4.2,
+   "ejemplo": "Una planilla con DNI, nombre, email y fecha de alta de los clientes activos del mes; hasta 50 000 filas, en el momento.",
+   "fuente": [
+    "el sistema genera una planilla con DNI, nombre, email y fecha de alta de los clientes activos del mes",
+    "hasta 50 000 filas, en el momento"
+   ]
+  },
+  {
+   "tipo": "flecha",
+   "desde": "q1",
+   "hasta": "pedido"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "pedido",
+   "hasta": "e1"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "q2",
+   "hasta": "necesidad"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "necesidad",
+   "hasta": "e2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "q3",
+   "hasta": "requisito"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "requisito",
+   "hasta": "e3"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "pedido",
+   "hasta": "necesidad"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "necesidad",
+   "hasta": "requisito"
+  },
+  {
+   "tipo": "texto",
+   "x": 10,
+   "y": 154,
+   "w": 300,
+   "tam": 4.4,
+   "negrita": true,
+   "texto": "La necesidad es el problema; la solución, una forma de resolverlo; el requisito expresa la necesidad.",
+   "fuente": "La **necesidad** es el problema que hay que resolver; la **solución** es una forma de resolverlo; el **requisito** expresa la necesidad"
+  }
+ ],
+ "leyenda": "Esquemática. Los ejemplos son del caso del Excel, hipotético. Las preguntas no compiten, se suman. Fuente: §1.2 del documento.",
+ "tope_palabras": 80,
+ "tope_motivo": "El PO, 28/12, sobre AR-S04: «aqui tambien, juga con la pregunta, la respuesta, y el ejemplo, sintentico que conceptualice toda la idea». Cada pregunta lleva a su respuesta y a su ejemplo; al pie, «En una línea» de §1.2."
 }

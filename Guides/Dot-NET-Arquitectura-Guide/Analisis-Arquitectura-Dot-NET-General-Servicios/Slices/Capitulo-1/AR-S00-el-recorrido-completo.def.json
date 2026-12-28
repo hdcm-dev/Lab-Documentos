@@ -1,0 +1,527 @@
+{
+ "pieza": "AR-S00",
+ "titulo": "El recorrido completo",
+ "pregunta": "¿Dónde estoy y qué viene?",
+ "seccion": "§I.3",
+ "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.21",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "28/12/2026",
+ "leyenda": "AN análisis · PL planificación · DI diseño · IM implementación · EN entrega. Punteadas: vueltas atrás. Resumido del Diagrama 1, §I.3.",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "zan",
+   "x": 10,
+   "y": 40,
+   "w": 90,
+   "h": 118,
+   "zona": "Z1",
+   "alinear": "arriba",
+   "tam_titulo": 3.8,
+   "titulo": "Análisis · capítulo 1",
+   "fuente": "subgraph AN[\"ANÁLISIS · capítulo 1\"]",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "zpl",
+   "x": 112,
+   "y": 40,
+   "w": 90,
+   "h": 118,
+   "zona": "Z2",
+   "alinear": "arriba",
+   "tam_titulo": 3.8,
+   "titulo": "Proceso · capítulo 2",
+   "fuente": "subgraph PL[\"PROCESO · capítulo 2\"]",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "zdi",
+   "x": 214,
+   "y": 40,
+   "w": 96,
+   "h": 118,
+   "zona": "Z3",
+   "alinear": "arriba",
+   "tam_titulo": 3.8,
+   "titulo": "Diseño y código · capítulos 3 a 5",
+   "fuente": "subgraph DI[\"DISEÑO Y CÓDIGO · capítulos 3 a 5\"]",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "an1",
+   "x": 24,
+   "y": 50.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN1"
+  },
+  {
+   "tipo": "caja",
+   "id": "an2",
+   "x": 24,
+   "y": 64.5,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN2"
+  },
+  {
+   "tipo": "caja",
+   "id": "an3",
+   "x": 24,
+   "y": 79.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN3"
+  },
+  {
+   "tipo": "caja",
+   "id": "an4",
+   "x": 24,
+   "y": 93.5,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN4"
+  },
+  {
+   "tipo": "caja",
+   "id": "an5",
+   "x": 24,
+   "y": 108.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN5"
+  },
+  {
+   "tipo": "caja",
+   "id": "an6",
+   "x": 24,
+   "y": 122.5,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN6"
+  },
+  {
+   "tipo": "caja",
+   "id": "an7",
+   "x": 24,
+   "y": 137.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "AN7"
+  },
+  {
+   "tipo": "caja",
+   "id": "pl1",
+   "x": 126,
+   "y": 50.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "PL1"
+  },
+  {
+   "tipo": "caja",
+   "id": "pl2",
+   "x": 126,
+   "y": 64.5,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "PL2"
+  },
+  {
+   "tipo": "caja",
+   "id": "en1",
+   "x": 126,
+   "y": 122.5,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "EN1"
+  },
+  {
+   "tipo": "caja",
+   "id": "en2",
+   "x": 126,
+   "y": 137.0,
+   "w": 62,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "EN2"
+  },
+  {
+   "tipo": "caja",
+   "id": "di1",
+   "x": 222,
+   "y": 50.0,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "DI1"
+  },
+  {
+   "tipo": "caja",
+   "id": "di2",
+   "x": 222,
+   "y": 64.5,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "DI2"
+  },
+  {
+   "tipo": "caja",
+   "id": "di3",
+   "x": 222,
+   "y": 79.0,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "DI3"
+  },
+  {
+   "tipo": "caja",
+   "id": "im1",
+   "x": 222,
+   "y": 93.5,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "IM1"
+  },
+  {
+   "tipo": "caja",
+   "id": "im2",
+   "x": 222,
+   "y": 108.0,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "IM2"
+  },
+  {
+   "tipo": "caja",
+   "id": "im3",
+   "x": 222,
+   "y": 122.5,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "IM3"
+  },
+  {
+   "tipo": "caja",
+   "id": "im4",
+   "x": 222,
+   "y": 137.0,
+   "w": 52,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "IM4"
+  },
+  {
+   "tipo": "caja",
+   "id": "di4",
+   "x": 280,
+   "y": 64.5,
+   "w": 26,
+   "h": 11,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 4.2,
+   "titulo": "DI4"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an1",
+   "hasta": "an2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an2",
+   "hasta": "an3"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an3",
+   "hasta": "an4"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an4",
+   "hasta": "an5"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an5",
+   "hasta": "an6"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an6",
+   "hasta": "an7"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "pl1",
+   "hasta": "pl2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "en1",
+   "hasta": "en2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "di1",
+   "hasta": "di2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "di2",
+   "hasta": "di3"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "di3",
+   "hasta": "im1"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "im1",
+   "hasta": "im2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "im2",
+   "hasta": "im3"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "im3",
+   "hasta": "im4"
+  },
+  {
+   "tipo": "flecha",
+   "id": "di1-di4",
+   "puntos": [
+    [
+     274,
+     55.5
+    ],
+    [
+     293,
+     55.5
+    ],
+    [
+     293,
+     64.5
+    ]
+   ]
+  },
+  {
+   "tipo": "flecha",
+   "id": "an7-pl1",
+   "puntos": [
+    [
+     86,
+     142.5
+    ],
+    [
+     106,
+     142.5
+    ],
+    [
+     106,
+     53
+    ],
+    [
+     126,
+     53
+    ]
+   ],
+   "fuente": "AN7 --> PL1"
+  },
+  {
+   "tipo": "flecha",
+   "id": "an6-di1",
+   "puntos": [
+    [
+     86,
+     128
+    ],
+    [
+     103,
+     128
+    ],
+    [
+     103,
+     36
+    ],
+    [
+     209,
+     36
+    ],
+    [
+     209,
+     55.5
+    ],
+    [
+     222,
+     55.5
+    ]
+   ],
+   "fuente": "AN6 --> DI1"
+  },
+  {
+   "tipo": "flecha",
+   "id": "pl2-im1",
+   "puntos": [
+    [
+     188,
+     70
+    ],
+    [
+     211,
+     70
+    ],
+    [
+     211,
+     99
+    ],
+    [
+     222,
+     99
+    ]
+   ],
+   "fuente": "PL2 --> IM1"
+  },
+  {
+   "tipo": "flecha",
+   "id": "im4-en1",
+   "puntos": [
+    [
+     222,
+     142.5
+    ],
+    [
+     207,
+     142.5
+    ],
+    [
+     207,
+     128
+    ],
+    [
+     188,
+     128
+    ]
+   ],
+   "fuente": "IM4 --> EN1"
+  },
+  {
+   "tipo": "flecha",
+   "id": "en2-pl1",
+   "puntos": [
+    [
+     126,
+     142.5
+    ],
+    [
+     119,
+     142.5
+    ],
+    [
+     119,
+     58
+    ],
+    [
+     126,
+     58
+    ]
+   ],
+   "trazo": "punteado",
+   "rotulo": "la lista se ajusta",
+   "ancho_rotulo": 16,
+   "fuente": "EN2 -.->|\"la lista se ajusta\"| PL1"
+  },
+  {
+   "tipo": "flecha",
+   "id": "en2-an1",
+   "puntos": [
+    [
+     157,
+     148
+    ],
+    [
+     157,
+     154
+    ],
+    [
+     5,
+     154
+    ],
+    [
+     5,
+     53
+    ],
+    [
+     24,
+     53
+    ]
+   ],
+   "trazo": "punteado",
+   "rotulo": "una necesidad nueva",
+   "ancho_rotulo": 60,
+   "fuente": "EN2 -.->|\"una necesidad nueva\"| AN1"
+  }
+ ]
+}

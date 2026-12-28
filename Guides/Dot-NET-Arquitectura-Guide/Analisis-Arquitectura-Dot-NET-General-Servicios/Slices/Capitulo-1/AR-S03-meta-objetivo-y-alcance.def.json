@@ -1,0 +1,167 @@
+{
+ "pieza": "AR-S03",
+ "titulo": "Meta, objetivo y alcance",
+ "pregunta": "¿Cómo sé que salió bien y qué queda afuera?",
+ "seccion": "§1.1",
+ "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.21",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "28/12/2026",
+ "leyenda": "Esquemática. Fuente: §1.1 del documento, «El objetivo y el alcance»; las cinco letras, Doran [106].",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "meta",
+   "n": 1,
+   "x": 10,
+   "y": 36,
+   "w": 300,
+   "h": 30,
+   "zona": "Z4",
+   "titulo": "Meta",
+   "texto": "el estado que se quiere alcanzar (cualitativa)",
+   "fuente": "Meta        el estado que se quiere alcanzar, en palabras (cualitativa)"
+  },
+  {
+   "tipo": "caja",
+   "id": "objetivo",
+   "n": 2,
+   "x": 10,
+   "y": 78,
+   "w": 300,
+   "h": 32,
+   "zona": "Z1",
+   "titulo": "Objetivo",
+   "texto": "qué, cómo se mide, quién, para cuándo",
+   "fuente": "Objetivo    qué se logra · cómo se mide · quién responde · para cuándo",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "s",
+   "x": 222,
+   "y": 84,
+   "w": 15,
+   "h": 20,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 7,
+   "titulo": "S",
+   "fuente": "*Specific*, *Measurable*, *Assignable*, *Realistic* y *Time-related* [106]"
+  },
+  {
+   "tipo": "caja",
+   "id": "m",
+   "x": 239,
+   "y": 84,
+   "w": 15,
+   "h": 20,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 7,
+   "titulo": "M"
+  },
+  {
+   "tipo": "caja",
+   "id": "a",
+   "x": 256,
+   "y": 84,
+   "w": 15,
+   "h": 20,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 7,
+   "titulo": "A"
+  },
+  {
+   "tipo": "caja",
+   "id": "r",
+   "x": 273,
+   "y": 84,
+   "w": 15,
+   "h": 20,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 7,
+   "titulo": "R"
+  },
+  {
+   "tipo": "caja",
+   "id": "t",
+   "x": 290,
+   "y": 84,
+   "w": 15,
+   "h": 20,
+   "zona": "blanco",
+   "anchor": "middle",
+   "tam_titulo": 7,
+   "titulo": "T"
+  },
+  {
+   "tipo": "caja",
+   "id": "alcance",
+   "n": 3,
+   "x": 10,
+   "y": 122,
+   "w": 300,
+   "h": 36,
+   "zona": "Z3",
+   "titulo": "Alcance",
+   "fuente": "Alcance     incluye: lo que se va a hacer",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "incluye",
+   "x": 64,
+   "y": 125,
+   "w": 112,
+   "h": 30,
+   "zona": "blanco",
+   "titulo": "incluye",
+   "texto": "lo que se va a hacer"
+  },
+  {
+   "tipo": "caja",
+   "id": "noincluye",
+   "x": 182,
+   "y": 125,
+   "w": 124,
+   "h": 30,
+   "zona": "blanco",
+   "marca": "a-trazos",
+   "titulo": "no incluye",
+   "texto": "lo que se nombró pero no es para ahora",
+   "fuente": "no incluye: lo que se nombró pero no es para ahora"
+  },
+  {
+   "tipo": "flecha",
+   "id": "meta-obj",
+   "puntos": [
+    [
+     40,
+     66
+    ],
+    [
+     40,
+     78
+    ]
+   ]
+  },
+  {
+   "tipo": "flecha",
+   "id": "obj-alc",
+   "puntos": [
+    [
+     40,
+     110
+    ],
+    [
+     40,
+     122
+    ]
+   ],
+   "trazo": "continuo"
+  }
+ ]
+}

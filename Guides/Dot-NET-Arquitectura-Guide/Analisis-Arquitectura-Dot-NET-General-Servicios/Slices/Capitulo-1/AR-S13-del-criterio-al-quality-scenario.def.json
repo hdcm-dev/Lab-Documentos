@@ -1,0 +1,138 @@
+{
+ "pieza": "AR-S13",
+ "titulo": "Del criterio al *quality scenario*",
+ "pregunta": "¿Qué requisitos pesan en la arquitectura?",
+ "seccion": "§1.6",
+ "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.21",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "28/12/2026",
+ "leyenda": "Esquemática. Las cifras son de ejemplo (hipotético). Fuente: §1.6 del documento, el *quality scenario* de la planilla (H5).",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "criterio",
+   "n": 1,
+   "x": 10,
+   "y": 56,
+   "w": 92,
+   "h": 58,
+   "zona": "amarillo",
+   "tam": 4.4,
+   "titulo": "Criterio de H5",
+   "texto": "«Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso.»",
+   "fuente": "| Criterio que resulta ASR | «Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso.» |"
+  },
+  {
+   "tipo": "flecha",
+   "id": "asr",
+   "puntos": [
+    [
+     102,
+     85
+    ],
+    [
+     124,
+     85
+    ]
+   ],
+   "rotulo": "es un ASR",
+   "ancho_rotulo": 30,
+   "desplazar_rotulo": [
+    0,
+    -6
+   ],
+   "fuente": "**El volumen de la planilla (H5) es un ASR.**"
+  },
+  {
+   "tipo": "caja",
+   "id": "source",
+   "n": 2,
+   "x": 126,
+   "y": 36,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Source*",
+   "texto": "un contador",
+   "fuente": "*Source:* un contador. *Stimulus:* pide la planilla con 1 000 000 de filas. *Environment:* último día hábil, con el portal en uso. *Artifact:* la exportación. *Response:* el archivo se genera en segundo plano y se avisa. *Response measure:* el portal sigue respondiendo"
+  },
+  {
+   "tipo": "caja",
+   "id": "stimulus",
+   "n": 3,
+   "x": 221,
+   "y": 36,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Stimulus*",
+   "texto": "pide 1 000 000 de filas"
+  },
+  {
+   "tipo": "caja",
+   "id": "environment",
+   "n": 4,
+   "x": 126,
+   "y": 76,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Environment*",
+   "texto": "último día hábil"
+  },
+  {
+   "tipo": "caja",
+   "id": "artifact",
+   "n": 5,
+   "x": 221,
+   "y": 76,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Artifact*",
+   "texto": "la exportación"
+  },
+  {
+   "tipo": "caja",
+   "id": "response",
+   "n": 6,
+   "x": 126,
+   "y": 116,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Response*",
+   "texto": "en segundo plano, con aviso"
+  },
+  {
+   "tipo": "caja",
+   "id": "measure",
+   "n": 7,
+   "x": 221,
+   "y": 116,
+   "w": 89,
+   "h": 34,
+   "zona": "Z3",
+   "tam": 4.4,
+   "titulo": "*Response measure*",
+   "texto": "el portal sigue respondiendo"
+  },
+  {
+   "tipo": "texto",
+   "x": 10,
+   "y": 146,
+   "w": 100,
+   "tam": 4.6,
+   "negrita": true,
+   "color": "azul",
+   "texto": "→ ADR-0002, en §3.3",
+   "fuente": "| Decisión (ADR) | «ADR-0002 Exportaciones grandes con una cola de trabajos»"
+  }
+ ]
+}

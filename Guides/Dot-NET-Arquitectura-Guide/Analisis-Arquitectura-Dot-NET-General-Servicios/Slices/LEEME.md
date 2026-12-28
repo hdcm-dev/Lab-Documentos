@@ -1,6 +1,6 @@
 # Láminas y slices del análisis de arquitectura .NET
 
-Esta carpeta guarda el diseño de las piezas gráficas del documento [Análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md). Hay diseños en Markdown y, desde el 28/12, la primera imagen: el póster del conjunto (AR-P00). Las demás imágenes se generan cuando el PO dé el visto bueno a su diseño.
+Esta carpeta guarda el diseño de las piezas gráficas del documento [Análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md). Hay diseños en Markdown y, desde el 28/12, las primeras imágenes: el póster del conjunto (AR-P00) y los dieciséis slices del capítulo 1 (AR-S00 a AR-S15, en [`Capitulo-1/`](Capitulo-1/)). Las demás se generan cuando el PO dé el visto bueno a su diseño.
 
 ## 0. Para qué sirven
 
@@ -51,7 +51,7 @@ Aplica `Knowledge-Estilo-ilustracion-Lamina.md` (conocimiento de la casa, en un 
 | A5 | §3: gris por parte | Gris por zona | Igual que LD-01 |
 | A6 | §3: gris único | El slice de Example Mapping usa los cuatro colores de las tarjetas (amarillo, azul, verde, rojo) | En esa técnica el color es el contenido: cada color es un tipo de tarjeta |
 
-## 5. Cómo se generará (backstage)
+## 5. Cómo se genera (backstage)
 
 1. **Diseño** (esta etapa): un Markdown por capítulo, con el póster y sus slices. Cada pieza tiene zonas, partes numeradas, conexiones y los textos exactos.
 2. **Definición:** cuando el PO apruebe un diseño, se pasa a `AR-xnn.def.json`. Desde ahí, toda corrección se hace en el JSON; el SVG nunca se edita a mano.
@@ -66,10 +66,17 @@ Aplica `Knowledge-Estilo-ilustracion-Lamina.md` (conocimiento de la casa, en un 
    - el rótulo trae el SHA del documento.
 6. **Revisión del PO** sobre la imagen. Si es un slice que se inserta en el documento, recién después se copia a `../Images/`; si no, queda en `Slices/`.
 
+**Los slices (desde el 28/12).** Un solo compositor para todos, [`Generadores/slices.py`](Generadores/slices.py), lee cada `AR-Snn-….def.json` de [`Capitulo-1/`](Capitulo-1/) y escribe su SVG y su PNG de 1920 × 1080. La definición ubica cajas, flechas, tablas y textos en un lienzo de 320 × 180 unidades; el compositor pone el estilo del §3 y falla si un texto no entra en su caja. Cada elemento lleva su `fuente`: un fragmento textual del documento que lo respalda. El verificador, [`Generadores/verificar_slices.py`](Generadores/verificar_slices.py), suma a los controles de arriba estos tres:
+- cada `fuente` está textual dentro de la sección de la pieza, o de la que el elemento declara;
+- cada cita entre «» está textual en el documento;
+- ningún slice pasa las 40 palabras ni una caja las 25, sin contar las citas, el título, la pregunta ni el pie.
+
+Para regenerar, desde `Slices/`: `python3 Generadores/slices.py --png && python3 Generadores/verificar_slices.py` (con códigos, por ejemplo `AR-S04`, sólo esas piezas).
+
 ## 6. Estado
 
 | Archivo | Capítulos | Piezas | Estado |
 |---|---|---|---|
-| [Capitulo-1-Analisis.md](Capitulo-1-Analisis.md) | Introducción y capítulo 1 | AR-S00, AR-P01, AR-S01 a AR-S15 | Diseño v2.1, alineado con el documento v0.15. Falta sumar las piezas de la v0.16 a la v0.21: los mapas de cada paso, preparar el escenario, la carpeta, la grilla de interesados y los formularios |
+| [Capitulo-1-Analisis.md](Capitulo-1-Analisis.md) | Introducción y capítulo 1 | AR-S00, AR-P01, AR-S01 a AR-S15 | Diseño v2.1, alineado con el documento v0.15. Imágenes v1 de AR-S00 a AR-S15 generadas el 28/12 contra el documento v0.21, en [`Capitulo-1/`](Capitulo-1/); esperan la revisión del PO. AR-P01 sigue en diseño. Falta sumar las piezas de la v0.16 a la v0.21: los mapas de cada paso, preparar el escenario, la carpeta, la grilla de interesados y los formularios |
 | [Capitulos-2-a-5.md](Capitulos-2-a-5.md) | 2 a 5 | AR-P02 a AR-P05 y sus slices | Diseño preliminar: se detalla cuando el capítulo 1 quede aprobado como modelo |
 | [Poster-Del-Conjunto.md](Poster-Del-Conjunto.md) | Todo el documento | AR-P00, el póster del conjunto | Diseño v1, alineado con el documento v0.21. Imagen v1 generada el 28/12 (JPG A3 y SVG, con su definición, compositor y verificador en `Generadores/`); espera la revisión del PO |

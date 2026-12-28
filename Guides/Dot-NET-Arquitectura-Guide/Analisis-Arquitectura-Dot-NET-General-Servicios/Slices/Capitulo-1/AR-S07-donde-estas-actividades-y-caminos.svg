@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S07</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Dónde estás: actividades y caminos</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿En qué actividad estoy, siga el camino que siga?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<text xml:space="preserve" x="10.00" y="54.00" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>estás</tspan></text>
+<text xml:space="preserve" x="10.00" y="59.46" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>acá</tspan></text>
+<rect x="34.00" y="36.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-0-0"/>
+<text xml:space="preserve" x="35.60" y="44.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-0-0"><tspan>Actividad</tspan></text>
+<rect x="94.00" y="36.00" width="64.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-0-1"/>
+<text xml:space="preserve" x="95.60" y="44.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-0-1"><tspan>Cascada</tspan></text>
+<rect x="158.00" y="36.00" width="76.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-0-2"/>
+<text xml:space="preserve" x="159.60" y="44.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-0-2"><tspan>Proceso Unificado</tspan></text>
+<rect x="234.00" y="36.00" width="76.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-0-3"/>
+<text xml:space="preserve" x="235.60" y="44.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-0-3"><tspan>Scrum + XP</tspan></text>
+<rect x="34.00" y="49.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-1-0"/>
+<text xml:space="preserve" x="35.60" y="57.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-1-0"><tspan>Análisis</tspan></text>
+<rect x="94.00" y="49.00" width="64.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-1-1"/>
+<text xml:space="preserve" x="95.60" y="57.01" font-size="4.2" text-anchor="start" fill="#2b2b2b" data-en="caminos-1-1"><tspan>Requisitos, al principio</tspan></text>
+<rect x="158.00" y="49.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-1-2"/>
+<text xml:space="preserve" x="159.60" y="57.01" font-size="4.2" text-anchor="start" fill="#2b2b2b" data-en="caminos-1-2"><tspan>fuertes en</tspan><tspan font-style="italic"> inception</tspan><tspan> y</tspan><tspan font-style="italic"> elaboration</tspan></text>
+<rect x="234.00" y="49.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-1-3"/>
+<text xml:space="preserve" x="235.60" y="57.01" font-size="4.2" text-anchor="start" fill="#2b2b2b" data-en="caminos-1-3"><tspan>Historias y criterios</tspan></text>
+<rect x="34.00" y="62.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-2-0"/>
+<text xml:space="preserve" x="35.60" y="70.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-2-0"><tspan>Planificación</tspan></text>
+<rect x="94.00" y="62.00" width="64.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-2-1"/>
+<rect x="158.00" y="62.00" width="76.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-2-2"/>
+<rect x="234.00" y="62.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-2-3"/>
+<rect x="34.00" y="75.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-3-0"/>
+<text xml:space="preserve" x="35.60" y="83.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-3-0"><tspan>Diseño</tspan></text>
+<rect x="94.00" y="75.00" width="64.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-3-1"/>
+<rect x="158.00" y="75.00" width="76.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-3-2"/>
+<rect x="234.00" y="75.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-3-3"/>
+<rect x="34.00" y="88.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-4-0"/>
+<text xml:space="preserve" x="35.60" y="96.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-4-0"><tspan>Implementación</tspan></text>
+<rect x="94.00" y="88.00" width="64.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-4-1"/>
+<rect x="158.00" y="88.00" width="76.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-4-2"/>
+<rect x="234.00" y="88.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-4-3"/>
+<rect x="34.00" y="101.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-5-0"/>
+<text xml:space="preserve" x="35.60" y="109.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-5-0"><tspan>Prueba</tspan></text>
+<rect x="94.00" y="101.00" width="64.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-5-1"/>
+<rect x="158.00" y="101.00" width="76.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-5-2"/>
+<rect x="234.00" y="101.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-5-3"/>
+<rect x="34.00" y="114.00" width="60.00" height="13.00" fill="#e3e3de" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-6-0"/>
+<text xml:space="preserve" x="35.60" y="122.01" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="caminos-6-0"><tspan>Entrega</tspan></text>
+<rect x="94.00" y="114.00" width="64.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-6-1"/>
+<rect x="158.00" y="114.00" width="76.00" height="13.00" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-6-2"/>
+<rect x="234.00" y="114.00" width="76.00" height="13.00" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.25" data-caja="caminos-6-3"/>
+<rect x="34.00" y="49.00" width="276.00" height="13.00" fill="none" stroke="#2b2b2b" stroke-width="0.9"/>
+<rect x="234.00" y="36.00" width="76.00" height="91.00" fill="none" stroke="#236c9c" stroke-width="0.7" stroke-dasharray="2.4 1.2"/>
+<text xml:space="preserve" x="272.00" y="133.00" font-size="4.0" font-weight="bold" text-anchor="middle" fill="#236c9c" data-libre="1"><tspan>camino principal</tspan></text>
+<text xml:space="preserve" x="10.00" y="148.00" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>Leída por filas: en qué actividad estás, sigas el camino que sigas.</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Fuente: §1.3 del documento, «Dónde estás, según el camino»; el camino principal, §I.3.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S07 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
+</svg>

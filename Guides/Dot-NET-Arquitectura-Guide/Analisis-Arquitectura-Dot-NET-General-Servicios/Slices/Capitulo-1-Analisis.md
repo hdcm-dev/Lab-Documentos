@@ -117,3 +117,25 @@ Diseño v2.1, alineado con el documento v0.15: un slice por sección, en el mism
 
 - **Fuente:** Diagrama 14.
 - **Composición:** cuatro escalones que bajan: *business* → *stakeholder* → *system* → *software*, con el ejemplo del portal en cada uno (h). Una flecha punteada sube: «traza». Rótulo: «lectura propia de las definiciones de ISO/IEC/IEEE 29148».
+
+---
+
+## Imágenes v1 (28/12/2026)
+
+El PO, el 28/12: «si queres crear las imagenes independiente de cada slice podes». Las dieciséis piezas de AR-S00 a AR-S15 están en [`Capitulo-1/`](Capitulo-1/), cada una con su definición (`.def.json`), su SVG y su PNG de 1920 × 1080. Se generaron contra el documento v0.21, no contra la v0.15 de este diseño. Cuando el documento cambió, manda el documento (LEEME, §2, regla 1). El verificador da 0 fallas y 0 avisos en las dieciséis. AR-P01, el póster del capítulo, sigue en diseño.
+
+**Dónde la imagen se aparta de este diseño, y por qué:**
+
+| Pieza | Apartamiento | Motivo |
+|---|---|---|
+| AR-S00 | Muestra los pasos con su código. AN4 aparece una vez, no en las tres ramas, y quedan afuera la vuelta «falta algo» y los ítems técnicos | Con los nombres de cada paso, el mapa pasa las 40 palabras. La leyenda dice que es el Diagrama 1 resumido |
+| AR-S03 | Muestra la plantilla (qué es cada parte) y no el ejemplo, y el objetivo lleva las cinco letras de Doran | El ejemplo del ejercicio pasa las 40 palabras |
+| AR-S07 | Sólo la fila de análisis tiene texto; la columna de Scrum + XP lleva «camino principal» | La tabla completa pasa las 40 palabras. «Camino principal» sale de §I.3 |
+| AR-S08 | Las prácticas se reducen a historias, TDD y BDD (2006). Se suma la flecha «Scrum no dice cómo escribir los ítems» | Son las que el diseño nombra; la flecha está en el Diagrama 6 |
+| AR-S09 | El pie es «El camino decide cómo se escriben los requisitos y cuándo se detallan» | La frase del diseño («la pregunta no es si hay requisitos, sino cuándo se detallan») no está en el documento; la del pie sale del repaso de §1.3 |
+| AR-S10 | Se organiza con los tres aspectos de Jeffries (*Card*, *Conversation*, *Confirmation*) y muestra sólo E2 de los criterios | La tabla E1 a E4 completa pasa las 40 palabras |
+| AR-S11 | Una regla, dos ejemplos y una pregunta del mapa del Excel; al pie, las dos citas de Wynne sobre la mesa | El mapa completo pasa las 40 palabras |
+| AR-S12 | R2 es «el nombre es obligatorio» | En el documento v0.21, R2 es esa regla; la del DNI es R1 |
+| AR-S13 | El ASR lleva «→ ADR-0002, en §3.3» | Es donde el documento presenta el ADR |
+| AR-S14 | Es el Diagrama 12 resumido: necesidad, conversación, requisito, verificación, validación y *baseline* | Con el pedido y la ficha, pasa las 40 palabras |
+

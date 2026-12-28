@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S00</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>El recorrido completo</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Dónde estoy y qué viene?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="10" y="40" width="90" height="118" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="zan"/>
+<text xml:space="preserve" x="12.60" y="46.44" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="zan"><tspan>Análisis · capítulo 1</tspan></text>
+<rect x="112" y="40" width="90" height="118" rx="1.6" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.35" data-caja="zpl"/>
+<text xml:space="preserve" x="114.60" y="46.44" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="zpl"><tspan>Proceso · capítulo 2</tspan></text>
+<rect x="214" y="40" width="96" height="118" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="zdi"/>
+<text xml:space="preserve" x="216.60" y="46.44" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="zdi"><tspan>Diseño y código · capítulos 3 a 5</tspan></text>
+<polyline points="55.00,61.00 55.00,64.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an1-an2"/>
+<polyline points="55.00,75.50 55.00,79.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an2-an3"/>
+<polyline points="55.00,90.00 55.00,93.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an3-an4"/>
+<polyline points="55.00,104.50 55.00,108.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an4-an5"/>
+<polyline points="55.00,119.00 55.00,122.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an5-an6"/>
+<polyline points="55.00,133.50 55.00,137.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an6-an7"/>
+<polyline points="157.00,61.00 157.00,64.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="pl1-pl2"/>
+<polyline points="157.00,133.50 157.00,137.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="en1-en2"/>
+<polyline points="248.00,61.00 248.00,64.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="di1-di2"/>
+<polyline points="248.00,75.50 248.00,79.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="di2-di3"/>
+<polyline points="248.00,90.00 248.00,93.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="di3-im1"/>
+<polyline points="248.00,104.50 248.00,108.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="im1-im2"/>
+<polyline points="248.00,119.00 248.00,122.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="im2-im3"/>
+<polyline points="248.00,133.50 248.00,137.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="im3-im4"/>
+<polyline points="274.00,55.50 293.00,55.50 293.00,64.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="di1-di4"/>
+<polyline points="86.00,142.50 106.00,142.50 106.00,53.00 126.00,53.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an7-pl1"/>
+<polyline points="86.00,128.00 103.00,128.00 103.00,36.00 209.00,36.00 209.00,55.50 222.00,55.50" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an6-di1"/>
+<polyline points="188.00,70.00 211.00,70.00 211.00,99.00 222.00,99.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="pl2-im1"/>
+<polyline points="222.00,142.50 207.00,142.50 207.00,128.00 188.00,128.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="im4-en1"/>
+<polyline points="126.00,142.50 119.00,142.50 119.00,58.00 126.00,58.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="en2-pl1"/>
+<rect x="111.75" y="92.24" width="14.50" height="16.02" fill="#ffffff" data-fondo="en2-pl1"/>
+<text xml:space="preserve" x="119.00" y="96.68" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="en2-pl1"><tspan>la lista</tspan></text>
+<text xml:space="preserve" x="119.00" y="101.62" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="en2-pl1"><tspan>se</tspan></text>
+<text xml:space="preserve" x="119.00" y="106.56" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="en2-pl1"><tspan>ajusta</tspan></text>
+<polyline points="157.00,148.00 157.00,154.00 5.00,154.00 5.00,53.00 24.00,53.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="en2-an1"/>
+<rect x="59.67" y="150.93" width="42.66" height="6.14" fill="#ffffff" data-fondo="en2-an1"/>
+<text xml:space="preserve" x="81.00" y="155.37" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="en2-an1"><tspan>una necesidad nueva</tspan></text>
+<rect x="24" y="50.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an1"/>
+<text xml:space="preserve" x="55.00" y="57.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an1"><tspan>AN1</tspan></text>
+<rect x="24" y="64.5" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an2"/>
+<text xml:space="preserve" x="55.00" y="71.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an2"><tspan>AN2</tspan></text>
+<rect x="24" y="79.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an3"/>
+<text xml:space="preserve" x="55.00" y="86.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an3"><tspan>AN3</tspan></text>
+<rect x="24" y="93.5" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an4"/>
+<text xml:space="preserve" x="55.00" y="100.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an4"><tspan>AN4</tspan></text>
+<rect x="24" y="108.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an5"/>
+<text xml:space="preserve" x="55.00" y="115.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an5"><tspan>AN5</tspan></text>
+<rect x="24" y="122.5" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an6"/>
+<text xml:space="preserve" x="55.00" y="129.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an6"><tspan>AN6</tspan></text>
+<rect x="24" y="137.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an7"/>
+<text xml:space="preserve" x="55.00" y="144.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="an7"><tspan>AN7</tspan></text>
+<rect x="126" y="50.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="pl1"/>
+<text xml:space="preserve" x="157.00" y="57.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="pl1"><tspan>PL1</tspan></text>
+<rect x="126" y="64.5" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="pl2"/>
+<text xml:space="preserve" x="157.00" y="71.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="pl2"><tspan>PL2</tspan></text>
+<rect x="126" y="122.5" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="en1"/>
+<text xml:space="preserve" x="157.00" y="129.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="en1"><tspan>EN1</tspan></text>
+<rect x="126" y="137.0" width="62" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="en2"/>
+<text xml:space="preserve" x="157.00" y="144.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="en2"><tspan>EN2</tspan></text>
+<rect x="222" y="50.0" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="di1"/>
+<text xml:space="preserve" x="248.00" y="57.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="di1"><tspan>DI1</tspan></text>
+<rect x="222" y="64.5" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="di2"/>
+<text xml:space="preserve" x="248.00" y="71.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="di2"><tspan>DI2</tspan></text>
+<rect x="222" y="79.0" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="di3"/>
+<text xml:space="preserve" x="248.00" y="86.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="di3"><tspan>DI3</tspan></text>
+<rect x="222" y="93.5" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="im1"/>
+<text xml:space="preserve" x="248.00" y="100.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="im1"><tspan>IM1</tspan></text>
+<rect x="222" y="108.0" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="im2"/>
+<text xml:space="preserve" x="248.00" y="115.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="im2"><tspan>IM2</tspan></text>
+<rect x="222" y="122.5" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="im3"/>
+<text xml:space="preserve" x="248.00" y="129.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="im3"><tspan>IM3</tspan></text>
+<rect x="222" y="137.0" width="52" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="im4"/>
+<text xml:space="preserve" x="248.00" y="144.01" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="im4"><tspan>IM4</tspan></text>
+<rect x="280" y="64.5" width="26" height="11" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="di4"/>
+<text xml:space="preserve" x="293.00" y="71.51" font-size="4.2" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="di4"><tspan>DI4</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>AN análisis · PL planificación · DI diseño · IM implementación · EN entrega. Punteadas: vueltas atrás. Resumido del Diagrama 1, §I.3.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S00 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
+</svg>

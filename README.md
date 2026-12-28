@@ -45,6 +45,15 @@ La guía de arquitectura .NET y todo su material práctico están juntos en
 | [Laboratorio de la guía](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Examples/Dot-NET-Arquitectura-Lab/) | El guion `lab.sh` y las capturas que respaldan cada paso del apunte |
 | [Microservicios y estrategias de frontend](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Microservicios-Guide.md) | Guía complementaria sobre arquitectura de microservicios |
 | [Archivos, multimedia y video en microservicios](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Manejo-Archivos-Guide.md) | Guía complementaria sobre gestión de archivos |
+
+Al lado de la guía, en [`Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/`](Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/), está el análisis de arquitectura, en borrador:
+
+| Pieza | Qué es |
+| --- | --- |
+| [De la conversación con el cliente al código](Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Analisis-Arquitectura-Dot-NET-General.md) | El análisis completo, borrador v0.21: un solo ejercicio, el portal de una distribuidora, desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core |
+| [Anexo D: formularios y repositorio](Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Anexo-D-Formularios-Y-Repositorio.md) | Los formularios de la carpeta del analista y cómo se guardan en el repositorio |
+| [Láminas y slices](Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/LEEME.md) | El diseño de las piezas gráficas y la primera imagen: el póster del conjunto (AR-P00) |
+| [Notas de trabajo](Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Perfil-Y-Propuesta-De-Trabajo.md) | El perfil del documento, la técnica de redacción y el registro de decisiones |
 | [`Exercices/`](Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/Exercices/) | Ejercicios de práctica sobre los conceptos de la guía |
 
 ## Estructura

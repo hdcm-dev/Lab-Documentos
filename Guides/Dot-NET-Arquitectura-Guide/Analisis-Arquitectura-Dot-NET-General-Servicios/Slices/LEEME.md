@@ -69,7 +69,7 @@ Aplica `Knowledge-Estilo-ilustracion-Lamina.md` (conocimiento de la casa, en un 
 **Los slices (desde el 28/12).** Un solo compositor para todos, [`Generadores/slices.py`](Generadores/slices.py), lee cada `AR-Snn-….def.json` de [`Capitulo-1/`](Capitulo-1/) y escribe su SVG y su PNG de 1920 × 1080. La definición ubica cajas, flechas, tablas y textos en un lienzo de 320 × 180 unidades; el compositor pone el estilo del §3 y falla si un texto no entra en su caja. Cada elemento lleva su `fuente`: un fragmento textual del documento que lo respalda. El verificador, [`Generadores/verificar_slices.py`](Generadores/verificar_slices.py), suma a los controles de arriba estos tres:
 - cada `fuente` está textual dentro de la sección de la pieza, o de la que el elemento declara;
 - cada cita entre «» está textual en el documento;
-- ningún slice pasa las 40 palabras ni una caja las 25, sin contar las citas, el título, la pregunta ni el pie.
+- ningún slice pasa las 40 palabras ni una caja las 25, sin contar las citas, el título, la pregunta ni el pie. Un slice puede tener otro tope sólo si lo decide el PO, y su definición lo dice en `tope_motivo`. Así está AR-S00, desde el 28/12.
 
 Para regenerar, desde `Slices/`: `python3 Generadores/slices.py --png && python3 Generadores/verificar_slices.py` (con códigos, por ejemplo `AR-S04`, sólo esas piezas).
 

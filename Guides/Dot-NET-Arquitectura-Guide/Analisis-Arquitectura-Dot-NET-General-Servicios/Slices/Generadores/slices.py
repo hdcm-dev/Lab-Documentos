@@ -10,7 +10,8 @@ La definición fija el contenido y la posición de cada elemento; el compositor 
 texto no entra en su caja. El SVG nunca se edita a mano: toda corrección va a la definición.
 
 Elementos de la definición (coordenadas en unidades del lienzo, 320 x 180; una unidad son 6 px):
-- caja:   x, y, w, h, titulo, texto, zona, marca (tachada | resaltada | a-trazos), alinear (arriba | centro), n, fuente;
+- caja:   x, y, w, h, titulo, texto, zona, marca (tachada | resaltada | a-trazos), alinear (arriba | centro), n, fuente,
+          pad (margen interior; por defecto 2,6);
           capa «fondo» para un contenedor, que se pinta antes que las flechas
 - texto:  x, y, texto, tam, anchor, negrita, color, w (si se da, el texto se parte en ese ancho)
 - flecha: desde, hasta (ids de caja), trazo, rotulo, lados [salida, llegada], puntos (recorrido a mano)
@@ -185,8 +186,9 @@ def dibujar_caja(s, e, pieza):
           f'data-caja="{e["id"]}"/>')
     tam_tit = e.get("tam_titulo", T_CAJA_TIT)
     tam = e.get("tam", T_CAJA)
-    izq = PAD + (3.4 if e.get("n") else 0)
-    util = w - izq - PAD
+    pad = e.get("pad", PAD)
+    izq = pad + (3.4 if e.get("n") else 0)
+    util = w - izq - pad
     filas, alto = bloque_de_texto(e.get("titulo"), e.get("texto"), util, tam_tit, tam)
     off = e.get("margen_sup", 0)
     if e.get("icono") == "persona":
@@ -195,12 +197,12 @@ def dibujar_caja(s, e, pieza):
         s.add(f'<path d="M{cx - 6.5:.2f},{y + 19:.2f} Q{cx:.2f},{y + 8.5:.2f} {cx + 6.5:.2f},{y + 19:.2f} Z" '
               f'fill="{GRIS_TEXTO}"/>')
         off = max(off, 19)
-    if alto > h - 2 * PAD - off + 0.01:
-        sys.exit(f"{pieza}: el texto de la caja «{e['id']}» no entra ({alto:.1f} de {h - 2 * PAD:.1f})")
+    if alto > h - 2 * pad - off + 0.01:
+        sys.exit(f"{pieza}: el texto de la caja «{e['id']}» no entra ({alto:.1f} de {h - 2 * pad - off:.1f})")
     if e.get("alinear", "centro") == "centro":
         cy = y + off + (h - off - alto) / 2
     else:
-        cy = y + PAD + off
+        cy = y + pad + off
     anchor = e.get("anchor", "start")
     tx = x + izq if anchor == "start" else x + w / 2
     color = GRIS_TEXTO if marca == "tachada" else TINTA

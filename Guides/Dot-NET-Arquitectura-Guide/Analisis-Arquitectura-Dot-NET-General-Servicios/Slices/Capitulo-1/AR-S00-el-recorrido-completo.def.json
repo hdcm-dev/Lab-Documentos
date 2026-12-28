@@ -7,15 +7,15 @@
  "version_documento": "0.21",
  "nombre_corto": "Análisis de arquitectura .NET",
  "fecha": "28/12/2026",
- "leyenda": "AN análisis · PL planificación · DI diseño · IM implementación · EN entrega. Punteadas: vueltas atrás. Resumido del Diagrama 1, §I.3.",
+ "leyenda": "AN análisis · PL planificación · DI diseño · IM implementación · EN entrega. Punteadas: vueltas atrás. Fuente: el Diagrama 1, §I.3, resumido.",
  "elementos": [
   {
    "tipo": "caja",
    "id": "zan",
    "x": 10,
    "y": 40,
-   "w": 90,
-   "h": 118,
+   "w": 96,
+   "h": 119,
    "zona": "Z1",
    "alinear": "arriba",
    "tam_titulo": 3.8,
@@ -26,10 +26,10 @@
   {
    "tipo": "caja",
    "id": "zpl",
-   "x": 112,
+   "x": 116,
    "y": 40,
-   "w": 90,
-   "h": 118,
+   "w": 88,
+   "h": 119,
    "zona": "Z2",
    "alinear": "arriba",
    "tam_titulo": 3.8,
@@ -43,7 +43,7 @@
    "x": 214,
    "y": 40,
    "w": 96,
-   "h": 118,
+   "h": 119,
    "zona": "Z3",
    "alinear": "arriba",
    "tam_titulo": 3.8,
@@ -54,230 +54,307 @@
   {
    "tipo": "caja",
    "id": "an1",
-   "x": 24,
+   "x": 13,
    "y": 50.0,
-   "w": 62,
-   "h": 11,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN1"
+   "tam_titulo": 3.7,
+   "titulo": "AN1",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Escuchar: ¿quién más tiene algo que decir?",
+   "fuente": "AN1[\"AN1 Escuchar: ¿quién más<br/>tiene algo que decir?\"]"
   },
   {
    "tipo": "caja",
    "id": "an2",
-   "x": 24,
-   "y": 64.5,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 64.8,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN2"
+   "tam_titulo": 3.7,
+   "titulo": "AN2",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Separar necesidad, solución y requisito",
+   "fuente": "AN2[\"AN2 Separar necesidad,<br/>solución y requisito\"]"
   },
   {
    "tipo": "caja",
    "id": "an3",
-   "x": 24,
-   "y": 79.0,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 79.6,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN3"
+   "tam_titulo": 3.7,
+   "titulo": "AN3",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Elegir el camino",
+   "fuente": "AN3{\"AN3 Elegir<br/>el camino\"}"
   },
   {
    "tipo": "caja",
    "id": "an4",
-   "x": 24,
-   "y": 93.5,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 94.4,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN4"
+   "tam_titulo": 3.7,
+   "titulo": "AN4",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Historias con criterios",
+   "fuente": "AN4a[\"AN4 Historias con criterios\"]"
   },
   {
    "tipo": "caja",
    "id": "an5",
-   "x": 24,
-   "y": 108.0,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 109.2,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN5"
+   "tam_titulo": 3.7,
+   "titulo": "AN5",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Reglas de negocio",
+   "fuente": "AN5[\"AN5 Reglas de negocio\"]"
   },
   {
    "tipo": "caja",
    "id": "an6",
-   "x": 24,
-   "y": 122.5,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 124.0,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN6"
+   "tam_titulo": 3.7,
+   "titulo": "AN6",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Requisitos que pesan en la arquitectura",
+   "fuente": "AN6[\"AN6 Requisitos que pesan<br/>en la arquitectura\"]"
   },
   {
    "tipo": "caja",
    "id": "an7",
-   "x": 24,
-   "y": 137.0,
-   "w": 62,
-   "h": 11,
+   "x": 13,
+   "y": 138.8,
+   "w": 90,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "AN7"
+   "tam_titulo": 3.7,
+   "titulo": "AN7",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Validar con el cliente",
+   "fuente": "AN7[\"AN7 Validar con el cliente\"]"
   },
   {
    "tipo": "caja",
    "id": "pl1",
-   "x": 126,
+   "x": 124,
    "y": 50.0,
-   "w": 62,
-   "h": 11,
+   "w": 78,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "PL1"
+   "tam_titulo": 3.7,
+   "titulo": "PL1",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "La lista de trabajo, una sola y ordenada",
+   "fuente": "PL1[\"PL1 La lista de trabajo,<br/>una sola y ordenada"
   },
   {
    "tipo": "caja",
    "id": "pl2",
-   "x": 126,
-   "y": 64.5,
-   "w": 62,
-   "h": 11,
+   "x": 124,
+   "y": 64.8,
+   "w": 78,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "PL2"
+   "tam_titulo": 3.7,
+   "titulo": "PL2",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Planificar el ciclo: por qué · qué · cómo",
+   "fuente": "PL2[\"PL2 Planificar el ciclo:<br/>por qué · qué · cómo"
   },
   {
    "tipo": "caja",
    "id": "en1",
-   "x": 126,
-   "y": 122.5,
-   "w": 62,
-   "h": 11,
+   "x": 124,
+   "y": 124.0,
+   "w": 78,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "EN1"
+   "tam_titulo": 3.7,
+   "titulo": "EN1",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Lo construido, usable",
+   "fuente": "EN1[\"EN1 Lo construido, usable"
   },
   {
    "tipo": "caja",
    "id": "en2",
-   "x": 126,
-   "y": 137.0,
-   "w": 62,
-   "h": 11,
+   "x": 124,
+   "y": 138.8,
+   "w": 78,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "EN2"
+   "tam_titulo": 3.7,
+   "titulo": "EN2",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Mostrárselo al cliente",
+   "fuente": "EN2[\"EN2 Mostrárselo al cliente"
   },
   {
    "tipo": "caja",
    "id": "di1",
-   "x": 222,
+   "x": 217,
    "y": 50.0,
-   "w": 52,
-   "h": 11,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "DI1"
+   "tam_titulo": 3.7,
+   "titulo": "DI1",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Decidir la arquitectura (ADR)",
+   "fuente": "DI1[\"DI1 Decidir la arquitectura<br/>y registrarla (ADR)\"]"
   },
   {
    "tipo": "caja",
    "id": "di2",
-   "x": 222,
-   "y": 64.5,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 64.8,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "DI2"
+   "tam_titulo": 3.7,
+   "titulo": "DI2",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Esqueleto del proyecto",
+   "fuente": "DI2[\"DI2 Esqueleto del proyecto\"]"
   },
   {
    "tipo": "caja",
    "id": "di3",
-   "x": 222,
-   "y": 79.0,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 79.6,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "DI3"
+   "tam_titulo": 3.7,
+   "titulo": "DI3",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Traslado a clases y métodos",
+   "fuente": "DI3[\"DI3 Traslado a clases<br/>y métodos\"]"
   },
   {
    "tipo": "caja",
    "id": "im1",
-   "x": 222,
-   "y": 93.5,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 94.4,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "IM1"
+   "tam_titulo": 3.7,
+   "titulo": "IM1",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Pruebas desde los criterios",
+   "fuente": "IM1[\"IM1 Pruebas desde los criterios\"]"
   },
   {
    "tipo": "caja",
    "id": "im2",
-   "x": 222,
-   "y": 108.0,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 109.2,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "IM2"
+   "tam_titulo": 3.7,
+   "titulo": "IM2",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Dominio y casos de uso",
+   "fuente": "IM2[\"IM2 Dominio y casos de uso\"]"
   },
   {
    "tipo": "caja",
    "id": "im3",
-   "x": 222,
-   "y": 122.5,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 124.0,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "IM3"
+   "tam_titulo": 3.7,
+   "titulo": "IM3",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Persistencia · cap. 5",
+   "fuente": "IM3[\"IM3 Persistencia · cap. 5\"]"
   },
   {
    "tipo": "caja",
    "id": "im4",
-   "x": 222,
-   "y": 137.0,
-   "w": 52,
-   "h": 11,
+   "x": 217,
+   "y": 138.8,
+   "w": 62,
+   "h": 12.6,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "IM4"
+   "tam_titulo": 3.7,
+   "titulo": "IM4",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Las aplicaciones: API y Blazor",
+   "fuente": "IM4[\"IM4 Las aplicaciones:<br/>API y Blazor\"]"
   },
   {
    "tipo": "caja",
    "id": "di4",
-   "x": 280,
-   "y": 64.5,
+   "x": 282,
+   "y": 64.8,
    "w": 26,
-   "h": 11,
+   "h": 27.39999999999999,
    "zona": "blanco",
    "anchor": "middle",
-   "tam_titulo": 4.2,
-   "titulo": "DI4"
+   "tam_titulo": 3.7,
+   "titulo": "DI4",
+   "pad": 1.3,
+   "tam": 3.3,
+   "texto": "Despliegue\ncap. 4",
+   "fuente": "DI4[\"DI4 Despliegue · cap. 4\"]",
+   "alinear": "centro"
   },
   {
    "tipo": "flecha",
@@ -354,16 +431,16 @@
    "id": "di1-di4",
    "puntos": [
     [
-     274,
-     55.5
+     279,
+     56.3
     ],
     [
-     293,
-     55.5
+     295,
+     56.3
     ],
     [
-     293,
-     64.5
+     295,
+     64.8
     ]
    ]
   },
@@ -372,20 +449,20 @@
    "id": "an7-pl1",
    "puntos": [
     [
-     86,
-     142.5
+     103,
+     145.10000000000002
     ],
     [
-     106,
-     142.5
+     111,
+     145.10000000000002
     ],
     [
-     106,
-     53
+     111,
+     53.5
     ],
     [
-     126,
-     53
+     124,
+     53.5
     ]
    ],
    "fuente": "AN7 --> PL1"
@@ -395,15 +472,15 @@
    "id": "an6-di1",
    "puntos": [
     [
-     86,
-     128
+     103,
+     130.3
     ],
     [
-     103,
-     128
+     108,
+     130.3
     ],
     [
-     103,
+     108,
      36
     ],
     [
@@ -412,11 +489,11 @@
     ],
     [
      209,
-     55.5
+     56.3
     ],
     [
-     222,
-     55.5
+     217,
+     56.3
     ]
    ],
    "fuente": "AN6 --> DI1"
@@ -426,20 +503,20 @@
    "id": "pl2-im1",
    "puntos": [
     [
-     188,
-     70
+     202,
+     71.1
     ],
     [
      211,
-     70
+     71.1
     ],
     [
      211,
-     99
+     100.7
     ],
     [
-     222,
-     99
+     217,
+     100.7
     ]
    ],
    "fuente": "PL2 --> IM1"
@@ -449,20 +526,20 @@
    "id": "im4-en1",
    "puntos": [
     [
-     222,
-     142.5
+     217,
+     145.10000000000002
     ],
     [
      207,
-     142.5
+     145.10000000000002
     ],
     [
      207,
-     128
+     130.3
     ],
     [
-     188,
-     128
+     202,
+     130.3
     ]
    ],
    "fuente": "IM4 --> EN1"
@@ -472,25 +549,25 @@
    "id": "en2-pl1",
    "puntos": [
     [
-     126,
-     142.5
+     124,
+     145.10000000000002
     ],
     [
-     119,
-     142.5
+     119.5,
+     145.10000000000002
     ],
     [
-     119,
-     58
+     119.5,
+     59
     ],
     [
-     126,
-     58
+     124,
+     59
     ]
    ],
    "trazo": "punteado",
    "rotulo": "la lista se ajusta",
-   "ancho_rotulo": 16,
+   "ancho_rotulo": 14,
    "fuente": "EN2 -.->|\"la lista se ajusta\"| PL1"
   },
   {
@@ -498,24 +575,24 @@
    "id": "en2-an1",
    "puntos": [
     [
-     157,
-     148
+     163,
+     151.4
     ],
     [
-     157,
-     154
-    ],
-    [
-     5,
-     154
+     163,
+     155.2
     ],
     [
      5,
-     53
+     155.2
     ],
     [
-     24,
-     53
+     5,
+     54
+    ],
+    [
+     13,
+     54
     ]
    ],
    "trazo": "punteado",
@@ -523,5 +600,7 @@
    "ancho_rotulo": 60,
    "fuente": "EN2 -.->|\"una necesidad nueva\"| AN1"
   }
- ]
+ ],
+ "tope_palabras": 130,
+ "tope_motivo": "El PO, 28/12: «me gustaria que en AR-S00-el-recorrido-completo.png [...] agregues una breve descripción, muy cortita, pero representativa de cada cosa». Cada paso lleva el texto de su caja en el Diagrama 1."
 }

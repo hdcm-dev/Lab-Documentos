@@ -2,6 +2,25 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: AR-S09, cómo evoluciona el requisito en cada camino)
+
+El responsable del producto (PO) pidió que el slice AR-S09 muestre, de forma sintética y como imagen evolutiva, cómo evoluciona el requisito en cada camino. El slice pasa a tres carriles sobre un mismo eje de tiempo: cascada, Proceso Unificado y ágil. En cada carril, el mismo requisito, la carga del cliente, recorre las etapas del Diagrama 7 con lo que le pasa en cada una y su ejemplo. La vuelta punteada dice qué pasa si el requisito cambia.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **`Capitulo-1/AR-S09-cuando-se-plantean-los-requisitos`** (definición, SVG y PNG): el nuevo diseño. Pasa el tope de 40 palabras por decisión del PO (`tope_motivo`).
+- **`Capitulo-1-Analisis.md` y `../Perfil-Y-Propuesta-De-Trabajo.md`** (decisión D-59): el apartamiento de AR-S09.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre esta unidad (28/12, literal):** «cuando termina hace el PR con lo que tenes así voy viendo como queda».
+- **Alcance:** este PR (AR-S09).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: AR-S04, pregunta, respuesta y ejemplo)
 
 El responsable del producto (PO) pidió que el slice AR-S04 («La necesidad no es el artefacto») trabaje con la pregunta, la respuesta y el ejemplo. El slice pasa a tres filas, una por cada pregunta de §1.2. En cada una, la pregunta lleva a su respuesta (el pedido, la necesidad, el requisito) y la respuesta a su ejemplo del caso del Excel. Al pie va la síntesis de «En una línea».

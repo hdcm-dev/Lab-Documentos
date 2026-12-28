@@ -1,0 +1,75 @@
+# Láminas y slices del análisis de arquitectura .NET
+
+Esta carpeta guarda el diseño de las piezas gráficas del documento [Análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md). Hay diseños en Markdown y, desde el 28/12, la primera imagen: el póster del conjunto (AR-P00). Las demás imágenes se generan cuando el PO dé el visto bueno a su diseño.
+
+## 0. Para qué sirven
+
+Los slices presentan cada tema y arman la estructura mental del recorrido. Por eso el documento y los slices van en sintonía:
+
+- **Un slice de mapa abre el documento** y muestra el recorrido completo, de la necesidad al ORM, de menor a mayor densidad.
+- **Cada capítulo abre con su slice de mapa**, que ubica el capítulo en el recorrido y muestra sus secciones.
+- **Cada sección tiene su slice**, en el mismo orden. El índice de piezas y el índice del documento coinciden.
+- **El recorrido es el de un ejercicio.** Quien lee recibe un problema y se pregunta por dónde empezar. El documento lo lleva paso a paso: enunciar la necesidad y los requisitos con la corriente elegida, elegir la arquitectura, armar el esqueleto del proyecto y trasladar los requisitos a clases y métodos. Los slices muestran en qué paso está.
+
+## 1. Qué piezas hay
+
+| Tipo | Código | Para qué sirve | Formato propuesto |
+|---|---|---|---|
+| Póster | `AR-Pnn` | Un capítulo entero en una sola hoja, para colgar o repasar | A3 vertical, 300 dpi (3508 × 4961 px) |
+| Slice | `AR-Snn` | Una sola idea por imagen, para presentar o para insertar en el documento | 16:9, 1920 × 1080 px |
+
+- `AR` es el prefijo del documento (análisis de arquitectura). La numeración es secuencial y no se repite entre capítulos.
+- `../Images/` guarda sólo las imágenes internas del documento (PO, 28/12): ahí se copia, con el mismo nombre, el slice que se inserte en el documento. Los pósteres y los slices que no se insertan quedan en `Slices/`.
+- Formatos y tamaños son una propuesta: los decide el PO.
+
+## 2. Reglas de contenido
+
+1. **Todo texto sale del documento.** Cada pieza nombra la sección de la que sale. La pieza no agrega afirmaciones; si falta algo, se agrega primero al documento.
+2. **Lo hipotético se marca.** Los ejemplos del caso del Excel y del ABM llevan la marca «(h)» o la leyenda de la pieza lo aclara.
+3. **Las citas se acortan, no se cambian.** Una cita en inglés va textual, en cursiva, con su traducción debajo. Si no entra, se usa sólo la traducción con el número de referencia [n].
+4. **Una idea por slice.** Si un slice necesita dos títulos, son dos slices.
+5. **Máximo de texto:** 40 palabras por slice, sin contar las citas; 25 palabras por caja.
+
+## 3. Lenguaje gráfico
+
+Aplica `Knowledge-Estilo-ilustracion-Lamina.md` (conocimiento de la casa, en un repositorio privado), tipo **LD**: un diagrama vectorial sin geometría de pieza. Es la segunda aplicación a un LD; la primera fue la lámina LD-01 de la guía de capa de IA (`../../../IA/Dot-Net-Integration-AI-Layer-Guide/Laminas/LEEME.md`), y de ella se toman los apartamientos ya declarados.
+
+- Una sola tipografía sans-serif (DejaVu Sans, como LD-01).
+- Un tono de gris por zona.
+- Tres trazos: continuo para el flujo principal, a trazos para lo que gobierna o restringe, punteado para la vuelta atrás (validación, corrección).
+- Cada parte lleva su número dentro de la caja, sin líneas guía.
+- Rótulo al pie: código, título, versión del documento, fecha y SHA del documento fuente.
+
+## 4. Apartamientos declarados
+
+| # | Regla del conocimiento | Apartamiento | Motivo |
+|---|---|---|---|
+| A1 | §4: leyenda fija «≈: valor vigente del modelo…» | Leyenda propia: «Esquemática. Los ejemplos marcados (h) son hipotéticos. Fuente: la sección indicada del documento» | No hay medidas ni modelo físico. Es el mismo criterio de LD-01 |
+| A2 | §2: sin cajas de texto | Se admiten cajas de texto breves y tablas | Las piezas explican conceptos; es la extensión que LD-01 ya hizo para las preguntas |
+| A3 | §2: entre 3 y 8 cotas | Sin cotas | Un LD no tiene dimensiones |
+| A4 | §5, pasos 1, 3 y 7 | No aplican; la fuente única es el documento, en un SHA fijo | Sin modelo 3D ni fotos |
+| A5 | §3: gris por parte | Gris por zona | Igual que LD-01 |
+| A6 | §3: gris único | El slice de Example Mapping usa los cuatro colores de las tarjetas (amarillo, azul, verde, rojo) | En esa técnica el color es el contenido: cada color es un tipo de tarjeta |
+
+## 5. Cómo se generará (backstage)
+
+1. **Diseño** (esta etapa): un Markdown por capítulo, con el póster y sus slices. Cada pieza tiene zonas, partes numeradas, conexiones y los textos exactos.
+2. **Definición:** cuando el PO apruebe un diseño, se pasa a `AR-xnn.def.json`. Desde ahí, toda corrección se hace en el JSON; el SVG nunca se edita a mano.
+3. **Composición:** un compositor en `Generadores/` lee la definición y escribe el SVG maestro. Se evaluará partir del compositor de LD-01.
+4. **Exportación:** SVG a PNG (slices) o JPG con calidad 95 (pósteres).
+5. **Verificación** (la generación falla si no pasa):
+   - la numeración de partes es secuencial y coincide con las zonas;
+   - toda conexión apunta a partes que existen;
+   - todo texto tiene su sección de origen, y esa sección existe en el documento;
+   - ninguna caja supera las 25 palabras ni un slice las 40;
+   - los textos no se solapan;
+   - el rótulo trae el SHA del documento.
+6. **Revisión del PO** sobre la imagen. Si es un slice que se inserta en el documento, recién después se copia a `../Images/`; si no, queda en `Slices/`.
+
+## 6. Estado
+
+| Archivo | Capítulos | Piezas | Estado |
+|---|---|---|---|
+| [Capitulo-1-Analisis.md](Capitulo-1-Analisis.md) | Introducción y capítulo 1 | AR-S00, AR-P01, AR-S01 a AR-S15 | Diseño v2.1, alineado con el documento v0.15. Falta sumar las piezas de la v0.16 a la v0.21: los mapas de cada paso, preparar el escenario, la carpeta, la grilla de interesados y los formularios |
+| [Capitulos-2-a-5.md](Capitulos-2-a-5.md) | 2 a 5 | AR-P02 a AR-P05 y sus slices | Diseño preliminar: se detalla cuando el capítulo 1 quede aprobado como modelo |
+| [Poster-Del-Conjunto.md](Poster-Del-Conjunto.md) | Todo el documento | AR-P00, el póster del conjunto | Diseño v1, alineado con el documento v0.21. Imagen v1 generada el 28/12 (JPG A3 y SVG, con su definición, compositor y verificador en `Generadores/`); espera la revisión del PO |

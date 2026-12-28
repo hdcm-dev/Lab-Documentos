@@ -2,6 +2,33 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: primera versión publicada, borrador v0.21)
+
+El análisis «De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET» entra al repositorio al lado de la guía, en `Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/`, tal como lo trabajó el responsable del producto (PO) hasta el 28/12. Es un borrador: los cinco capítulos están escritos con la misma técnica y el registro de decisiones sigue abierto.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Agregado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`:** el análisis, borrador v0.21. Un solo ejercicio, el portal de una distribuidora, recorre cinco tramos: análisis, proceso, diseño y código, despliegue y persistencia.
+- **`Anexo-D-Formularios-Y-Repositorio.md`:** los formularios de la carpeta del analista y su lugar en el repositorio.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** las notas de trabajo: el perfil del documento, la técnica de cada paso y el registro de decisiones (D-1 a D-54).
+- **`Workflow-Maestro.md`:** el *workflow* maestro, de la conversación a la pieza de software; es el antecedente del Diagrama 1 y del mapa de §I.3.
+- **`Slices/`:** el diseño de las láminas y slices (`LEEME.md`, `Capitulo-1-Analisis.md`, `Capitulos-2-a-5.md`, `Poster-Del-Conjunto.md`) y la primera imagen, el póster del conjunto AR-P00: su definición (`AR-P00-poster-del-conjunto.def.json`), el SVG maestro, el JPG A3 de 300 dpi y, en `Generadores/`, el compositor y el verificador que la regeneran. La imagen espera la revisión del PO.
+
+#### Cambiado
+
+- **`README.md`:** la sección «Guía de arquitectura .NET» suma las piezas del análisis.
+- **`Guides/README.md`:** la fila «Arquitectura» enlaza el análisis.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre esta unidad (28/12, literal):** «el pr conformado de forma automatica de `/LAB/Lab-Documentos/Lab-Documentos` lo hiciste?».
+- **Alcance:** este PR (el análisis de arquitectura .NET y sus piezas).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-22 (guía de arquitectura .NET: el material pasa a `Guia-Interactiva/`)
 
 Por pedido del responsable del producto (PO), la guía de arquitectura .NET y todo su material práctico bajan un nivel, a `Guides/Dot-NET-Arquitectura-Guide/Guia-Interactiva/`. La carpeta `Dot-NET-Arquitectura-Guide/` queda como raíz del tema, para alojar otros documentos al lado de la guía. El contenido de los archivos no cambia: sólo su ubicación y las rutas que los nombran.

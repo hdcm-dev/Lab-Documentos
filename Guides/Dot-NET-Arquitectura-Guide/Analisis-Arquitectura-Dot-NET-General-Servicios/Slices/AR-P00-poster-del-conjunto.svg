@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 297 420" font-family="DejaVu Sans">
+<defs>
+<marker id="f-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.6" markerHeight="2.6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="f-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.6" markerHeight="2.6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="f-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.6" markerHeight="2.6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="297" height="420" fill="#ffffff"/>
+<rect x="4" y="4" width="289" height="412" fill="none" stroke="#2b2b2b" stroke-width="0.5"/>
+<text x="8.00" y="15.50" font-size="6.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rol="titulo">De la conversación al código: un viaje en cinco tramos</text>
+<text x="8.00" y="22.60" font-size="3.0" text-anchor="start" fill="#4a4a4a" data-rol="subtitulo">El sistema es el del negocio; lo informático es un medio. Un solo ejercicio: el portal de una distribuidora.</text>
+<rect x="8.0" y="27.50" width="192.00" height="33.00" fill="#f4f4f1" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z0"/>
+<text x="9.40" y="44.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z0">El viaje</text>
+<rect x="8.0" y="70.50" width="192.00" height="112.00" fill="#ecece8" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z1"/>
+<text x="9.40" y="122.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z1">1 · Análisis:</text>
+<text x="9.40" y="125.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z1">escuchar y</text>
+<text x="9.40" y="128.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z1">escribir</text>
+<text x="9.40" y="132.15" font-size="2.0" text-anchor="start" fill="#4a4a4a" data-zona-titulo="Z1">Capítulo 1</text>
+<rect x="8.0" y="192.50" width="192.00" height="33.00" fill="#f2f2ee" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z2"/>
+<text x="9.40" y="205.25" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z2">2 · Proceso:</text>
+<text x="9.40" y="208.25" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z2">organizar el</text>
+<text x="9.40" y="211.25" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z2">trabajo</text>
+<text x="9.40" y="214.65" font-size="2.0" text-anchor="start" fill="#4a4a4a" data-zona-titulo="Z2">Capítulo 2</text>
+<rect x="8.0" y="235.50" width="192.00" height="72.50" fill="#e8e8e3" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z3"/>
+<text x="9.40" y="269.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z3">3 · Diseño y</text>
+<text x="9.40" y="272.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z3">código</text>
+<text x="9.40" y="275.90" font-size="2.0" text-anchor="start" fill="#4a4a4a" data-zona-titulo="Z3">Capítulo 3</text>
+<rect x="8.0" y="318.00" width="192.00" height="33.00" fill="#f0f0ec" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z4"/>
+<text x="9.40" y="330.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z4">4 y 5 ·</text>
+<text x="9.40" y="333.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z4">Despliegue y</text>
+<text x="9.40" y="336.75" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z4">persistencia</text>
+<text x="9.40" y="340.15" font-size="2.0" text-anchor="start" fill="#4a4a4a" data-zona-titulo="Z4">Capítulos 4 y 5</text>
+<rect x="8.0" y="361.00" width="228.50" height="29.00" fill="#e5e5e0" stroke="#c9c9c4" stroke-width="0.25" data-zona="Z6"/>
+<text x="9.40" y="371.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z6">Las ideas</text>
+<text x="9.40" y="374.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z6">que</text>
+<text x="9.40" y="377.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z6">sostienen</text>
+<text x="9.40" y="380.50" font-size="2.5" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-zona-titulo="Z6">todo</text>
+<rect x="33.00" y="30.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="1"/>
+<circle cx="36.10" cy="33.10" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="33.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="1" data-en="1">1</text>
+<text x="39.60" y="34.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="1">El pedido</text>
+<text x="34.60" y="37.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="1">La gerente de una distribuidora llama</text>
+<text x="34.60" y="40.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="1">con un pedido corto: «quiero mejorar la</text>
+<text x="34.60" y="43.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="1">administración de las planillas».</text>
+<text x="82.80" y="56.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="1" data-sec="1">§I.2</text>
+<rect x="90.00" y="30.00" width="108.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="2"/>
+<circle cx="93.10" cy="33.10" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="33.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="2" data-en="2">2</text>
+<text x="96.60" y="34.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cinco tramos; en cada uno cambiás de sombrero</text>
+<rect x="91.60" y="37.15" width="19.84" height="17.25" rx="0.8" fill="#ecece8" stroke="#b9b9b4" stroke-width="0.2"/>
+<text x="92.60" y="40.35" font-size="2.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cap. 1</text>
+<text x="92.60" y="43.65" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">Escuchás</text>
+<rect x="112.84" y="37.15" width="19.84" height="17.25" rx="0.8" fill="#ecece8" stroke="#b9b9b4" stroke-width="0.2"/>
+<text x="113.84" y="40.35" font-size="2.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cap. 2</text>
+<text x="113.84" y="43.65" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">Organizás</text>
+<rect x="134.08" y="37.15" width="19.84" height="17.25" rx="0.8" fill="#ecece8" stroke="#b9b9b4" stroke-width="0.2"/>
+<text x="135.08" y="40.35" font-size="2.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cap. 3</text>
+<text x="135.08" y="43.65" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">Diseñás y</text>
+<text x="135.08" y="46.55" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">construís</text>
+<rect x="155.32" y="37.15" width="19.84" height="17.25" rx="0.8" fill="#ecece8" stroke="#b9b9b4" stroke-width="0.2"/>
+<text x="156.32" y="40.35" font-size="2.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cap. 4</text>
+<text x="156.32" y="43.65" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">Repartís las</text>
+<text x="156.32" y="46.55" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">aplicaciones</text>
+<rect x="176.56" y="37.15" width="19.84" height="17.25" rx="0.8" fill="#ecece8" stroke="#b9b9b4" stroke-width="0.2"/>
+<text x="177.56" y="40.35" font-size="2.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="2">Cap. 5</text>
+<text x="177.56" y="43.65" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">Guardás el</text>
+<text x="177.56" y="46.55" font-size="2.4" text-anchor="start" fill="#2b2b2b" data-en="2">modelo</text>
+<text x="196.80" y="56.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="2" data-sec="2">§I.4</text>
+<rect x="33.00" y="73.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="3"/>
+<circle cx="36.10" cy="76.10" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="76.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="3" data-en="3">3</text>
+<text x="39.60" y="77.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="3">La necesidad</text>
+<text x="34.60" y="80.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="3">El problema que hay que resolver.</text>
+<text x="34.60" y="83.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="3">Contabilidad pide una planilla; lo que</text>
+<text x="34.60" y="86.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="3">necesita es facturar cada mes sin</text>
+<text x="34.60" y="89.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="3">errores.</text>
+<text x="82.80" y="99.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="3" data-sec="3">§1.2</text>
+<rect x="90.00" y="73.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="4"/>
+<circle cx="93.10" cy="76.10" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="76.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="4" data-en="4">4</text>
+<text x="96.60" y="77.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="4">El requisito, con sus</text>
+<text x="91.60" y="80.55" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="4">condiciones</text>
+<text x="91.60" y="84.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="4">Qué tiene que cumplir lo que se</text>
+<text x="91.60" y="87.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="4">construya, y en qué condiciones. Cada</text>
+<text x="91.60" y="90.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="4">condición trae su pregunta: «¿y si no?»</text>
+<text x="139.80" y="99.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="4" data-sec="4">§1.2</text>
+<rect x="33.00" y="112.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="5"/>
+<circle cx="36.10" cy="115.60" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="116.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="5" data-en="5">5</text>
+<text x="39.60" y="116.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="5">Historias y criterios</text>
+<text x="34.60" y="120.25" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="5">Quién necesita qué y para qué; los</text>
+<text x="34.60" y="123.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="5">criterios son los ejemplos que</text>
+<text x="34.60" y="126.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="5">comprueban que está hecha. H1:</text>
+<text x="34.60" y="129.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="5">cargar un cliente nuevo.</text>
+<text x="82.80" y="139.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="5" data-sec="5">§1.4</text>
+<rect x="90.00" y="112.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="6"/>
+<circle cx="93.10" cy="115.60" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="116.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="6" data-en="6">6</text>
+<text x="96.60" y="116.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="6">Reglas del negocio</text>
+<text x="91.60" y="120.25" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="6">Lo que el negocio sostiene siempre,</text>
+<text x="91.60" y="123.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="6">escrito como enunciado: «no puede</text>
+<text x="91.60" y="126.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="6">haber dos clientes con el mismo DNI».</text>
+<text x="139.80" y="139.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="6" data-sec="6">§1.5</text>
+<rect x="147.00" y="112.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="7"/>
+<circle cx="150.10" cy="115.60" r="2.3" fill="#2b2b2b"/>
+<text x="150.10" y="116.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="7" data-en="7">7</text>
+<text x="153.60" y="116.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="7">Requisitos que pesan en</text>
+<text x="148.60" y="120.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="7">la arquitectura</text>
+<text x="148.60" y="123.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="7">Para cumplirlos hay que decidir cómo</text>
+<text x="148.60" y="126.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="7">se arma el sistema completo: la</text>
+<text x="148.60" y="129.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="7">planilla grande, en segundo plano.</text>
+<text x="196.80" y="139.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="7" data-sec="7">§1.6</text>
+<rect x="90.00" y="152.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="8"/>
+<circle cx="93.10" cy="155.10" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="155.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="8" data-en="8">8</text>
+<text x="96.60" y="156.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="8">Validar con el cliente</text>
+<text x="91.60" y="159.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="8">Confirmar con quien lo va a usar que lo</text>
+<text x="91.60" y="162.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="8">escrito es lo que necesita. Lo aprobado</text>
+<text x="91.60" y="165.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="8">queda fechado: el baseline.</text>
+<text x="139.80" y="178.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="8" data-sec="8">§1.7</text>
+<rect x="33.00" y="195.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="9"/>
+<circle cx="36.10" cy="198.10" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="198.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="9" data-en="9">9</text>
+<text x="39.60" y="199.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="9">La lista de trabajo</text>
+<text x="34.60" y="202.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="9">Una sola, ordenada: la única fuente del</text>
+<text x="34.60" y="205.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="9">trabajo del equipo. La ordena quien</text>
+<text x="34.60" y="208.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="9">decide el producto, la gerente.</text>
+<text x="82.80" y="221.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="9" data-sec="9">§2.1</text>
+<rect x="90.00" y="195.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="10"/>
+<circle cx="93.10" cy="198.10" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="198.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="10" data-en="10">10</text>
+<text x="96.60" y="199.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="10">El ciclo, con su objetivo</text>
+<text x="91.60" y="202.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="10">Dos semanas para algo funcionando:</text>
+<text x="91.60" y="205.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="10">«administración puede cargar clientes</text>
+<text x="91.60" y="208.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="10">y verlos en una lista».</text>
+<text x="139.80" y="221.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="10" data-sec="10">§2.2</text>
+<rect x="147.00" y="195.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="11"/>
+<circle cx="150.10" cy="198.10" r="2.3" fill="#2b2b2b"/>
+<text x="150.10" y="198.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="11" data-en="11">11</text>
+<text x="153.60" y="199.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="11">La revisión, con lo</text>
+<text x="148.60" y="202.55" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="11">construido andando</text>
+<text x="148.60" y="206.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="11">La gerente ve la carga funcionando y</text>
+<text x="148.60" y="209.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="11">decide qué sigue: la planilla es</text>
+<text x="148.60" y="212.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="11">urgente, y la lista cambia.</text>
+<text x="196.80" y="221.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="11" data-sec="11">§2.3</text>
+<rect x="33.00" y="238.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="12"/>
+<circle cx="36.10" cy="241.10" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="241.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="12" data-en="12">12</text>
+<text x="39.60" y="242.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="12">La decisión, registrada</text>
+<text x="34.60" y="245.55" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="12">(ADR)</text>
+<text x="34.60" y="249.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="12">Dos aplicaciones comparten clientes y</text>
+<text x="34.60" y="252.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="12">reglas: ¿dónde viven las reglas?</text>
+<text x="34.60" y="255.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="12">Contexto, decisión y consecuencias</text>
+<text x="34.60" y="258.05" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="12">quedan escritos.</text>
+<text x="82.80" y="264.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="12" data-sec="12">§3.3</text>
+<rect x="90.00" y="238.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="13"/>
+<circle cx="93.10" cy="241.10" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="241.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="13" data-en="13">13</text>
+<text x="96.60" y="242.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="13">El esqueleto</text>
+<text x="91.60" y="245.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="13">Cinco proyectos; las referencias</text>
+<text x="91.60" y="248.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="13">apuntan hacia adentro: los hosts</text>
+<text x="91.60" y="251.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="13">conocen a Application, y Domain no</text>
+<text x="91.60" y="254.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="13">conoce a nadie.</text>
+<text x="139.80" y="264.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="13" data-sec="13">§3.4</text>
+<rect x="147.00" y="238.00" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="14"/>
+<circle cx="150.10" cy="241.10" r="2.3" fill="#2b2b2b"/>
+<text x="150.10" y="241.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="14" data-en="14">14</text>
+<text x="153.60" y="242.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="14">El traslado, con la</text>
+<text x="148.60" y="245.55" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="14">carpeta abierta</text>
+<text x="148.60" y="249.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="14">Cada responsabilidad va a la clase que</text>
+<text x="148.60" y="252.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="14">tiene la información: CargarCliente</text>
+<text x="148.60" y="255.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="14">hace los pasos; Cliente valida lo suyo.</text>
+<text x="196.80" y="264.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="14" data-sec="14">§3.5</text>
+<rect x="33.00" y="277.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="15"/>
+<circle cx="36.10" cy="280.60" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="281.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="15" data-en="15">15</text>
+<text x="39.60" y="281.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="15">Primero la prueba</text>
+<text x="34.60" y="285.25" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="15">Cada criterio es una prueba</text>
+<text x="34.60" y="288.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="15">automática, escrita antes que el</text>
+<text x="34.60" y="291.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="15">código: Dni_repetido_se_rechaza falla,</text>
+<text x="34.60" y="294.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="15">y después pasa.</text>
+<text x="82.80" y="304.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="15" data-sec="15">§3.6</text>
+<rect x="90.00" y="277.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="16"/>
+<circle cx="93.10" cy="280.60" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="281.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="16" data-en="16">16</text>
+<text x="96.60" y="281.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="16">Dos aplicaciones, un</text>
+<text x="91.60" y="285.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="16">núcleo</text>
+<text x="91.60" y="288.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="16">La pantalla de administración y POST</text>
+<text x="91.60" y="291.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="16">/api/v1/clientes llaman al mismo caso</text>
+<text x="91.60" y="294.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="16">de uso, con las mismas reglas.</text>
+<text x="139.80" y="304.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="16" data-sec="16">§3.7</text>
+<rect x="33.00" y="320.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="17"/>
+<circle cx="36.10" cy="323.60" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="324.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="17" data-en="17">17</text>
+<text x="39.60" y="324.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="17">¿Qué contrato une a las</text>
+<text x="34.60" y="328.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="17">aplicaciones?</text>
+<text x="34.60" y="331.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="17">Con el núcleo en cada una, la base;</text>
+<text x="34.60" y="334.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="17">con un servidor con API, la API, que se</text>
+<text x="34.60" y="337.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="17">versiona.</text>
+<text x="82.80" y="347.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="17" data-sec="17">cap. 4</text>
+<rect x="90.00" y="320.50" width="51.00" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="18"/>
+<circle cx="93.10" cy="323.60" r="2.3" fill="#2b2b2b"/>
+<text x="93.10" y="324.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="18" data-en="18">18</text>
+<text x="96.60" y="324.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="18">La base, al día con el</text>
+<text x="91.60" y="328.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="18">modelo</text>
+<text x="91.60" y="331.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">Mapeo explícito y migraciones</text>
+<text x="91.60" y="334.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">versionadas. Un cambio que rompe se</text>
+<text x="91.60" y="337.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">hace en dos tiempos: expand/contract.</text>
+<text x="139.80" y="347.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="18" data-sec="18">§5.9</text>
+<rect x="238.50" y="30.00" width="50.50" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="19"/>
+<circle cx="241.60" cy="33.10" r="2.3" fill="#2b2b2b"/>
+<text x="241.60" y="33.95" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="19" data-en="19">19</text>
+<text x="245.10" y="34.10" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="19">La carpeta del analista</text>
+<text x="240.10" y="37.75" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="19">Toda hoja lleva número y fecha; nada</text>
+<text x="240.10" y="40.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="19">se borra; el índice manda. En el</text>
+<text x="240.10" y="43.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="19">repositorio, la carpeta es docs/.</text>
+<text x="287.80" y="56.80" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="19" data-sec="19">§1.1</text>
+<rect x="33.00" y="363.50" width="47.50" height="24.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="20"/>
+<circle cx="36.10" cy="366.60" r="2.3" fill="#2b2b2b"/>
+<text x="36.10" y="367.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="20" data-en="20">20</text>
+<text x="39.60" y="367.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="20">Usuario no es cliente</text>
+<text x="34.60" y="371.25" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="20">Un cliente es una entidad del</text>
+<text x="34.60" y="374.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="20">negocio; un usuario es la cuenta con</text>
+<text x="34.60" y="377.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="20">la que alguien entra al sistema.</text>
+<text x="79.30" y="386.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="20" data-sec="20">§1.2</text>
+<rect x="84.50" y="363.50" width="47.50" height="24.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="21"/>
+<circle cx="87.60" cy="366.60" r="2.3" fill="#2b2b2b"/>
+<text x="87.60" y="367.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="21" data-en="21">21</text>
+<text x="91.10" y="367.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="21">Lo que no se sabe se</text>
+<text x="86.10" y="371.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="21">pregunta</text>
+<text x="86.10" y="374.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="21">Lo que no está en la carpeta se</text>
+<text x="86.10" y="377.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="21">pregunta, no se supone.</text>
+<text x="130.80" y="386.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="21" data-sec="21">cap. 3</text>
+<rect x="136.00" y="363.50" width="47.50" height="24.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="22"/>
+<circle cx="139.10" cy="366.60" r="2.3" fill="#2b2b2b"/>
+<text x="139.10" y="367.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="22" data-en="22">22</text>
+<text x="142.60" y="367.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="22">Cada excepción tiene</text>
+<text x="137.60" y="371.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="22">quien decide</text>
+<text x="137.60" y="374.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="22">En los casos difíciles: no completás</text>
+<text x="137.60" y="377.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="22">con lo que suponés, y no decidís por</text>
+<text x="137.60" y="380.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="22">otro.</text>
+<text x="182.30" y="386.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="22" data-sec="22">§1.1</text>
+<rect x="187.50" y="363.50" width="47.50" height="24.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="23"/>
+<circle cx="190.60" cy="366.60" r="2.3" fill="#2b2b2b"/>
+<text x="190.60" y="367.45" font-size="2.3" font-weight="bold" text-anchor="middle" fill="#ffffff" data-num="23" data-en="23">23</text>
+<text x="194.10" y="367.60" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="23">El clavo ardiente</text>
+<text x="189.10" y="371.25" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="23">Conceptos que nadie define llegan</text>
+<text x="189.10" y="374.20" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="23">vagos al diseño; se inventa lo que</text>
+<text x="189.10" y="377.15" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="23">falta y se rehace. Iterar sin</text>
+<text x="189.10" y="380.10" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="23">conversación.</text>
+<text x="233.80" y="386.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="23" data-sec="23">§1.1</text>
+<rect x="238.50" y="70.50" width="50.50" height="112.00" fill="#ecece8" stroke="#c9c9c4" stroke-width="0.25" data-carpeta="Z1"/>
+<text x="239.90" y="74.50" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">1 · 2/3</text>
+<text x="252.70" y="74.50" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Carátula: el pedido de la gerente</text>
+<text x="239.90" y="77.45" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">3 · 4/3</text>
+<text x="252.70" y="77.45" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Entrevista n.º 1</text>
+<text x="239.90" y="80.40" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">10 · 9/3</text>
+<text x="252.70" y="80.40" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Guía de la entrevista 3:</text>
+<text x="252.70" y="82.80" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">contabilidad</text>
+<text x="239.90" y="85.75" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">12 · 9/3</text>
+<text x="252.70" y="85.75" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Ficha de documento: la planilla</text>
+<text x="239.90" y="88.70" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">13 · 9/3</text>
+<text x="252.70" y="88.70" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Registro de cambios del alcance</text>
+<text x="239.90" y="91.65" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">15 · 13/3</text>
+<text x="252.70" y="91.65" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Cierre del paso: escuchar</text>
+<text x="239.90" y="94.60" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">16 · 16/3</text>
+<text x="252.70" y="94.60" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Ficha de requisito n.º 1</text>
+<text x="239.90" y="97.55" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">20 · 18/3</text>
+<text x="252.70" y="97.55" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Decisión del camino</text>
+<text x="239.90" y="100.50" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">22 · 20/3</text>
+<text x="252.70" y="100.50" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Historia H1</text>
+<text x="239.90" y="103.45" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">25 · 23/3</text>
+<text x="252.70" y="103.45" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Reglas del negocio</text>
+<text x="239.90" y="106.40" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">27 · 25/3</text>
+<text x="252.70" y="106.40" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Requisitos que pesan en la</text>
+<text x="252.70" y="108.80" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">arquitectura</text>
+<text x="239.90" y="111.75" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">30 · 27/3</text>
+<text x="252.70" y="111.75" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Acta de validación</text>
+<rect x="238.50" y="192.50" width="50.50" height="33.00" fill="#f2f2ee" stroke="#c9c9c4" stroke-width="0.25" data-carpeta="Z2"/>
+<text x="239.90" y="196.50" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">31 · 30/3</text>
+<text x="252.70" y="196.50" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Lista de trabajo, versión 1</text>
+<text x="239.90" y="199.45" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">32 · 31/3</text>
+<text x="252.70" y="199.45" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Plan del ciclo 1</text>
+<text x="239.90" y="202.40" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">35 · 13/4</text>
+<text x="252.70" y="202.40" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Acta de la revisión del ciclo 1</text>
+<rect x="238.50" y="235.50" width="50.50" height="72.50" fill="#e8e8e3" stroke="#c9c9c4" stroke-width="0.25" data-carpeta="Z3"/>
+<text x="239.90" y="239.50" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">33 · 1/4</text>
+<text x="252.70" y="239.50" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">ADR-0001</text>
+<text x="239.90" y="242.45" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">34 · 1/4</text>
+<text x="252.70" y="242.45" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Plan de pruebas de H1</text>
+<text x="239.90" y="245.40" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">37 · 28/4</text>
+<text x="252.70" y="245.40" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Ficha de traslado de H8</text>
+<rect x="238.50" y="318.00" width="50.50" height="33.00" fill="#f0f0ec" stroke="#c9c9c4" stroke-width="0.25" data-carpeta="Z4"/>
+<text x="239.90" y="322.00" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">36 · 20/4</text>
+<text x="252.70" y="322.00" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Lista de control del despliegue</text>
+<text x="239.90" y="324.95" font-size="1.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-hoja="1">38 · 10/5</text>
+<text x="252.70" y="324.95" font-size="1.95" text-anchor="start" fill="#2b2b2b" data-hoja="1">Ficha de migración</text>
+<text x="224.75" y="73.50" font-size="2.4" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-rol="idioma">El idioma</text>
+<rect x="214.50" y="75.50" width="20.50" height="12.70" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.3" data-idioma="0"/>
+<text x="215.70" y="78.50" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="0">El negocio dice</text>
+<text x="215.70" y="81.00" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="0">«cliente» y</text>
+<text x="215.70" y="83.50" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="0">«comprobante»</text>
+<text x="234.00" y="87.20" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-idioma-texto="0">§1.2</text>
+<rect x="214.50" y="197.65" width="20.50" height="22.70" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.3" data-idioma="1"/>
+<text x="215.70" y="200.65" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">La tabla de</text>
+<text x="215.70" y="203.15" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">traducción</text>
+<text x="215.70" y="205.65" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">agrega lo del</text>
+<text x="215.70" y="208.15" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">sistema: la</text>
+<text x="215.70" y="210.65" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">cuenta de</text>
+<text x="215.70" y="213.15" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">usuario, el</text>
+<text x="215.70" y="215.65" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="1">permiso, el recibo</text>
+<text x="234.00" y="219.35" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-idioma-texto="1">§1.2</text>
+<rect x="214.50" y="265.40" width="20.50" height="12.70" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.3" data-idioma="2"/>
+<text x="215.70" y="268.40" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="2">El código vuelve</text>
+<text x="215.70" y="270.90" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="2">al negocio:</text>
+<text x="215.70" y="273.40" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-idioma-texto="2">Cliente</text>
+<text x="234.00" y="277.10" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-idioma-texto="2">§3.5</text>
+<polyline points="224.75,88.20 224.75,197.65" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="idioma"/>
+<polyline points="224.75,220.35 224.75,265.40" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="idioma"/>
+<polyline points="58.50,58.00 58.50,65.50 58.50,65.50 58.50,73.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="1"/>
+<polyline points="84.00,87.00 90.00,87.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="2"/>
+<polyline points="95.00,101.00 95.00,104.23 79.00,104.23 79.00,112.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="3"/>
+<polyline points="115.50,101.00 115.50,105.49 115.50,105.49 115.50,112.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="4"/>
+<polyline points="136.00,101.00 136.00,106.75 152.00,106.75 152.00,112.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="5"/>
+<polyline points="79.00,140.50 79.00,143.89 95.00,143.89 95.00,152.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="6"/>
+<polyline points="115.50,140.50 115.50,145.46 115.50,145.46 115.50,152.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="7"/>
+<polyline points="152.00,140.50 152.00,147.04 136.00,147.04 136.00,152.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="8"/>
+<polyline points="95.00,180.00 95.00,185.05 79.00,185.05 79.00,195.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="9"/>
+<polyline points="84.00,209.00 90.00,209.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="10"/>
+<polyline points="141.00,209.00 147.00,209.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="11"/>
+<polyline points="95.00,223.00 95.00,226.58 79.00,226.58 79.00,238.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="12"/>
+<polyline points="84.00,252.00 90.00,252.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="13"/>
+<polyline points="141.00,252.00 147.00,252.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="14"/>
+<polyline points="152.00,266.00 152.00,271.75 79.00,271.75 79.00,277.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="15"/>
+<polyline points="84.00,291.50 90.00,291.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="16"/>
+<polyline points="95.00,305.50 95.00,310.55 79.00,310.55 79.00,320.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="17"/>
+<polyline points="84.00,334.50 90.00,334.50" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="18"/>
+<polyline points="136.00,320.50 136.00,315.45 201.60,315.45 201.60,228.54 172.50,228.54 172.50,223.00" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="19"/>
+<polyline points="193.00,140.50 193.00,148.61 204.20,148.61 204.20,230.50 58.50,230.50 58.50,238.00" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="T1"/>
+<rect x="191.06" y="141.45" width="3.88" height="2.7" rx="0.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.25" data-insignia="T1"/>
+<text x="193.00" y="143.45" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#236c9c" data-insignia="T1">T1</text>
+<polyline points="152.00,223.00 152.00,232.46 79.00,232.46 79.00,223.00" fill="none" stroke="#8a6418" stroke-width="0.35" stroke-dasharray="0.5 0.9" marker-end="url(#f-punteado)" data-con="V1"/>
+<rect x="149.98" y="223.95" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V1"/>
+<text x="152.00" y="225.95" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V1">V1</text>
+<polyline points="193.00,195.00 193.00,189.95 206.80,189.95 206.80,108.01 58.50,108.01 58.50,101.00" fill="none" stroke="#8a6418" stroke-width="0.35" stroke-dasharray="0.5 0.9" marker-end="url(#f-punteado)" data-con="V2"/>
+<rect x="190.98" y="191.35" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V2"/>
+<text x="193.00" y="193.35" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V2">V2</text>
+<polyline points="193.00,238.00 193.00,234.42 209.40,234.42 209.40,109.27 51.00,109.27 51.00,101.00" fill="none" stroke="#8a6418" stroke-width="0.35" stroke-dasharray="0.5 0.9" marker-end="url(#f-punteado)" data-con="V3"/>
+<rect x="190.98" y="234.35" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V3"/>
+<text x="193.00" y="236.35" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V3">V3</text>
+<polyline points="95.00,348.50 95.00,356.00 79.00,356.00 79.00,348.50" fill="none" stroke="#8a6418" stroke-width="0.35" stroke-dasharray="0.5 0.9" marker-end="url(#f-punteado)" data-con="V4"/>
+<rect x="92.98" y="349.45" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V4"/>
+<text x="95.00" y="351.45" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V4">V4</text>
+<polyline points="30.50,361.00 30.50,358.00 30.60,358.00 30.60,126.50" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" data-con="T2"/>
+<polyline points="30.60,126.50 28.70,126.50" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="T2"/>
+<polyline points="30.60,209.00 28.70,209.00" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="T2"/>
+<polyline points="30.60,271.75 28.70,271.75" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="T2"/>
+<polyline points="30.60,334.50 28.70,334.50" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="T2"/>
+<rect x="28.66" y="352.65" width="3.88" height="2.7" rx="0.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.25" data-insignia="T2"/>
+<text x="30.60" y="354.65" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#236c9c" data-insignia="T2">T2</text>
+<rect x="238.50" y="361.00" width="50.50" height="52.00" fill="#ffffff" stroke="#c9c9c4" stroke-width="0.25" data-rol="vueltas"/>
+<text x="239.90" y="364.40" font-size="2.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">Las vueltas y lo que gobierna</text>
+<rect x="239.76" y="365.75" width="3.88" height="2.7" rx="0.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.25" data-insignia="T1"/>
+<text x="241.70" y="367.75" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#236c9c" data-insignia="T1">T1</text>
+<text x="245.10" y="367.80" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">Un requisito que pesa obliga a decidir la</text>
+<text x="245.10" y="370.10" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">arquitectura y registrarla</text>
+<rect x="239.76" y="370.95" width="3.88" height="2.7" rx="0.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.25" data-insignia="T2"/>
+<text x="241.70" y="372.95" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#236c9c" data-insignia="T2">T2</text>
+<text x="245.10" y="373.00" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">Las ideas gobiernan todos los tramos</text>
+<rect x="239.68" y="373.85" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V1"/>
+<text x="241.70" y="375.85" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V1">V1</text>
+<text x="245.10" y="375.90" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">La lista se ajusta</text>
+<rect x="239.68" y="376.75" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V2"/>
+<text x="241.70" y="378.75" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V2">V2</text>
+<text x="245.10" y="378.80" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">Una necesidad nueva: vuelve al análisis</text>
+<rect x="239.68" y="379.65" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V3"/>
+<text x="241.70" y="381.65" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V3">V3</text>
+<text x="245.10" y="381.70" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">La carpeta no responde: volver a preguntar</text>
+<rect x="239.68" y="382.55" width="4.05" height="2.7" rx="0.6" fill="#ffffff" stroke="#8a6418" stroke-width="0.25" data-insignia="V4"/>
+<text x="241.70" y="384.55" font-size="1.8" font-weight="bold" text-anchor="middle" fill="#8a6418" data-insignia="V4">V4</text>
+<text x="245.10" y="384.60" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">Un cambio que rompe obliga a coordinar el</text>
+<text x="245.10" y="386.90" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rol="vueltas">despliegue</text>
+<text x="8.00" y="395.00" font-size="2.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rol="leyenda">Leyenda</text>
+<text x="8.00" y="398.30" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: el documento, en la sección que</text>
+<text x="8.00" y="400.80" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">indica cada parte.</text>
+<polyline points="8.00,403.40 20.00,403.40" fill="none" stroke="#2b2b2b" stroke-width="0.35" marker-end="url(#f-continuo)" data-con="L-continuo"/>
+<text x="22.00" y="404.10" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">continuo: el flujo hacia adelante</text>
+<polyline points="8.00,406.20 20.00,406.20" fill="none" stroke="#236c9c" stroke-width="0.35" stroke-dasharray="2.4 1.2" marker-end="url(#f-trazos)" data-con="L-trazos"/>
+<text x="22.00" y="406.90" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">trazos: lo que gobierna</text>
+<polyline points="8.00,409.00 20.00,409.00" fill="none" stroke="#8a6418" stroke-width="0.35" stroke-dasharray="0.5 0.9" marker-end="url(#f-punteado)" data-con="L-punteado"/>
+<text x="22.00" y="409.70" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">punteado: las vueltas atrás</text>
+<rect x="112.00" y="400.70" width="123.00" height="12.30" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.4" data-rol="rotulo"/>
+<text x="113.00" y="403.60" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Pieza</text>
+<text x="132.00" y="403.60" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">AR-P00 · El póster del conjunto · v1 · 28/12/2026</text>
+<text x="113.00" y="406.90" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Fuente</text>
+<text x="132.00" y="406.90" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Analisis-Arquitectura-Dot-NET-General.md, v0.21 · sha256 b0665746051b</text>
+<text x="113.00" y="410.20" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Conocimiento</text>
+<text x="132.00" y="410.20" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Knowledge-Estilo-ilustracion-Lamina.md, tipo LD (apartamientos en el LEEME)</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S13</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Del criterio al</tspan><tspan font-style="italic"> quality scenario</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Qué requisitos pesan en la arquitectura?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<polyline points="102.00,85.00 124.00,85.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="asr"/>
+<rect x="102.40" y="75.93" width="21.20" height="6.14" fill="#ffffff" data-fondo="asr"/>
+<text xml:space="preserve" x="113.00" y="80.37" font-size="3.8" text-anchor="middle" fill="#2b2b2b" data-insignia="asr"><tspan>es un ASR</tspan></text>
+<rect x="10" y="56" width="92" height="58" rx="1.6" fill="#f6e7a6" stroke="#2b2b2b" stroke-width="0.35" data-caja="criterio"/>
+<text xml:space="preserve" x="16.00" y="77.82" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="criterio"><tspan>Criterio de H5</tspan></text>
+<text xml:space="preserve" x="16.00" y="84.51" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="criterio"><tspan>«Hasta 50 000 filas en menos de 10</tspan></text>
+<text xml:space="preserve" x="16.00" y="90.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="criterio"><tspan>segundos; si son más, en segundo</tspan></text>
+<text xml:space="preserve" x="16.00" y="95.95" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="criterio"><tspan>plano y con aviso.»</tspan></text>
+<text xml:space="preserve" x="11.60" y="60.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="criterio"><tspan>1</tspan></text>
+<rect x="126" y="36" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="source"/>
+<text xml:space="preserve" x="132.00" y="51.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="source"><tspan font-style="italic">Source</tspan></text>
+<text xml:space="preserve" x="132.00" y="58.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="source"><tspan>un contador</tspan></text>
+<text xml:space="preserve" x="127.60" y="40.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="source"><tspan>2</tspan></text>
+<rect x="221" y="36" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="stimulus"/>
+<text xml:space="preserve" x="227.00" y="51.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="stimulus"><tspan font-style="italic">Stimulus</tspan></text>
+<text xml:space="preserve" x="227.00" y="58.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="stimulus"><tspan>pide 1 000 000 de filas</tspan></text>
+<text xml:space="preserve" x="222.60" y="40.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="stimulus"><tspan>3</tspan></text>
+<rect x="126" y="76" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="environment"/>
+<text xml:space="preserve" x="132.00" y="91.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="environment"><tspan font-style="italic">Environment</tspan></text>
+<text xml:space="preserve" x="132.00" y="98.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="environment"><tspan>último día hábil</tspan></text>
+<text xml:space="preserve" x="127.60" y="80.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="environment"><tspan>4</tspan></text>
+<rect x="221" y="76" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="artifact"/>
+<text xml:space="preserve" x="227.00" y="91.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="artifact"><tspan font-style="italic">Artifact</tspan></text>
+<text xml:space="preserve" x="227.00" y="98.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="artifact"><tspan>la exportación</tspan></text>
+<text xml:space="preserve" x="222.60" y="80.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="artifact"><tspan>5</tspan></text>
+<rect x="126" y="116" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="response"/>
+<text xml:space="preserve" x="132.00" y="131.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="response"><tspan font-style="italic">Response</tspan></text>
+<text xml:space="preserve" x="132.00" y="138.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="response"><tspan>en segundo plano, con aviso</tspan></text>
+<text xml:space="preserve" x="127.60" y="120.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="response"><tspan>6</tspan></text>
+<rect x="221" y="116" width="89" height="34" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="measure"/>
+<text xml:space="preserve" x="227.00" y="131.54" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="measure"><tspan font-style="italic">Response measure</tspan></text>
+<text xml:space="preserve" x="227.00" y="138.23" font-size="4.4" text-anchor="start" fill="#2b2b2b" data-en="measure"><tspan>el portal sigue respondiendo</tspan></text>
+<text xml:space="preserve" x="222.60" y="120.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="measure"><tspan>7</tspan></text>
+<text xml:space="preserve" x="10.00" y="146.00" font-size="4.6" font-weight="bold" text-anchor="start" fill="#236c9c" data-libre="1"><tspan>→ ADR-0002, en §3.3</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Las cifras son de ejemplo (hipotético). Fuente: §1.6 del documento, el</tspan><tspan font-style="italic"> quality scenario</tspan><tspan> de la planilla (H5).</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S13 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
+</svg>

@@ -2,6 +2,32 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: las imágenes de los slices del capítulo 1)
+
+Las dieciséis piezas del capítulo 1 del análisis, de AR-S00 a AR-S15, pasan de diseño a imagen, con un compositor y un verificador comunes. Lo autorizó el responsable del producto (PO) el 28/12. Las imágenes esperan su revisión.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Agregado
+
+- **`Capitulo-1/`:** por cada pieza, su definición (`AR-Snn-….def.json`), el SVG maestro y el PNG de 1920 × 1080. Cada elemento de la definición lleva el fragmento textual del documento que lo respalda.
+- **`Generadores/slices.py`:** el compositor de los slices. Pone el estilo de las láminas y falla si un texto no entra en su caja.
+- **`Generadores/verificar_slices.py`:** el verificador. Comprueba el tamaño, la tipografía y la sección de origen; que cada respaldo y cada cita estén textuales en el documento; las 40 palabras por slice y las 25 por caja; que los textos no se pisen, y el hash del documento en el rótulo.
+
+#### Cambiado
+
+- **`LEEME.md`:** el backstage de los slices y el estado.
+- **`Capitulo-1-Analisis.md`:** la sección «Imágenes v1», con lo que cada imagen se aparta del diseño v2.1 y por qué. Las piezas se armaron contra el documento v0.21; donde el diseño había quedado viejo, manda el documento.
+- **`../Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-55.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «si queres crear las imagenes independiente de cada slice podes».
+- **Alcance:** este PR (las imágenes de los slices del capítulo 1).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: primera versión publicada, borrador v0.21)
 
 El análisis «De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET» entra al repositorio al lado de la guía, en `Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/`, tal como lo trabajó el responsable del producto (PO) hasta el 28/12. Es un borrador: los cinco capítulos están escritos con la misma técnica y el registro de decisiones sigue abierto.

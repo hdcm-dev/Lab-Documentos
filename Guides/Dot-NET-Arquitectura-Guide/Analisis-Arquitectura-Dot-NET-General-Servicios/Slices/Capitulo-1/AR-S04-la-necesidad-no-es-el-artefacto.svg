@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S04</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>La necesidad no es el artefacto</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿«Exportar a Excel» es la necesidad?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<polyline points="200,36 200,156" fill="none" stroke="#2b2b2b" stroke-width="0.2" data-con="separa"/>
+<polyline points="102.50,66.00 102.50,80.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="pide-necesidad"/>
+<polyline points="102.50,106.00 102.50,120.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="necesidad-requisito"/>
+<rect x="10" y="36" width="185" height="30" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="pide"/>
+<text xml:space="preserve" x="16.00" y="49.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="pide"><tspan>Lo que pide: una solución</tspan></text>
+<text xml:space="preserve" x="16.00" y="56.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="pide"><tspan>«necesito la planilla de los clientes activos en Excel, como la armo ahora»</tspan></text>
+<text xml:space="preserve" x="11.60" y="40.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="pide"><tspan>1</tspan></text>
+<rect x="10" y="80" width="185" height="26" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="necesidad"/>
+<text xml:space="preserve" x="16.00" y="91.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="necesidad"><tspan>La necesidad: el problema</tspan></text>
+<text xml:space="preserve" x="16.00" y="98.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="necesidad"><tspan>«Contabilidad necesita facturar cada mes a los clientes activos»</tspan></text>
+<text xml:space="preserve" x="11.60" y="84.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="necesidad"><tspan>2</tspan></text>
+<rect x="10" y="120" width="185" height="36" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="requisito"/>
+<text xml:space="preserve" x="16.00" y="139.80" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="requisito"><tspan>El requisito: qué tiene que cumplir, y en qué condiciones</tspan></text>
+<text xml:space="preserve" x="11.60" y="124.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="requisito"><tspan>3</tspan></text>
+<rect x="205" y="36" width="105" height="30" rx="1.6" fill="#ffffff" stroke="none" data-caja="q1"/>
+<text xml:space="preserve" x="207.60" y="49.27" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="q1"><tspan>«¿De qué se trata?»</tspan></text>
+<text xml:space="preserve" x="207.60" y="56.05" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="q1"><tspan>describe el problema</tspan></text>
+<rect x="205" y="80" width="105" height="26" rx="1.6" fill="#ffffff" stroke="none" data-caja="q2"/>
+<text xml:space="preserve" x="207.60" y="91.27" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="q2"><tspan>«¿Para qué?»</tspan></text>
+<text xml:space="preserve" x="207.60" y="98.05" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="q2"><tspan>busca la necesidad</tspan></text>
+<rect x="205" y="120" width="105" height="36" rx="1.6" fill="#ffffff" stroke="none" data-caja="q3"/>
+<text xml:space="preserve" x="207.60" y="133.28" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="q3"><tspan>«¿Qué campos?, ¿con qué formato?,</tspan></text>
+<text xml:space="preserve" x="207.60" y="139.26" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="q3"><tspan>¿cuántos registros?»</tspan></text>
+<text xml:space="preserve" x="207.60" y="146.04" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="q3"><tspan>definen el requisito</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Los ejemplos marcados (h) son hipotéticos. Fuente: §1.2 del documento.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S04 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Cuándo se plantean los requisitos</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Qué cambia entre cascada, Proceso Unificado y ágil?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="140" y="37" width="166" height="24" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="86" y="69" width="53" height="30" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="141" y="69" width="53" height="30" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="196" y="69" width="53" height="30" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="251" y="69" width="55" height="30" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="89" y="82" width="47" height="17" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="144" y="80" width="47" height="19" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="199" y="92" width="47" height="7" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="254" y="96" width="49" height="3" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="86" y="107" width="40" height="26" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="130" y="107" width="40" height="26" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="174" y="107" width="40" height="26" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="218" y="107" width="40" height="26" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="262" y="107" width="44" height="26" rx="0.8" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="86" y="107" width="9" height="26" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="130" y="107" width="9" height="26" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="174" y="107" width="9" height="26" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="218" y="107" width="9" height="26" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="262" y="107" width="9" height="26" rx="0.8" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.3"/>
+<polyline points="86,137 306,137" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="tiempo"/>
+<rect x="10" y="37" width="72" height="24" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="cascada"/>
+<text xml:space="preserve" x="12.60" y="47.66" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="cascada"><tspan>Cascada</tspan></text>
+<text xml:space="preserve" x="12.60" y="53.83" font-size="4.0" text-anchor="start" fill="#2b2b2b" data-en="cascada"><tspan>todos al principio</tspan></text>
+<rect x="86" y="37" width="52" height="24" rx="1.6" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.35" data-caja="req-cascada"/>
+<text xml:space="preserve" x="112.00" y="50.51" font-size="4.2" text-anchor="middle" fill="#2b2b2b" data-en="req-cascada"><tspan>Requisitos</tspan></text>
+<rect x="10" y="69" width="72" height="30" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="up"/>
+<text xml:space="preserve" x="12.60" y="80.06" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up"><tspan>Proceso Unificado</tspan></text>
+<text xml:space="preserve" x="12.60" y="86.23" font-size="4.0" text-anchor="start" fill="#2b2b2b" data-en="up"><tspan>al principio, refinados en cada</tspan></text>
+<text xml:space="preserve" x="12.60" y="91.43" font-size="4.0" text-anchor="start" fill="#2b2b2b" data-en="up"><tspan>iteración</tspan></text>
+<text xml:space="preserve" x="112.50" y="76.00" font-size="3.6" text-anchor="middle" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Inception</tspan></text>
+<text xml:space="preserve" x="167.50" y="76.00" font-size="3.6" text-anchor="middle" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Elaboration</tspan></text>
+<text xml:space="preserve" x="222.50" y="76.00" font-size="3.6" text-anchor="middle" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Construction</tspan></text>
+<text xml:space="preserve" x="278.50" y="76.00" font-size="3.6" text-anchor="middle" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Transition</tspan></text>
+<rect x="10" y="107" width="72" height="26" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil"/>
+<text xml:space="preserve" x="12.60" y="116.06" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil"><tspan>Ágil</tspan></text>
+<text xml:space="preserve" x="12.60" y="122.23" font-size="4.0" text-anchor="start" fill="#2b2b2b" data-en="agil"><tspan>todo el tiempo, el detalle justo</tspan></text>
+<text xml:space="preserve" x="12.60" y="127.43" font-size="4.0" text-anchor="start" fill="#2b2b2b" data-en="agil"><tspan>antes</tspan></text>
+<text xml:space="preserve" x="86.00" y="144.00" font-size="3.8" text-anchor="start" fill="#5a5a5a" data-libre="1"><tspan>cada</tspan><tspan font-style="italic"> Sprint</tspan></text>
+<text xml:space="preserve" x="306.00" y="144.00" font-size="3.8" text-anchor="end" fill="#5a5a5a" data-libre="1"><tspan>tiempo</tspan></text>
+<text xml:space="preserve" x="10.00" y="154.00" font-size="4.6" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>El camino decide cómo se escriben los requisitos y cuándo se detallan</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática: lo oscuro es el trabajo de requisitos; las alturas son aproximadas. Fuente: §1.3 del documento, Diagrama 7.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
+</svg>

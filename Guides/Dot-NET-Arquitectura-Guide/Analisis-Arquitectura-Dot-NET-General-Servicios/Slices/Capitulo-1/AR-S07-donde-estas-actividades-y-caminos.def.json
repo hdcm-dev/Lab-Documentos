@@ -1,0 +1,29 @@
+{
+  "pieza": "AR-S07",
+  "titulo": "Dónde estás: actividades y caminos",
+  "pregunta": "¿En qué actividad estoy, siga el camino que siga?",
+  "seccion": "§1.3",
+  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+  "version_documento": "0.21",
+  "nombre_corto": "Análisis de arquitectura .NET",
+  "fecha": "28/12/2026",
+  "leyenda": "Esquemática. Fuente: §1.3 del documento, «Dónde estás, según el camino»; el camino principal, §I.3.",
+  "elementos": [
+    {"tipo": "texto", "x": 10, "y": 54, "w": 22, "tam": 4.2, "negrita": true, "texto": "estás acá"},
+    {"tipo": "tabla", "id": "caminos", "x": 34, "y": 36, "anchos": [60, 64, 76, 76], "alto": 13,
+     "encabezado": true, "columna_encabezado": true, "resaltar_fila": 1, "resaltar_columna": 3, "tam": 4.2,
+     "filas": [["Actividad", "Cascada", "Proceso Unificado", "Scrum + XP"],
+               ["Análisis", "Requisitos, al principio", "fuertes en *inception* y *elaboration*", "Historias y criterios"],
+               ["Planificación", "", "", ""],
+               ["Diseño", "", "", ""],
+               ["Implementación", "", "", ""],
+               ["Prueba", "", "", ""],
+               ["Entrega", "", "", ""]],
+     "fuente": "| Análisis | ¿Qué se necesita? | Requisitos, al principio | *Requirements* y *analysis*, fuertes en *inception* y *elaboration* | Historias y criterios;"},
+    {"tipo": "texto", "x": 272, "y": 133, "tam": 4.0, "anchor": "middle", "color": "azul", "negrita": true,
+     "texto": "camino principal", "fuente": "El camino principal de este documento es Scrum + XP", "fuente_seccion": "§I.3"},
+    {"tipo": "texto", "x": 10, "y": 148, "w": 300, "tam": 4.6,
+     "texto": "Leída por filas: en qué actividad estás, sigas el camino que sigas.",
+     "fuente": "Leída por filas, te dice en qué actividad estás, sigas el camino que sigas."}
+  ]
+}

@@ -1,0 +1,99 @@
+{
+ "pieza": "AR-S10",
+ "titulo": "Historia, criterios y caso de uso",
+ "pregunta": "¿Cómo escribo un requisito que se pueda probar?",
+ "seccion": "§1.4",
+ "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.21",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "28/12/2026",
+ "leyenda": "Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: §1.4 del documento; los tres aspectos, Jeffries [33].",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "card",
+   "n": 1,
+   "x": 10,
+   "y": 35,
+   "w": 190,
+   "h": 32,
+   "zona": "amarillo",
+   "tam": 4.2,
+   "titulo": "*Card*: H1",
+   "texto": "«Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»",
+   "fuente": "We can call these Card, Conversation, and Confirmation."
+  },
+  {
+   "tipo": "caja",
+   "id": "confirmation",
+   "n": 2,
+   "x": 10,
+   "y": 80,
+   "w": 190,
+   "h": 62,
+   "zona": "Z1",
+   "alinear": "arriba",
+   "titulo": "*Confirmation*: E1 a E4",
+   "fuente": "Los criterios de aceptación** son la *confirmación*",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "tabla",
+   "id": "e2",
+   "x": 14,
+   "y": 94,
+   "anchos": [
+    12,
+    58,
+    58,
+    54
+   ],
+   "alto": [
+    10,
+    32
+   ],
+   "encabezado": true,
+   "columna_encabezado": true,
+   "tam": 3.8,
+   "filas": [
+    [
+     "",
+     "Dado",
+     "Cuando",
+     "Entonces"
+    ],
+    [
+     "E2",
+     "ya existe un cliente con DNI 30111222",
+     "administración intenta cargar otro con ese DNI",
+     "se rechaza con «El DNI ya está registrado.»"
+    ]
+   ],
+   "fuente": "| E2 | ya existe un cliente con DNI 30111222 | administración intenta cargar otro con ese DNI | se rechaza con «El DNI ya está registrado.» |"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "card",
+   "hasta": "confirmation",
+   "trazo": "continuo",
+   "rotulo": "*Conversation*",
+   "ancho_rotulo": 40
+  },
+  {
+   "tipo": "caja",
+   "id": "cu01",
+   "n": 3,
+   "x": 212,
+   "y": 35,
+   "w": 98,
+   "h": 44,
+   "zona": "Z3",
+   "titulo": "CU-01: la bifurcación del UP",
+   "texto": "escenario principal y extensiones",
+   "fuente": [
+    "Si el camino fuera el Proceso Unificado, H1 se escribiría así",
+    "escenario principal de éxito (*main success scenario*) y extensiones (*extensions*)"
+   ]
+  }
+ ]
+}

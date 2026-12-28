@@ -2,6 +2,27 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: AR-S00 con una descripción de cada paso)
+
+El responsable del producto (PO) pidió que el mapa del recorrido completo, el slice AR-S00, lleve una descripción corta de cada paso. Cada paso muestra ahora, debajo de su código, el texto de su caja en el Diagrama 1 del documento.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **`Capitulo-1/AR-S00-el-recorrido-completo`** (definición, SVG y PNG): cada paso lleva su descripción. El slice pasa el tope de 40 palabras por decisión del PO, y la definición lo dice en `tope_motivo`.
+- **`Generadores/slices.py`:** un margen interior por caja (`pad`), para que entren dos líneas en las cajas chicas.
+- **`Generadores/verificar_slices.py`:** un tope de palabras propio por pieza, que sólo se acepta si la definición dice quién lo decidió.
+- **`LEEME.md`, `Capitulo-1-Analisis.md` y `../Perfil-Y-Propuesta-De-Trabajo.md`** (decisión D-56): la excepción al tope y el apartamiento de AR-S00.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre esta unidad (28/12, literal):** «ya hacel el pr cuando termines».
+- **Alcance:** este PR (las descripciones de AR-S00).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: las imágenes de los slices del capítulo 1)
 
 Las dieciséis piezas del capítulo 1 del análisis, de AR-S00 a AR-S15, pasan de diseño a imagen, con un compositor y un verificador comunes. Lo autorizó el responsable del producto (PO) el 28/12. Las imágenes esperan su revisión.

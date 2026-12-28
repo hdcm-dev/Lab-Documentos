@@ -128,7 +128,7 @@ El PO, el 28/12: «si queres crear las imagenes independiente de cada slice pode
 
 | Pieza | Apartamiento | Motivo |
 |---|---|---|
-| AR-S00 | Muestra los pasos con su código. AN4 aparece una vez, no en las tres ramas, y quedan afuera la vuelta «falta algo» y los ítems técnicos | Con los nombres de cada paso, el mapa pasa las 40 palabras. La leyenda dice que es el Diagrama 1 resumido |
+| AR-S00 | Cada paso lleva su código y una descripción corta, que es el texto de su caja en el Diagrama 1. El slice pasa las 40 palabras: tiene 123, con un tope propio de 130. AN4 aparece una vez, con la rama principal («Historias con criterios»), y quedan afuera la vuelta «falta algo» y los ítems técnicos | Las descripciones las pidió el PO el 28/12 («agregues una breve descripción, muy cortita, pero representativa de cada cosa»), y el tope propio lo decide él (LEEME, §1). Con las tres ramas de AN4 y las dos relaciones que faltan, el mapa no entra en 1920 × 1080 con letra legible; la leyenda dice que es el Diagrama 1 resumido |
 | AR-S03 | Muestra la plantilla (qué es cada parte) y no el ejemplo, y el objetivo lleva las cinco letras de Doran | El ejemplo del ejercicio pasa las 40 palabras |
 | AR-S07 | Sólo la fila de análisis tiene texto; la columna de Scrum + XP lleva «camino principal» | La tabla completa pasa las 40 palabras. «Camino principal» sale de §I.3 |
 | AR-S08 | Las prácticas se reducen a historias, TDD y BDD (2006). Se suma la flecha «Scrum no dice cómo escribir los ítems» | Son las que el diseño nombra; la flecha está en el Diagrama 6 |

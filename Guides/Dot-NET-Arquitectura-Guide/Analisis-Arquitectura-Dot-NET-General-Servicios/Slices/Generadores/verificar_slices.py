@@ -8,7 +8,8 @@ Chequea lo que pide el LEEME de los slices (§2 y §5), sobre cada definición d
 - toda cita entre «» está textual en el documento (los asteriscos de la cursiva no cuentan);
 - todo fragmento «fuente» de un elemento está textual dentro de la sección de origen, o de la que el elemento declara
   en «fuente_seccion» (si está en otra, es aviso);
-- ninguna caja supera las 25 palabras ni el slice las 40, sin contar las citas, el título, la pregunta ni el pie;
+- ninguna caja supera las 25 palabras ni el slice las 40, sin contar las citas, el título, la pregunta ni el pie (una
+  pieza puede tener otro tope sólo si la definición dice en «tope_motivo» quién lo decidió);
 - toda flecha une cajas que existen;
 - los textos no se solapan y los de cada caja o celda quedan dentro de ella;
 - el rótulo trae el hash actual del documento.
@@ -151,8 +152,11 @@ def verificar(ruta):
             fallas.append(f"{quien} tiene {n} palabras (máximo 25)")
         if cuenta:
             total += n
-    if total > 40:
-        fallas.append(f"el slice tiene {total} palabras sin contar las citas (máximo 40)")
+    tope = d.get("tope_palabras", 40)
+    if tope != 40 and not d.get("tope_motivo"):
+        fallas.append(f"el tope de {tope} palabras no dice quién lo decidió («tope_motivo»)")
+    if total > tope:
+        fallas.append(f"el slice tiene {total} palabras sin contar las citas (máximo {tope})")
 
     cajas_def = {e["id"] for e in d["elementos"] if e["tipo"] == "caja"}
     for e in d["elementos"]:

@@ -2,6 +2,26 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: cada archivo del proyecto después de la primera reunión)
+
+El responsable del producto (PO) pidió que, después del árbol del proyecto de la primera reunión (§1.1), el análisis muestre un ejemplo breve de cada documento, para entender su dimensión.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`:** en §1.1, debajo del árbol y su tabla, «Cómo se ve cada archivo el 4/3». Muestra la portada, la preparación (lista y pedido de reunión), la carátula, el índice, la entrevista 1 recortada, el mapa de interesados versión 1, el inventario y las preguntas abiertas P1 a P6. Cada uno es un recorte del ejemplo lleno de su formulario en el Anexo D, en el estado de ese día.
+- **`Slices/`:** el póster y los slices, regenerados porque cambió el hash del documento. El contenido de las imágenes no cambia.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-62.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «despues del arbol de proyecto no me construis los ejemplos de cada uno de los documento brevemente para entener la dimensión de cada documento»; antes: «cuando termina hace el PR con lo que tenes así voy viendo como queda».
+- **Alcance:** este PR (los ejemplos de cada archivo del 4/3).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: el mapa del proyecto en su evolución, en el Anexo D)
 
 El responsable del producto (PO) pidió que el Anexo D empiece con un *workflow* de todo el proyecto en Mermaid: un mapa del proyecto en su evolución.

@@ -368,6 +368,114 @@ portal-distribuidora/                    el repositorio, el 4/3
 | `documentos.md` | 5 · 4/3 | [F6 Inventario de documentos](Anexo-D-Formularios-Y-Repositorio.md#f6-inventario-de-documentos-en-el-campo-el-inventario-de-documentos-11) | Los papeles del negocio: qué es cada uno, quién lo dio y cuándo, y dónde está |
 | `preguntas-abiertas.md` | 6 · 4/3 | [F7 Ficha de pregunta abierta](Anexo-D-Formularios-Y-Repositorio.md#f7-ficha-de-pregunta-abierta-en-el-campo-las-preguntas-abiertas-11) | Lo que todavía no se sabe, con su número, para preguntarlo |
 
+**Cómo se ve cada archivo el 4/3** (hipotético). Cada uno es un recorte del ejemplo lleno de su formulario en el Anexo D, en el estado de ese día. Sirve para ver cuánto lleva cada hoja: casi todas entran en media página.
+
+`README.md`, la portada (F0):
+
+```text
+PORTADA DEL PROYECTO                                    Actualizada: 4/3
+
+Qué es:          un sistema para que los clientes de la distribuidora pidan por internet
+                 y las planillas de fin de mes salgan solas
+Para quién:      la gerente, que lo contrató
+Por qué:         «Todos los meses perdemos días con las planillas»
+Estado:          análisis, paso 1 (escuchar), desde el 2/3
+Quién es quién:  la gerente; administración (2 personas); contabilidad; quien mantiene
+                 el sistema actual (nadie lo nombró)
+Dónde está:      la carpeta del análisis, en docs/analisis/; código y pruebas, todavía no hay
+Por dónde empezar a leer: 1. esta portada  2. la carátula  3. el mapa de interesados
+                          4. las preguntas abiertas
+```
+
+`01-escuchar/preparar.md`, la lista para antes de salir (F1) y el pedido de la reunión (F3):
+
+```text
+LISTA PARA ANTES DE SALIR                                     Fecha: 2/3
+[x] De dónde vengo:  un llamado de la gerente: «quiero mejorar la administración de las planillas»
+[x] La carpeta está abierta, con la carátula y el índice (hojas 1 y 2)
+[x] Pedí la primera reunión a: la gerente, para el día 4/3 a las 10
+[x] Leí lo público:  el sitio de la distribuidora, qué vende y a quién
+[x] Estoy listo: tengo día, hora, con quién, la carpeta abierta y las preguntas
+
+PEDIDO DE REUNIÓN                                             Fecha: 2/3
+Para:            la gerente
+Para qué:        entender para qué quieren el sistema y quiénes más trabajan con él
+Dos opciones:    martes 3/3 / jueves 5/3, a la mañana
+Respuesta:       no podía ninguno de los dos días; propuso el miércoles 4/3 a las 10
+```
+
+`00-caratula.md`, la carátula (F2):
+
+```text
+CARÁTULA                                                            Hoja 1
+Proyecto:          la distribuidora
+Paso:              escuchar (AN1)
+Pedido por:        la gerente, que contrató el desarrollo
+Decide el alcance: la gerente (lo confirmó en la primera reunión, el 4/3)
+Fecha y medio:     2/3, por teléfono
+El pedido, con sus palabras: «Quiero mejorar la administración de las planillas»
+```
+
+`00-indice.md`, el índice (F2):
+
+```text
+ÍNDICE                                                              Hoja 2
+Hoja  Fecha  Qué es
+  1   2/3    Carátula: el pedido de la gerente
+  2   2/3    Índice (esta hoja)
+  3   4/3    Entrevista 1: la gerente
+  4   4/3    Mapa de interesados, versión 1
+  5   4/3    Inventario de documentos
+  6   4/3    Preguntas abiertas
+```
+
+`01-escuchar/E01-gerente.md`, la entrevista 1 (F4), recortada; la hoja completa está en [«En el campo»](#en-el-campo-con-el-anotador-en-la-organización):
+
+```text
+Hoja 3 · 4/3                Entrevista n.º 1            Técnica: entrevista
+Con quién:   la gerente, que contrató el desarrollo (acquirer)
+ 2. Qué pide              «Queremos que los clientes puedan pedir por internet y que las planillas salgan solas»
+ 3. Para qué              «Todos los meses perdemos días con las planillas»
+ 4. Palabras del negocio  cliente, comercio chico, mayorista, pedido, planilla, comprobante, activo
+ 9. Quién más             las dos personas de administración y contabilidad (las nombró);
+                          quien mantiene el sistema que ya tienen (nadie lo nombró)
+10. Preguntas abiertas    P1 a P6
+```
+
+`interesados.md`, el mapa de interesados, versión 1 (F5):
+
+```text
+MAPA DE INTERESADOS · versión 1                         Hoja 4   Fecha: 4/3
+Quién (por puesto)                Qué es         Interés  Poder  ¿Escuchado?
+la gerente                        acquirer       alto     alto   sí: entrevista 1, 4/3
+contabilidad                      customer       alto     medio  pendiente: sin fecha
+administración (2 personas)       customer       alto     bajo   pendiente: 6/3
+minoristas y mayoristas           usuario final  medio    bajo   por ahora no
+quien mantiene el sistema actual  operator       bajo     alto   pendiente: ¿quién es?
+el organismo del impuesto         regulador      ninguno  alto   no se entrevista: se lee su norma
+```
+
+`documentos.md`, el inventario de documentos (F6). El 4/3 todavía no llegó ningún papel; lo que hay son los pedidos en la entrevista (P6), porque un papel que pediste y no llegó también es una fila:
+
+```text
+INVENTARIO DE DOCUMENTOS                                Hoja 5   Fecha: 4/3
+N.º     Qué es                          Quién y cuándo               Dónde está
+D1      la planilla de fin de mes       pedida a la gerente, 4/3     todavía no llegó
+D2, D3  un comprobante de cada tipo     pedidos a la gerente, 4/3    todavía no llegaron
+```
+
+`preguntas-abiertas.md`, las preguntas abiertas (F7). Cada una es una ficha; el 4/3 son las seis de la entrevista 1, todas abiertas:
+
+```text
+PREGUNTAS ABIERTAS                     Hoja 6   Fecha: 4/3   Nacieron en: hoja 3 (entrevista 1)
+P1  ¿Cómo cargan hoy un cliente nuevo en el sistema que tienen? ¿Me lo pueden mostrar?
+P2  ¿Cómo se darían cuenta de que el sistema nuevo salió bien?
+P3  ¿Cuándo un cliente está «activo»?
+P4  ¿Cuál es el impuesto de cada tipo de venta?
+P5  ¿Cuántos clientes hay? ¿Cuántos pedidos por mes?
+P6  ¿Me pasan una copia de cada planilla y un comprobante de cada tipo?
+```
+
 #### Lo esencial
 
 **Contexto.** La gerente terminó de hablar en la primera reunión. Tenés anotadas sus palabras: los pedidos por teléfono, dos personas que cargan clientes en un sistema que anda a medias, la planilla de fin de mes, el comprobante con impuesto. La primera tentación es traducirlo enseguida a pantallas y abrir el editor. Antes hay que escuchar a los demás, y ahí aparecen tres preguntas: **¿a quién más escucho?, ¿qué le pregunto?, ¿qué anoto?**

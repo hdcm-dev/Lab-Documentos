@@ -10,6 +10,59 @@ Cómo usarlos:
 - Numerá cada hoja y anotala en el índice (F2) apenas la empezás.
 - Nada se borra: si algo cambia, va una hoja nueva que dice a cuál reemplaza.
 
+## El proyecto en su evolución: el mapa
+
+Antes de los formularios, el proyecto entero en un solo mapa: qué se agrega a la carpeta y al repositorio en cada paso, con qué formulario y en qué fecha del ejercicio. Sigue el recorrido del Diagrama 1 ([§I.3](Analisis-Arquitectura-Dot-NET-General.md#i3-el-mapa-de-la-conversación-a-la-pieza-de-software)). Las hojas y las fechas son las de la carpeta del ejercicio, que es hipotético; las rutas, las del árbol de [«El repositorio del proyecto»](#el-repositorio-del-proyecto-dónde-va-cada-hoja). Las flechas llenas son el recorrido; las punteadas, las vueltas atrás. (**Opinión**: el mapa es una síntesis de lo que el documento y este anexo ya dicen.)
+
+**Diagrama 47. El proyecto en su evolución: cada paso, su formulario y lo que deja en el repositorio** (hipotético):
+
+```mermaid
+flowchart TB
+    PED(["2/3 · El pedido de la gerente<br/>README.md, la portada (F0) · 00-caratula.md y 00-indice.md (F2)<br/>preparar.md, la lista y el pedido de reunión (F1, F3) · 00-plan.md (F19)"])
+
+    subgraph AN["ANÁLISIS · capítulo 1 · docs/analisis/"]
+        direction TB
+        AN1A["AN1 Escuchar · 4/3, la primera reunión<br/>E01-gerente.md (F4) · interesados.md (F5)<br/>documentos.md (F6) · preguntas-abiertas.md (F7)"]
+        AN1B["AN1 Escuchar · 6/3 a 9/3, las otras entrevistas<br/>E02 y O01 (F4) · documentos/ (F15) · la guía de E03 (F17)<br/>el proceso del cierre de mes (F20) · objetivo y alcance (F16, F18)"]
+        AN1C["AN1 Cierre del paso · 13/3<br/>01-escuchar/cierre.md (F8) · hoja 15"]
+        AN2["AN2 Separar · 16/3<br/>02-requisitos/ (F9) · hoja 16"]
+        AN3["AN3 Elegir el camino · 18/3<br/>03-camino.md (F10) · hoja 20"]
+        AN4["AN4 Escribir · 20/3<br/>04-historias/ (F11) · hoja 22"]
+        AN5["AN5 Reglas · 23/3<br/>05-reglas.md (F12) · hoja 25"]
+        AN6["AN6 Arquitectura · 25/3<br/>06-arquitectura.md (F13) · hoja 27"]
+        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 30"]
+        AN1A --> AN1B --> AN1C --> AN2 --> AN3 --> AN4 --> AN5 --> AN6 --> AN7
+    end
+
+    subgraph PL["PROCESO · capítulo 2 · docs/proceso/"]
+        direction TB
+        PL1["PL1 La lista de trabajo · 30/3<br/>backlog.md (F21) · hoja 31"]
+        PL2["PL2 El plan del ciclo 1 · 31/3<br/>sprints/ (F22) · hoja 32"]
+        EN["EN1 y EN2 La revisión del ciclo 1 · 13/4<br/>revisiones/ (F23) · hoja 35"]
+    end
+
+    subgraph DI["DISEÑO Y CÓDIGO · capítulos 3 a 5"]
+        direction TB
+        DI1["DI1 La decisión de arquitectura · 1/4<br/>decisiones/, el ADR-0001 (F24) · hoja 33"]
+        DI2["DI2 El esqueleto<br/>Distribuidora.sln y src/"]
+        IM1["IM1 e IM2 Primero la prueba · 1/4<br/>diseno/pruebas/ (F26) y tests/ · hoja 34"]
+        DI4["DI4 El despliegue · 20/4, ciclo 2<br/>despliegue.md (F27) · hoja 36"]
+        DI3["DI3 El traslado de H8 · 28/4, ciclo 3<br/>diseno/traslado/ (F25) · hoja 37"]
+        IM3["IM3 La migración · 10/5, ciclo 3<br/>diseno/migraciones/ (F28) · hoja 38"]
+    end
+
+    PED --> AN1A
+    AN7 --> PL1 --> PL2
+    PL2 --> DI1 --> DI2 --> IM1 --> EN
+    EN -->|"los ciclos siguientes, cada uno con su plan (F22) y su revisión (F23)"| DI4
+    DI4 --> DI3 --> IM3
+    AN7 -.->|"falta algo"| AN1A
+    EN -.->|"la lista se ajusta"| PL1
+    EN -.->|"una necesidad nueva"| AN1A
+```
+
+**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta hojas; el diseño y el código empiezan con el primer ciclo, el 31/3.
+
 ## El repositorio del proyecto: dónde va cada hoja
 
 En papel, la carpeta del análisis es una carpeta con hojas. En un proyecto de software, la misma carpeta vive en el repositorio, junto al código: cada hoja es un archivo Markdown y cada paso, una carpeta. El recorrido de quien empieza es este:
@@ -174,7 +227,7 @@ El camino más largo de tareas encadenadas es el **camino crítico**: si una de 
 | 12 | Preparar la validación | AN7 | Analista | 10 y 11 | 1 día | 26/3 | 26/3 | Un resumen por interesado |
 | 13 | Reunión de validación | AN7 | Todos | 12 | 1 día | 27/3 | 27/3 | Acta (F14): el *baseline* |
 
-**Diagrama 47. El plan del análisis del ejercicio, como diagrama de Gantt** (hipotético; el año es sólo para el gráfico, uno en que esas fechas caen en días hábiles):
+**Diagrama 48. El plan del análisis del ejercicio, como diagrama de Gantt** (hipotético; el año es sólo para el gráfico, uno en que esas fechas caen en días hábiles):
 
 ```mermaid
 gantt
@@ -236,7 +289,7 @@ Reglas que aparecen: el impuesto distinto para comercios chicos y mayoristas (P4
 Preguntas:       P3 (qué es «activo»), P5 (cuántos clientes)
 ```
 
-**Diagrama 48. El cierre de fin de mes, hoy, con un carril por rol** (hipotético):
+**Diagrama 49. El cierre de fin de mes, hoy, con un carril por rol** (hipotético):
 
 ```mermaid
 flowchart TB
@@ -977,7 +1030,7 @@ Qué lo cambia:  _______________________________________________________________
                 (ej.: una reunión que se corre; un cambio de alcance aprobado)
 ```
 
-**Ejemplo lleno:** la tabla de tareas y el Diagrama 47, más arriba en este anexo ([Planificar el análisis: la tabla de tareas y el diagrama de Gantt](#planificar-el-análisis-la-tabla-de-tareas-y-el-diagrama-de-gantt)).
+**Ejemplo lleno:** la tabla de tareas y el Diagrama 48, más arriba en este anexo ([Planificar el análisis: la tabla de tareas y el diagrama de Gantt](#planificar-el-análisis-la-tabla-de-tareas-y-el-diagrama-de-gantt)).
 
 ## F20 Descripción de un proceso (§1.1)
 
@@ -1004,7 +1057,7 @@ Reglas que aparecen: ___________________________________________________________
 Preguntas:       P____ P____
 ```
 
-**Ejemplo lleno:** la descripción del cierre de fin de mes y el Diagrama 48, más arriba en este anexo ([Ejemplo: una entrevista que describe un proceso](#ejemplo-una-entrevista-que-describe-un-proceso)).
+**Ejemplo lleno:** la descripción del cierre de fin de mes y el Diagrama 49, más arriba en este anexo ([Ejemplo: una entrevista que describe un proceso](#ejemplo-una-entrevista-que-describe-un-proceso)).
 
 ## F21 Lista de trabajo (paso de planificación PL1, §2.1)
 

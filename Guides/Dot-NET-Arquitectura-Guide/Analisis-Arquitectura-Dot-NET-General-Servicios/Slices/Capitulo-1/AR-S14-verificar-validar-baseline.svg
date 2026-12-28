@@ -41,5 +41,5 @@
 <text xml:space="preserve" x="10.00" y="122.00" font-size="4.8" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Validar</tspan><tspan>: confirmar con quien lo va a usar que lo escrito es lo que necesita.</tspan><tspan font-style="italic"> Verificar</tspan><tspan>: confirmar que está bien escrito.</tspan></text>
 <line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
 <text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática: el Diagrama 12 del documento, resumido. Fuente: §1.7 del documento.</tspan></text>
-<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S14 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 84c33e0ce5e4</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S14 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 f9eb2fb95315</tspan></text>
 </svg>

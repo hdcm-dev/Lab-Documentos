@@ -6640,8 +6640,9 @@ El código C# no se compiló.
 | 44 | Recibos con herencia TPT | [5.4 Estrategias de mapeo de la herencia: TPH, TPT y TPC](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc) |
 | 45 | Recibos con herencia TPC | [5.4 Estrategias de mapeo de la herencia: TPH, TPT y TPC](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc) |
 | 46 | El ciclo de una migración | [Cómo genera y versiona EF Core las migraciones](#cómo-genera-y-versiona-ef-core-las-migraciones) |
-| 47 | El plan del análisis del ejercicio, como diagrama de Gantt | [Planificar el análisis: la tabla de tareas y el diagrama de Gantt](Anexo-D-Formularios-Y-Repositorio.md#planificar-el-análisis-la-tabla-de-tareas-y-el-diagrama-de-gantt) |
-| 48 | El cierre de fin de mes, hoy, con un carril por rol | [Ejemplo: una entrevista que describe un proceso](Anexo-D-Formularios-Y-Repositorio.md#ejemplo-una-entrevista-que-describe-un-proceso) |
+| 47 | El proyecto en su evolución: cada paso, su formulario y lo que deja en el repositorio | [El proyecto en su evolución: el mapa](Anexo-D-Formularios-Y-Repositorio.md#el-proyecto-en-su-evolución-el-mapa) |
+| 48 | El plan del análisis del ejercicio, como diagrama de Gantt | [Planificar el análisis: la tabla de tareas y el diagrama de Gantt](Anexo-D-Formularios-Y-Repositorio.md#planificar-el-análisis-la-tabla-de-tareas-y-el-diagrama-de-gantt) |
+| 49 | El cierre de fin de mes, hoy, con un carril por rol | [Ejemplo: una entrevista que describe un proceso](Anexo-D-Formularios-Y-Repositorio.md#ejemplo-una-entrevista-que-describe-un-proceso) |
 
 ## Anexo D. Formularios y repositorio de la carpeta del análisis
 

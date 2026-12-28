@@ -2,6 +2,27 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: el mapa del proyecto en su evolución, en el Anexo D)
+
+El responsable del producto (PO) pidió que el Anexo D empiece con un *workflow* de todo el proyecto en Mermaid: un mapa del proyecto en su evolución.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Anexo-D-Formularios-Y-Repositorio.md`:** la sección nueva «El proyecto en su evolución: el mapa», al principio, con el Diagrama 47. Sigue el recorrido del Diagrama 1. En cada paso muestra la fecha del ejercicio, el archivo o la carpeta del repositorio, el formulario y la hoja de la carpeta, del pedido del 2/3 a la ficha de migración del 10/5. Incluye las vueltas atrás. Los diagramas que seguían pasan a ser el 48 y el 49, con sus referencias.
+- **`Analisis-Arquitectura-Dot-NET-General.md`:** el Anexo C (la lista de diagramas) suma el 47 y renumera los dos siguientes.
+- **`Slices/`:** el póster y los slices, regenerados porque cambió el hash del documento. El contenido de las imágenes no cambia.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-61.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «incluime en […] Anexo-D-Formularios-Y-Repositorio.md en el inicio un wokflow de todo el proyecto, la idea es tener una concepto o mapa del proyecto en su evlución, hacelo en mermaid»; antes: «cuando termina hace el PR con lo que tenes así voy viendo como queda».
+- **Alcance:** este PR (el mapa del Anexo D).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: el proyecto después de la primera reunión)
 
 El responsable del producto (PO) pidió que, después del ejemplo del pedido de la primera reunión (§1.1), el análisis muestre cómo se ve el proyecto inicial: los primeros documentos, con qué formulario se arma cada uno y la referencia al Anexo D.

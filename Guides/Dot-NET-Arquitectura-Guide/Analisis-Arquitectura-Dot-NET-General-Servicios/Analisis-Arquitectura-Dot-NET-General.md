@@ -334,13 +334,39 @@ Antes de leer el paso, y antes de salir, conviene saber qué tiene que estar lis
 ```text
 Asunto: Reunión para entender lo que necesitan
 
-Buenos días. Para entender bien lo que necesitan, le propongo una primera reunión
-de una hora con usted, esta semana, en la distribuidora. Le voy a preguntar para qué
-quieren el sistema y quiénes más trabajan con lo que se va a construir.
-Con eso, si puede, le pido ayuda para coordinar charlas cortas, de media hora,
-con esas personas.
+Buenos días. Para entender bien lo que necesitan, le propongo una primera reunión de una hora con usted, esta semana, en la distribuidora. Le voy a preguntar para qué quieren el sistema y quiénes más trabajan con lo que se va a construir.
+Con eso, si puede, le pido ayuda para coordinar charlas cortas, de media hora, con esas personas.
 ¿Le queda bien el martes o el jueves a la mañana?
 ```
+
+**Ejemplo: el proyecto después de la primera reunión** (hipotético). Así queda el repositorio el 4/3, cuando volvés de hablar con la gerente: sólo lo que ya existe. Cada archivo es una hoja de la carpeta del análisis y sale de un formulario del Anexo D; el número de hoja y la fecha son los del índice de la carpeta, que se ve en «En el campo». El árbol completo, con todos los pasos, está en el Anexo D, [«El repositorio del proyecto»](Anexo-D-Formularios-Y-Repositorio.md#el-repositorio-del-proyecto-dónde-va-cada-hoja) (**Opinión**: el árbol es una propuesta).
+
+```text
+portal-distribuidora/                    el repositorio, el 4/3
+├── README.md                            F0 · la portada: qué es el proyecto y por dónde empezar
+└── docs/
+    ├── analisis/                        la carpeta del análisis
+    │   ├── 00-indice.md                 F2 · hoja 2 (2/3): el índice manda
+    │   ├── 00-caratula.md               F2 · hoja 1 (2/3): el pedido, con las palabras de la gerente
+    │   ├── interesados.md               F5 · hoja 4 (4/3): el mapa, versión 1
+    │   ├── documentos.md                F6 · hoja 5 (4/3): el inventario
+    │   ├── preguntas-abiertas.md        F7 · hoja 6 (4/3): P1, P2…
+    │   └── 01-escuchar/                 paso de análisis AN1 (§1.1)
+    │       ├── preparar.md              F1 y F3: la lista para antes de salir y el pedido de la reunión
+    │       └── E01-gerente.md           F4 · hoja 3 (4/3): la entrevista 1, con la gerente
+    └── plantillas/                      F0 a F28, en Markdown, para copiar
+```
+
+| Archivo | Hoja y fecha | Formulario del Anexo D | Qué queda escrito |
+|---|---|---|---|
+| `README.md` | Antes de salir | [F0 Portada del proyecto](Anexo-D-Formularios-Y-Repositorio.md#f0-portada-del-proyecto-en-el-campo-la-carpeta-del-análisis-11) | Qué es el proyecto, para quién, en qué estado está y por dónde empezar a leer |
+| `01-escuchar/preparar.md` | Antes de salir | [F1 Lista para antes de salir](Anexo-D-Formularios-Y-Repositorio.md#f1-lista-para-antes-de-salir-preparar-el-escenario-11) y [F3 Pedido de una reunión](Anexo-D-Formularios-Y-Repositorio.md#f3-pedido-de-una-reunión-preparar-el-escenario-11) | Lo que tiene que estar listo y el pedido de arriba, con su respuesta |
+| `00-caratula.md` | 1 · 2/3 | [F2 Carátula e índice](Anexo-D-Formularios-Y-Repositorio.md#f2-carátula-e-índice-en-el-campo-la-carpeta-del-análisis-11) | El pedido con sus palabras, quién lo hizo y cuándo |
+| `00-indice.md` | 2 · 2/3 | [F2 Carátula e índice](Anexo-D-Formularios-Y-Repositorio.md#f2-carátula-e-índice-en-el-campo-la-carpeta-del-análisis-11) | Cada hoja, con su número y su fecha |
+| `01-escuchar/E01-gerente.md` | 3 · 4/3 | [F4 Hoja de entrevista u observación](Anexo-D-Formularios-Y-Repositorio.md#f4-hoja-de-entrevista-u-observación-el-anotador-11) | Lo que dijo la gerente, con sus palabras |
+| `interesados.md` | 4 · 4/3 | [F5 Mapa de interesados](Anexo-D-Formularios-Y-Repositorio.md#f5-mapa-de-interesados-en-el-campo-el-mapa-de-interesados-11) | Quién más tiene algo que decir: la versión 1 del mapa |
+| `documentos.md` | 5 · 4/3 | [F6 Inventario de documentos](Anexo-D-Formularios-Y-Repositorio.md#f6-inventario-de-documentos-en-el-campo-el-inventario-de-documentos-11) | Los papeles del negocio: qué es cada uno, quién lo dio y cuándo, y dónde está |
+| `preguntas-abiertas.md` | 6 · 4/3 | [F7 Ficha de pregunta abierta](Anexo-D-Formularios-Y-Repositorio.md#f7-ficha-de-pregunta-abierta-en-el-campo-las-preguntas-abiertas-11) | Lo que todavía no se sabe, con su número, para preguntarlo |
 
 #### Lo esencial
 

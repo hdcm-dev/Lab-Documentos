@@ -2,6 +2,26 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: el proyecto después de la primera reunión)
+
+El responsable del producto (PO) pidió que, después del ejemplo del pedido de la primera reunión (§1.1), el análisis muestre cómo se ve el proyecto inicial: los primeros documentos, con qué formulario se arma cada uno y la referencia al Anexo D.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`:** en §1.1, «Preparar el escenario», un ejemplo nuevo: el árbol del repositorio el 4/3, con sólo lo que ya existe, y una tabla con el archivo, la hoja y su fecha, el formulario (con enlace a su sección del Anexo D) y qué queda escrito.
+- **`Slices/`:** el póster AR-P00 y los dieciséis slices, regenerados porque cambió el hash del documento que llevan en el rótulo. El contenido de las imágenes no cambia.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-60.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «despues de ejemplo, mostrabme un arbo como se veria el proyecto inicial, con los primeros documentos de la reunión y como, que formularios, pone referencia de cada uno al anexo»; antes: «cuando termina hace el PR con lo que tenes así voy viendo como queda».
+- **Alcance:** este PR (el árbol del proyecto después de la primera reunión).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: AR-S09, cómo evoluciona el requisito en cada camino)
 
 El responsable del producto (PO) pidió que el slice AR-S09 muestre, de forma sintética y como imagen evolutiva, cómo evoluciona el requisito en cada camino. El slice pasa a tres carriles sobre un mismo eje de tiempo: cascada, Proceso Unificado y ágil. En cada carril, el mismo requisito, la carga del cliente, recorre las etapas del Diagrama 7 con lo que le pasa en cada una y su ejemplo. La vuelta punteada dice qué pasa si el requisito cambia.

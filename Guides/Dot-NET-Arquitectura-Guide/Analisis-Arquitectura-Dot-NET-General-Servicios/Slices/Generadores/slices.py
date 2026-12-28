@@ -22,6 +22,7 @@ Un texto entre asteriscos va en cursiva, como en el documento.
 """
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -90,7 +91,11 @@ def palabras_con_estilo(texto):
         if actual:
             tramos.append((actual, cursiva))
         if tramos:
-            out.append(tramos)
+            # una cifra con separador de miles («50 000») no se corta entre líneas
+            if out and re.fullmatch(r"\d{3}\W*", palabra_plana(tramos)) and re.search(r"(^|\D)\d{1,3}$", palabra_plana(out[-1])):
+                out[-1] = out[-1] + [(" ", tramos[0][1])] + tramos
+            else:
+                out.append(tramos)
     return out
 
 

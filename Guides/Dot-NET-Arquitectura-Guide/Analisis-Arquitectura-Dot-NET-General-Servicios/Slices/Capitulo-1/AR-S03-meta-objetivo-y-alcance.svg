@@ -9,36 +9,42 @@
 <text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Meta, objetivo y alcance</tspan></text>
 <text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Cómo sé que salió bien y qué queda afuera?</tspan></text>
 <line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
-<rect x="10" y="78" width="300" height="32" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="objetivo"/>
-<text xml:space="preserve" x="16.00" y="92.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="objetivo"><tspan>Objetivo</tspan></text>
-<text xml:space="preserve" x="16.00" y="99.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="objetivo"><tspan>qué, cómo se mide, quién, para cuándo</tspan></text>
-<text xml:space="preserve" x="11.60" y="82.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="objetivo"><tspan>2</tspan></text>
-<rect x="10" y="122" width="300" height="36" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="alcance"/>
-<text xml:space="preserve" x="16.00" y="141.80" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="alcance"><tspan>Alcance</tspan></text>
-<text xml:space="preserve" x="11.60" y="126.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="alcance"><tspan>3</tspan></text>
-<polyline points="40.00,66.00 40.00,78.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="meta-obj"/>
-<polyline points="40.00,110.00 40.00,122.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="obj-alc"/>
-<rect x="10" y="36" width="300" height="30" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="meta"/>
-<text xml:space="preserve" x="16.00" y="49.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="meta"><tspan>Meta</tspan></text>
-<text xml:space="preserve" x="16.00" y="56.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="meta"><tspan>el estado que se quiere alcanzar (cualitativa)</tspan></text>
-<text xml:space="preserve" x="11.60" y="40.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="meta"><tspan>1</tspan></text>
-<rect x="222" y="84" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="s"/>
-<text xml:space="preserve" x="229.50" y="96.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="s"><tspan>S</tspan></text>
-<rect x="239" y="84" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="m"/>
-<text xml:space="preserve" x="246.50" y="96.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="m"><tspan>M</tspan></text>
-<rect x="256" y="84" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="a"/>
-<text xml:space="preserve" x="263.50" y="96.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="a"><tspan>A</tspan></text>
-<rect x="273" y="84" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="r"/>
-<text xml:space="preserve" x="280.50" y="96.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="r"><tspan>R</tspan></text>
-<rect x="290" y="84" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="t"/>
-<text xml:space="preserve" x="297.50" y="96.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="t"><tspan>T</tspan></text>
-<rect x="64" y="125" width="112" height="30" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="incluye"/>
-<text xml:space="preserve" x="66.60" y="138.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="incluye"><tspan>incluye</tspan></text>
-<text xml:space="preserve" x="66.60" y="145.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="incluye"><tspan>lo que se va a hacer</tspan></text>
-<rect x="182" y="125" width="124" height="30" rx="1.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.6" stroke-dasharray="2.4 1.2" data-caja="noincluye"/>
-<text xml:space="preserve" x="184.60" y="138.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="noincluye"><tspan>no incluye</tspan></text>
-<text xml:space="preserve" x="184.60" y="145.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="noincluye"><tspan>lo que se nombró pero no es para ahora</tspan></text>
+<rect x="10" y="70" width="300" height="34" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="objetivo"/>
+<text xml:space="preserve" x="16.00" y="82.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="objetivo"><tspan>Objetivo</tspan></text>
+<text xml:space="preserve" x="16.00" y="89.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="objetivo"><tspan>qué, cómo se mide, quién, para cuándo</tspan></text>
+<text xml:space="preserve" x="16.00" y="95.48" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="objetivo"><tspan>Ej.: contabilidad factura cada mes sin cargar datos a mano, desde marzo; responsable: la gerente</tspan></text>
+<text xml:space="preserve" x="11.60" y="74.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="objetivo"><tspan>2</tspan></text>
+<rect x="10" y="112" width="300" height="46" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="alcance"/>
+<text xml:space="preserve" x="16.00" y="136.80" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="alcance"><tspan>Alcance</tspan></text>
+<text xml:space="preserve" x="11.60" y="116.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="alcance"><tspan>3</tspan></text>
+<polyline points="40.00,62.00 40.00,70.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="meta-obj"/>
+<polyline points="40.00,104.00 40.00,112.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="obj-alc"/>
+<rect x="10" y="35" width="300" height="27" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="meta"/>
+<text xml:space="preserve" x="16.00" y="43.91" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="meta"><tspan>Meta</tspan></text>
+<text xml:space="preserve" x="16.00" y="50.81" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="meta"><tspan>el estado que se quiere alcanzar (cualitativa)</tspan></text>
+<text xml:space="preserve" x="16.00" y="56.98" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="meta"><tspan>Ej.: dejar de perder días con las planillas, con la facturación al día</tspan></text>
+<text xml:space="preserve" x="11.60" y="39.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="meta"><tspan>1</tspan></text>
+<rect x="222" y="77" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="s"/>
+<text xml:space="preserve" x="229.50" y="89.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="s"><tspan>S</tspan></text>
+<rect x="239" y="77" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="m"/>
+<text xml:space="preserve" x="246.50" y="89.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="m"><tspan>M</tspan></text>
+<rect x="256" y="77" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="a"/>
+<text xml:space="preserve" x="263.50" y="89.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="a"><tspan>A</tspan></text>
+<rect x="273" y="77" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="r"/>
+<text xml:space="preserve" x="280.50" y="89.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="r"><tspan>R</tspan></text>
+<rect x="290" y="77" width="15" height="20" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="t"/>
+<text xml:space="preserve" x="297.50" y="89.52" font-size="7" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="t"><tspan>T</tspan></text>
+<rect x="64" y="115" width="112" height="40" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="incluye"/>
+<text xml:space="preserve" x="66.60" y="127.81" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="incluye"><tspan>incluye</tspan></text>
+<text xml:space="preserve" x="66.60" y="134.71" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="incluye"><tspan>lo que se va a hacer</tspan></text>
+<text xml:space="preserve" x="66.60" y="140.88" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="incluye"><tspan>Ej.: la carga de clientes, los pedidos por internet, el</tspan></text>
+<text xml:space="preserve" x="66.60" y="146.08" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="incluye"><tspan>comprobante con impuesto y la planilla mensual</tspan></text>
+<rect x="182" y="115" width="124" height="40" rx="1.6" fill="#ffffff" stroke="#236c9c" stroke-width="0.6" stroke-dasharray="2.4 1.2" data-caja="noincluye"/>
+<text xml:space="preserve" x="184.60" y="127.81" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="noincluye"><tspan>no incluye</tspan></text>
+<text xml:space="preserve" x="184.60" y="134.71" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="noincluye"><tspan>lo que se nombró pero no es para ahora</tspan></text>
+<text xml:space="preserve" x="184.60" y="140.88" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="noincluye"><tspan>Ej.: pagos en línea, envíos ni integración con el sistema</tspan></text>
+<text xml:space="preserve" x="184.60" y="146.08" font-size="4.0" text-anchor="start" fill="#5a5a5a" data-en="noincluye"><tspan>contable</tspan></text>
 <line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
-<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Fuente: §1.1 del documento, «El objetivo y el alcance»; las cinco letras, Doran [106].</tspan></text>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Los ejemplos (Ej.) son del ejercicio, hipotético. Fuente: §1.1, «El objetivo y el alcance»; las cinco letras, Doran [106].</tspan></text>
 <text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S03 · Análisis de arquitectura .NET · documento v0.21 · 28/12/2026 · sha256 b0665746051b</tspan></text>
 </svg>

@@ -2,6 +2,27 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (análisis de arquitectura .NET: AR-S03 con un ejemplo en cada bloque)
+
+El responsable del producto (PO) pidió un ejemplo corto en cada bloque del slice AR-S03 (meta, objetivo y alcance). Debajo de la definición de cada bloque va, en gris, el ejemplo del ejercicio de §1.1 del documento.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **`Capitulo-1/AR-S03-meta-objetivo-y-alcance`** (definición, SVG y PNG): un ejemplo en la meta, el objetivo, lo que incluye y lo que no incluye el alcance. El slice pasa el tope de 40 palabras por decisión del PO (`tope_motivo`).
+- **`Generadores/slices.py`:** el campo `ejemplo` de una caja (en gris, debajo del texto) y un ancho máximo de texto (`w_texto`). Los otros quince slices no cambian.
+- **`Generadores/verificar_slices.py`:** cuenta las palabras del ejemplo en el tope de cada caja.
+- **`Capitulo-1-Analisis.md` y `../Perfil-Y-Propuesta-De-Trabajo.md`** (decisión D-57): el apartamiento de AR-S03.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** «agregale un ejemplo corto en cada item o bloque en /AR-S03-meta-objetivo-y-alcance.png».
+- **Alcance:** este PR (los ejemplos de AR-S03).
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: AR-S00 con una descripción de cada paso)
 
 El responsable del producto (PO) pidió que el mapa del recorrido completo, el slice AR-S00, lleve una descripción corta de cada paso. Cada paso muestra ahora, debajo de su código, el texto de su caja en el Diagrama 1 del documento.

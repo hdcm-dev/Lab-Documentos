@@ -11,7 +11,7 @@ texto no entra en su caja. El SVG nunca se edita a mano: toda corrección va a l
 
 Elementos de la definición (coordenadas en unidades del lienzo, 320 x 180; una unidad son 6 px):
 - caja:   x, y, w, h, titulo, texto, zona, marca (tachada | resaltada | a-trazos), alinear (arriba | centro), n, fuente,
-          pad (margen interior; por defecto 2,6);
+          pad (margen interior; por defecto 2,6), ejemplo (en gris, debajo del texto), w_texto (ancho máximo del texto);
           capa «fondo» para un contenedor, que se pinta antes que las flechas
 - texto:  x, y, texto, tam, anchor, negrita, color, w (si se da, el texto se parte en ese ancho)
 - flecha: desde, hasta (ids de caja), trazo, rotulo, lados [salida, llegada], puntos (recorrido a mano)
@@ -45,6 +45,7 @@ CUERPO = (34.0, 158.0)          # franja vertical del cuerpo
 T_TITULO, T_PREGUNTA = 9.0, 5.2
 T_CAJA_TIT, T_CAJA = 5.0, 4.6
 T_TABLA, T_ROTULO, T_PIE, T_NUM = 4.0, 3.8, 2.8, 3.0
+T_EJEMPLO = 4.0
 INTERLINEA = 1.3
 PAD = 2.6
 
@@ -160,17 +161,19 @@ def marcadores(s):
     s.add("</defs>")
 
 
-def bloque_de_texto(titulo, texto, w, tam_tit, tam):
-    """Líneas de una caja: [(linea, tam, negrita)] y su alto total."""
+def bloque_de_texto(titulo, texto, w, tam_tit, tam, ejemplo=None, tam_ej=None):
+    """Líneas de una caja: [(linea, tam, negrita, clase)] y su alto total. La clase es «tit», «txt» o «ej»; entre
+    un grupo y el siguiente van 0,8 unidades."""
     filas = []
     if titulo:
-        filas += [(l, tam_tit, True) for l in partir(titulo, tam_tit, w, True)]
+        filas += [(l, tam_tit, True, "tit") for l in partir(titulo, tam_tit, w, True)]
     if texto:
         for parrafo in texto.split("\n"):
-            filas += [(l, tam, False) for l in partir(parrafo, tam, w)]
-    alto = sum(t * INTERLINEA for _, t, _ in filas)
-    if titulo and texto:
-        alto += 0.8
+            filas += [(l, tam, False, "txt") for l in partir(parrafo, tam, w)]
+    if ejemplo:
+        filas += [(l, tam_ej or tam, False, "ej") for l in partir(ejemplo, tam_ej or tam, w)]
+    alto = sum(t * INTERLINEA for _, t, _, _ in filas)
+    alto += 0.8 * sum(1 for a, b in zip(filas, filas[1:]) if a[3] != b[3])
     return filas, alto
 
 
@@ -188,8 +191,9 @@ def dibujar_caja(s, e, pieza):
     tam = e.get("tam", T_CAJA)
     pad = e.get("pad", PAD)
     izq = pad + (3.4 if e.get("n") else 0)
-    util = w - izq - pad
-    filas, alto = bloque_de_texto(e.get("titulo"), e.get("texto"), util, tam_tit, tam)
+    util = min(w - izq - pad, e.get("w_texto", w))
+    filas, alto = bloque_de_texto(e.get("titulo"), e.get("texto"), util, tam_tit, tam,
+                                  e.get("ejemplo"), e.get("tam_ejemplo", T_EJEMPLO))
     off = e.get("margen_sup", 0)
     if e.get("icono") == "persona":
         cx = x + w / 2
@@ -206,13 +210,14 @@ def dibujar_caja(s, e, pieza):
     anchor = e.get("anchor", "start")
     tx = x + izq if anchor == "start" else x + w / 2
     color = GRIS_TEXTO if marca == "tachada" else TINTA
-    previo_tit = None
-    for linea, t, neg in filas:
-        if previo_tit is True and not neg:
+    previa = None
+    for linea, t, neg, clase in filas:
+        if previa is not None and clase != previa:
             cy += 0.8
-        s.linea_texto(tx, cy + base_de_linea(t), linea, t, neg, anchor, color, f'data-en="{e["id"]}"')
+        col = GRIS_TEXTO if clase == "ej" else color
+        s.linea_texto(tx, cy + base_de_linea(t), linea, t, neg, anchor, col, f'data-en="{e["id"]}"')
         cy += t * INTERLINEA
-        previo_tit = neg
+        previa = clase
     if e.get("n"):
         s.texto(x + 1.6, y + 1.6 + T_NUM, str(e["n"]), T_NUM, True, "start", GRIS_TEXTO, f'data-en="{e["id"]}"')
     if marca == "tachada":

@@ -80,7 +80,7 @@ def textos_de(d):
     for e in d["elementos"]:
         t = e["tipo"]
         if t == "caja":
-            out.append((f"caja {e['id']}", " ".join(x for x in (e.get("titulo"), e.get("texto")) if x), True))
+            out.append((f"caja {e['id']}", " ".join(x for x in (e.get("titulo"), e.get("texto"), e.get("ejemplo")) if x), True))
         elif t in ("texto", "bloque") and e.get("texto"):
             out.append((f"{t} «{e['texto'][:20]}»", e["texto"], not e.get("no_cuenta")))
         elif t == "tabla":

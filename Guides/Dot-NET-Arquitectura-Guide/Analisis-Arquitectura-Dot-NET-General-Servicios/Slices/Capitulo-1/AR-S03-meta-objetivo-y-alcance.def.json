@@ -7,40 +7,49 @@
  "version_documento": "0.21",
  "nombre_corto": "Análisis de arquitectura .NET",
  "fecha": "28/12/2026",
- "leyenda": "Esquemática. Fuente: §1.1 del documento, «El objetivo y el alcance»; las cinco letras, Doran [106].",
+ "leyenda": "Esquemática. Los ejemplos (Ej.) son del ejercicio, hipotético. Fuente: §1.1, «El objetivo y el alcance»; las cinco letras, Doran [106].",
  "elementos": [
   {
    "tipo": "caja",
    "id": "meta",
    "n": 1,
    "x": 10,
-   "y": 36,
+   "y": 35,
    "w": 300,
-   "h": 30,
+   "h": 27,
    "zona": "Z4",
    "titulo": "Meta",
    "texto": "el estado que se quiere alcanzar (cualitativa)",
-   "fuente": "Meta        el estado que se quiere alcanzar, en palabras (cualitativa)"
+   "fuente": [
+    "Meta        el estado que se quiere alcanzar, en palabras (cualitativa)",
+    "dejar de perder días con las planillas, con la facturación al día"
+   ],
+   "ejemplo": "Ej.: dejar de perder días con las planillas, con la facturación al día"
   },
   {
    "tipo": "caja",
    "id": "objetivo",
    "n": 2,
    "x": 10,
-   "y": 78,
+   "y": 70,
    "w": 300,
-   "h": 32,
+   "h": 34,
    "zona": "Z1",
    "titulo": "Objetivo",
    "texto": "qué, cómo se mide, quién, para cuándo",
-   "fuente": "Objetivo    qué se logra · cómo se mide · quién responde · para cuándo",
-   "capa": "fondo"
+   "fuente": [
+    "Objetivo    qué se logra · cómo se mide · quién responde · para cuándo",
+    "contabilidad factura cada mes sin cargar datos a mano, desde el cierre de marzo; responsable: la gerente"
+   ],
+   "capa": "fondo",
+   "w_texto": 200,
+   "ejemplo": "Ej.: contabilidad factura cada mes sin cargar datos a mano, desde marzo; responsable: la gerente"
   },
   {
    "tipo": "caja",
    "id": "s",
    "x": 222,
-   "y": 84,
+   "y": 77,
    "w": 15,
    "h": 20,
    "zona": "blanco",
@@ -53,7 +62,7 @@
    "tipo": "caja",
    "id": "m",
    "x": 239,
-   "y": 84,
+   "y": 77,
    "w": 15,
    "h": 20,
    "zona": "blanco",
@@ -65,7 +74,7 @@
    "tipo": "caja",
    "id": "a",
    "x": 256,
-   "y": 84,
+   "y": 77,
    "w": 15,
    "h": 20,
    "zona": "blanco",
@@ -77,7 +86,7 @@
    "tipo": "caja",
    "id": "r",
    "x": 273,
-   "y": 84,
+   "y": 77,
    "w": 15,
    "h": 20,
    "zona": "blanco",
@@ -89,7 +98,7 @@
    "tipo": "caja",
    "id": "t",
    "x": 290,
-   "y": 84,
+   "y": 77,
    "w": 15,
    "h": 20,
    "zona": "blanco",
@@ -102,9 +111,9 @@
    "id": "alcance",
    "n": 3,
    "x": 10,
-   "y": 122,
+   "y": 112,
    "w": 300,
-   "h": 36,
+   "h": 46,
    "zona": "Z3",
    "titulo": "Alcance",
    "fuente": "Alcance     incluye: lo que se va a hacer",
@@ -114,25 +123,33 @@
    "tipo": "caja",
    "id": "incluye",
    "x": 64,
-   "y": 125,
+   "y": 115,
    "w": 112,
-   "h": 30,
+   "h": 40,
    "zona": "blanco",
    "titulo": "incluye",
-   "texto": "lo que se va a hacer"
+   "texto": "lo que se va a hacer",
+   "ejemplo": "Ej.: la carga de clientes, los pedidos por internet, el comprobante con impuesto y la planilla mensual",
+   "fuente": [
+    "incluye la carga de clientes (con su tipo y su dirección), los pedidos por internet, el comprobante con impuesto y la planilla mensual"
+   ]
   },
   {
    "tipo": "caja",
    "id": "noincluye",
    "x": 182,
-   "y": 125,
+   "y": 115,
    "w": 124,
-   "h": 30,
+   "h": 40,
    "zona": "blanco",
    "marca": "a-trazos",
    "titulo": "no incluye",
    "texto": "lo que se nombró pero no es para ahora",
-   "fuente": "no incluye: lo que se nombró pero no es para ahora"
+   "fuente": [
+    "no incluye: lo que se nombró pero no es para ahora",
+    "no incluye pagos en línea, envíos ni integración con el sistema contable"
+   ],
+   "ejemplo": "Ej.: pagos en línea, envíos ni integración con el sistema contable"
   },
   {
    "tipo": "flecha",
@@ -140,11 +157,11 @@
    "puntos": [
     [
      40,
-     66
+     62
     ],
     [
      40,
-     78
+     70
     ]
    ]
   },
@@ -154,14 +171,16 @@
    "puntos": [
     [
      40,
-     110
+     104
     ],
     [
      40,
-     122
+     112
     ]
    ],
    "trazo": "continuo"
   }
- ]
+ ],
+ "tope_palabras": 100,
+ "tope_motivo": "El PO, 28/12: «agregale un ejemplo corto en cada item o bloque en /AR-S03-meta-objetivo-y-alcance.png». Los ejemplos son los del ejercicio en §1.1."
 }

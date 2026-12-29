@@ -1,0 +1,37 @@
+<section id="s38" lang="es">
+<p class="ojo">§3.7 · IM4 Las aplicaciones · Diagrama 28</p>
+<h2>Mismas capas, dos hosts</h2>
+<p class="preg">El componente hace el mismo trabajo que el endpoint</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Diagrama de secuencia de la carga de un cliente: el cliente HTTP manda el POST al endpoint; el endpoint llama a EjecutarAsync de CargarCliente; el caso de uso crea el Cliente, que valida R1 y R2; pregunta al repositorio si el DNI existe, para R3, y el repositorio hace un SELECT en la base; después le pide agregar el cliente, y el repositorio hace un INSERT. El caso de uso devuelve el id al endpoint, que responde 201 Created.">
+<defs><marker id="ms38" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms38p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#C3CBD4" stroke-width="2" stroke-dasharray="6 6"><path d="M100 60 V520"/><path d="M512 60 V520"/><path d="M832 60 V520"/><path d="M1102 60 V520"/><path d="M1372 60 V520"/><path d="M1589 60 V520"/></g>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M100 106 H508" marker-end="url(#ms38)"/>
+<path d="M512 152 H828" marker-end="url(#ms38)"/>
+<path d="M832 226 H1098" marker-end="url(#ms38)"/>
+<path d="M832 272 H1368" marker-end="url(#ms38)"/>
+<path d="M1372 318 H1585" marker-end="url(#ms38)"/>
+<path d="M832 364 H1368" marker-end="url(#ms38)"/>
+<path d="M1372 410 H1585" marker-end="url(#ms38)"/>
+</g>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7"><path d="M832 456 H516" marker-end="url(#ms38p)"/><path d="M512 502 H104" marker-end="url(#ms38p)"/></g>
+</svg>
+<div class="pin nodo" style="left:128px;top:300px;width:200px;height:60px;justify-content:center"><p>Cliente HTTP</p></div>
+<div class="pin nodo" style="left:510px;top:300px;width:260px;height:60px;justify-content:center;border-color:#2D5F8B"><p>Endpoint POST (Api)</p></div>
+<div class="pin nodo" style="left:820px;top:300px;width:280px;height:60px;justify-content:center;background:#E2E6EB;border-color:#2D5F8B"><p style="line-height:1.05;text-align:center">CargarCliente (Application)</p></div>
+<div class="pin nodo" style="left:1130px;top:300px;width:200px;height:60px;justify-content:center;background:#A8C8E8;border-color:#2D5F8B"><p style="line-height:1.05;text-align:center">Cliente (Domain)</p></div>
+<div class="pin nodo" style="left:1370px;top:300px;width:260px;height:60px;justify-content:center;background:#DCE1E7"><p style="line-height:1.05;text-align:center">ClienteRepositorio (Infrastructure)</p></div>
+<div class="pin nodo" style="left:1642px;top:300px;width:150px;height:60px;justify-content:center"><p>Base</p></div>
+<p class="pin etq" style="left:240px;top:370px">POST /api/v1/clientes (dni, nombre…)</p>
+<p class="pin etq" style="left:652px;top:416px">EjecutarAsync(comando)</p>
+<p class="pin etq" style="left:972px;top:462px;white-space:normal;width:250px">new Cliente(...) valida R1 y R2</p>
+<p class="pin etq" style="left:972px;top:536px">ExisteDniAsync(dni) para R3</p>
+<p class="pin etq" style="left:1512px;top:582px">SELECT</p>
+<p class="pin etq" style="left:972px;top:628px">AgregarAsync(cliente)</p>
+<p class="pin etq" style="left:1512px;top:674px">INSERT</p>
+<p class="pin etq" style="left:760px;top:720px">id</p>
+<p class="pin etq" style="left:380px;top:766px">201 Created</p>
+<p class="ley">Diagrama de secuencia. Fuente: §3.7, Diagrama 28, con la API; con Blazor, el componente ocupa el lugar del endpoint («Qué muestra el ejemplo»). Punteadas: las respuestas. Hipotético.</p>
+<div class="pie"><p>AR-S38 · §3.7 · Diagrama 28</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>El recorrido de la carga de un cliente por las capas, desde la API: el endpoint traduce el POST en un comando y llama al caso de uso; el caso de uso crea el Cliente, que valida R1 y R2, pregunta al repositorio por el DNI para R3 y lo agrega; el repositorio habla con la base. El caso de uso devuelve el id y el endpoint responde 201 Created. Entre la API y Blazor sólo cambia el adaptador de entrada: el componente hace el mismo trabajo que el endpoint.</aside>
+</section>

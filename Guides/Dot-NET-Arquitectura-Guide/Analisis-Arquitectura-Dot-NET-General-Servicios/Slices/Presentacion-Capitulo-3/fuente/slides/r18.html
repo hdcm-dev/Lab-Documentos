@@ -1,0 +1,44 @@
+<section id="r18" class="proy" lang="es">
+<p class="ojo">El proyecto · después de IM4</p>
+<h2>El proyecto después de las aplicaciones</h2>
+<p class="preg">Qué se agrega y cómo se ve</p>
+<div class="cuerpo fila" style="gap:32px;align-items:flex-start">
+<div class="col" style="gap:0;width:612px">
+<p class="rot">El repositorio: src/</p>
+<div class="arbol" style="width:612px">
+<p>src/</p>
+<p>├── Distribuidora.Domain/</p>
+<p>├── Distribuidora.Application/</p>
+<p>├── Distribuidora.Infrastructure/</p>
+<p>├── Distribuidora.Api/</p>
+<p class="n i1">└── Program.cs</p>
+<p>└── Distribuidora.Web/</p>
+<p class="n i1">├── Program.cs</p>
+<p class="n i1">└── Components/Pages/Clientes.razor</p>
+</div>
+<p class="nota" style="margin-top:16px;font-size:24px">El componente hace el mismo trabajo que el endpoint: arma el comando, llama al caso de uso y muestra el resultado o el mensaje de la regla.</p>
+</div>
+<div class="col" style="gap:14px;flex:1">
+<div class="cod" style="padding:10px 22px">
+<p class="h" style="color:#2D5F8B">Distribuidora.Api/Program.cs · el endpoint</p>
+<p>var clientes = app.MapGroup("/api/v1/clientes")</p>
+<p class="i2">.RequireAuthorization("Administrador");&#160;&#160;&#160;// R6</p>
+<p>var id = await cu.EjecutarAsync(cmd, ct);</p>
+<p>return Results.Created($"/api/v1/clientes/{id}", new { id });&#160;// E1</p>
+<p class="c">catch (ReglaDeNegocioException ex)&#160;&#160;&#160;// E2, E3, E4</p>
+<p>return Results.UnprocessableEntity(new { error = ex.Message });</p>
+</div>
+<div class="cod" style="padding:10px 22px">
+<p class="h" style="color:#2D5F8B">Distribuidora.Web/Components/Pages/Clientes.razor · el componente</p>
+<p>@inject CargarCliente Carga</p>
+<p>await Carga.EjecutarAsync(new CargarClienteComando(</p>
+<p class="i2">nuevo.Dni, nuevo.Nombre, nuevo.Telefono, nuevo.Email));</p>
+<p class="c">catch (ReglaDeNegocioException ex)</p>
+<p class="i2">error = ex.Message;</p>
+</div>
+</div>
+</div>
+<p class="ley">Hipotético. Fuente: §3.7, el código de la API y de Blazor, en extracto (líneas sueltas); las rutas, las de sus encabezados. El Diagrama 47 no le pone fecha a IM4. En azul, lo que se agrega en este paso.</p>
+<div class="pie"><p>AR-R18 · §3.7</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Las aplicaciones agregan lo que el esqueleto dejó vacío en los hosts: el Program.cs de cada uno y el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.</aside>
+</section>

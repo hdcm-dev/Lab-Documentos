@@ -1,0 +1,31 @@
+<section id="s69" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · Diagrama 19</p>
+<h2>La misma inyección, con la interfaz en dos lugares</h2>
+<p class="preg">¿Inyectar el DAO ya es invertir la dependencia?</p>
+<div class="zona z4" style="left:128px;top:300px;width:1664px;height:190px"><p>Capas con inyección: la interfaz vive en la DAL</p></div>
+<div class="zona z1" style="left:128px;top:505px;width:1664px;height:190px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Clean: la interfaz vive en Application</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="400" viewBox="0 0 1664 400" aria-label="Arriba, en capas: el servicio de la BLL tiene una referencia de compilación a IClienteDao, que vive en la DAL junto con ClienteDao, que la implementa. Abajo, en Clean: CargarCliente usa IClienteRepositorio, que vive en Application; ClienteRepositorio, en Infrastructure, la implementa y referencia a Application.">
+<defs><marker id="ms69" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms69p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#4B5565" stroke-width="2" stroke-dasharray="10 6"><rect x="640" y="46" width="1004" height="136" rx="12"/><rect x="20" y="251" width="1004" height="136" rx="12"/></g>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M400 128 H656" marker-end="url(#ms69)"/><path d="M400 333 H656" marker-end="url(#ms69)"/></g>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7"><path d="M1240 128 H1024" marker-end="url(#ms69p)"/><path d="M1240 333 H1024" marker-end="url(#ms69p)"/></g>
+</svg>
+<p class="pin" style="left:780px;top:350px;font-size:24px;font-weight:700;color:#4B5565">DAL</p>
+<p class="pin" style="left:160px;top:555px;font-size:24px;font-weight:700;color:#2D5F8B">Application</p>
+<div class="pin nodo" style="left:168px;top:383px;width:360px;height:90px"><p>Servicio (BLL)</p></div>
+<div class="pin nodo" style="left:788px;top:383px;width:360px;height:90px"><p>IClienteDao (DAL)</p></div>
+<div class="pin nodo" style="left:1368px;top:383px;width:360px;height:90px"><p>ClienteDao (DAL)</p></div>
+<div class="pin nodo" style="left:168px;top:588px;width:360px;height:90px"><p>CargarCliente (Application)</p></div>
+<div class="pin nodo" style="left:788px;top:588px;width:360px;height:90px;border-color:#2D5F8B"><p><b>IClienteRepositorio (Application)</b></p></div>
+<div class="pin nodo" style="left:1368px;top:588px;width:360px;height:90px"><p>ClienteRepositorio (Infrastructure)</p></div>
+<p class="pin etq" style="left:548px;top:370px;width:220px;text-align:center">referencia de<br>compilación</p>
+<p class="pin etq" style="left:1158px;top:392px;width:200px;text-align:center">implementa</p>
+<p class="pin etq" style="left:1158px;top:572px;width:200px;text-align:center">implementa y<br>referencia</p>
+<div class="pin caja blanco" style="left:128px;top:712px;width:1664px;height:118px;justify-content:center;gap:6px;padding:10px 28px">
+<p class="t" style="font-size:26px">Con la interfaz en Application, la referencia se da vuelta: la DAL (Infrastructure) conoce a Application, y Application no sabe que existe una base.</p>
+<p class="ej" style="font-size:26px">«la DI es el cableado, la IoC es la dirección y el DIP es la forma.»</p>
+</div>
+<p class="ley">Esquemática. Fuente: §3.1 y Diagrama 19 del documento; la primera frase de abajo es Opinión del documento; la cita, Schuchert [91]. Punteadas: implementa. Recuadro punteado: el proyecto donde vive la interfaz.</p>
+<div class="pie"><p>AR-S69 · §3.1 · Diagrama 19</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Inyección de dependencias no es lo mismo que inversión de dependencias: en el esquema en capas también se inyectaba el DAO. La diferencia está en dónde vive la interfaz. Con la interfaz en la DAL, el servicio sigue referenciando a la DAL para compilar; con la interfaz en Application, la referencia se da vuelta y Application no sabe que existe una base. Schuchert lo resume: la DI es el cableado, la IoC es la dirección y el DIP es la forma.</aside>
+</section>

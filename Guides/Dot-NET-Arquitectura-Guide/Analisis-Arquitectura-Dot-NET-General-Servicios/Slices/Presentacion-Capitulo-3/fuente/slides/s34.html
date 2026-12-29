@@ -1,0 +1,29 @@
+<section id="s34" lang="es">
+<p class="ojo">§3.4 · DI2 El esqueleto · Diagrama 23</p>
+<h2>Referencias entre proyectos</h2>
+<p class="preg">¿Este proyecto puede conocer a este otro, según la regla?</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Distribuidora.Api, Distribuidora.Web y Distribuidora.Infrastructure referencian a Distribuidora.Application, que referencia a Distribuidora.Domain: las flechas apuntan hacia adentro. Las flechas punteadas, de los dos hosts a Infrastructure, son la referencia que sólo usa Program.cs.">
+<defs><marker id="ms34" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms34p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M622 58 H672 V190 H738" marker-end="url(#ms34)"/>
+<path d="M622 208 H738" marker-end="url(#ms34)"/>
+<path d="M622 428 H672 V226 H738" marker-end="url(#ms34)"/>
+<path d="M1162 208 H1240" marker-end="url(#ms34)"/>
+</g>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7">
+<path d="M202 80 H162 V440 H198" marker-end="url(#ms34p)"/>
+<path d="M202 230 H178 V410 H198" marker-end="url(#ms34p)"/>
+</g>
+</svg>
+<div class="pin nodo" style="left:330px;top:310px;width:420px;height:96px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>Distribuidora.Api</b></p><p>host REST</p></div>
+<div class="pin nodo" style="left:330px;top:460px;width:420px;height:96px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>Distribuidora.Web</b></p><p>host Blazor Server</p></div>
+<div class="pin nodo" style="left:330px;top:680px;width:420px;height:96px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>Distribuidora.Infrastructure</b></p><p>EF Core + repositorio</p></div>
+<div class="pin nodo" style="left:870px;top:460px;width:420px;height:96px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border-color:#2D5F8B"><p><b>Distribuidora.Application</b></p><p>casos de uso + puertos</p></div>
+<div class="pin nodo" style="left:1372px;top:460px;width:420px;height:96px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border:3px solid #2D5F8B;background:#A8C8E8"><p><b>Distribuidora.Domain</b></p><p>entidades + reglas</p></div>
+<p class="pin etq" style="left:128px;top:600px;width:150px;white-space:normal">sólo Program.cs</p>
+<div class="pin caja z1" style="left:870px;top:600px;width:922px;height:108px;justify-content:center;padding:10px 24px"><p class="t" style="font-size:24px">Las referencias apuntan hacia adentro: los hosts conocen a Application; Application, a Domain; Domain no conoce a nadie.</p></div>
+<div class="pin caja z4" style="left:870px;top:722px;width:922px;height:108px;justify-content:center;padding:10px 24px"><p class="t" style="font-size:24px">El host sí referencia a Infrastructure, pero sólo en un lugar.<br>En .NET, ese lugar es Program.cs.</p></div>
+<p class="ley">Esquemática: las flechas apuntan hacia adentro. Fuente: §3.4 y Diagrama 23 del documento; el <i>composition root</i>, Seemann [30]. Punteadas: la referencia sólo desde Program.cs.</p>
+<div class="pie"><p>AR-S34 · §3.4 · Diagrama 23</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>La solución Distribuidora.sln tiene cinco proyectos, y las referencias apuntan hacia adentro: los hosts conocen a Application; Application, a Domain; Domain no conoce a nadie. Infrastructure también apunta a Application, porque implementa sus puertos. El host sí referencia a Infrastructure, pero sólo en el composition root, que en .NET es Program.cs.</aside>
+</section>

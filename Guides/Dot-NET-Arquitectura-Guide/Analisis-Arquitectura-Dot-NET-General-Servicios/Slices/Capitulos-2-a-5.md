@@ -23,6 +23,7 @@ Diseño preliminar, alineado con el documento v0.14: un slice de mapa por capít
 | AR-S37 | 3.6 | Del criterio a la prueba: Dado / Cuando / Entonces → *Arrange* / *Act* / *Assert* | La tabla de E2 |
 | AR-S38 | 3.7 | Dos hosts, un núcleo | Diagrama 28 |
 | AR-S39 | 3.8 | Cada pieza del esquema clásico y su lugar en Clean | Diagramas 14 y 15 |
+| AR-S60 a AR-S69 | Capítulo 3 | Láminas nuevas de la presentación: el traslado, sus mapas conceptuales y las preguntas para crear las clases | [Presentacion-Capitulo-3.md](Presentacion-Capitulo-3.md) |
 | AR-P04 | Capítulo 4 | Póster: núcleo compartido o backend con API | Capítulo 4 completo |
 | AR-S40 | Capítulo 4 | Mapa del capítulo 4 | El encabezado del capítulo |
 | AR-S41 | 4.3 | Esquema A y esquema B | Diagramas 16 y 17 |

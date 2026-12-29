@@ -1,0 +1,37 @@
+<section id="s41" lang="es">
+<p class="ojo">§4.3 · DI4 La decisión de despliegue · Diagramas 32 y 33</p>
+<h2>Los dos esquemas</h2>
+<p class="preg">¿El núcleo en cada host, o un backend con API?</p>
+<div class="pin z1" style="left:128px;top:300px;width:808px;height:530px;border-radius:14px;padding:8px 17px"><p style="font-size:24px;font-weight:700;color:#4B5565">Esquema A: varios hosts sobre un núcleo compartido</p></div>
+<div class="pin z3" style="left:984px;top:300px;width:808px;height:530px;border-radius:14px;padding:8px 17px"><p style="font-size:24px;font-weight:700;color:#3A4352">Esquema B: un backend con API y hosts de vistas</p></div>
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Esquema A: tres hosts, cada uno con su UI y su copia del núcleo, llegan por EF Core a una sola base. Esquema B: las vistas y la futura app móvil llaman por HTTP a la API del backend; el hub del backend manda eventos a las vistas, punteado; sólo el backend llega a la base por EF Core.">
+<defs><marker id="ms41" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms41p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M404 296 V386" marker-end="url(#ms41)"/>
+<path d="M140 296 V340 H324 V386" marker-end="url(#ms41)"/>
+<path d="M668 296 V340 H484 V386" marker-end="url(#ms41)"/>
+<path d="M1172 202 V258" marker-end="url(#ms41)"/>
+<path d="M1260 438 V488" marker-end="url(#ms41)"/>
+</g>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7">
+<path d="M972 186 V258" marker-end="url(#ms41p)"/>
+<path d="M1472 262 V206" marker-end="url(#ms41p)"/>
+</g>
+</svg>
+<div class="pin caja blanco" style="left:148px;top:350px;width:240px;height:196px;padding:10px 14px;gap:4px;align-items:center"><p class="t" style="font-size:24px;font-weight:700">Host Portal</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">UI Portal</p></div><p class="flecha" style="font-size:28px;line-height:1">↓</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Núcleo (copia)</p></div></div>
+<div class="pin caja blanco" style="left:412px;top:350px;width:240px;height:196px;padding:10px 14px;gap:4px;align-items:center"><p class="t" style="font-size:24px;font-weight:700">Host Admin</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">UI Admin</p></div><p class="flecha" style="font-size:28px;line-height:1">↓</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Núcleo (copia)</p></div></div>
+<div class="pin caja blanco" style="left:676px;top:350px;width:240px;height:196px;padding:10px 14px;gap:4px;align-items:center"><p class="t" style="font-size:24px;font-weight:700">Host Landing</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">UI Landing</p></div><p class="flecha" style="font-size:28px;line-height:1">↓</p><div class="caja z2" style="width:200px;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Núcleo (copia)</p></div></div>
+<p class="pin" style="left:546px;top:552px;width:120px;font-size:24px;font-style:italic;color:#4B5565">EF Core</p>
+<div class="pin caja z4" style="left:332px;top:640px;width:400px;height:86px;padding:6px 16px;gap:0;align-items:center;justify-content:center"><p class="t" style="font-weight:700">Base</p><p class="t" style="font-size:24px">un esquema, 3 aplicaciones</p></div>
+<p class="pin" style="left:148px;top:748px;width:768px;font-size:24px;font-style:italic;line-height:1.25;color:#4B5565">Cada host lleva su propia copia compilada, y esa copia puede quedar en una versión distinta a la de los otros hosts.</p>
+<div class="pin caja blanco" style="left:1004px;top:360px;width:190px;height:76px;padding:4px 10px;border-style:dashed;border-color:#4B5565;align-items:center;justify-content:center"><p class="t" style="font-size:24px;line-height:1.1;text-align:center">App móvil (futura)</p></div>
+<div class="pin caja blanco" style="left:1214px;top:344px;width:558px;height:108px;padding:8px 14px;gap:6px"><p class="t" style="font-size:24px;font-weight:700">Hosts de vistas</p><div class="fila" style="gap:12px"><div class="caja z2" style="flex:1;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Portal</p></div><div class="caja z2" style="flex:1;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Admin</p></div><div class="caja z2" style="flex:1;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Landing</p></div></div></div>
+<p class="pin" style="left:1312px;top:462px;width:100px;font-size:24px;font-style:italic;color:#4B5565">HTTP</p>
+<p class="pin" style="left:1612px;top:462px;width:140px;font-size:24px;font-style:italic;color:#4B5565">eventos</p>
+<div class="pin caja blanco" style="left:1004px;top:512px;width:768px;height:176px;padding:10px 14px;gap:8px"><p class="t" style="font-size:24px;font-weight:700">Backend (Clean Architecture adentro)</p><div class="fila" style="gap:16px"><div class="caja z2" style="flex:1;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">API HTTP /v1</p></div><div class="caja z2" style="flex:1;padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Hub SignalR</p></div></div><div class="caja z6" style="padding:6px 10px;align-items:center"><p class="t" style="font-size:24px">Domain · Application · Infrastructure</p></div></div>
+<p class="pin" style="left:1402px;top:694px;width:120px;font-size:24px;font-style:italic;color:#4B5565">EF Core</p>
+<div class="pin caja z4" style="left:1188px;top:742px;width:400px;height:76px;padding:4px 16px;gap:0;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Base</p><p class="t" style="font-size:24px">un solo dueño</p></div>
+<p class="ley">Esquemática. Núcleo = Domain + Application + Infrastructure (EF Core). Punteadas: lo futuro y los eventos del hub. Fuente: §4.3, Diagramas 32 y 33.</p>
+<div class="pie"><p>AR-S41 · §4.3 · Diagramas 32 y 33</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Los dos esquemas del planteo. En A, cada host, Portal, Admin y Landing, lleva su propia copia compilada del núcleo, y las tres aplicaciones usan un mismo esquema de la base; cada copia puede quedar en una versión distinta. En B, un solo backend, con Clean Architecture adentro, expone la API HTTP y el hub de SignalR; las vistas y la futura app móvil lo consumen por HTTP, y la base tiene un solo dueño. eShopOnWeb, de Microsoft, es un híbrido de los dos.</aside>
+</section>

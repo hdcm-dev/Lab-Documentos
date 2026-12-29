@@ -1,0 +1,24 @@
+<section id="s47" lang="es">
+<p class="ojo">§4.2 · DI4 La decisión de despliegue</p>
+<h2>Términos, para no mezclarlos</h2>
+<p class="preg">¿A y B son microservicios?</p>
+<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
+<table class="tabla" style="font-size:30px;width:1060px">
+<tr><th style="width:340px;padding:12px 16px">Término</th><th style="padding:12px 16px">Qué es</th></tr>
+<tr><td><b>Clean Architecture</b></td><td>Organización del código en capas concéntricas<br>No dice cómo se despliega</td></tr>
+<tr><td><b>Monolito</b></td><td>Una sola unidad de despliegue</td></tr>
+<tr><td><b>Microservicio</b></td><td>Cada servicio es dueño de sus datos</td></tr>
+<tr><td><b>Monolito distribuido</b></td><td>Varios servicios que, de todos modos, hay que desplegar juntos</td></tr>
+<tr><td><b>Monolito modular</b></td><td>Un solo despliegue dividido en módulos con límites claros</td></tr>
+</table>
+<div class="caja z4" style="flex:1;padding:28px 32px;gap:20px;border:3px solid #2D5F8B">
+<h3 style="color:#2D5F8B">Consecuencia</h3>
+<p class="t" style="font-size:32px;font-weight:700">ninguno de los dos esquemas es de microservicios</p>
+<p class="t"><b>A</b> es varios hosts sobre un núcleo y una base compartidos</p>
+<p class="t"><b>B</b> es un backend único con varios clientes de presentación</p>
+</div>
+</div>
+<p class="ley">Fuente: §4.2 del documento, la tabla de términos, con sus fuentes; la tabla también define el BFF.</p>
+<div class="pie"><p>AR-S47 · §4.2</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Antes de comparar, los nombres. Clean Architecture organiza el código y no dice cómo se despliega. Un microservicio es dueño de sus datos; un monolito distribuido son servicios que igual hay que desplegar juntos; un monolito modular es un solo despliegue con módulos de límites claros. Por eso ninguno de los dos esquemas es de microservicios: A es varios hosts sobre un núcleo y una base compartidos, y B, un backend único con varios clientes de presentación.</aside>
+</section>

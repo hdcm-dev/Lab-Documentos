@@ -1,0 +1,19 @@
+<section id="s48" lang="es">
+<p class="ojo">§4.4 · DI4 La decisión de despliegue</p>
+<h2>Contraste</h2>
+<p class="preg">¿Qué cambia entre A y B?</p>
+<div class="cuerpo">
+<table class="tabla" style="font-size:26px">
+<tr><th style="width:380px;padding:10px 16px">Dimensión</th><th style="padding:10px 16px">A: núcleo compartido</th><th style="padding:10px 16px;background:#C3CBD4">B: backend + API</th></tr>
+<tr><td><b>Contrato entre piezas</b></td><td>Esquema de la base y versión de las DLL</td><td>API HTTP y mensajes del hub</td></tr>
+<tr><td><b>Cambio de esquema que rompe</b></td><td>Lo ven los 3 hosts: hay que coordinar el despliegue</td><td>Lo ve sólo el backend, mientras la API no rompa</td></tr>
+<tr><td><b>Reglas de negocio</b></td><td>Cada host lleva su copia</td><td>Hay una sola copia, en el backend</td></tr>
+<tr><td><b>Nuevos clientes (app móvil, terceros)</b></td><td>Hay que construir una API de todos modos</td><td>La API ya existe</td></tr>
+<tr><td><b>Costo inicial</b></td><td>Bajo: la vista llama al servicio de aplicación en el mismo proceso</td><td>Más alto: DTO de transporte, cliente HTTP, autenticación entre vista y API, versionado</td></tr>
+<tr><td><b>Acceso a la base</b></td><td>Los 3 hosts tienen credenciales, incluso el landing</td><td>Sólo el backend toca la base</td></tr>
+</table>
+</div>
+<p class="ley">Fuente: §4.4 del documento, seis de sus diez dimensiones; el versionado y el tiempo real siguen en §4.5.</p>
+<div class="pie"><p>AR-S48 · §4.4</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>El contraste, dimensión por dimensión. En A, el contrato es el esquema de la base y la versión de las DLL, y un cambio que rompe lo ven los tres hosts; en B, el contrato es la API y los mensajes del hub, y un cambio de esquema lo ve sólo el backend, mientras la API no rompa. A cuesta menos al empezar, porque la vista llama al servicio en el mismo proceso; en B, la API ya existe para un cliente nuevo y sólo el backend toca la base.</aside>
+</section>

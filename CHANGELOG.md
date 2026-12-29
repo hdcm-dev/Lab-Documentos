@@ -2,6 +2,35 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 4)
+
+La presentación del capítulo 4, «Despliegue: núcleo compartido o backend con API», con el modelo del capítulo 1: el flujo del paso DI4, sus ideas y cómo queda el proyecto.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Presentacion-Capitulo-4.md`:** 15 láminas en el orden del capítulo, cada una con un comentario breve.
+- **`Presentacion-Capitulo-4/`:** las capturas y, en `fuente/`, la presentación misma. El `deck.css` es el del capítulo 1, más una clase al final (`.form.llave`) para la columna de claves de F27.
+- **`Presentacion-Capitulo-4.pdf` y `Presentacion-Capitulo-4.pptx`.**
+- **Piezas:**
+  - AR-S40 a AR-S49: el mapa y las ideas de §4.1 a §4.8;
+  - AR-F16: el flujo de DI4, del Diagrama 31;
+  - AR-R20 y AR-R21: el proyecto, con la lista de control del despliegue (F27) y el ADR-0004, y qué se entrega.
+  `verificar_presentacion.py` da 0 fallas; avisa sólo de dos rótulos propios.
+
+#### Cambiado
+
+- **`LEEME.md`:** la fila de estado de la presentación.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literal):** «hace lo mismo con los demas capitulos, por cada uno de los captitulos».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 5)
 
 La presentación del capítulo 5, «Persistencia con Entity Framework Core», con el modelo del capítulo 1: el flujo del paso IM3, sus ideas y cómo queda el proyecto.

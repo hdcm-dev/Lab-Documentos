@@ -1,0 +1,22 @@
+<section id="s42" lang="es">
+<p class="ojo">§4.5.1 · Esquema A · Diagrama 34</p>
+<h2>No todo cambio rompe</h2>
+<p class="preg">Expand/contract: un cambio de esquema sin desplegar todo junto</p>
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Diagrama de secuencia con cuatro participantes: las migraciones, la base, el Host Portal y el Host Admin. Las migraciones expanden la base; el Portal se despliega y usa la columna nueva; el Admin se despliega otro día; las migraciones contraen la base.">
+<defs><marker id="ms42" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#B9C2CD" stroke-width="3" stroke-dasharray="6 8"><path d="M180 110 V540"/><path d="M692 110 V540"/><path d="M1092 110 V540"/><path d="M1502 110 V540"/></g>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M180 184 H688" marker-end="url(#ms42)"/><path d="M1092 340 H696" marker-end="url(#ms42)"/><path d="M1502 418 H696" marker-end="url(#ms42)"/><path d="M180 496 H688" marker-end="url(#ms42)"/></g>
+</svg>
+<div class="pin caja z2" style="left:128px;top:300px;width:360px;height:60px;padding:4px 12px;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Migraciones (un solo dueño)</p></div>
+<div class="pin caja z2" style="left:720px;top:300px;width:200px;height:60px;padding:4px 12px;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Base</p></div>
+<div class="pin caja z2" style="left:1090px;top:300px;width:260px;height:60px;padding:4px 12px;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Host Portal</p></div>
+<div class="pin caja z2" style="left:1500px;top:300px;width:260px;height:60px;padding:4px 12px;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Host Admin</p></div>
+<p class="pin" style="left:318px;top:392px;font-size:26px;white-space:nowrap;background:#F6F4EF;padding:0 6px;color:#1C2330"><b>1. Expandir:</b> agrega la columna nueva (admite nulos)</p>
+<div class="pin caja z4" style="left:1090px;top:462px;width:670px;height:56px;padding:4px 16px;align-items:center;justify-content:center"><p class="t" style="font-size:24px;font-style:italic">Los dos hosts siguen en la versión vieja y funcionan</p></div>
+<p class="pin" style="left:830px;top:548px;font-size:26px;white-space:nowrap;background:#F6F4EF;padding:0 6px;color:#1C2330"><b>2. Migrar:</b> el Portal se despliega y usa la columna nueva</p>
+<p class="pin" style="left:830px;top:626px;font-size:26px;white-space:nowrap;background:#F6F4EF;padding:0 6px;color:#1C2330"><b>2. Migrar:</b> el Admin se despliega otro día</p>
+<p class="pin" style="left:318px;top:704px;font-size:26px;white-space:nowrap;background:#F6F4EF;padding:0 6px;color:#1C2330"><b>3. Contraer:</b> quita la columna vieja cuando nadie la usa</p>
+<p class="ley">Esquemática. Fuente: §4.5.1, Diagrama 34; el patrón, según [9] y [8]. Punteadas: la línea de vida de cada participante.</p>
+<div class="pie"><p>AR-S42 · §4.5.1 · Diagrama 34</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>La premisa «un cambio de esquema me obliga a desplegar todo» es cierta sólo para los cambios que rompen. Con expand/contract, primero se agrega lo nuevo sin quitar lo viejo, por ejemplo una columna que admite nulos; después se despliegan los hosts de a uno, y al final se quita lo viejo cuando ya nadie lo usa. Las migraciones tienen un solo dueño: un proyecto o un job aparte, no los tres hosts.</aside>
+</section>

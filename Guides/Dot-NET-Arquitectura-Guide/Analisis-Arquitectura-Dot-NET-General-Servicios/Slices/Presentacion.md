@@ -1,11 +1,13 @@
 # Presentación del capítulo 1: de la necesidad al requisito
 
-Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 32 y cuentan dos cosas a la vez:
+Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 33 y cuentan dos cosas a la vez:
 
 - **El tema.** Cada paso del análisis, de AN1 a AN7, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento, con la cadena completa a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (los slices AR-S02 a AR-S15).
-- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer.
+- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio, con lo nuevo en azul y lo que cambia en ocre, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer, y la última del análisis, la carpeta en el tiempo, hoja por hoja.
 
 **Descargas:** [PDF](Presentacion-Capitulo-1.pdf) · [PowerPoint](Presentacion-Capitulo-1.pptx).
+
+**Los demás capítulos:** [capítulo 2](Presentacion-Capitulo-2.md) · [capítulo 4](Presentacion-Capitulo-4.md) · [capítulo 5](Presentacion-Capitulo-5.md) · y el [póster del conjunto](AR-P00-poster-del-conjunto.jpg).
 
 **Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude. Su fuente, una página HTML por lámina, está en [`Presentacion/fuente/`](Presentacion/fuente/). [`Generadores/capturar_presentacion.py`](Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento. El estado y las reglas de las piezas están en el [LEEME](LEEME.md).
 
@@ -18,8 +20,8 @@ Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquit
 | AN4 Escribir | 19 a 22 |
 | AN5 Reglas del negocio | 23 a 25 |
 | AN6 Requisitos que pesan en la arquitectura | 26 a 28 |
-| AN7 Validar con el cliente | 29 a 31 |
-| Del negocio al software | 32 |
+| AN7 Validar con el cliente | 29 a 32 |
+| Del negocio al software | 33 |
 
 ## El recorrido completo, el mapa del capítulo 1 y el proyecto al nacer
 
@@ -53,7 +55,7 @@ El capítulo 1 en siete pasos, de escuchar a validar. Se llega con el encargo de
 
 *AR-R00 · Anexo D*
 
-El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), la carátula y el índice (F2), el plan (F19) y la preparación de la reunión (F1 y F3). Las plantillas de F0 a F28 se copian al empezar. La carátula guarda el pedido con las palabras de la gerente.
+El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), la carátula y el índice (F2), el plan (F19) y la preparación de la reunión (F1 y F3). Las plantillas de F0 a F29 se copian al empezar. La carátula guarda el pedido con las palabras de la gerente.
 
 ## AN1 Escuchar: el flujo del paso, sus ideas y lo que deja en el proyecto
 
@@ -87,7 +89,7 @@ Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qu
 
 *AR-R01 · Anexo D*
 
-Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4), el mapa de interesados, el inventario de documentos, las preguntas abiertas, cómo trabaja la organización, el objetivo y el alcance con sus cambios, y la hoja de cierre. La hoja de la gerente guarda sus palabras textuales y las preguntas que quedaron abiertas.
+Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4), el mapa de interesados, el inventario de documentos, las preguntas abiertas, cómo trabaja la organización, el objetivo y el alcance con sus cambios, y la hoja de cierre. La encuesta a los clientes (Q01, F29) va después de las entrevistas. El mapa llega a su versión 3 y el objetivo y el alcance a la 2, en el mismo archivo y con su historial, y el registro de cambios del análisis queda en la raíz de la carpeta. La hoja de la gerente guarda sus palabras textuales y las preguntas que quedaron abiertas.
 
 ## AN2 Separar necesidad, solución y requisito
 
@@ -283,13 +285,21 @@ Dos controles distintos antes del baseline. Verificar es confirmar que el requis
 
 *AR-R07 · Anexo D*
 
-El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó, qué se aprobó, qué pedido nuevo apareció y qué quedó abierto. Lo aprobado, fechado el 27/3, es el baseline con el que empieza el capítulo 2.
+El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó y qué se aprobó, ahora también el objetivo y el alcance en su versión 2. El pedido nuevo entra como C3 al registro de cambios. El baseline es la lista de cada pieza con su hoja y su versión, y la etiqueta analisis-baseline se pone en el mismo cambio guardado que el acta.
+
+### 32. El análisis en el tiempo
+
+![AR-R28 · Anexo D · F2](Presentacion/32-p8.png)
+
+*AR-R28 · Anexo D · F2*
+
+La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada número es una hoja del índice F2. La encuesta Q01 (hoja 10), el registro de cambios del análisis (hoja 14) y el acta con el baseline (hoja 31) son hojas nuevas; el mapa de interesados y el objetivo y el alcance cambian de versión en el mismo archivo, con su historial. El índice es la única línea de tiempo de la carpeta.
 
 ## Del negocio al software: los cuatro documentos de la norma
 
-### 32. Del negocio al software
+### 33. Del negocio al software
 
-![AR-S15 · §1.8 · Diagrama 14](Presentacion/32-s15.png)
+![AR-S15 · §1.8 · Diagrama 14](Presentacion/33-s15.png)
 
 *AR-S15 · §1.8 · Diagrama 14*
 

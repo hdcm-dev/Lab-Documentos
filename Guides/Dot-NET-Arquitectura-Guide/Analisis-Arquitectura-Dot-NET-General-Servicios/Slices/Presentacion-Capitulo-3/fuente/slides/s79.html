@@ -1,0 +1,28 @@
+<section id="s79" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · el puerto: cuándo hace falta · Opinión</p>
+<h2>Un puerto, sólo donde hay algo afuera que cambia</h2>
+<p class="preg">¿Hace falta un puerto acá?</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Primera pregunta: ¿hay algo afuera que cambia o que querés reemplazar en una prueba? Si la respuesta es sí, un puerto; si es no, sin interfaz. Segunda pregunta: ¿las reglas son pocas y cada una vive en un solo lugar? Si es sí, alcanza el esquema en capas.">
+<defs><marker id="ms79" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M620 120 H690 V55 H768" marker-end="url(#ms79)"/>
+<path d="M690 120 V185 H768" marker-end="url(#ms79)"/>
+<path d="M620 335 H768" marker-end="url(#ms79)"/>
+</g>
+</svg>
+<div class="pin pregunta" style="left:128px;top:360px;width:620px;height:120px;display:flex;align-items:center"><p style="font-size:26px">¿Hay algo afuera que cambia o que querés reemplazar en una prueba?</p></div>
+<div class="pin caja verde" style="left:900px;top:300px;width:892px;height:110px;justify-content:center"><h3>Sí: un puerto</h3><p class="t">la base, un servidor de correo, otro sistema</p></div>
+<div class="pin caja z2" style="left:900px;top:430px;width:892px;height:110px;justify-content:center"><h3>No: sin interfaz</h3><p class="t">para lo de adentro: CargarCliente crea el Cliente con new</p></div>
+<div class="pin pregunta" style="left:128px;top:575px;width:620px;height:120px;display:flex;align-items:center"><p style="font-size:26px">¿Las reglas son pocas y cada una vive en un solo lugar?</p></div>
+<div class="pin caja z4" style="left:900px;top:580px;width:892px;height:110px;justify-content:center"><h3>Sí: alcanza el esquema en capas</h3><p class="t">sin puertos ni Clean: §3.8</p></div>
+<p class="pin etq" style="left:774px;top:322px;width:110px">sí</p>
+<p class="pin etq" style="left:774px;top:452px;width:110px">no</p>
+<p class="pin etq" style="left:774px;top:600px;width:110px">sí</p>
+<div class="pin caja blanco" style="left:128px;top:716px;width:1664px;height:114px;justify-content:center;padding:8px 28px;gap:6px">
+<p class="t" style="font-size:25px"><b>Sobra</b> una interfaz «por las dudas», como un ICliente: nadie más la va a cumplir.</p>
+<p class="t" style="font-size:25px">Palermo, de su propia propuesta: <span style="font-style:italic">«esta arquitectura no es apropiada para sitios web chicos.»</span></p>
+</div>
+<p class="ley">Opinión del documento: el criterio de §3.1 («Cuándo no hace falta un puerto» y «Los errores típicos») y de §3.8. La cita, Palermo [88].</p>
+<div class="pie"><p>AR-S79 · §3.1 · cuándo hace falta un puerto</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Cada puerto es una pieza más, así que no se pone en todos lados. Hace falta donde hay algo afuera que cambia o que querés reemplazar en una prueba: la base, un servidor de correo, otro sistema. Para lo de adentro no hace falta: CargarCliente crea el Cliente con new, sin interfaz. Y si las reglas son pocas y cada una vive en un solo lugar, alcanza el esquema en capas, como dice §3.8. Lo que sobra es la interfaz por las dudas, como un ICliente para la entidad, que nadie más va a cumplir. El mismo Palermo dice que su propuesta no es apropiada para sitios web chicos.</aside>
+</section>

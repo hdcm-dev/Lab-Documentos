@@ -39,6 +39,7 @@
   - [3.6 Pruebas, dominio y casos de uso (pasos de implementación IM1 e IM2)](#36-pruebas-dominio-y-casos-de-uso-pasos-de-implementación-im1-e-im2)
   - [3.7 Los hosts: API REST y Blazor (paso de implementación IM4)](#37-los-hosts-api-rest-y-blazor-paso-de-implementación-im4)
   - [3.8 Si venís del esquema entidad–DAO–servicio–controlador](#38-si-venís-del-esquema-entidaddaoserviciocontrolador)
+  - [3.9 Clean con rebanadas verticales](#39-clean-con-rebanadas-verticales)
   - [Qué entregás a los capítulos 4 y 5](#qué-entregás-a-los-capítulos-4-y-5)
   - [Preguntas de repaso del capítulo 3](#preguntas-de-repaso-del-capítulo-3)
 - [Capítulo 4. Despliegue: núcleo compartido o backend con API](#capítulo-4-despliegue-núcleo-compartido-o-backend-con-api)
@@ -3438,6 +3439,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 | IM1 e IM2 Pruebas, dominio y casos de uso | Escribir primero la prueba de cada criterio, y después el código que la hace pasar | §3.6 |
 | IM4 Las aplicaciones | Construir la API y la herramienta de administración sobre el mismo núcleo | §3.7 |
 | Un puente | Si venís del esquema entidad–DAO–servicio–controlador, ver a dónde va cada pieza | §3.8 |
+| Otra forma de ordenar | Si trabajás con Clean y rebanadas verticales, ordenar adentro por funcionalidad: una carpeta por caso de uso | §3.9 |
 
 ### El recorrido del código: qué hacés una vez y qué repetís
 
@@ -4243,7 +4245,7 @@ Las dos *boundaries* cambian según quién llega; la *control* y la *entity* son
 
 **El diagrama de secuencia es la herramienta para bajar un caso de uso al diseño.** *"A sequence diagram is a Unified Modeling Language (UML) diagram that illustrates the sequence of messages between objects in an interaction."* («un *sequence diagram* es un diagrama de UML que muestra la secuencia de mensajes entre objetos en una *interaction*.») [72] *"One of the primary uses of sequence diagrams is in the transition from requirements expressed as use cases"* («uno de los usos principales de los *sequence diagrams* es la transición desde requisitos expresados como *use cases*»); *"use cases are often refined into one or more sequence diagrams."* («los *use cases* suelen refinarse en uno o más *sequence diagrams*.») [73] Los Diagramas 28, 34 y 37 de este documento son de ese tipo. Diagrama 28, por ejemplo, refina CU-01: los pasos 2 a 4 del escenario principal son los mensajes de `CargarCliente` a `Cliente` y al repositorio.
 
-**El caso dudoso: «un método por historia en `ClienteService`».** Es lo que sale naturalmente si venís de las capas: H1, H2, H3 y H4 terminan como cuatro métodos de un mismo servicio, y las reglas quedan adentro de esos métodos. Funciona, pero es el *Transaction Script* con un modelo anémico (§3.8): la regla R2 vive en la carga y en la modificación, dos veces. En Clean, cada historia es una clase de caso de uso y cada regla vive una sola vez, en la entidad.
+**El caso dudoso: «un método por historia en `ClienteService`».** Es lo que sale naturalmente si venís de las capas: H1, H2, H3 y H4 terminan como cuatro métodos de un mismo servicio, y las reglas quedan adentro de esos métodos. Funciona, pero es el *Transaction Script* con un modelo anémico (§3.8): la regla R2 vive en la carga y en la modificación, dos veces. En Clean, cada historia es una clase de caso de uso y cada regla vive una sola vez, en la entidad. Si además le das a cada caso de uso su carpeta, es la rebanada vertical de [§3.9](#39-clean-con-rebanadas-verticales).
 
 **Preguntas de juicio:**
 
@@ -5112,6 +5114,8 @@ public class ClientesController(ClienteService servicio) : ControllerBase
 
 **Opinión: criterio práctico.** Si las reglas son pocas y cada una vive en un solo lugar, el esquema en capas alcanza: es un *Transaction Script* [79] y no hay nada que proteger. La señal para pasar a Clean es que **la misma regla aparece en dos servicios**, o que hace falta probar las reglas sin levantar una base.
 
+**Otra alternativa: ordenar por funcionalidad.** Las capas no son la única forma de repartir el código. Las rebanadas verticales lo ordenan por pedido, no por capa [125], y se combinan con Clean: los proyectos y la regla de dependencias quedan, y adentro cada caso de uso tiene su carpeta ([§3.9](#39-clean-con-rebanadas-verticales)).
+
 **Lectura relacionada en este repositorio.** La [guía de arquitectura .NET](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md) desarrolla este paso con código compilado:
 - [§7.4](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md#74-cómo-se-traduce-el-vocabulario-de-siempre-al-de-esta-guía): cómo se traduce el vocabulario de siempre (clase plana, servicio, DTO, `DbContext`);
 - [§7.5](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md#75-por-qué-no-alcanza-con-una-sola-clase-plana): por qué no alcanza una sola clase plana;
@@ -5126,6 +5130,145 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 1. Sabés a dónde va cada pieza del esquema clásico. → [Más a fondo](#más-a-fondo-pieza-por-pieza)
 2. Sabés qué cambia de fondo: hacia dónde apuntan las dependencias. → [Lo esencial](#lo-esencial-18)
+
+### 3.9 Clean con rebanadas verticales
+
+**De qué se trata.** Si trabajás con Clean y rebanadas verticales juntas, acá ves qué pone cada una y cómo queda el ejercicio. Clean pone los proyectos y la regla de dependencias (§3.2 y §3.4); las rebanadas ordenan por funcionalidad lo que hay adentro. No es otro código: son las clases de §3.6 y §3.7, en otras carpetas.
+
+**En una línea.** Una **rebanada vertical** junta en una carpeta todo lo de un caso de uso; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
+
+#### Qué es una rebanada y por qué existe
+
+**Jimmy Bogard la define por el pedido, no por la capa:** *"In this style, my architecture is built around distinct requests, encapsulating and grouping all concerns from front-end to back."* («en este estilo, la arquitectura se construye alrededor de pedidos distintos, y encapsula y agrupa todo lo que les concierne, del *front-end* al *back*.») Su regla: *"Minimize coupling between slices, and maximize coupling in a slice."* («minimizá el acoplamiento entre rebanadas y maximizalo dentro de una rebanada.») [125]
+
+**Existe por dos costos de ordenar sólo por capas:**
+
+- **Un cambio chico toca todas las capas.** *"When adding or changing a feature in an application, I'm typically touching many different "layers" in an application."* («cuando agrego o cambio una funcionalidad de una aplicación, por lo general toco muchas “capas” distintas de la aplicación.») [125] Microsoft propone *"to organize application code by feature instead of by file type"* («organizar el código por funcionalidad en lugar de por tipo de archivo») [126].
+- **Las funcionalidades se acoplan en un servicio gordo.** Es el caso dudoso de §3.5: H1 a H4 como cuatro métodos de `ClienteService`. Clean lo parte en un caso de uso por historia; la rebanada le da a cada uno su carpeta.
+
+Es la imagen de §2.2, «una rebanada delgada de H1 que atraviese todas las capas»: allá, lo que entregás en un ciclo; acá, dónde vive su código.
+
+#### Cómo se combina con Clean
+
+**Bogard presenta las rebanadas como alternativa a las capas, a Onion y a Clean [125]; dos plantillas de Clean para .NET las usan adentro.** La de Jason Taylor: *"Features are organised as vertical slices inside each layer."* («las funcionalidades se organizan como rebanadas verticales dentro de cada capa.») [127] La de Steve Smith ordena igual sus casos de uso [128].
+
+**Clean por afuera, rebanadas por adentro:**
+
+| Qué | Lo decide | En el ejercicio |
+|---|---|---|
+| Los proyectos y sus referencias | Clean (§3.4) | Domain, Application, Infrastructure, Api y Web, sin cambios |
+| Las carpetas de Application | Las rebanadas | `Clientes/` y, adentro, una por caso de uso: su comando, su caso de uso y su DTO |
+| Las carpetas de los hosts (opcional) | Las rebanadas | `Api/Clientes/`, un *endpoint* por caso de uso |
+| Lo que comparten | Clean | `Cliente` y sus reglas, en Domain; el puerto, en `Clientes/`; `ClienteRepositorio`, en Infrastructure |
+
+**Dos tensiones** (**Opinión**, salvo las citas):
+
+- **La regla que comparten dos rebanadas va a la entidad.** R2 vale en la carga (H1) y en la modificación (H2): vive en `Cliente` (§3.5). Ninguna rebanada la copia ni llama a otra. Steve Smith, en su plantilla de un solo proyecto: *"Feature slices don't depend on each other. Anything they share belongs in the domain."* («las rebanadas no dependen unas de otras. Todo lo que comparten pertenece al dominio.») [128]
+- **Saltear una capa tiene precio.** La plantilla de Taylor no tiene repositorio, y su ADR anota el costo: *"Functional tests must run against a real database."* («las pruebas funcionales tienen que correr contra una base real.») [127] El mismo ADR aclara que, si se combina Clean con DDD, el repositorio vuelve a ser la elección. En el ejercicio, el puerto se queda: deja probar R3 sin base (§3.6).
+
+#### El ejercicio, organizado por rebanadas
+
+**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo y a la derecha por funcionalidad). H1 vive en tres carpetas con el mismo nombre: el caso de uso en Application, su *endpoint* en Api y su prueba en `tests/`.
+
+```text
+Por capas (§3.4 a §3.7)                Clean con rebanadas
+src/                                   src/
+├─ Distribuidora.Domain/               ├─ Distribuidora.Domain/
+│  ├─ Cliente.cs                       │  ├─ Cliente.cs
+│  └─ ReglaDeNegocioException.cs       │  └─ ReglaDeNegocioException.cs
+├─ Distribuidora.Application/          ├─ Distribuidora.Application/
+│  ├─ Puertos/                         │  ├─ Clientes/
+│  │  └─ IClienteRepositorio.cs        │  │  ├─ IClienteRepositorio.cs     lo usan las tres
+│  ├─ Comandos/                        │  │  ├─ CargarCliente/              H1
+│  │  └─ CargarClienteComando.cs       │  │  │  ├─ CargarClienteComando.cs
+│  ├─ Dto/                             │  │  │  └─ CargarCliente.cs
+│  │  └─ ClienteDto.cs                 │  │  ├─ ListarClientes/             H4
+│  ├─ CasosDeUso/                      │  │  │  ├─ ClienteDto.cs
+│  │  ├─ CargarCliente.cs              │  │  │  └─ ListarClientes.cs
+│  │  ├─ DarDeBajaCliente.cs           │  │  └─ DarDeBajaCliente/           H3
+│  │  └─ ListarClientes.cs             │  │     └─ DarDeBajaCliente.cs
+│  └─ RegistroAplicacion.cs            │  └─ RegistroAplicacion.cs
+├─ Distribuidora.Infrastructure/       ├─ Distribuidora.Infrastructure/
+│  ├─ AppDbContext.cs                  │  ├─ AppDbContext.cs
+│  └─ ClienteRepositorio.cs            │  └─ ClienteRepositorio.cs
+├─ Distribuidora.Api/                  ├─ Distribuidora.Api/
+│  └─ Program.cs    con los endpoints  │  ├─ Program.cs                     el grupo y R6
+│                                      │  └─ Clientes/
+│                                      │     ├─ CargarClienteEndpoint.cs
+│                                      │     ├─ ListarClientesEndpoint.cs
+│                                      │     └─ DarDeBajaClienteEndpoint.cs
+└─ Distribuidora.Web/                  └─ Distribuidora.Web/
+   └─ Components/Pages/Clientes.razor     └─ Components/Pages/Clientes.razor
+tests/                                 tests/
+├─ ClienteTests.cs                     ├─ Domain/ClienteTests.cs
+└─ CargarClienteTests.cs               └─ Clientes/CargarCliente/CargarClienteTests.cs
+```
+
+**El código de la rebanada** (ilustrativo, no se compiló): el de §3.6 y §3.7, repartido en archivos, con los mismos cuerpos. `Clientes.razor` junta tres rebanadas y se queda donde está, con `@using Distribuidora.Application.Clientes`.
+
+```csharp
+// Application/Clientes/CargarCliente/: el comando y el caso de uso de §3.6
+// El espacio de nombres es el de la funcionalidad: el de la carpeta se llamaría igual que la clase
+namespace Distribuidora.Application.Clientes;
+
+public sealed record CargarClienteComando(string Dni, string Nombre, string? Telefono, string? Email);
+public sealed class CargarCliente(IClienteRepositorio repo) { /* EjecutarAsync, el de §3.6 */ }
+
+// Api/Clientes/CargarClienteEndpoint.cs: el MapPost de §3.7, en la carpeta de la funcionalidad
+using Distribuidora.Application.Clientes;
+
+namespace Distribuidora.Api.Clientes;
+
+public static class CargarClienteEndpoint
+{
+    public static RouteGroupBuilder MapCargarCliente(this RouteGroupBuilder clientes)
+    {
+        clientes.MapPost("/", async (CargarClienteComando cmd, CargarCliente cu, CancellationToken ct) =>
+        { /* el try/catch de §3.7: E1 a E4 */ });
+        return clientes;
+    }
+}
+
+// Api/Program.cs: el grupo y R6, como en §3.7; cada rebanada suma una línea
+var clientes = app.MapGroup("/api/v1/clientes").RequireAuthorization("Administrador");
+clientes.MapListarClientes();
+clientes.MapCargarCliente();
+clientes.MapDarDeBajaCliente();
+```
+
+**No hace falta ninguna biblioteca** (**Opinión**). Las dos plantillas despachan los comandos con un mediador [127] [128]: es una opción, con un paquete más y un salto que no se ve al leer el código.
+
+#### De la historia a la rebanada
+
+**Cada historia, o cada caso de uso, da una rebanada.** Es el traslado de §3.5, con una carpeta como destino:
+
+| Del análisis | A dónde va | En H1 |
+|---|---|---|
+| La historia o el caso de uso | Una carpeta, dentro de su funcionalidad | `Clientes/CargarCliente/` |
+| Sus criterios | Las pruebas de la rebanada | E1 y E2, en `CargarClienteTests`; E3 y E4 prueban la entidad, en `ClienteTests` |
+| Las reglas que la entidad cumple con sus datos | La entidad, fuera de la rebanada | R1 y R2, en `Cliente` |
+| Las reglas que miran a otros | La rebanada, por un puerto | R3, en `CargarCliente` |
+| Quién puede | El host | R6, en el grupo de *endpoints* |
+
+**La ficha de traslado (F25) es el plano de la rebanada:** «Caso de uso» es la carpeta; «Reglas → dónde», qué queda adentro y qué va a la entidad; «Criterios → pruebas», sus pruebas. **Opinión:** anotá la carpeta en «Caso de uso». Cuando entre H2, se suma `ModificarCliente/`.
+
+#### Las pruebas, por rebanada
+
+- **No cambia:** un criterio, una prueba escrita antes que el código, con los mismos nombres; el núcleo se prueba sin base, con el repositorio en memoria (§3.6).
+- **Cambia dónde viven** (**Opinión**): las del caso de uso, en la carpeta de su rebanada; las de la entidad, aparte, porque sus reglas sirven a todas.
+
+#### Cuándo conviene y cuándo no
+
+- **El límite lo pone Bogard:** *"If your team does not understand when a "service" is doing too much to push logic to the domain, this pattern is likely not for you."* («si tu equipo no se da cuenta de cuándo un “servicio” hace demasiado y hay que llevar la lógica al dominio, este patrón probablemente no sea para vos.») [125]
+- **Opinión:** en el ejercicio conviene desde el primer ciclo, porque cada historia ya es una clase (§3.5). No conviene como permiso para copiar reglas: R2 en dos rebanadas es el servicio gordo partido en carpetas (§3.8).
+
+#### Repaso de las rebanadas
+
+Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
+
+1. Sabés qué pone Clean y qué ponen las rebanadas. → [Cómo se combina con Clean](#cómo-se-combina-con-clean)
+2. Podés armar el árbol del ejercicio por funcionalidad. → [El ejercicio, organizado por rebanadas](#el-ejercicio-organizado-por-rebanadas)
+3. Cada historia da una carpeta, y cada regla va a la entidad o a la rebanada. → [De la historia a la rebanada](#de-la-historia-a-la-rebanada)
 
 ### Qué entregás a los capítulos 4 y 5
 
@@ -5145,6 +5288,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 5. **¿Dónde va R3, el DNI único, y por qué no en la entidad?** En el caso de uso, a través del puerto, porque la entidad no ve a los demás clientes. La base lo refuerza con un índice único (§3.5).
 6. **¿La *control class* del Proceso Unificado es un `Service`?** Cumple la misma función de coordinar, pero es propia de uno o pocos casos de uso; en Clean es la clase del caso de uso (§3.5).
 7. **¿Qué se escribe primero, la prueba o el código?** En TDD, la prueba de cada criterio, y se la ve fallar (§3.6).
+8. **Con Clean y rebanadas verticales, ¿dónde va H1 y dónde va R2?** H1, en su carpeta, `Clientes/CargarCliente/`, dentro de Application; R2, en la entidad `Cliente`, porque la comparten la carga y la modificación (§3.9).
 
 ## Capítulo 4. Despliegue: núcleo compartido o backend con API
 
@@ -6889,6 +7033,13 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 123. GitHub Docs, "Removing sensitive data from a repository". https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository · Consultada el 2026-12-29.
 124. IEEE Computer Society, *Guide to the Software Engineering Body of Knowledge* (SWEBOK), capítulo 6, "Software Configuration Management". Versión wiki, editada por última vez el 26/08/2015. https://swebok.wikiworks.com/Chapter_6:_Software_Configuration_Management · Consultada el 2026-12-29.
 
+*Referencias agregadas con §3.9, Clean con rebanadas verticales (29/12/2026).*
+
+125. Jimmy Bogard, "Vertical Slice Architecture", 19 de abril de 2018. https://www.jimmybogard.com/vertical-slice-architecture/ · Consultada el 2026-12-29.
+126. Microsoft (Steve Smith), "Develop ASP.NET Core MVC apps", sección "Feature organization", en el mismo libro que [2]. https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/develop-asp-net-core-mvc-apps#feature-organization · Consultada el 2026-12-29.
+127. Jason Taylor, *Clean Architecture Solution Template*: la documentación, "Architecture overview" (https://cleanarchitecture.jasontaylor.dev/docs/architecture/) y "Application layer" (https://cleanarchitecture.jasontaylor.dev/docs/architecture/application-layer/), y el repositorio jasontaylordev/CleanArchitecture en el *commit* daf46a6 del 07/12/2026, con `docs/decisions/ADR-001-Use-EFCore-In-Application-Layer.md` y el `README.md`. https://github.com/jasontaylordev/CleanArchitecture/tree/daf46a6d250f85cf27e0489229f05cd3ccdde891 · Consultada el 2026-12-29.
+128. Steve Smith, *Clean Architecture* (plantillas `dotnet new`), repositorio ardalis/CleanArchitecture en el *commit* 871e44b del 23/12/2026: `README.md`, `src/Clean.Architecture.UseCases/README.md` y `docs/content/templates/minimal-clean.md`. https://github.com/ardalis/CleanArchitecture/tree/871e44bb1733ccd087d1ae4d825d1894ab326b09 · Consultada el 2026-12-29.
+
 ## Anexo B. Verificación de fuentes
 
 *Las secciones F0 a F3 y 1 a 8 que se nombran en este anexo son las de la versión anterior a la reestructuración (v0.13). F0 pasó a los capítulos 1 y 3; F1, al capítulo 3; F2, al 5; F3, a §3.8; y las secciones 1 a 8, al capítulo 4.*
@@ -6972,6 +7123,14 @@ El código C# no se compiló.
 - de la Ley 25.326 [121] y del decreto 1558/2001 [122], el título, la fecha y el objeto, en InfoLEG y en argentina.gob.ar. Se nombran sólo como ejemplo: no se citan artículos.
 
 No se citan, porque no se pudieron leer en el original: los nombres de las tareas del BABOK v3 (*Prepare for Elicitation*, *Confirm Elicitation Results*) y de su técnica *Survey or Questionnaire*, cuyas fichas en el sitio del IIBA piden iniciar sesión; y los libros de Wiegers y Beatty (2013), Lauesen (2002), Dillman, Smyth y Christian (2014), Kvale y Brinkmann (2009), Mayer (2009) y van Merriënboer y Kirschner (2018). Lo que el texto decía con ellos quedó como **Opinión**.
+
+**Verificación del 29/12/2026 (fase 2561).** Las citas de §3.9 se contrastaron ese día con el texto original:
+- de Bogard [125], la página entera del artículo;
+- de Microsoft [126], la sección *Feature organization*, con la página fechada el 30/10/2026;
+- de Taylor [127], las dos páginas de la documentación y, en el *commit* citado, el ADR-001, el `README.md` y el árbol de `src/Application/` y `src/Web/Endpoints/`;
+- de Smith [128], en el *commit* citado, los tres archivos nombrados y el árbol de `src/Clean.Architecture.UseCases/`. La frase sobre las rebanadas que no dependen unas de otras es de su plantilla de un solo proyecto, y así se dice en §3.9.
+
+No se abrieron, y por eso no se citan: el artículo «Feature Slices for ASP.NET Core MVC» de *MSDN Magazine* que recomienda [126], y la página de DevIQ sobre *Vertical Slices* a la que enlaza. Lo que §3.9 dice del espacio de nombres va como **Opinión**.
 
 ## Anexo C. Índice de diagramas
 

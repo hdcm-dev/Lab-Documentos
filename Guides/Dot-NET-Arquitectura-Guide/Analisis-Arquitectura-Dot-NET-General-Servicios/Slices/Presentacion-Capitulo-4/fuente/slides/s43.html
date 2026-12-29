@@ -16,6 +16,6 @@
 <div class="pin caja blanco" style="left:128px;top:652px;width:620px;height:176px;padding:12px 26px;gap:6px;justify-content:center"><p class="t" style="font-weight:700">Ejemplo 1, el email: cambio aditivo, se queda en /v1</p><p class="t" style="font-size:24px">Una vista que todavía no conoce email sigue funcionando</p></div>
 <div class="pin caja blanco" style="left:860px;top:652px;width:910px;height:176px;padding:12px 26px;gap:6px;justify-content:center"><p class="t" style="font-weight:700">Ejemplo 2, el teléfono: cambio que rompe</p><p class="t" style="font-size:24px">rompe a toda vista que espera un número</p><p class="t" style="font-size:24px">Seguir en /v1 con un campo nuevo · Publicar /v2</p></div>
 <p class="ley">Esquemática. Fuente: §4.5.2, Diagrama 35, según Google AIP-180 y AIP-185 [10] [11]. Los ejemplos son del ejercicio, ilustrativos.</p>
-<div class="pie"><p>AR-S43 · §4.5.2 · Diagrama 35</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<div class="pie"><p>AR-S43 · §4.5.2 · Diagrama 35</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
 <aside>En B, un cambio del backend obliga a las vistas sólo si rompe el contrato de la API. Si sólo agrega, como el email, se queda en la misma versión mayor, /v1, y una vista que todavía no conoce el campo nuevo sigue funcionando. Si quita o renombra algo, rompe, y también rompe el teléfono que pasa de número a texto. Para eso hay dos salidas: seguir en /v1 con un campo nuevo, o publicar /v2 en paralelo, pasar los clientes y retirar /v1.</aside>
 </section>

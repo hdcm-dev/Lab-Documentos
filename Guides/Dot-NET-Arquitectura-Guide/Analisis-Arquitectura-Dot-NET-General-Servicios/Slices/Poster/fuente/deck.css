@@ -152,3 +152,5 @@ section.poster { padding: 0; background: var(--paper); }
 .pz-ley { left: 40px; width: 1000px; font-size: 18px; line-height: 1.25; }
 .pz-pie { left: 40px; width: 1000px; bottom: 26px; height: 24px; }
 .pz-pie p { font-size: 18px; }
+
+.arbol p.v { color: #8A5A00; font-weight: 600; }

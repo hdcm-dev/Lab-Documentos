@@ -112,3 +112,5 @@ p.pin { margin: 0; }
 .form .r.r3 .o { font-family: 'JetBrains Mono', 'Courier New', monospace; color: var(--accent); }
 .tabla.densa td { padding: 7px 16px; }
 .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+.arbol p.v { color: #8A5A00; font-weight: 600; }

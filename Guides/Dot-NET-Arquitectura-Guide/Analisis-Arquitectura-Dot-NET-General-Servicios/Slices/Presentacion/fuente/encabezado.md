@@ -1,11 +1,13 @@
 # Presentación del capítulo 1: de la necesidad al requisito
 
-Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 32 y cuentan dos cosas a la vez:
+Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 33 y cuentan dos cosas a la vez:
 
 - **El tema.** Cada paso del análisis, de AN1 a AN7, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento, con la cadena completa a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (los slices AR-S02 a AR-S15).
-- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer.
+- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio, con lo nuevo en azul y lo que cambia en ocre, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer, y la última del análisis, la carpeta en el tiempo, hoja por hoja.
 
 **Descargas:** [PDF](Presentacion-Capitulo-1.pdf) · [PowerPoint](Presentacion-Capitulo-1.pptx).
+
+**Los demás capítulos:** [capítulo 2](Presentacion-Capitulo-2.md) · [capítulo 4](Presentacion-Capitulo-4.md) · [capítulo 5](Presentacion-Capitulo-5.md) · y el [póster del conjunto](AR-P00-poster-del-conjunto.jpg).
 
 **Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude. Su fuente, una página HTML por lámina, está en [`Presentacion/fuente/`](Presentacion/fuente/). [`Generadores/capturar_presentacion.py`](Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento. El estado y las reglas de las piezas están en el [LEEME](LEEME.md).
 
@@ -18,5 +20,5 @@ Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquit
 | AN4 Escribir | 19 a 22 |
 | AN5 Reglas del negocio | 23 a 25 |
 | AN6 Requisitos que pesan en la arquitectura | 26 a 28 |
-| AN7 Validar con el cliente | 29 a 31 |
-| Del negocio al software | 32 |
+| AN7 Validar con el cliente | 29 a 32 |
+| Del negocio al software | 33 |

@@ -2,6 +2,37 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 2)
+
+La presentación del capítulo 2, «Proceso: del *backlog* al incremento», con el modelo del capítulo 1: el flujo de cada paso, sus ideas y cómo queda el proyecto.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Presentacion-Capitulo-2.md`:** 19 láminas en el orden del capítulo, cada una con un comentario breve.
+- **`Presentacion-Capitulo-2/`:** las capturas y, en `fuente/`, la presentación misma (el `deck.css` del capítulo 1, con clases nuevas al final).
+- **`Presentacion-Capitulo-2.pdf` y `Presentacion-Capitulo-2.pptx`.**
+- **Piezas:**
+  - AR-F08 a AR-F10: el flujo de PL1, PL2, y EN1 y EN2 (Diagramas 15 a 17);
+  - AR-S20 a AR-S29: el mapa, las ideas de §2.1 a §2.5 y qué se entrega;
+  - AR-R08 a AR-R10: el proyecto después de cada paso, con F21, F22 y F23;
+  - AR-R27: lo que agrega la bifurcación del *spec* (§2.4), ilustrativo.
+
+  `verificar_presentacion.py` da 0 fallas; avisa sólo de títulos propios.
+
+#### Cambiado
+
+- **`LEEME.md`:** la fila de estado de la presentación.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literal):** «hace lo mismo con los demas capitulos, por cada uno de los captitulos».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: el póster del conjunto, v2)
 
 El póster AR-P00, rediseñado con la herramienta de presentaciones de Claude, a pedido del PO.

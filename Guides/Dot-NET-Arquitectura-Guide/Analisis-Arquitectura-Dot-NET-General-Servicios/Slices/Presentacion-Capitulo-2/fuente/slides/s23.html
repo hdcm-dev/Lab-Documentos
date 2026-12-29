@@ -1,0 +1,24 @@
+<section id="s23" lang="es">
+<p class="ojo">§2.2 · PL2 El ciclo de trabajo</p>
+<h2>El caso dudoso: un <i>sprint</i> sólo técnico</h2>
+<p class="preg">¿Sirve un <i>sprint</i> sólo de infraestructura?</p>
+<div class="cuerpo fila" style="gap:28px;align-items:stretch">
+<div class="caja z4" style="width:520px;padding:30px 34px;gap:22px;border:3px dashed #4B5565">
+<p class="cita" style="font-size:34px">«Primero armamos toda la infraestructura y después las historias»</p>
+<p class="t" style="font-size:30px"><b>No cumple la definición:</b> al final no hay un <i>Increment</i> usable que mostrar.</p>
+<p class="cita" style="font-size:28px;color:#2D5F8B">«para dar valor, el <i>Increment</i> tiene que ser usable.»</p>
+</div>
+<div class="caja z1" style="flex:1;padding:24px 32px;gap:12px;border:3px solid #2D5F8B">
+<p class="t" style="font-size:28px">La alternativa es <b>una rebanada delgada de H1 que atraviese todas las capas</b>: el esqueleto se construye mientras se construye la carga de un cliente.</p>
+<div class="col" style="gap:8px;margin-top:6px">
+<div class="fila" style="gap:0;background:#D5DAE1;border-radius:8px;align-items:stretch;height:76px"><p class="t" style="width:250px;flex:none;padding:0 18px;align-self:center;font-weight:700">Domain</p><div style="width:560px;flex:none;background:#A8C8E8;padding:6px 16px;box-sizing:border-box;display:flex;align-items:center"><p class="t" style="font-size:24px;line-height:1.2">Entidad Cliente con R1 y R2</p></div></div>
+<div class="fila" style="gap:0;background:#D5DAE1;border-radius:8px;align-items:stretch;height:76px"><p class="t" style="width:250px;flex:none;padding:0 18px;align-self:center;font-weight:700">Application</p><div style="width:560px;flex:none;background:#A8C8E8;padding:6px 16px;box-sizing:border-box;display:flex;align-items:center"><p class="t" style="font-size:24px;line-height:1.2">Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio</p></div></div>
+<div class="fila" style="gap:0;background:#D5DAE1;border-radius:8px;align-items:stretch;height:76px"><p class="t" style="width:250px;flex:none;padding:0 18px;align-self:center;font-weight:700">Infrastructure</p><div style="width:560px;flex:none;background:#A8C8E8;padding:6px 16px;box-sizing:border-box;display:flex;align-items:center"><p class="t" style="font-size:24px;line-height:1.2">Repositorio con EF Core, índice único por DNI y su migración (capítulo 5)</p></div></div>
+<div class="fila" style="gap:0;background:#D5DAE1;border-radius:8px;align-items:stretch;height:76px"><p class="t" style="width:250px;flex:none;padding:0 18px;align-self:center;font-weight:700">Api</p><div style="width:560px;flex:none;background:#A8C8E8;padding:6px 16px;box-sizing:border-box;display:flex;align-items:center"><p class="t" style="font-size:24px;line-height:1.2">Endpoint POST /api/v1/clientes, sólo para administración (R6)</p></div></div>
+</div>
+</div>
+</div>
+<p class="ley">Esquemática. Las capas son los proyectos del esqueleto (§3.4); en azul, las tareas de H1 en el plan del ciclo 1, hipotético. La cita en azul es de la guía de Scrum [61]. Fuente: §2.2, «Análisis: el primer sprint del ejercicio».</p>
+<div class="pie"><p>AR-S23 · §2.2</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>El caso dudoso del primer ciclo: primero armar toda la infraestructura y después las historias. No cumple la definición, porque al final no hay un Increment usable que mostrar. La alternativa es una rebanada delgada de H1 que atraviese todas las capas: el esqueleto se construye mientras se construye la carga de un cliente. Ese desglose en tareas, adentro del sprint, es el «backlog técnico» que uno imagina al empezar.</aside>
+</section>

@@ -111,7 +111,9 @@ Es la prueba del póster, para la revisión del PO y de la mesa del guión (nota
 4. Explicar por qué «usuario» y «cliente» están en lugares distintos.
 5. Ubicar en la columna de la carpeta la hoja que nace en cada zona.
 
-## 5. La imagen, v1 (28/12/2026)
+## 5. La imagen, v1 (28/12/2026), reemplazada por la v2
+
+> Desde el 29/12 el JPG es la v2 (§6). Lo de esta sección queda como antecedente. **`arp00.py --jpg` vuelve a escribir la v1 sobre el JPG**: no se corre, salvo para volver a ella.
 
 - **Archivos:** [`AR-P00-poster-del-conjunto.jpg`](AR-P00-poster-del-conjunto.jpg) (A3 vertical, 3508 × 4961 px, 300 dpi, calidad 95) y su SVG maestro, [`AR-P00-poster-del-conjunto.svg`](AR-P00-poster-del-conjunto.svg).
 - **Definición:** [`AR-P00-poster-del-conjunto.def.json`](AR-P00-poster-del-conjunto.def.json). Tiene las 23 partes, cada una con la sección del documento de la que sale; las zonas; las hojas de la carpeta con su número y su fecha; el idioma; las 25 conexiones, y la leyenda y el rótulo. Toda corrección se hace ahí: el SVG nunca se edita a mano.
@@ -133,3 +135,27 @@ Es la prueba del póster, para la revisión del PO y de la mesa del guión (nota
 - **Dónde queda:** en `Slices/`. El póster no se inserta en el documento, y `Images/` guarda sólo las imágenes internas del documento (PO, 28/12).
 - **Pendiente:** la revisión del PO sobre la imagen (LEEME, §5, paso 6).
 
+## 6. La imagen, v2 (29/12/2026)
+
+El PO pidió el 29/12: «el poster este AR-P00-poster-del-conjunto.jpg lo podes rediseñar con las herramientas de claude y actualizarlo». La v2 se diseñó con la herramienta de presentaciones de Claude, como una sola lámina vertical, con el lenguaje de la [presentación del capítulo 1](Presentacion.md): Public Sans, grises por zona y el azul de acento.
+
+- **Archivo:** [`AR-P00-poster-del-conjunto.jpg`](AR-P00-poster-del-conjunto.jpg). Es A3 vertical, de 3508 × 4961 px, a 300 dpi y con calidad 95.
+- **Fuente:** [`Poster/fuente/`](Poster/fuente/). Tiene `deck.json` (con `"size": "99:140"`, la proporción del A3, de 1080 × 1527), `deck.css` (el del capítulo 1, con las clases `pz-` al final) y `slides/poster.html`.
+- **Qué muestra, de arriba hacia abajo:**
+  - el viaje en cinco tramos, con el sombrero de cada uno;
+  - los pasos de cada capítulo;
+  - la cadena de conceptos, en azul, al lado del paso donde nace cada eslabón;
+  - la carpeta, con la hoja, la fecha y el nombre de lo que deja cada paso;
+  - las vueltas atrás, a trazos, con su motivo y su destino;
+  - el idioma de lado;
+  - las ideas que sostienen todo.
+- **Lo que quedó afuera por espacio:**
+  - la relación «de arriba hacia abajo» (las capas de cada paso);
+  - la flecha AN6 → DI1 del Diagrama 1. La cadena ya lleva del análisis a la decisión (ADR).
+- **Verificación:** `verificar_presentacion.py` con el documento, el Anexo D y este diseño da 0 fallas y 0 avisos.
+- **Regeneración** (desde `Slices/`):
+
+```bash
+python3 Generadores/verificar_presentacion.py Poster/fuente ../Analisis-Arquitectura-Dot-NET-General.md ../Anexo-D-Formularios-Y-Repositorio.md Poster-Del-Conjunto.md
+python3 Generadores/capturar_presentacion.py Poster/fuente . --escala=3.24857 --jpg && mv 01-poster.jpg AR-P00-poster-del-conjunto.jpg
+```

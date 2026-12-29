@@ -2,6 +2,39 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: el póster del conjunto, v2)
+
+El póster AR-P00, rediseñado con la herramienta de presentaciones de Claude, a pedido del PO.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **`AR-P00-poster-del-conjunto.jpg`:** la v2. Es A3 vertical, de 3508 × 4961 px, a 300 dpi. Muestra:
+  - el viaje en cinco tramos;
+  - los pasos;
+  - la cadena de conceptos;
+  - la carpeta, hoja por hoja;
+  - las vueltas atrás;
+  - el idioma;
+  - las ideas que sostienen todo.
+  `verificar_presentacion.py` da 0 fallas y 0 avisos.
+- **`Poster-Del-Conjunto.md`:** la §5 (la v1) queda como antecedente, con el aviso de que `arp00.py` vuelve a escribir la v1. La §6 nueva describe la v2 y cómo se regenera.
+- **`Generadores/capturar_presentacion.py`:** captura otros tamaños, según `"size"` en `deck.json`, a otra escala (`--escala`) y en JPG (`--jpg`).
+- **`LEEME.md`:** la fila de estado del póster y la nota sobre el capturador.
+
+#### Añadido
+
+- **`Poster/fuente/`:** la lámina misma (`deck.json`, `deck.css` y `slides/poster.html`).
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literal):** «el poster este AR-P00-poster-del-conjunto.jpg lo podes rediseñar con las herramientas de claude y actualizarlo».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 4)
 
 La presentación del capítulo 4, «Despliegue: núcleo compartido o backend con API», con el modelo del capítulo 1: el flujo del paso DI4, sus ideas y cómo queda el proyecto.

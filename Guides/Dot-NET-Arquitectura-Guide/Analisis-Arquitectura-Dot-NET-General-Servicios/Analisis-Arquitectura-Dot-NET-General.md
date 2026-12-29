@@ -31,7 +31,7 @@
   - [Preguntas de repaso del capítulo 2](#preguntas-de-repaso-del-capítulo-2)
 - [Capítulo 3. Del requisito al código](#capítulo-3-del-requisito-al-código)
   - [El recorrido del código: qué hacés una vez y qué repetís](#el-recorrido-del-código-qué-hacés-una-vez-y-qué-repetís)
-  - [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto)
+  - [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto)
   - [3.2 La regla que ordena todo](#32-la-regla-que-ordena-todo)
   - [3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)](#33-decidir-y-registrar-la-arquitectura-el-adr-paso-de-diseño-di1)
   - [3.4 El esqueleto del proyecto (paso de diseño DI2)](#34-el-esqueleto-del-proyecto-paso-de-diseño-di2)
@@ -3431,7 +3431,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 | Paso | Qué vas a lograr | Sección |
 |---|---|---|
-| Antes de los pasos | Entender por qué Clean Architecture ordena el código así, si venís de las capas | §3.1 y §3.2 |
+| Antes de los pasos | Reconocer la hexagonal, Onion y Clean en un proyecto, entender el puerto (por qué hace falta y cómo se aplica) y la regla que ordena todo | §3.1 y §3.2 |
 | DI1 Decidir la arquitectura | Decidir la arquitectura y dejarla registrada en un ADR | §3.3 |
 | DI2 El esqueleto | Armar los proyectos de la solución y sus referencias | §3.4 |
 | DI3 El traslado | Llevar historias, criterios y reglas a clases, métodos y pruebas | §3.5 |
@@ -3582,55 +3582,146 @@ Después viene H4, con la misma cadena (`ListarClientes` y `GET /api/v1/clientes
 
 **Las preguntas para crear las clases están en cada paso**, en su parte «En el campo»: «¿qué requisito pide esta decisión?» ([§3.3](#en-el-campo-la-mesa-de-diseño)); «¿el nombre dice de qué negocio se trata?» ([§3.4](#en-el-campo-el-repositorio)); «¿de qué hoja de la carpeta sale esto?», «¿qué clase tiene la información para cumplir esta regla?» y «¿cómo se prueba este criterio?» ([§3.5](#en-el-campo-la-mesa-de-diseño-con-la-carpeta-abierta)); y «¿qué criterio prueba esta prueba?» ([§3.6](#en-el-campo-el-repositorio-y-la-integración)).
 
-### 3.1 De las capas a Clean, y qué es un puerto
+### 3.1 Hexagonal, Onion y Clean, y qué es un puerto
 
-**De qué se trata.** Antes de decidir la arquitectura hay que entender qué cambia entre la forma de organizar el código que casi todos conocen, las capas, y la que se impone hoy, Clean Architecture. No es un paso del recorrido: es lo que hay que saber para darlos. La idea central es el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da.
+**De qué se trata.** Antes de decidir la arquitectura conviene reconocer las tres que vas a encontrar en proyectos .NET: la hexagonal, Onion y Clean. Comparten una regla, las dependencias apuntan hacia adentro, y una pieza, el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da. No es un paso del recorrido: es lo que hay que saber para darlos. Vas a ver la misma solución bajo cada una, cómo reconocerlas y el puerto a fondo: por qué hace falta y cómo se aplica.
 
 #### Lo esencial
 
-**El caso evidente.** La carga de un cliente necesita guardar el cliente. En las capas, el servicio llama directo al DAO de la base. Con un puerto, el caso de uso dice «necesito algo que guarde clientes» (una interfaz), y la base es uno de los que pueden cumplirlo; una prueba, otro.
+**El caso evidente.** La carga de un cliente necesita saber si el DNI ya existe y guardar el cliente. Si el caso de uso se lo pregunta directo a la base, R3 queda atada a EF Core: probarla pide una base, y cambiar la base es tocar la regla. Con un puerto, el caso de uso dice «necesito algo que guarde clientes» (una interfaz), y la base es uno de los que pueden cumplirlo; una prueba, otro.
 
-**En una línea.** Un **puerto** es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los **adaptadores**, afuera, la cumplen.
+**En una línea.** Un **puerto** es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los **adaptadores**, afuera, la cumplen. Las tres arquitecturas lo usan igual: cambian en cuánto ordenan el adentro.
 
-#### Más a fondo: de las capas a los puertos
+#### Más a fondo: tres arquitecturas, una regla
 
-**Contexto.** Abrís el editor. La forma de organizar el código que conocés es la de capas: la vista llama al servicio, el servicio al DAO, el DAO a la base. Con la llegada del código asistido por IA se está imponiendo Clean Architecture (observación de quien escribe el documento). ¿Qué cambia y por qué?
+**Contexto.** Conocés las capas: la vista llama al servicio, el servicio al DAO, el DAO a la base (§3.8). Con el código asistido por IA se impone Clean Architecture (observación de quien escribe el documento), que reúne propuestas anteriores; dos te las vas a cruzar con su nombre.
 
-**De las capas a Clean.** El esquema en capas (UI, BLL, DAL) se describe en §3.8. Clean reúne propuestas anteriores: *"Over the last several years we’ve seen a whole range of ideas regarding the architecture of systems. These include:"* («en los últimos años vimos toda una serie de ideas sobre la arquitectura de sistemas. Entre ellas:»), y la lista incluye *"Hexagonal Architecture (a.k.a. Ports and Adapters) by Alistair Cockburn"* («la *Hexagonal Architecture* (alias *Ports and Adapters*) de Alistair Cockburn») y *"Onion Architecture by Jeffrey Palermo"* («la *Onion Architecture* de Jeffrey Palermo»). Y concluye: *"Though these architectures all vary somewhat in their details, they are very similar."* («aunque estas arquitecturas varían algo en sus detalles, son muy parecidas.») [28]
+| | Hexagonal (*Ports and Adapters*) | Onion | Clean |
+|---|---|---|---|
+| Quién y cuándo | Alistair Cockburn, 2005 [87] | Jeffrey Palermo, 2008 [88] | Robert C. Martin, 2012 [28] |
+| Qué define | Un adentro, la aplicación, que habla por puertos con lo de afuera; cada tecnología se enchufa con un adaptador, de uno de dos lados | Capas concéntricas dentro del núcleo, el *application core*: el *Domain Model* en el centro y, alrededor, *Domain Services* y *Application Services*, como las nombra su diagrama. *"Only the interface is in the application core."* («en el núcleo de la aplicación sólo está la interfaz.») | Cuatro círculos con nombre, de las entidades a los *frameworks*, y la regla que los ordena (§3.2) |
+| Qué deja abierto | Cómo se ordena el adentro: el artículo trata a la aplicación como un todo (**Opinión**: lectura de quien escribe) | Cuántas capas: *"The number of layers in the application core will vary"* («la cantidad de capas del *application core* varía») | Cuántos círculos: *"the circles are schematic"* (§3.2) |
 
-**El puerto viene de la arquitectura hexagonal** (Cockburn, 2005) [87]:
+**La regla común: las dependencias apuntan hacia adentro.** Cockburn la dice con el adentro y el afuera: *"The rule to obey is that code pertaining to the inside part should not leak into the outside part."* («la regla que hay que respetar es que el código que pertenece a la parte de adentro no se filtre a la de afuera.») [87] Palermo, con las capas: *"code cannot depend on layers further out from the core."* («el código no puede depender de capas más alejadas del núcleo.») [88] Martin la llama *Dependency Rule* (§3.2). El mecanismo también es el mismo, la inversión de dependencias: *"The Onion Architecture relies heavily on the Dependency Inversion principle."* («la *Onion Architecture* se apoya mucho en el *Dependency Inversion principle*.») [88]
 
-- **Su propósito:** *"Allow an application to equally be driven by users, programs, automated test or batch scripts"* («permitir que una aplicación sea manejada por igual por usuarios, programas, pruebas automáticas o *batch scripts*»).
-  - *Ejemplo en el ABM:* `CargarCliente` se puede ejecutar desde el componente Blazor, desde la API, desde una prueba (`CargarClienteTests`) o desde un proceso nocturno que importe clientes de un archivo (este último es hipotético).
-- **El puerto:** *"A port identifies a purposeful conversation."* («un *port* identifica una conversación con un propósito.»); *"The protocol takes the form of an application program interface (API)."* («el protocolo toma la forma de una *application program interface (API)*.»)
-  - *Ejemplo en el ABM:* `IClienteRepositorio` es la conversación «consultar y guardar clientes». Su protocolo son los cinco métodos que tiene en §3.6.
-- **El adaptador:** *"For each external device there is an adapter that converts the API definition to the signals needed by that device"* («por cada dispositivo externo hay un *adapter* que convierte la definición de la API en las señales que ese dispositivo necesita»).
-  - *Ejemplo en el ABM:* `ClienteRepositorio` convierte `AgregarAsync` en un `INSERT`, a través de EF Core. Del otro lado del hexágono, el endpoint convierte un `POST` con JSON en un `CargarClienteComando`.
-- **Dos lados:** *"A primary actor is an actor that drives the application"* («un *primary actor* es un actor que maneja la aplicación»); *"A secondary actor is one that the application drives"* («un *secondary actor* es uno al que la aplicación maneja»); *"They could be also called driving adapters and driven adapters."* («también se los podría llamar *driving adapters* y *driven adapters*.»)
-  - *Ejemplo en el ABM:* una persona de administración, a través del formulario, y una prueba automática son *primary actors*. La base SQL Server es un *secondary actor*.
-- **El hexágono no importa:** *"The hexagon is not a hexagon because the number six is important"* («el hexágono no es un hexágono porque el número seis sea importante»); *"The term hexagonal architecture comes from this visual effect."* («el término *hexagonal architecture* viene de ese efecto visual.»)
+**Cómo se relacionan.**
 
-**Onion (Palermo, 2008) pone la interfaz en el centro** [88]:
+- **Clean reúne a las otras dos.** Martin las pone primeras en la lista de propuestas que reúne, que sigue con *Screaming Architecture*, DCI y BCE (§3.2), y concluye: *"Though these architectures all vary somewhat in their details, they are very similar."* («aunque estas arquitecturas varían algo en sus detalles, son muy parecidas.») [28]
+- **Onion reconoce a la hexagonal:** *"Hexagonal architecture and Onion Architecture share the following premise: Externalize infrastructure and write adapter code so that the infrastructure does not become tightly coupled."* («la *Hexagonal architecture* y la *Onion Architecture* comparten esta premisa: sacar la infraestructura afuera y escribir código adaptador para que la infraestructura no quede acoplada.») [88]
+- **Opinión.** Toda solución Clean es hexagonal en sus bordes: sus adaptadores cumplen puertos. Al revés no: una solución hexagonal puede tener el adentro sin ordenar, con las reglas de la entidad y las del caso de uso en la misma clase. Onion y Clean ordenan ese adentro; Clean, además, le pone nombre a cada círculo. Este documento usa Clean, y de la hexagonal toma el puerto y el adaptador.
 
-- *"The fundamental rule is that all code can depend on layers more central"* («la regla fundamental es que todo el código puede depender de capas más centrales»), y *"code cannot depend on layers further out from the core."* («el código no puede depender de capas más alejadas del núcleo.»)
-- *"Only the interface is in the application core."* («en el núcleo de la aplicación sólo está la interfaz.»); *"Out on the edge, we would find a class that implements a repository interface."* («afuera, en el borde, está la clase que implementa una *repository interface*.»)
-- *"The Onion Architecture relies heavily on the Dependency Inversion principle."* («la *Onion Architecture* se apoya mucho en el *Dependency Inversion principle*.»)
+#### La misma solución, en tres árboles
 
-**Clean usa el mismo mecanismo:** *"We usually resolve this apparent contradiction by using the Dependency Inversion Principle."* («esta contradicción aparente la resolvemos con el *Dependency Inversion Principle*.»); *"So we have the use case call an interface (Shown here as Use Case Output Port) in the inner circle, and have the presenter in the outer circle implement it."* («hacemos que el *use case* llame a una interfaz (acá, *Use Case Output Port*) del círculo de adentro, y que el *presenter* del círculo de afuera la implemente.») [28]
+**Ilustrativo.** Ni Cockburn ni Palermo ni Martin prescriben una estructura de carpetas para .NET: los tres árboles son una lectura de quien escribe (**Opinión**). Es la misma solución del ejercicio (§3.6), con la prueba de E2 y su falso en memoria; cambia dónde cae cada pieza y cómo se llama lo que la contiene. A la derecha, qué es cada parte en el vocabulario de esa arquitectura.
 
-**Qué es un puerto, conceptualmente.** Es la conversación que la aplicación necesita tener con el exterior, escrita como interfaz y **en el idioma de la aplicación**, no en el de la tecnología. Por eso lo define Application: describe lo que el caso de uso necesita (`ExisteDniAsync`, `AgregarAsync`), no lo que la base sabe hacer. Schuchert lo dice así: *"The interface should comprise methods that make sense to goals of a user in a domain, not to a database."* («la interfaz debería tener métodos que tengan sentido para los objetivos de un usuario en un dominio, no para una base de datos.») [91]
+**Hexagonal: un adentro y puertos de los dos lados.**
 
-*Ejemplo en el ABM* (ilustrativo):
-
-```csharp
-// En el idioma de la aplicación: lo que el caso de uso necesita
-Task<bool> ExisteDniAsync(string dni, CancellationToken ct);
-
-// En el idioma de la base: el caso de uso tendría que saber SQL
-Task<int> EjecutarEscalarAsync(string sql, object parametros);
+```text
+src/
+├─ Distribuidora.Application          la aplicación: el adentro del hexágono
+│  ├─ Cliente                         adentro, sin un orden que el patrón fije
+│  ├─ CargarCliente                   el caso de uso, detrás del puerto de entrada
+│  └─ Ports/
+│     ├─ Driving/ICargarCliente       puerto que maneja la aplicación (primario)
+│     └─ Driven/IClienteRepositorio   puerto que la aplicación maneja (secundario)
+├─ Distribuidora.Adapters.Api         adaptador primario: el endpoint POST
+├─ Distribuidora.Adapters.Web         adaptador primario: Clientes.razor
+└─ Distribuidora.Adapters.SqlServer   adaptador secundario: ClienteRepositorio, con EF Core
+tests/
+├─ CargarClienteTests                 adaptador primario: la prueba
+└─ RepositorioEnMemoria               adaptador secundario: el falso, en memoria
 ```
 
-En el ABM de §3 hay puertos de los dos lados:
+**Onion: el núcleo en capas, con la interfaz cerca del centro.**
+
+```text
+src/
+├─ Distribuidora.Core                       el application core
+│  ├─ Domain.Model/Cliente                  el centro: estado y comportamiento
+│  ├─ Domain.Services/IClienteRepositorio   primera capa alrededor: repository interfaces
+│  └─ Application.Services/CargarCliente    una capa más afuera, todavía en el núcleo
+├─ Distribuidora.Infrastructure             afuera (Infrastructure): ClienteRepositorio
+├─ Distribuidora.UI.Api                     afuera (UI): el endpoint POST
+└─ Distribuidora.UI.Web                     afuera (UI): Clientes.razor
+tests/                                      afuera (Tests)
+├─ CargarClienteTests
+└─ RepositorioEnMemoria
+```
+
+**Clean: los círculos con nombre, como en el ejercicio (§3.4 y el árbol del [Anexo D](Anexo-D-Formularios-Y-Repositorio.md)).**
+
+```text
+src/
+├─ Distribuidora.Domain           entidades
+│  └─ Cliente
+├─ Distribuidora.Application      casos de uso, con sus puertos
+│  ├─ CargarCliente
+│  └─ IClienteRepositorio
+├─ Distribuidora.Infrastructure   adaptador; EF Core es el framework
+│  └─ ClienteRepositorio
+├─ Distribuidora.Api              adaptador: el endpoint POST; ASP.NET Core es el framework
+└─ Distribuidora.Web              adaptador: Clientes.razor; Blazor es el framework
+tests/                            afuera: las pruebas
+├─ CargarClienteTests
+└─ RepositorioEnMemoria
+```
+
+**Qué mirar.** `IClienteRepositorio` está siempre adentro, y `ClienteRepositorio`, siempre afuera. Cambia dónde cae la interfaz: en los puertos del lado manejado, en la hexagonal; en Onion, en *"The first layer around the Domain Model"* («la primera capa alrededor del *Domain Model*») [88]; en Clean, con los casos de uso. `Cliente` tiene lugar propio, en el centro, en Onion y en Clean. `ICargarCliente` es ilustrativo: en §3.6 el puerto de entrada es la clase del caso de uso.
+
+#### Cómo reconocer cada una en un proyecto
+
+**Las señales** (**Opinión**: son las que suelen aparecer; ninguna es obligatoria):
+
+| Señal | Hexagonal | Onion | Clean | Capas (§3.8) |
+|---|---|---|---|---|
+| Nombres de proyectos o carpetas | `Ports` y `Adapters`; a veces `Driving` y `Driven`, o `In` y `Out` | `Core`, con `Domain.Model`, `Domain.Services` y `Application.Services` | `Domain`, `Application` e `Infrastructure` | `UI` o `Web`, `BLL` o `Services`, `DAL` o `Data`; clases `ClienteService` y `ClienteDao` |
+| Dónde está la interfaz del repositorio | En `Ports`, del lado manejado | En `Core`, en la capa que rodea al modelo | En `Application` | En la DAL, al lado de su implementación, o no hay interfaz |
+| Hacia dónde apuntan las referencias | De los adaptadores a la aplicación | De todo hacia `Core` | De todo hacia `Domain`; `Infrastructure` referencia a `Application` | De arriba hacia abajo: UI, BLL, DAL |
+
+**Lo que decide son las referencias, no los nombres** (**Opinión**). En la práctica los nombres se mezclan: hay soluciones Clean con una carpeta `Ports` y esquemas en capas con un proyecto `Core`. Para saber cuál tenés delante, abrí el `.csproj` del proyecto que tiene las reglas:
+
+- si tiene un `ProjectReference` al proyecto de datos, o un `PackageReference` a EF Core, las dependencias apuntan hacia afuera: es el esquema en capas, se llame como se llame (§3.8);
+- si no los tiene, y es el proyecto de datos el que referencia al de las reglas, es una de las tres; los nombres y cuánto se ordena el adentro te dicen cuál.
+
+#### El puerto: por qué hace falta y cómo se aplica
+
+**La necesidad: sin puerto, las reglas quedan atadas a la base.** Así se vería `CargarCliente` hablándole directo a EF Core (*código ilustrativo, no se compiló*):
+
+```csharp
+// Application, sin puerto: el caso de uso usa el DbContext de Infrastructure
+public sealed class CargarCliente(AppDbContext db)
+{
+    public async Task<int> EjecutarAsync(CargarClienteComando cmd, CancellationToken ct = default)
+    {
+        var cliente = new Cliente(cmd.Dni, cmd.Nombre, cmd.Telefono, cmd.Email);
+        if (await db.Clientes.AnyAsync(u => u.Dni == cliente.Dni, ct))   // R3, escrita en EF Core
+            throw new ReglaDeNegocioException("El DNI ya está registrado.");
+        db.Clientes.Add(cliente);
+        await db.SaveChangesAsync(ct);
+        return cliente.Id;
+    }
+}
+```
+
+Funciona, y se rompen tres cosas:
+
+1. **La flecha sale hacia afuera.** Application referencia a Infrastructure para conocer `AppDbContext`, contra la regla de §3.2.
+2. **Para probar R3 necesitás una base.** La prueba de E2, `Dni_repetido_se_rechaza`, ya no puede usar un repositorio en memoria: es la dificultad que Microsoft señala en el esquema en capas (§3.8) [2].
+3. **Cambiar la base es tocar la regla.** Si mañana los clientes se guardan en otra base, o los da otro sistema por una API (hipotético), hay que reescribir `CargarCliente`, donde vive R3.
+
+Cockburn ve el mismo problema del lado de la pantalla y del lado de la base, y le encuentra una sola causa: *"the entanglement between the business logic and the interaction with external entities"* («el entrelazado entre la lógica del negocio y la interacción con entidades externas») [87]. De ahí sale el propósito del patrón: *"Allow an application to equally be driven by users, programs, automated test or batch scripts, and to be developed and tested in isolation from its eventual run-time devices and databases."* («permitir que una aplicación sea manejada por igual por usuarios, programas, pruebas automáticas o *batch scripts*, y que se desarrolle y se pruebe aislada de los dispositivos y las bases con que va a correr.»)
+
+- *Ejemplo en el ABM:* `CargarCliente` se puede ejecutar desde el componente Blazor, desde la API, desde una prueba o desde un proceso nocturno que importe clientes de un archivo (hipotético). Sin puerto, los cuatro necesitan la base de verdad.
+
+**Qué es: una conversación con un propósito.** El nombre viene de los puertos de una computadora: *"any device that adheres to the protocols of a port can be plugged into it"* («cualquier dispositivo que respete los protocolos de un *port* se puede enchufar en él») [87].
+
+- **El puerto:** *"A port identifies a purposeful conversation."* («un *port* identifica una conversación con un propósito.»); *"The protocol takes the form of an application program interface (API)."* («el protocolo toma la forma de una *application program interface (API)*.») *Ejemplo en el ABM:* `IClienteRepositorio` es la conversación «consultar y guardar clientes». Su protocolo son los cinco métodos que tiene en §3.6.
+- **El adaptador:** *"For each external device there is an adapter that converts the API definition to the signals needed by that device"* («por cada dispositivo externo hay un *adapter* que convierte la definición de la API en las señales que ese dispositivo necesita»), y *"There will typically be multiple adapters for any one port"* («normalmente hay varios *adapters* para un mismo *port*») [87]. *Ejemplo en el ABM:* `ClienteRepositorio` convierte `AgregarAsync` en un `INSERT`, con EF Core; `RepositorioEnMemoria`, en un agregado a una lista. Del otro lado, el endpoint convierte un `POST` con JSON en un `CargarClienteComando`.
+- **En Clean, el mismo concepto:** *"So we have the use case call an interface (Shown here as Use Case Output Port) in the inner circle, and have the presenter in the outer circle implement it."* («hacemos que el *use case* llame a una interfaz (acá, *Use Case Output Port*) del círculo de adentro, y que el *presenter* del círculo de afuera la implemente.») [28]
+
+**En el idioma de la aplicación, no en el de la tecnología.** Por eso lo define Application: describe lo que el caso de uso necesita, `ExisteDniAsync(dni, ct)`, y no lo que la base sabe hacer, como un `EjecutarEscalarAsync(sql, parametros)` que obligaría al caso de uso a saber SQL (ilustrativo). Schuchert: *"The interface should comprise methods that make sense to goals of a user in a domain, not to a database."* («la interfaz debería tener métodos que tengan sentido para los objetivos de un usuario en un dominio, no para una base de datos.») [91]
+
+**Hay puertos de los dos lados:** *"A primary actor is an actor that drives the application"* («un *primary actor* es un actor que maneja la aplicación»); *"A secondary actor is one that the application drives"* («un *secondary actor* es uno al que la aplicación maneja»); *"They could be also called driving adapters and driven adapters."* («también se los podría llamar *driving adapters* y *driven adapters*.») [87] En el ABM, la persona de administración y la prueba son *primary actors*; la base, un *secondary actor*. Y el hexágono es sólo el dibujo: *"The hexagon is not a hexagon because the number six is important"* («el hexágono no es un hexágono porque el número seis sea importante»).
 
 **Diagrama 18. Los dos lados del hexágono en el ABM**
 
@@ -3657,21 +3748,35 @@ flowchart LR
     RE -.->|"implementa"| PR
 ```
 
-- **Puerto de entrada:** lo que la aplicación ofrece. Los adaptadores que la manejan son el endpoint, el componente y la prueba. En §3.6 el puerto de entrada son las clases de caso de uso; también podría ser una interfaz.
+- **Puerto de entrada:** lo que la aplicación ofrece. Lo manejan el endpoint, el componente y la prueba. En §3.6 son las clases de caso de uso; también podría ser una interfaz.
 - **Puerto de salida:** lo que la aplicación necesita. Lo define Application (`IClienteRepositorio`) y lo implementa un adaptador de Infrastructure (`ClienteRepositorio`).
 
-**Inyección de dependencias no es lo mismo que inversión de dependencias.** En el esquema en capas también se inyectaba el DAO con un contenedor. La diferencia está en **dónde vive la interfaz**:
+**Cómo se aplica, paso a paso, en el ejercicio.** Es el camino del ejemplo de Cockburn, que pasa el adaptador, el de verdad o el falso, *"into the constructor of the application itself"* («en el constructor de la aplicación misma») [87].
 
-- Schuchert separa tres ideas que suelen mezclarse [91]:
-  - *"DI is about how one object acquires a dependency."* («la DI trata de cómo un objeto obtiene una dependencia.»)
-    - *Ejemplo en el ABM:* `CargarCliente` recibe `IClienteRepositorio` por su constructor; no lo crea.
-  - *"IoC is about who initiates the call."* («la IoC trata de quién inicia la llamada.»)
-    - *Ejemplo en el ABM:* nuestro código no llama al endpoint: lo llama ASP.NET Core cuando llega el `POST`.
-  - *"DI is about wiring, IoC is about direction, and DIP is about shape."* («la DI es el cableado, la IoC es la dirección y el DIP es la forma.»)
-    - *Ejemplo en el ABM:* el cableado es el registro en `Program.cs`; la dirección, que el *framework* nos llama; la forma, los métodos de `IClienteRepositorio`, que salen de lo que necesita `CargarCliente` y no de lo que ofrece EF Core.
-  - *"Is the DIP the same as DI, or IoC? No, but they play nice together."* («¿el DIP es lo mismo que la DI o la IoC? No, pero se llevan bien.»)
-- El nombre *Dependency Injection* nació para precisar: *"Inversion of Control is too generic a term, and thus people find it confusing."* («*Inversion of Control* es un término demasiado genérico, y por eso confunde.») [92] En .NET, la DI es *"a technique for achieving Inversion of Control (IoC) between classes and their dependencies"* («una técnica para lograr *Inversion of Control (IoC)* entre las clases y sus dependencias») [93].
-- En el esquema en capas, las dependencias de compilación van *"from the top to the bottom"* («de arriba hacia abajo») [2]. En Clean, *"Infrastructure should have a reference to the Application Core project"* («*Infrastructure* debería tener una referencia al proyecto del *Application Core*») [2].
+1. **Lo define quien lo necesita: Application.** Partís del caso de uso, no de la base: `CargarCliente` necesita `ExisteDniAsync` y `AgregarAsync`; la baja y el listado suman los otros tres métodos (§3.6).
+2. **Lo implementa un adaptador de afuera: Infrastructure.** `ClienteRepositorio` lo cumple con EF Core (§3.6). Infrastructure referencia a Application, y no al revés (Diagrama 23, §3.4).
+3. **Se conecta en un solo lugar, el host.** `AddInfraestructura` registra `AddScoped<IClienteRepositorio, ClienteRepositorio>()`, y la llama el `Program.cs` de cada host, el *composition root* (§3.4 y §3.7). `CargarCliente` recibe el puerto por el constructor, sin saber cuál le tocó.
+4. **Se prueba con otro adaptador.** La prueba de E2 le pasa `RepositorioEnMemoria`, un falso que guarda en una lista (§3.6), el que Cockburn llama *"an adapter to a "mock" database, one that sits in memory"* («un *adapter* a una base *mock*, que vive en memoria») [87]. §3.6 lo usa sin mostrarlo; así podría ser (*ilustrativo, no se compiló*):
+
+   ```csharp
+   // tests/: otro adaptador del mismo puerto, para probar los casos de uso sin base
+   sealed class RepositorioEnMemoria : IClienteRepositorio
+   {
+       private readonly List<Cliente> clientes = [];
+       public Task<bool> ExisteDniAsync(string dni, CancellationToken ct) =>
+           Task.FromResult(clientes.Any(c => c.Dni == dni));
+       public Task<Cliente?> ObtenerAsync(int id, CancellationToken ct) =>
+           Task.FromResult(clientes.FirstOrDefault(c => c.Id == id));
+       public Task<IReadOnlyList<Cliente>> ListarActivosAsync(CancellationToken ct) =>
+           Task.FromResult<IReadOnlyList<Cliente>>(clientes.Where(c => c.Activo).ToList());
+       public Task AgregarAsync(Cliente cliente, CancellationToken ct) { clientes.Add(cliente); return Task.CompletedTask; }
+       public Task ActualizarAsync(Cliente cliente, CancellationToken ct) => Task.CompletedTask;   // la lista ya tiene el objeto
+   }
+   ```
+
+5. **Si mañana la base es otra, cambia un adaptador.** Otro adaptador del mismo puerto y una línea del registro; `Cliente`, `CargarCliente` y sus pruebas no se tocan. Si la base cambia, *"the conversation across the API should not change."* («la conversación a través de la API no debería cambiar.») [87]
+
+**Inyección de dependencias no es lo mismo que inversión de dependencias.** El paso 3 inyecta; lo que da vuelta la dependencia es el paso 1: **dónde vive la interfaz**. En el esquema en capas también se inyectaba el DAO con un contenedor. Schuchert lo resume: *"DI is about wiring, IoC is about direction, and DIP is about shape."* («la DI es el cableado, la IoC es la dirección y el DIP es la forma.») [91] En el ABM, el cableado es el registro en `Program.cs`; la dirección, que ASP.NET Core llama al endpoint cuando llega el `POST`; la forma, los métodos de `IClienteRepositorio`, que salen de lo que necesita `CargarCliente` y no de lo que ofrece EF Core. El nombre *Dependency Injection* nació para precisar *Inversion of Control*, *"too generic a term"* («un término demasiado genérico») [92]; en .NET, la DI es una técnica para lograr la IoC entre las clases y sus dependencias [93].
 
 **Diagrama 19. La misma inyección, con la interfaz en dos lugares**
 
@@ -3689,14 +3794,22 @@ flowchart LR
 
 **Opinión.** Con la interfaz en la DAL, la inyección desacopla en tiempo de ejecución: el servicio no crea el DAO. Pero el proyecto del servicio sigue referenciando a la DAL para compilar. Con la interfaz en Application, la referencia se da vuelta: la DAL (Infrastructure) conoce a Application, y Application no sabe que existe una base. Si en tu esquema clásico la interfaz del DAO vivía en la capa de servicios, ya estabas aplicando la inversión, aunque no le pusieras ese nombre.
 
+**Los errores típicos** (**Opinión**; los ejemplos son hipotéticos):
+
+- **El puerto en el idioma de la tecnología.** Un `IRepository<T>` genérico que devuelve `IQueryable<T>` le deja la consulta al caso de uso: la arma con LINQ, la traduce EF Core, y la regla vuelve a depender de la base. El puerto dice qué se necesita (`ExisteDniAsync`), no cómo se busca.
+- **El puerto que la aplicación no necesita.** Una interfaz «por las dudas», como un `ICliente` para la entidad, es una pieza sin enchufe: nadie más la va a cumplir. Cockburn elige pocos: *"My selection tends to favor a small number, two, three or four ports"* («mi elección tiende a un número chico: dos, tres o cuatro *ports*») [87].
+- **La interfaz al lado de su implementación.** Con `IClienteRepositorio` en Infrastructure, la inyección funciona, pero Application tiene que referenciar a Infrastructure para conocerla: la referencia no se da vuelta. Es la mitad de arriba del Diagrama 19.
+
+**Cuándo no hace falta un puerto** (**Opinión**). Cada puerto es una pieza más. Hace falta donde hay algo afuera que cambia o que querés reemplazar en una prueba: la base, un servidor de correo, otro sistema. Para lo de adentro, no: `CargarCliente` crea el `Cliente` con `new`. Y si las reglas son pocas y cada una vive en un solo lugar, alcanza el esquema en capas (§3.8). Palermo, de su propia propuesta: *"This architecture is not appropriate for small websites."* («esta arquitectura no es apropiada para sitios web chicos.») [88]
 
 #### Repaso del paso
 
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés qué cambia entre las capas y Clean Architecture. → [Lo esencial](#lo-esencial-11) y [Más a fondo](#más-a-fondo-de-las-capas-a-los-puertos)
-2. Sabés qué es un puerto: una interfaz del núcleo que dice lo que necesita. → [Lo esencial](#lo-esencial-11)
-3. Sabés qué es un adaptador: el que cumple el puerto, afuera. → [Más a fondo](#más-a-fondo-de-las-capas-a-los-puertos)
+1. Sabés qué comparten la hexagonal, Onion y Clean, y en qué se distinguen. → [Más a fondo](#más-a-fondo-tres-arquitecturas-una-regla)
+2. Ante un proyecto, sabés cuál de las tres es, o si es el esquema en capas, por sus referencias. → [Los tres árboles](#la-misma-solución-en-tres-árboles) y [Cómo reconocerla](#cómo-reconocer-cada-una-en-un-proyecto)
+3. Sabés por qué hace falta un puerto y qué es. → [Lo esencial](#lo-esencial-11) y [El puerto](#el-puerto-por-qué-hace-falta-y-cómo-se-aplica)
+4. Sabés aplicarlo: quién lo define, quién lo implementa, dónde se conecta, cómo se prueba y cuándo sobra. → [El puerto](#el-puerto-por-qué-hace-falta-y-cómo-se-aplica)
 
 ### 3.2 La regla que ordena todo
 
@@ -4956,7 +5069,7 @@ El estilo procedural también tiene su patrón, el *Transaction Script*: *"Organ
 - *"This means that the BLL, which usually holds the most important logic in the application, is dependent on data access implementation details (and often on the existence of a database)."* («esto significa que la BLL, que suele tener la lógica más importante de la aplicación, depende de detalles de implementación del acceso a datos (y muchas veces, de que exista una base).»)
 - *"Testing business logic in such an architecture is often difficult, requiring a test database."* («probar la lógica de negocio en una arquitectura así suele ser difícil, y requiere una base de prueba.») [2]
 
-**En Clean, esa dependencia se invierte:** *"Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core."* («en lugar de que la lógica de negocio dependa del acceso a datos o de otras cuestiones de infraestructura, esa dependencia se invierte: la infraestructura y los detalles de implementación dependen del *Application Core*.») [2] Inyectar el DAO con un contenedor no alcanza para esto: la diferencia entre inyección e inversión está en [§3.1](#31-de-las-capas-a-clean-y-qué-es-un-puerto). Es el principio de inversión de dependencias: *"The direction of dependency within the application should be in the direction of abstraction, not implementation details."* («la dirección de las dependencias dentro de la aplicación debería ir hacia la abstracción, no hacia los detalles de implementación.») [76]
+**En Clean, esa dependencia se invierte:** *"Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core."* («en lugar de que la lógica de negocio dependa del acceso a datos o de otras cuestiones de infraestructura, esa dependencia se invierte: la infraestructura y los detalles de implementación dependen del *Application Core*.») [2] Inyectar el DAO con un contenedor no alcanza para esto: la diferencia entre inyección e inversión está en [§3.1](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto). Es el principio de inversión de dependencias: *"The direction of dependency within the application should be in the direction of abstraction, not implementation details."* («la dirección de las dependencias dentro de la aplicación debería ir hacia la abstracción, no hacia los detalles de implementación.») [76]
 
 **Diagrama 29. Las dependencias en los dos esquemas**
 
@@ -6994,8 +7107,8 @@ No se citan, porque no se pudieron leer en el original: los nombres de las tarea
 | 15 | El proceso, paso a paso: estás en la lista de trabajo | [2.1 El *Product Backlog* (paso de planificación PL1)](#21-el-product-backlog-paso-de-planificación-pl1) |
 | 16 | El proceso, paso a paso: estás en el ciclo de trabajo | [2.2 El *sprint* (paso de planificación PL2)](#22-el-sprint-paso-de-planificación-pl2) |
 | 17 | El proceso, paso a paso: estás en entregar y revisar | [2.3 Entrega y revisión (pasos de entrega EN1 y EN2)](#23-entrega-y-revisión-pasos-de-entrega-en1-y-en2) |
-| 18 | Los dos lados del hexágono en el ABM | [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto) |
-| 19 | La misma inyección, con la interfaz en dos lugares | [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto) |
+| 18 | Los dos lados del hexágono en el ABM | [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto) |
+| 19 | La misma inyección, con la interfaz en dos lugares | [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto) |
 | 20 | Los círculos aplicados al ABM | [3.2 La regla que ordena todo](#32-la-regla-que-ordena-todo) |
 | 21 | El diseño y el código, paso a paso: estás en decidir la arquitectura | [3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)](#33-decidir-y-registrar-la-arquitectura-el-adr-paso-de-diseño-di1) |
 | 22 | El diseño y el código, paso a paso: estás en el esqueleto | [3.4 El esqueleto del proyecto (paso de diseño DI2)](#34-el-esqueleto-del-proyecto-paso-de-diseño-di2) |

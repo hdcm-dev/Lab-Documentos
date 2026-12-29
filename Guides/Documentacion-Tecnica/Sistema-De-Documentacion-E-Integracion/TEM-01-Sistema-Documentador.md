@@ -243,7 +243,7 @@ workflows que corren compuertas: docs-enlaces-semanal.yml, docs-guard.yml, frame
 Leído con el tema: el cuerpo de estudio (`indice`, `marco-de-referencia`, `mapa`, `anexo`) es CL-10; las doce
 páginas de ayuda de las pruebas de concepto son CL-06; los registros `rrd` son CL-02 (el de la mini demo de MovilidadUrbana y el de la prueba de ayuda por rol), y las dos
 `ficha` son CL-01, fichas propias sin SDD, en un repositorio dedicado con `source.lock`; el `openapi.json` es CL-05 y el `source.lock` es su ancla. De los cuatro
-workflows que ejecutan controles, `docs-guard.yml` bloquea en cada pull request, el de la mini demo bloquea en los pull request que tocan la demo, el semanal sólo avisa y el cuarto es la compuerta de la demo del Framework Concept.
+workflows que ejecutan controles, `docs-guard.yml` bloquea en cada pull request, el de la mini demo bloquea en los pull request que tocan la demo, el semanal sólo avisa y el cuarto era la compuerta de la demo del Framework Concept. El 2026-12-28 el Framework Concept se mudó a UICascaron con su workflow, y la protección de `main` pasó a exigir `docs-guard`.
 
 ### Ensayo reproducible: adopciones con fecha
 

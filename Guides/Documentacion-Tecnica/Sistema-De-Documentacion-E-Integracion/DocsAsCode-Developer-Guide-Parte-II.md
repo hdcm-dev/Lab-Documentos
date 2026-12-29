@@ -277,9 +277,11 @@ Leída con el capítulo, la salida es un inventario por clase. El cuerpo de estu
 `rrd` son `CL-02`, y las dos `ficha` son `CL-01` como fichas propias sin SDD, en un repositorio dedicado con
 `source.lock`. El `openapi.json` es `CL-05` y el `source.lock` es su ancla
 [Compilado: TEM-01-Sistema-Documentador.md, l. 243–245]. De los cuatro workflows, `docs-guard.yml` bloquea en cada
-pull request, el de la mini demo bloquea en los pull requests que tocan la demo, el semanal sólo avisa y el cuarto es
-la compuerta de la demo del Framework Concept, otra guía del mismo repositorio
-[Compilado: ../../../.github/workflows/mini-demo-movilidad.yml, l. 17–23; ../../../.github/workflows/framework-concept-demo.yml, l. 1].
+pull request, el de la mini demo bloquea en los pull requests que tocan la demo, el semanal sólo avisa y el cuarto era
+la compuerta de la demo del Framework Concept, otra guía del mismo repositorio. El 2026-12-28 esa guía se mudó a
+UICascaron con su workflow, y la protección de `main` pasó a exigir `docs-guard`
+[Compilado: ../../../.github/workflows/mini-demo-movilidad.yml, l. 17–23; `.github/workflows/framework-concept-demo.yml`,
+l. 1, en el commit `00eb564`; ../../../Concepts/Framework-Concept/README.md].
 
 ##### 4.4.2 Un cambio recorrido de punta a punta
 

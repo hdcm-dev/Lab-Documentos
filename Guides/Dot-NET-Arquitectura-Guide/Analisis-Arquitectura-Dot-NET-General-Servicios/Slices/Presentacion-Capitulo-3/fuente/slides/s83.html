@@ -2,34 +2,23 @@
 <p class="ojo">§3.9 · Clean con rebanadas verticales · de la historia a la rebanada</p>
 <h2>Cada historia, o cada caso de uso, da una rebanada</h2>
 <p class="preg">Es el traslado de §3.5, con una carpeta como destino</p>
-<div class="zona z4" style="left:128px;top:300px;width:500px;height:450px"><p>Del análisis</p></div>
-<div class="zona z2" style="left:1140px;top:300px;width:652px;height:450px"><p>A dónde va</p></div>
-<div class="pin nodo" style="left:148px;top:348px;width:460px;height:72px;justify-content:space-between;gap:12px"><p><b>La historia o el caso de uso</b></p><p style="white-space:nowrap">H1</p></div>
-<p class="pin etq" style="left:640px;top:350px">Una carpeta, dentro de su funcionalidad</p>
-<div class="pin nodo" style="left:148px;top:428px;width:460px;height:72px;justify-content:space-between;gap:12px"><p><b>Las reglas que miran a otros</b></p><p style="white-space:nowrap">R3</p></div>
-<p class="pin etq" style="left:640px;top:430px">La rebanada, por un puerto</p>
-<div class="pin nodo" style="left:148px;top:508px;width:460px;height:72px;justify-content:space-between;gap:12px"><p><b>Sus criterios</b></p><p style="white-space:nowrap">E1 a E4</p></div>
-<p class="pin etq" style="left:640px;top:510px">Las pruebas de la rebanada</p>
-<div class="pin nodo" style="left:148px;top:588px;width:460px;height:72px;justify-content:space-between;gap:12px"><p><b>Las reglas que la entidad cumple con sus datos</b></p><p style="white-space:nowrap">R1 y R2</p></div>
-<p class="pin etq" style="left:640px;top:590px">La entidad, fuera de la rebanada</p>
-<div class="pin nodo" style="left:148px;top:668px;width:460px;height:72px;justify-content:space-between;gap:12px"><p><b>Quién puede</b></p><p style="white-space:nowrap">R6</p></div>
-<p class="pin etq" style="left:640px;top:670px">El host</p>
-<div class="pin" style="left:1160px;top:340px;width:612px;height:160px;box-sizing:border-box;background:#FCFBF8;border:3px solid #2D5F8B;border-radius:12px;padding:6px 14px;display:flex;flex-direction:column;gap:4px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#2D5F8B">Clientes/CargarCliente/</p><p style="font-size:24px;margin:0;color:#4B5565;white-space:nowrap">CargarClienteComando · CargarCliente</p></div>
-<div class="pin nodo" style="left:1176px;top:436px;width:580px;height:56px;border-color:#2D5F8B"><p>R3, en CargarCliente</p></div>
-<div class="pin nodo" style="left:1160px;top:512px;width:612px;height:64px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:#B5D9AE"><p>E1 y E2, en CargarClienteTests</p><p>E3 y E4 prueban la entidad, en ClienteTests</p></div>
-<div class="pin nodo" style="left:1160px;top:592px;width:612px;height:64px;background:#A8C8E8;border:3px solid #2D5F8B"><p><b>R1 y R2, en Cliente</b></p></div>
-<div class="pin nodo" style="left:1160px;top:672px;width:612px;height:64px;background:#ECE4D6"><p>R6, en el grupo de endpoints</p></div>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Mapa de la historia a la rebanada. La historia o el caso de uso, H1, va a una carpeta dentro de su funcionalidad, Clientes/CargarCliente. Las reglas que miran a otros, como R3, van a la rebanada, por un puerto: R3 en CargarCliente. Los criterios E1 a E4 van a las pruebas de la rebanada: E1 y E2 en CargarClienteTests, y E3 y E4, que prueban la entidad, en ClienteTests. Las reglas que la entidad cumple con sus datos, R1 y R2, van a la entidad, fuera de la rebanada. Quién puede, R6, va al host.">
+<div class="zona z4" style="left:128px;top:300px;width:500px;height:530px"><p>Del análisis</p></div>
+<div class="zona z1" style="left:1140px;top:300px;width:652px;height:290px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Dentro de la rebanada</p></div>
+<div class="zona" style="left:1140px;top:604px;width:652px;height:226px;border:2px dashed #4B5565;background:#F6F4EF"><p>Fuera de la rebanada</p></div>
+<div class="pin nodo" style="left:148px;top:348px;width:460px;height:72px"><p><b>La historia o el caso de uso</b></p></div>
+<div class="pin nodo" style="left:148px;top:428px;width:460px;height:72px"><p><b>Las reglas que miran a otros</b></p></div>
+<div class="pin nodo" style="left:148px;top:508px;width:460px;height:72px"><p><b>Sus criterios</b></p></div>
+<div class="pin nodo" style="left:148px;top:652px;width:460px;height:72px"><p><b>Las reglas que la entidad cumple con sus datos</b></p></div>
+<div class="pin nodo" style="left:148px;top:740px;width:460px;height:72px"><p><b>Quién puede</b></p></div>
+<div class="pin nodo" style="left:1160px;top:348px;width:612px;height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;border:3px solid #2D5F8B"><p class="mono" style="font-weight:600;color:#2D5F8B">Clientes/CargarCliente/</p><p style="color:#4B5565">H1: CargarClienteComando · CargarCliente</p></div>
+<div class="pin nodo" style="left:1160px;top:428px;width:612px;height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;border:3px solid #2D5F8B"><p>R3, el DNI repetido: en CargarCliente, por el puerto</p></div>
+<div class="pin nodo" style="left:1160px;top:508px;width:612px;height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:#B5D9AE"><p>E1 y E2, en CargarClienteTests</p></div>
+<div class="pin nodo" style="left:1160px;top:652px;width:612px;height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:#A8C8E8;border:3px solid #2D5F8B"><p><b>R1 y R2, en Cliente</b>, en Domain</p><p>E3 y E4, que las prueban, en ClienteTests</p></div>
+<div class="pin nodo" style="left:1160px;top:740px;width:612px;height:72px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;background:#ECE4D6"><p>R6, quién puede: en el grupo de endpoints</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Mapa de la historia a la rebanada, con la columna de destino partida en dos zonas. Dentro de la rebanada: la historia o el caso de uso, H1, va a la carpeta Clientes/CargarCliente, con su comando y su caso de uso; las reglas que miran a otros, R3, el DNI repetido, van a CargarCliente, por el puerto; los criterios E1 y E2 van a sus pruebas, en CargarClienteTests. Fuera de la rebanada: las reglas que la entidad cumple con sus datos, R1 y R2, van a Cliente, en Domain, y sus pruebas, E3 y E4, a ClienteTests; quién puede, R6, va al grupo de endpoints del host.">
 <defs><marker id="ms83" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M480 90 H1030" marker-end="url(#ms83)"/>
-<path d="M480 170 H1030" marker-end="url(#ms83)"/>
-<path d="M480 250 H1030" marker-end="url(#ms83)"/>
-<path d="M480 330 H1030" marker-end="url(#ms83)"/>
-<path d="M480 410 H1030" marker-end="url(#ms83)"/>
-</g></svg>
-<div class="pin caja z1" style="left:128px;top:766px;width:1664px;height:64px;justify-content:center;padding:6px 24px"><p class="t" style="font-size:24px"><b>La ficha de traslado (F25) es el plano de la rebanada:</b> «Caso de uso» es la carpeta</p></div>
-<p class="ley">Mapa conceptual; hipotético. Fuente: §3.9, la tabla de la historia a la rebanada y la ficha F25; dónde va cada regla, §3.5 (Opinión). En verde, las pruebas; en azul, Domain.</p>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M480 84 H1030" marker-end="url(#ms83)"/><path d="M480 164 H1030" marker-end="url(#ms83)"/><path d="M480 244 H1030" marker-end="url(#ms83)"/><path d="M480 388 H1030" marker-end="url(#ms83)"/><path d="M480 476 H1030" marker-end="url(#ms83)"/></g></svg>
+<p class="ley">Mapa conceptual; hipotético. Fuente: §3.9, la tabla de la historia a la rebanada; dónde va cada regla, §3.5 (Opinión).</p>
 <div class="pie"><p>AR-S83 · §3.9 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Cada historia del análisis, o cada caso de uso si seguiste el Proceso Unificado, da una rebanada: es el traslado de §3.5, con una carpeta como destino. H1 va a Clientes/CargarCliente. La regla que mira a otros, R3, queda en la rebanada, en CargarCliente, por el puerto. Los criterios son las pruebas de la rebanada; E3 y E4 prueban reglas de la entidad y van a ClienteTests. R1 y R2 viven en la entidad, fuera de la rebanada, y R6, en el host. La ficha de traslado, F25, es el plano: su línea Caso de uso es la carpeta.</aside>
+<aside>Cada historia del análisis, o cada caso de uso si seguiste el Proceso Unificado, da una rebanada: es el traslado de §3.5, con una carpeta como destino. El reparto es el de la ficha de traslado; lo nuevo es qué queda dentro de la rebanada y qué fuera. Dentro: H1 va a Clientes/CargarCliente; la regla que mira a otros, R3, el DNI repetido, queda en CargarCliente, por el puerto; y los criterios son sus pruebas, aunque E3 y E4, que prueban reglas de la entidad, van a ClienteTests. Fuera: R1 y R2 viven en la entidad, en Domain, y R6, quién puede, en el host. La ficha de traslado, F25, es el plano de la rebanada: su línea Caso de uso es la carpeta.</aside>
 </section>

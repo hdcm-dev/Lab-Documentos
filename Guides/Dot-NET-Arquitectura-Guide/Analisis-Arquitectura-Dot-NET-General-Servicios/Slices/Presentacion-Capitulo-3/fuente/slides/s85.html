@@ -1,9 +1,9 @@
 <section id="s85" lang="es">
 <p class="ojo">§3.9 · Clean con rebanadas verticales · las tensiones</p>
-<h2>Saltear una capa tiene precio</h2>
+<h2>Saltear el repositorio cuesta probar contra una base real</h2>
 <p class="preg">¿La rebanada habla con la base por un puerto o directo?</p>
 <div class="zona z1" style="left:128px;top:300px;width:900px;height:430px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">En el ejercicio</p></div>
-<div class="zona z4" style="left:1068px;top:300px;width:724px;height:430px"><p>La plantilla de Taylor no tiene repositorio</p></div>
+<div class="zona z4" style="left:1068px;top:300px;width:724px;height:430px"><p>Una plantilla conocida (Jason Taylor), sin repositorio</p></div>
 <div class="pin nodo" style="left:160px;top:356px;width:300px;height:60px;justify-content:center;"><p>CargarCliente</p></div>
 <div class="pin nodo" style="left:160px;top:476px;width:300px;height:60px;justify-content:center;border:3px solid #2D5F8B"><p><b>IClienteRepositorio</b></p></div>
 <div class="pin nodo" style="left:560px;top:420px;width:430px;height:60px;justify-content:center;background:#B5D9AE"><p>repositorio en memoria</p></div>
@@ -13,8 +13,7 @@
 <div class="pin nodo" style="left:1100px;top:356px;width:300px;height:60px;justify-content:center;"><p>caso de uso</p></div>
 <div class="pin nodo" style="left:1100px;top:476px;width:300px;height:60px;justify-content:center;"><p>DbContext</p></div>
 <div class="pin nodo" style="left:1100px;top:596px;width:300px;height:60px;justify-content:center;"><p>Base</p></div>
-<p class="pin etq" style="left:1440px;top:612px">su ADR anota el costo</p>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="A la izquierda, en el ejercicio: CargarCliente usa el puerto IClienteRepositorio. En las pruebas, lo cumple un repositorio en memoria, sin base; en producción, ClienteRepositorio, que llega a la base. A la derecha, la plantilla de Taylor: el caso de uso usa el DbContext, que llega a la base, sin repositorio en el medio; sus pruebas funcionales necesitan una base real.">
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="A la izquierda, en el ejercicio: CargarCliente usa el puerto IClienteRepositorio. En las pruebas, lo cumple un repositorio en memoria, sin base; en producción, ClienteRepositorio, que llega a la base. A la derecha, la plantilla de Taylor: el caso de uso usa el DbContext, que llega a la base, sin repositorio en el medio; sus pruebas necesitan una base real.">
 <defs><marker id="ms85" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms85p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M182 116 V174" marker-end="url(#ms85)"/>
@@ -26,11 +25,10 @@
 <path d="M432 150 H382 V206 H336" marker-end="url(#ms85p)"/>
 <path d="M432 270 H382 V206"/>
 </g>
-<path d="M1462 350 V440" fill="none" stroke="#4B5565" stroke-width="3" marker-end="url(#ms85p)"/>
 </svg>
 <div class="pin caja z1" style="left:128px;top:744px;width:900px;height:86px;justify-content:center;padding:8px 24px;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">En el ejercicio, el puerto se queda: deja probar R3 sin base</p></div>
-<div class="pin caja z4" style="left:1068px;top:744px;width:724px;height:86px;justify-content:center;padding:8px 24px"><p class="cita" style="font-size:24px">«las pruebas funcionales tienen que correr contra una base real.»</p></div>
+<div class="pin caja z4" style="left:1068px;top:744px;width:724px;height:86px;justify-content:center;padding:8px 24px"><p class="t" style="font-size:24px">Sus pruebas necesitan una base real</p></div>
 <p class="ley">Esquemática; hipotético. Fuente: §3.9, las dos tensiones (Opinión) y el ADR de la plantilla de Taylor [127]; las pruebas sin base, §3.6. Punteadas: implementan el puerto.</p>
 <div class="pie"><p>AR-S85 · §3.9 · §3.6</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>La segunda tensión: ¿una rebanada puede saltear una capa? Bogard prescinde de repositorios y servicios compartidos, y la plantilla de Jason Taylor no tiene repositorio: sus casos de uso usan IApplicationDbContext, una interfaz que expone las tablas de EF Core. Su ADR anota el costo: las pruebas funcionales tienen que correr contra una base real. En el ejercicio, el puerto IClienteRepositorio se queda, porque es lo que deja probar R3 con un repositorio en memoria, sin base (§3.6). Si el equipo quiere sacarlo, lo decide y lo anota en un ADR. Y un límite que pone Bogard: si el equipo no se da cuenta de cuándo un servicio hace demasiado y hay que llevar la lógica al dominio, este estilo probablemente no sea para él.</aside>
+<aside>La segunda tensión: ¿una rebanada puede saltear una capa? La plantilla de Jason Taylor no tiene repositorio, y su ADR anota el costo: las pruebas funcionales tienen que correr contra una base real. Es la consecuencia del primer error típico de §3.1, la regla que vuelve a depender de la base, pero elegida a sabiendas y anotada; el mismo ADR aclara que, si se combina Clean con DDD, el repositorio vuelve a ser la elección. En el ejercicio, el puerto IClienteRepositorio se queda, porque es lo que deja probar R3 con un repositorio en memoria, sin base (§3.6). Y un límite que pone Bogard: si el equipo no se da cuenta de cuándo un servicio hace demasiado y hay que llevar la lógica al dominio, este estilo probablemente no sea para él.</aside>
 </section>

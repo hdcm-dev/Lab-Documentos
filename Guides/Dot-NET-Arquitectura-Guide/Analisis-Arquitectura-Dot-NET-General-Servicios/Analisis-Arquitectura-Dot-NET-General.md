@@ -146,7 +146,7 @@ Alguien te habla y, de pronto, tenés que analizar, diseñar y construir una pie
 | IM | Implementación: construir y probar | IM1, escribir las pruebas |
 | EN | Entrega: mostrarle al cliente lo construido | EN2, la revisión con el cliente |
 
-Las flechas llenas son el recorrido; las punteadas, las vueltas atrás: cuando falta algo, se vuelve a un paso anterior. **No hace falta entender ahora el nombre de cada caja.** Cada paso se explica en su sección y el mapa reaparece al empezar cada capítulo. Por ahora basta con ver el orden.
+Las flechas llenas son el recorrido; las punteadas, las vueltas atrás: cuando falta algo, se vuelve a un paso anterior. **No hace falta entender ahora el nombre de cada caja.** Cada paso se explica en su sección y el mapa reaparece al empezar cada capítulo. Por ahora basta con ver el orden de las zonas y de dónde sale cada paso. Adentro de un ciclo, el orden es otro: el plan, el ADR, el esqueleto y la primera historia (el recorrido del código, al empezar el capítulo 3).
 
 **Diagrama 1. El recorrido completo: de la conversación a la pieza de software**
 
@@ -3451,7 +3451,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **En este tramo del viaje cambiás otra vez de sombrero: diseñás y construís.** Llegás con las carpetas del análisis y del proceso en la mano, y eso es lo que evita inventar. Lo que no está en la carpeta se pregunta, no se supone: es el antídoto del clavo ardiente (§1.1).
 
-**Los pasos del diseño y la implementación, y qué vas a lograr en cada uno.** En el mapa se llaman DI (diseño) e IM (implementación). El despliegue (DI4) es el capítulo 4, y la persistencia (IM3), el 5.
+**Los pasos del diseño y la implementación, y qué vas a lograr en cada uno.** En el mapa se llaman DI (diseño) e IM (implementación). El despliegue (DI4) es el capítulo 4. La persistencia (IM3) empieza con el repositorio de §3.6 y sigue en el 5.
 
 | Paso | Qué vas a lograr | Sección |
 |---|---|---|
@@ -3469,7 +3469,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **De qué se trata.** Es la puerta del capítulo. Terminaste el análisis, tenés la lista de trabajo y el plan del primer ciclo, y vas a crear el proyecto de código. Acá está adónde va, en la arquitectura, cada cosa que definiste, por el camino de las historias y por el de los casos de uso, y en qué orden se trabaja. Se lee de corrido; la tabla del final es para consultar. El detalle está en cada paso, de §3.3 a §3.7, y los formularios, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
-**El software empieza a existir acá.** En los capítulos 1 y 2, todo fue carpeta: treinta y cinco hojas al terminar el análisis, el 27/3, y después la lista de trabajo y el plan del primer ciclo. Ni una clase. Recién ahora «el diseño y el código empiezan con el primer ciclo, el 31/3» (Anexo D, Diagrama 47). No es demora: el código sin las carpetas es el método del clavo ardiente (§1.1), en el que «se itera sobre lo que se inventó, no sobre lo que se entendió». Con las carpetas en la mano, cada clase sale de una hoja, y lo que no está en ninguna se pregunta.
+**El software empieza a existir acá.** En los capítulos 1 y 2, todo fue carpeta: treinta y cinco hojas al terminar el análisis, el 27/3, y después la lista de trabajo y el plan del primer ciclo. Ni una clase. Recién ahora «el diseño y el código empiezan con el primer ciclo, el 31/3» (Anexo D, Diagrama 47). No es demora, es el antídoto que dice la apertura: con las carpetas en la mano, cada clase sale de una hoja.
 
 **La respuesta corta a «qué hacés una vez y qué repetís».** Una vez por proyecto, decidís la estructura (el ADR-0001) y armás el esqueleto de la solución. En cada ciclo, hacés un plan al empezar y una revisión al terminar. Y por cada historia o caso de uso, de a uno y de punta a punta, repetís la misma cadena: la ficha de traslado, las pruebas, el dominio y el caso de uso, la persistencia y la aplicación. (**Opinión**: es una síntesis de §2.2, de §3.3 a §3.7 y del Diagrama 47.)
 
@@ -3479,7 +3479,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **Cómo leer la tabla.** La primera columna dice qué es cada lugar. Las otras dos, qué llega ahí según lo que escribiste en el análisis: historias con criterios, o casos de uso. El ejemplo es la carga de un cliente, H1 y CU-01 (§1.4). Tres aclaraciones antes de leerla:
 
-- **El núcleo** es Domain más Application. Un **puerto** es una interfaz con la que el núcleo dice qué necesita de afuera; un **adaptador**, afuera, la cumple (§3.1).
+- **El núcleo** es Domain más Application. Un **puerto** es su borde, escrito en su idioma: el de entrada es lo que la aplicación ofrece (la clase del caso de uso, `CargarCliente`), y el de salida, lo que necesita de afuera (una interfaz, `IClienteRepositorio`). Los **adaptadores** están afuera: los de entrada lo llaman (Api, Web, una prueba) y los de salida lo cumplen (`ClienteRepositorio`) (§3.1).
 - **Los *hosts*** son las aplicaciones, Api y Web: reciben el pedido y llaman al núcleo (§3.7).
 - ***Boundary*, *control* y *entity*** son las tres clases de análisis del Proceso Unificado: la que habla con el entorno, la que coordina un caso de uso y la que guarda la información con sus reglas (§3.5).
 
@@ -3512,10 +3512,10 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 | Reglas → dónde | Quién tiene los datos para cumplir cada regla | R1 y R2, el constructor de `Cliente`; R3, el caso de uso; R6, el *host* |
 | Criterios → pruebas | Qué prueba confirma cada criterio | De E1 a E4, una prueba por criterio |
 | Puertos | Qué necesita el caso de uso de afuera | `IClienteRepositorio`; su adaptador, en Infrastructure |
-| ADR | Qué decisión la condiciona | En la ficha de H8, el ADR-0003 |
+| ADR | Qué decisión la condiciona | ADR-0001 (en la ficha de H8, el ADR-0003) |
 | Lo que la carpeta no responde | Qué vuelve al análisis | Una pregunta, P__ |
 
-El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 no tiene hoja: su contenido es la tabla de traslado de §3.5.
+El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 es de las hojas que el ejemplo no numera (Anexo D): su contenido es la tabla de traslado de §3.5, y en una carpeta real toma el número siguiente.
 
 **Con casos de uso, la misma ficha anota el reparto** (**Opinión**: el F25 está escrito para una historia): donde dice «Historia» va CU-01, y donde dice «Criterios», sus escenarios.
 
@@ -3525,27 +3525,27 @@ El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 no ti
 
 #### El tiempo: qué hacés una vez y qué repetís
 
-**El mapa dice adónde; esta tabla dice cuándo** (**Opinión**: ordena en el tiempo lo que dicen §2.2, §3.3 a §3.7 y el Diagrama 47). Las hojas y las fechas son las del ejercicio, hipotético.
+**El mapa dice adónde; esta tabla dice cuándo** (**Opinión**: ordena en el tiempo lo que dicen §2.2, §3.3 a §3.7 y el Diagrama 47). Las hojas y las fechas son las del ejercicio, hipotético. La sección de cada paso de este capítulo está en la tabla de la apertura.
 
-| Cuándo | Qué hacés | Qué dejás | Dónde se cuenta |
+| Cuándo | Qué hacés | Qué dejás | Formulario |
 |---|---|---|---|
-| **Una vez por proyecto**, al empezar el primer ciclo | DI1. El ADR que fija la estructura | El ADR-0001, Clean Architecture (hoja 38, 1/4) | §3.3 · F24 |
-| | DI2. El esqueleto | `Distribuidora.sln` con sus cinco proyectos; compila vacía | §3.4 |
-| **En cada ciclo** (o iteración) | PL2, al empezar. El plan del ciclo | El objetivo, las tareas de cada ítem y la *Definition of Done* (ciclo 1: hoja 37, 31/3) | §2.2 · F22 |
-| | EN1 y EN2, al terminar. Entregar y revisar | El acta de la revisión (ciclo 1: hoja 40, 13/4) | §2.3 · F23 |
-| | PL1. La lista se ajusta | Una versión nueva de la lista de trabajo | §2.1 · F21 |
-| **Por cada historia** (o caso de uso) | DI3. El traslado | La ficha de traslado | §3.5 · F25 |
-| | IM1. Las pruebas primero | El plan de pruebas y las pruebas, que fallan | §3.6 · F26 |
-| | IM2. El dominio y el caso de uso | Las clases de Domain y de Application; las pruebas pasan | §3.6 |
-| | IM3. La persistencia | El repositorio, su mapeo y su migración, en Infrastructure | §3.6 y capítulo 5 · F28 |
-| | IM4. Las aplicaciones | El *endpoint* y el componente, sin reglas propias | §3.7 |
-| **Cuando toca decidir** | DI1 otra vez. Una decisión que no fija la estructura | Otro ADR: en el ejercicio, el 0002 y el 0003 | §3.3 · F24 |
-| | DI4. El despliegue: una vez, cuando ya hay núcleo y aplicaciones que lo usan | La lista de control (hoja 41, 20/4) y el ADR-0004 | Capítulo 4 · F27 |
-| **Cuando la carpeta no responde** | Volver al análisis | Una pregunta (F7) o un cambio (F18) | §1.1 y §3.5 |
+| **Una vez por proyecto**, al empezar el primer ciclo | DI1. El ADR que fija la estructura | El ADR-0001, Clean Architecture (hoja 38, 1/4) | F24 |
+| | DI2. El esqueleto | `Distribuidora.sln` con sus cinco proyectos; compila vacía | — |
+| **En cada ciclo** (o iteración) | PL2, al empezar. El plan del ciclo (§2.2) | El objetivo, las tareas de cada ítem y la *Definition of Done* (ciclo 1: hoja 37, 31/3) | F22 |
+| | EN1 y EN2, al terminar. Entregar y revisar (§2.3) | El acta de la revisión (ciclo 1: hoja 40, 13/4) | F23 |
+| | PL1. La lista se ajusta (§2.1) | Una versión nueva de la lista de trabajo | F21 |
+| **Por cada historia** (o caso de uso) | DI3. El traslado | La ficha de traslado | F25 |
+| | IM1. Las pruebas primero | El plan de pruebas y las pruebas, que fallan | F26 |
+| | IM2. El dominio y el caso de uso | Las clases de Domain y de Application; las pruebas pasan | — |
+| | IM3. La persistencia (sigue en el capítulo 5) | El repositorio, su mapeo y su migración, en Infrastructure | F28 |
+| | IM4. Las aplicaciones | El *endpoint* y el componente, sin reglas propias | — |
+| **Cuando toca decidir** | DI1 otra vez. Una decisión que no fija la estructura | Otro ADR: en el ejercicio, el 0002 y el 0003 | F24 |
+| | DI4. El despliegue (capítulo 4): una vez, cuando ya hay núcleo y aplicaciones que lo usan | La lista de control (hoja 41, 20/4) y el ADR-0004 | F27 |
+| **Cuando la carpeta no responde** | Volver al análisis (§1.1 y §3.5) | Una pregunta o un cambio | F7 o F18 |
 
 **La tabla agrupa por frecuencia, no por fecha.** En el ciclo 1, el orden es: el plan del ciclo, el ADR-0001, el esqueleto y la cadena de H1. Son los pasos de «Cómo arranca el ciclo 1», más abajo.
 
-**El esqueleto no es un ciclo aparte.** Se arma una sola vez, pero adentro del ciclo 1 y con la primera historia: un *sprint* sólo de infraestructura no deja nada usable que mostrar. §2.2 propone «una rebanada delgada de H1 que atraviese todas las capas: el esqueleto se construye mientras se construye la carga de un cliente». Por eso la primera tarea de H1 en el plan es crear la solución. El ejercicio no le da hoja ni fecha: el Diagrama 47 lo pone entre el ADR-0001 y la primera prueba, los dos del 1/4.
+**El esqueleto no es un ciclo aparte.** Se arma una sola vez, pero adentro del ciclo 1 y con la primera historia: un *sprint* sólo de infraestructura no deja nada usable que mostrar. §2.2 propone «una rebanada delgada de H1 que atraviese todas las capas: el esqueleto se construye mientras se construye la carga de un cliente» (esa rebanada es lo que se entrega en un ciclo; la rebanada vertical de §3.9 es otra cosa: dónde vive el código). Por eso la primera tarea de H1 en el plan es crear la solución. El ejercicio no le da hoja ni fecha: el Diagrama 47 lo pone entre el ADR-0001 y la primera prueba, los dos del 1/4.
 
 **Los demás ADR se escriben cuando toca decidir, no todos al principio** (§3.3). El ADR-0002 dice cómo se hace la cola de trabajos (T1), que ya estaba en la lista por el requisito de la planilla; el ejercicio no le da fecha ni hoja. El ADR-0003, la herencia de los recibos, sale de las reglas de H8, y lo nombra su ficha de traslado en el ciclo 3 (hoja 42, 28/4). El ADR-0004, el despliegue, quedó abierto desde el ADR-0001; se trabaja en el ciclo 2, con la lista de control del 20/4, y sigue propuesto.
 
@@ -3553,7 +3553,7 @@ El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 no ti
 
 **Es el ciclo 1 del ejercicio, del 31/3 al 13/4, con H1 (cargar un cliente nuevo) y H4 (ver la lista de clientes).** En cada paso: qué abrís, qué escribís y dónde queda. El código está en §3.6 y §3.7; acá no se repite.
 
-| Paso | Qué abrís | Qué escribís | Dónde queda |
+| En el ciclo 1 | Qué abrís | Qué escribís | Dónde queda |
 |---|---|---|---|
 | 1. El plan del ciclo 1 (PL2; hoja 37, 31/3) | La lista de trabajo (hoja 36): H1 y H4 son los dos primeros ítems | El objetivo, las tareas de cada historia y la *Definition of Done* | `docs/proceso/sprints/` |
 | 2. El ADR-0001 (DI1; hoja 38, 1/4) | Los requisitos que pesan en la arquitectura (hoja 32): dos aplicaciones que comparten clientes y reglas | La decisión: Clean Architecture, con las dependencias hacia adentro | `docs/decisiones/` |
@@ -3622,13 +3622,13 @@ Si una regla aparece en dos lugares del código, o un criterio no tiene prueba, 
 
 ### 3.1 Hexagonal, Onion y Clean, y qué es un puerto
 
-**De qué se trata.** Antes de decidir la arquitectura conviene reconocer las tres que vas a encontrar en proyectos .NET: la hexagonal, Onion y Clean. Comparten una regla, las dependencias apuntan hacia adentro, y una pieza, el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da. No es un paso del recorrido: es lo que hay que saber para darlos. Vas a ver la misma solución bajo cada una, cómo reconocerlas y el puerto a fondo: por qué hace falta y cómo se aplica.
+**De qué se trata.** Antes de decidir la arquitectura conviene reconocer las tres que vas a encontrar en proyectos .NET: la hexagonal, Onion y Clean. Comparten una regla, las dependencias apuntan hacia adentro, y una pieza, el puerto: el borde del núcleo, escrito en su idioma, que dice lo que la aplicación ofrece y lo que necesita, sin saber quién está del otro lado. No es un paso del diseño ni del código: es lo que hay que saber para darlos. Vas a ver la misma solución bajo cada una, cómo reconocerlas y el puerto a fondo: por qué hace falta y cómo se aplica.
 
 #### Lo esencial
 
 **El caso evidente.** La carga de un cliente necesita saber si el DNI ya existe y guardar el cliente. Si el caso de uso se lo pregunta directo a la base, R3 queda atada a EF Core: probarla pide una base, y cambiar la base es tocar la regla. Con un puerto, el caso de uso dice «necesito algo que guarde clientes» (una interfaz), y la base es uno de los que pueden cumplirlo; una prueba, otro.
 
-**En una línea.** Un **puerto** es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los **adaptadores**, afuera, la cumplen. Las tres arquitecturas lo usan igual: cambian en cuánto ordenan el adentro.
+**En una línea.** Un **puerto** es el borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como `IClienteRepositorio`). Los **adaptadores** están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (`ClienteRepositorio`). Las tres arquitecturas lo usan igual: cambian en cuánto ordenan el adentro.
 
 #### Más a fondo: tres arquitecturas, una regla
 
@@ -3718,7 +3718,8 @@ tests/                            afuera: las pruebas
 
 **Lo que decide son las referencias, no los nombres** (**Opinión**). En la práctica los nombres se mezclan: hay soluciones Clean con una carpeta `Ports` y esquemas en capas con un proyecto `Core`. Para saber cuál tenés delante, abrí el `.csproj` del proyecto que tiene las reglas:
 
-- si tiene un `ProjectReference` al proyecto de datos, o un `PackageReference` a EF Core, las dependencias apuntan hacia afuera: es el esquema en capas, se llame como se llame (§3.8);
+- si tiene un `ProjectReference` al proyecto de datos, o si Domain tiene un `PackageReference` a EF Core, las dependencias apuntan hacia afuera: es el esquema en capas, se llame como se llame (§3.8);
+- si sólo Application referencia a EF Core, sin un puerto de repositorio, es una variante de Clean, como la plantilla de Taylor, con su precio (§3.9);
 - si no los tiene, y es el proyecto de datos el que referencia al de las reglas, es una de las tres; los nombres y cuánto se ordena el adentro te dicen cuál.
 
 #### El puerto: por qué hace falta y cómo se aplica
@@ -3801,13 +3802,20 @@ flowchart LR
    sealed class RepositorioEnMemoria : IClienteRepositorio
    {
        private readonly List<Cliente> clientes = [];
+       private int ultimoId;
        public Task<bool> ExisteDniAsync(string dni, CancellationToken ct) =>
            Task.FromResult(clientes.Any(c => c.Dni == dni));
        public Task<Cliente?> ObtenerAsync(int id, CancellationToken ct) =>
            Task.FromResult(clientes.FirstOrDefault(c => c.Id == id));
        public Task<IReadOnlyList<Cliente>> ListarActivosAsync(CancellationToken ct) =>
            Task.FromResult<IReadOnlyList<Cliente>>(clientes.Where(c => c.Activo).ToList());
-       public Task AgregarAsync(Cliente cliente, CancellationToken ct) { clientes.Add(cliente); return Task.CompletedTask; }
+       public Task AgregarAsync(Cliente cliente, CancellationToken ct)
+       {
+           // Le da un Id, como la base. Id tiene private set: el falso lo asigna por reflexión (ilustrativo)
+           typeof(Cliente).GetProperty(nameof(Cliente.Id))!.SetValue(cliente, ++ultimoId);
+           clientes.Add(cliente);
+           return Task.CompletedTask;
+       }
        public Task ActualizarAsync(Cliente cliente, CancellationToken ct) => Task.CompletedTask;   // la lista ya tiene el objeto
    }
    ```
@@ -5284,13 +5292,15 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 **De qué se trata.** Si trabajás con Clean y rebanadas verticales juntas, acá ves qué pone cada una y cómo queda el ejercicio. Clean pone los proyectos y la regla de dependencias (§3.2 y §3.4); las rebanadas ordenan por funcionalidad lo que hay adentro. No es otro código: son las clases de §3.6 y §3.7, en otras carpetas.
 
-**En una línea.** Una **rebanada vertical** junta en una carpeta todo lo de un caso de uso; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
+#### Lo esencial
 
-#### Qué es una rebanada y por qué existe
+**En una línea.** Una **rebanada vertical** junta por funcionalidad todo lo de un caso de uso, en una carpeta con su nombre en cada proyecto; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
+
+#### Más a fondo: qué es una rebanada y por qué existe
 
 **Jimmy Bogard la define por el pedido, no por la capa:** *"In this style, my architecture is built around distinct requests, encapsulating and grouping all concerns from front-end to back."* («en este estilo, la arquitectura se construye alrededor de pedidos distintos, y encapsula y agrupa todo lo que les concierne, del *front-end* al *back*.») Su regla: *"Minimize coupling between slices, and maximize coupling in a slice."* («minimizá el acoplamiento entre rebanadas y maximizalo dentro de una rebanada.») [125]
 
-**Existe por dos costos de ordenar sólo por capas:**
+**Existe por dos costos de ordenar sólo por tipo de archivo:**
 
 - **Un cambio chico toca todas las capas.** *"When adding or changing a feature in an application, I'm typically touching many different "layers" in an application."* («cuando agrego o cambio una funcionalidad de una aplicación, por lo general toco muchas “capas” distintas de la aplicación.») [125] Microsoft propone *"to organize application code by feature instead of by file type"* («organizar el código por funcionalidad en lugar de por tipo de archivo») [126].
 - **Las funcionalidades se acoplan en un servicio gordo.** Es el caso dudoso de §3.5: H1 a H4 como cuatro métodos de `ClienteService`. Clean lo parte en un caso de uso por historia; la rebanada le da a cada uno su carpeta.
@@ -5312,31 +5322,31 @@ Es la imagen de §2.2, «una rebanada delgada de H1 que atraviese todas las capa
 
 **Dos tensiones** (**Opinión**, salvo las citas):
 
-- **La regla que comparten dos rebanadas va a la entidad.** R2 vale en la carga (H1) y en la modificación (H2): vive en `Cliente` (§3.5). Ninguna rebanada la copia ni llama a otra. Steve Smith, en su plantilla de un solo proyecto: *"Feature slices don't depend on each other. Anything they share belongs in the domain."* («las rebanadas no dependen unas de otras. Todo lo que comparten pertenece al dominio.») [128]
-- **Saltear una capa tiene precio.** La plantilla de Taylor no tiene repositorio, y su ADR anota el costo: *"Functional tests must run against a real database."* («las pruebas funcionales tienen que correr contra una base real.») [127] El mismo ADR aclara que, si se combina Clean con DDD, el repositorio vuelve a ser la elección. En el ejercicio, el puerto se queda: deja probar R3 sin base (§3.6).
+- **Una regla que comparten varias rebanadas no se copia: va adonde están sus datos** (§3.5). R2 vale en la carga (H1) y en la modificación (H2), y `Cliente` la cumple con sus datos: vive en la entidad. R3, el DNI único, también vale en las dos, pero tiene que mirar a los demás clientes: va al caso de uso, por el puerto. R6 vale de H1 a H4 y dice quién puede: va al *host*. Ninguna rebanada copia una regla ni llama a otra. Copiar R2 en cada rebanada es tener la regla dos veces. Steve Smith, en su plantilla de un solo proyecto: *"Feature slices don't depend on each other. Anything they share belongs in the domain."* («las rebanadas no dependen unas de otras. Todo lo que comparten pertenece al dominio.») [128] Para R2 es así; R6 es de esta aplicación, no del dominio, y va al *host*.
+- **Saltear una capa tiene precio.** La plantilla de Taylor no tiene repositorio, y su ADR anota el costo: *"Functional tests must run against a real database."* («las pruebas funcionales tienen que correr contra una base real.») [127] Es la consecuencia del primer error típico de §3.1 (la regla vuelve a depender de la base), pero elegida a sabiendas y anotada. El mismo ADR aclara que, si se combina Clean con DDD, el repositorio vuelve a ser la elección. En el ejercicio, el puerto se queda: deja probar R3 sin base (§3.6).
 
 #### El ejercicio, organizado por rebanadas
 
-**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo y a la derecha por funcionalidad). H1 vive en tres carpetas con el mismo nombre: el caso de uso en Application, su *endpoint* en Api y su prueba en `tests/`.
+**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo de archivo, sueltos como en §3.6, y a la derecha por funcionalidad). H1 vive en tres carpetas con el mismo nombre: el caso de uso en Application, su *endpoint* en Api y su prueba en `tests/`.
 
 ```text
-Por capas (§3.4 a §3.7)                Clean con rebanadas
+Por tipo de archivo (§3.4 a §3.7)      Clean con rebanadas
 src/                                   src/
 ├─ Distribuidora.Domain/               ├─ Distribuidora.Domain/
 │  ├─ Cliente.cs                       │  ├─ Cliente.cs
 │  └─ ReglaDeNegocioException.cs       │  └─ ReglaDeNegocioException.cs
 ├─ Distribuidora.Application/          ├─ Distribuidora.Application/
-│  ├─ Puertos/                         │  ├─ Clientes/
-│  │  └─ IClienteRepositorio.cs        │  │  ├─ IClienteRepositorio.cs     lo usan las tres
-│  ├─ Comandos/                        │  │  ├─ CargarCliente/              H1
-│  │  └─ CargarClienteComando.cs       │  │  │  ├─ CargarClienteComando.cs
-│  ├─ Dto/                             │  │  │  └─ CargarCliente.cs
-│  │  └─ ClienteDto.cs                 │  │  ├─ ListarClientes/             H4
-│  ├─ CasosDeUso/                      │  │  │  ├─ ClienteDto.cs
-│  │  ├─ CargarCliente.cs              │  │  │  └─ ListarClientes.cs
-│  │  ├─ DarDeBajaCliente.cs           │  │  └─ DarDeBajaCliente/           H3
-│  │  └─ ListarClientes.cs             │  │     └─ DarDeBajaCliente.cs
-│  └─ RegistroAplicacion.cs            │  └─ RegistroAplicacion.cs
+│  ├─ CargarCliente.cs                 │  ├─ Clientes/
+│  ├─ CargarClienteComando.cs          │  │  ├─ IClienteRepositorio.cs     lo usan las tres
+│  ├─ ClienteDto.cs                    │  │  ├─ CargarCliente/              H1
+│  ├─ DarDeBajaCliente.cs              │  │  │  ├─ CargarClienteComando.cs
+│  ├─ IClienteRepositorio.cs           │  │  │  └─ CargarCliente.cs
+│  ├─ ListarClientes.cs                │  │  ├─ ListarClientes/             H4
+│  └─ RegistroAplicacion.cs            │  │  │  ├─ ClienteDto.cs
+│                                      │  │  │  └─ ListarClientes.cs
+│                                      │  │  └─ DarDeBajaCliente/           H3
+│                                      │  │     └─ DarDeBajaCliente.cs
+│                                      │  └─ RegistroAplicacion.cs
 ├─ Distribuidora.Infrastructure/       ├─ Distribuidora.Infrastructure/
 │  ├─ AppDbContext.cs                  │  ├─ AppDbContext.cs
 │  └─ ClienteRepositorio.cs            │  └─ ClienteRepositorio.cs
@@ -5350,8 +5360,11 @@ src/                                   src/
    └─ Components/Pages/Clientes.razor     └─ Components/Pages/Clientes.razor
 tests/                                 tests/
 ├─ ClienteTests.cs                     ├─ Domain/ClienteTests.cs
-└─ CargarClienteTests.cs               └─ Clientes/CargarCliente/CargarClienteTests.cs
+├─ CargarClienteTests.cs               ├─ Clientes/CargarCliente/CargarClienteTests.cs
+└─ RepositorioEnMemoria.cs             └─ Clientes/RepositorioEnMemoria.cs
 ```
+
+**Opinión: el puerto queda en la carpeta de la funcionalidad mientras lo use una sola.** Hoy `IClienteRepositorio` lo usan sólo las rebanadas de clientes. En el capítulo 5 lo usa también `EmitirRecibo`: entonces pasa a una carpeta compartida de Application (por ejemplo, `Application/Comun/`), no a una rebanada, para que una funcionalidad no dependa de la carpeta de otra.
 
 **El código de la rebanada** (ilustrativo, no se compiló): el de §3.6 y §3.7, repartido en archivos, con los mismos cuerpos. `Clientes.razor` junta tres rebanadas y se queda donde está, con `@using Distribuidora.Application.Clientes`.
 
@@ -5385,19 +5398,19 @@ clientes.MapCargarCliente();
 clientes.MapDarDeBajaCliente();
 ```
 
-**No hace falta ninguna biblioteca** (**Opinión**). Las dos plantillas despachan los comandos con un mediador [127] [128]: es una opción, con un paquete más y un salto que no se ve al leer el código.
+**No hace falta ninguna biblioteca** (**Opinión**). Las dos plantillas despachan los comandos con un mediador [127] [128]: es una opción, con un paquete más y un salto que no se ve al leer el código. La [guía de arquitectura .NET](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md) del repositorio (§4.9) llega a lo mismo y registra el cambio de licencia de MediatR.
 
 #### De la historia a la rebanada
 
-**Cada historia, o cada caso de uso, da una rebanada.** Es el traslado de §3.5, con una carpeta como destino:
+**Cada historia, o cada caso de uso, da una rebanada.** Es el traslado de §3.5, con una carpeta como destino. El reparto es el de la ficha de traslado del recorrido; lo nuevo es la carpeta, y qué queda dentro de la rebanada y qué fuera:
 
-| Del análisis | A dónde va | En H1 |
-|---|---|---|
-| La historia o el caso de uso | Una carpeta, dentro de su funcionalidad | `Clientes/CargarCliente/` |
-| Sus criterios | Las pruebas de la rebanada | E1 y E2, en `CargarClienteTests`; E3 y E4 prueban la entidad, en `ClienteTests` |
-| Las reglas que la entidad cumple con sus datos | La entidad, fuera de la rebanada | R1 y R2, en `Cliente` |
-| Las reglas que miran a otros | La rebanada, por un puerto | R3, en `CargarCliente` |
-| Quién puede | El host | R6, en el grupo de *endpoints* |
+| Del análisis | Dónde queda, en H1 |
+|---|---|
+| La historia o el caso de uso | Dentro de la rebanada: `Application/Clientes/CargarCliente/` |
+| Las reglas que miran a otros | Dentro: R3, en `CargarCliente`, por el puerto |
+| Sus criterios | Dentro: E1 y E2, en `tests/Clientes/CargarCliente/` |
+| Las reglas que la entidad cumple con sus datos | Fuera de la rebanada: R1 y R2, en `Cliente`; sus pruebas, E3 y E4, en `tests/Domain/` |
+| Quién puede | Fuera: R6, en el grupo de *endpoints* de `Program.cs` |
 
 **La ficha de traslado (F25) es el plano de la rebanada:** «Caso de uso» es la carpeta; «Reglas → dónde», qué queda adentro y qué va a la entidad; «Criterios → pruebas», sus pruebas. **Opinión:** anotá la carpeta en «Caso de uso». Cuando entre H2, se suma `ModificarCliente/`.
 
@@ -5409,15 +5422,16 @@ clientes.MapDarDeBajaCliente();
 #### Cuándo conviene y cuándo no
 
 - **El límite lo pone Bogard:** *"If your team does not understand when a "service" is doing too much to push logic to the domain, this pattern is likely not for you."* («si tu equipo no se da cuenta de cuándo un “servicio” hace demasiado y hay que llevar la lógica al dominio, este patrón probablemente no sea para vos.») [125]
-- **Opinión:** en el ejercicio conviene desde el primer ciclo, porque cada historia ya es una clase (§3.5). No conviene como permiso para copiar reglas: R2 en dos rebanadas es el servicio gordo partido en carpetas (§3.8).
+- **Se decide al empezar, en el ADR-0001.** Ordenar por rebanadas es parte de la estructura, y el ADR que la fija se escribe al empezar el ciclo 1 (§3.3). El ADR-0001 del ejercicio no las nombra, y el documento muestra el ejercicio por tipo de archivo (§3.4 a §3.7); esta sección lo reorganiza.
+- **Opinión:** si el equipo las adopta, conviene hacerlo desde el primer ciclo, porque cada historia ya es una clase (§3.5). No conviene como permiso para copiar reglas: R2 en dos rebanadas es el servicio gordo partido en carpetas (§3.8).
 
-#### Repaso de las rebanadas
+#### Repaso del paso
 
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
 1. Sabés qué pone Clean y qué ponen las rebanadas. → [Cómo se combina con Clean](#cómo-se-combina-con-clean)
 2. Podés armar el árbol del ejercicio por funcionalidad. → [El ejercicio, organizado por rebanadas](#el-ejercicio-organizado-por-rebanadas)
-3. Cada historia da una carpeta, y cada regla va a la entidad o a la rebanada. → [De la historia a la rebanada](#de-la-historia-a-la-rebanada)
+3. Cada historia da una carpeta, y cada regla va adonde están sus datos: a la entidad, a la rebanada o al *host*. → [De la historia a la rebanada](#de-la-historia-a-la-rebanada)
 
 ### Qué entregás a los capítulos 4 y 5
 
@@ -5431,13 +5445,13 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 ### Preguntas de repaso del capítulo 3
 
 1. **¿Hacia dónde apuntan las dependencias en Clean?** Hacia adentro: los hosts e Infrastructure dependen de Application y de Domain, nunca al revés (§3.2).
-2. **¿Qué es un puerto?** Una interfaz que el núcleo define para lo que necesita de afuera; el adaptador de Infrastructure la implementa (§3.1).
+2. **¿Qué es un puerto?** El borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como `IClienteRepositorio`). Los adaptadores están afuera: Api, Web y la prueba llaman al de entrada, y `ClienteRepositorio` cumple el de salida (§3.1).
 3. **¿Toda decisión técnica va a un ADR?** No; sólo las significativas para la arquitectura. El resto va al plan del *sprint* y al código (§3.3).
 4. **La historia H1, ¿en qué clase termina?** En el caso de uso `CargarCliente`, en Application. Sus criterios, en pruebas; sus reglas, en `Cliente` o en el caso de uso (§3.5).
 5. **¿Dónde va R3, el DNI único, y por qué no en la entidad?** En el caso de uso, a través del puerto, porque la entidad no ve a los demás clientes. La base lo refuerza con un índice único (§3.5).
 6. **¿La *control class* del Proceso Unificado es un `Service`?** Cumple la misma función de coordinar, pero es propia de uno o pocos casos de uso; en Clean es la clase del caso de uso (§3.5).
 7. **¿Qué se escribe primero, la prueba o el código?** En TDD, la prueba de cada criterio, y se la ve fallar (§3.6).
-8. **Con Clean y rebanadas verticales, ¿dónde va H1 y dónde va R2?** H1, en su carpeta, `Clientes/CargarCliente/`, dentro de Application; R2, en la entidad `Cliente`, porque la comparten la carga y la modificación (§3.9).
+8. **Con Clean y rebanadas verticales, ¿dónde va H1 y dónde va R2?** H1, en su carpeta, `Clientes/CargarCliente/`, dentro de Application; R2, en la entidad `Cliente`: la comparten la carga y la modificación, y no se copia en cada rebanada, sino que va adonde están sus datos, como R3 va al caso de uso por el puerto y R6 al *host* (§3.9).
 
 ## Capítulo 4. Despliegue: núcleo compartido o backend con API
 
@@ -5921,7 +5935,7 @@ Para imprimir: F27, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md). El AD
 
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés las tres opciones: el núcleo en cada aplicación, un servidor con API o una sola aplicación. → [Lo esencial](#lo-esencial-19) y [§4.3](#43-los-dos-esquemas)
+1. Sabés las tres opciones: el núcleo en cada aplicación, un servidor con API o una sola aplicación. → [Lo esencial](#lo-esencial-20) y [§4.3](#43-los-dos-esquemas)
 2. Sabés qué contrato une a las piezas en cada opción: la base o la API. → [§4.1](#41-el-planteo-en-una-línea)
 3. Sabés cómo se cambia el contrato sin romper: *expand/contract* en la base, versiones en la API. → [§4.5](#45-los-problemas-del-planteo-uno-por-uno)
 4. No decidiste por moda: cada opción tiene su requisito. → [Los casos difíciles](#los-casos-difíciles-15)
@@ -7017,7 +7031,7 @@ Para imprimir: F28, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
 1. Sabés que un cliente no es un usuario: el usuario es la cuenta, y en el modelo son dos entidades. → [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
-2. Mapeaste las relaciones de uno a uno, de uno a muchos y de muchos a muchos. → [Lo esencial](#lo-esencial-20) y [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
+2. Mapeaste las relaciones de uno a uno, de uno a muchos y de muchos a muchos. → [Lo esencial](#lo-esencial-21) y [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
 3. Elegiste cómo se guarda la herencia de los recibos (TPH, TPT o TPC) y lo dejaste en un ADR. → [§5.4](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc)
 4. Sabés cuándo un cambio rompe y cómo se hace en dos tiempos. → [§5.9](#59-migraciones-cómo-evoluciona-la-base) y [Los casos difíciles](#los-casos-difíciles-16)
 5. Ninguna migración se aplica sin script revisado, respaldo y camino de vuelta. → [En el campo](#en-el-campo-aplicar-una-migración-en-producción)
@@ -7283,6 +7297,13 @@ El código C# no se compiló.
 - de la Ley 25.326 [121] y del decreto 1558/2001 [122], el título, la fecha y el objeto, en InfoLEG y en argentina.gob.ar. Se nombran sólo como ejemplo: no se citan artículos.
 
 No se citan, porque no se pudieron leer en el original: los nombres de las tareas del BABOK v3 (*Prepare for Elicitation*, *Confirm Elicitation Results*) y de su técnica *Survey or Questionnaire*, cuyas fichas en el sitio del IIBA piden iniciar sesión; y los libros de Wiegers y Beatty (2013), Lauesen (2002), Dillman, Smyth y Christian (2014), Kvale y Brinkmann (2009), Mayer (2009) y van Merriënboer y Kirschner (2018). Lo que el texto decía con ellos quedó como **Opinión**.
+
+**Verificación del 29/12/2026 (fase 2560).** Las citas de §3.1 se contrastaron ese día con el texto original:
+- de Cockburn [87], la página entera, en su versión actual del sitio del autor: las dieciséis citas de §3.1, entre ellas las nuevas (el *port* como dispositivo que se enchufa, la regla del adentro y el afuera, el entrelazado, los varios *adapters* por *port*, el constructor, la base *mock* en memoria, la conversación que no cambia y los dos, tres o cuatro *ports*);
+- de Palermo [88], la parte 1 del artículo: las siete citas, entre ellas las nuevas (la premisa que comparte con la hexagonal, la primera capa alrededor del *Domain Model*, la cantidad de capas que varía y los sitios web chicos). Los nombres *Domain Services* y *Application Services* salen de la figura del artículo;
+- de Martin [28], el artículo de 2012: las tres citas de §3.1.
+
+Las de Schuchert [91] y de [92] ya estaban en el documento y se verificaron el 22/12.
 
 **Verificación del 29/12/2026 (fase 2561).** Las citas de §3.9 se contrastaron ese día con el texto original:
 - de Bogard [125], la página entera del artículo;

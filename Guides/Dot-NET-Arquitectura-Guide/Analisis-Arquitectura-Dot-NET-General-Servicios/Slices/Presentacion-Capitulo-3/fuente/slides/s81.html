@@ -1,41 +1,31 @@
 <section id="s81" lang="es">
 <p class="ojo">§3.9 · Clean con rebanadas verticales · cómo se combina</p>
-<h2>Clean por afuera, rebanadas por adentro</h2>
+<h2>Clean fija los proyectos; las rebanadas ordenan sus carpetas</h2>
 <p class="preg">¿Qué decide cada una?</p>
-<div class="zona z2" style="left:128px;top:300px;width:1088px;height:530px"><p>Infrastructure, Api y Web</p></div>
-<div class="zona z1" style="left:168px;top:400px;width:1032px;height:416px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
-<div class="pin nodo" style="left:145px;top:346px;width:300px;height:46px"><p>ClienteRepositorio</p></div>
-<div class="pin" style="left:466px;top:312px;width:236px;height:208px;box-sizing:border-box;background:rgba(252,251,248,0.55);border:3px solid #2D5F8B;border-radius:12px;padding:4px 10px"><p style="font-size:24px;font-weight:700;margin:0;color:#2D5F8B">CargarCliente</p></div>
-<p class="pin" style="left:476px;top:352px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su endpoint</p>
-<p class="pin" style="left:476px;top:420px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su comando</p>
-<p class="pin" style="left:476px;top:466px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su caso de uso</p>
-<div class="pin" style="left:712px;top:312px;width:236px;height:208px;box-sizing:border-box;background:rgba(252,251,248,0.55);border:3px solid #2D5F8B;border-radius:12px;padding:4px 10px"><p style="font-size:24px;font-weight:700;margin:0;color:#2D5F8B">ListarClientes</p></div>
-<p class="pin" style="left:722px;top:352px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su endpoint</p>
-<p class="pin" style="left:722px;top:420px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su DTO</p>
-<p class="pin" style="left:722px;top:466px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su caso de uso</p>
-<div class="pin" style="left:958px;top:312px;width:236px;height:208px;box-sizing:border-box;background:rgba(252,251,248,0.55);border:3px solid #2D5F8B;border-radius:12px;padding:4px 10px"><p style="font-size:24px;font-weight:700;margin:0;color:#2D5F8B">DarDeBajaCliente</p></div>
-<p class="pin" style="left:968px;top:352px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su endpoint</p>
-<p class="pin" style="left:968px;top:420px;width:216px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:1px 8px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px">su caso de uso</p>
-<div class="pin nodo" style="left:466px;top:560px;width:728px;height:52px;border-color:#2D5F8B"><p><b>IClienteRepositorio.cs</b> <span class="etq">lo usan las tres</span></p></div>
-<div class="pin nodo" style="left:208px;top:680px;width:952px;height:96px;background:#A8C8E8;border:3px solid #2D5F8B"><p style="font-size:28px"><b>Cliente y sus reglas, en Domain</b></p></div>
-<p class="pin etq" style="left:284px;top:500px">implementa</p>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Tres recuadros, uno dentro de otro, como los anillos de Clean: afuera Infrastructure, Api y Web; adentro Application; en el centro Domain, con Cliente y sus reglas. Tres columnas, las rebanadas CargarCliente, ListarClientes y DarDeBajaCliente, cruzan el anillo de afuera, con su endpoint, y el de Application, con su comando, su DTO o su caso de uso. Las tres apuntan al puerto IClienteRepositorio, que apunta a Domain. ClienteRepositorio, afuera, implementa el puerto (línea punteada).">
-<defs><marker id="ms81" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms81p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<div class="zona z2" style="left:128px;top:300px;width:1664px;height:530px"><p>Infrastructure, Api y Web</p></div>
+<div class="zona z1" style="left:168px;top:428px;width:1584px;height:386px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
+<div class="pin nodo" style="left:208px;top:680px;width:1504px;height:110px;background:#A8C8E8;border:3px solid #2D5F8B;justify-content:center"><p style="font-size:28px"><b>Domain:</b> Cliente y sus reglas</p></div>
+<div class="pin" style="left:520px;top:334px;width:284px;height:250px;box-sizing:border-box;background:#A8C8E8;border:3px solid #2D5F8B;border-radius:12px;padding:6px 12px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#1C2330">CargarCliente</p></div>
+<p class="pin" style="left:532px;top:378px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #2D5F8B;border-radius:8px;color:#1C2330">su endpoint</p>
+<p class="pin" style="left:532px;top:482px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #2D5F8B;border-radius:8px;color:#1C2330">su caso de uso</p>
+<div class="pin" style="left:828px;top:334px;width:284px;height:250px;box-sizing:border-box;background:rgba(252,251,248,0.6);border:2px solid #C3CBD4;border-radius:12px;padding:6px 12px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#4B5565">ListarClientes</p></div>
+<p class="pin" style="left:840px;top:378px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;color:#1C2330">su endpoint</p>
+<p class="pin" style="left:840px;top:482px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;color:#1C2330">su caso de uso</p>
+<div class="pin" style="left:1136px;top:334px;width:284px;height:250px;box-sizing:border-box;background:rgba(252,251,248,0.6);border:2px solid #C3CBD4;border-radius:12px;padding:6px 12px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#4B5565">DarDeBajaCliente</p></div>
+<p class="pin" style="left:1148px;top:378px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;color:#1C2330">su endpoint</p>
+<p class="pin" style="left:1148px;top:482px;width:260px;box-sizing:border-box;font-size:24px;line-height:1.3;padding:2px 10px;background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;color:#1C2330">su caso de uso</p>
+<div class="pin caja" style="left:200px;top:482px;width:284px;padding:10px 16px;background:#FCFBF8;border:3px solid #2D5F8B"><p class="t" style="font-size:24px;line-height:1.2;color:#2D5F8B"><b>Clean decide:</b> los proyectos y hacia dónde apuntan</p></div>
+<div class="pin caja z4" style="left:1468px;top:470px;width:266px;padding:10px 16px;border:2px solid #4B5565"><p class="t" style="font-size:24px;line-height:1.2"><b>Las rebanadas deciden:</b> una carpeta por caso de uso</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Las mismas tres columnas de AR-S80, las rebanadas CargarCliente, ListarClientes y DarDeBajaCliente, cada una con su endpoint y su caso de uso, ahora dentro de los anillos de Clean: afuera, Infrastructure, Api y Web, donde queda el endpoint; adentro, Application, donde queda el caso de uso; en el centro, Domain, con Cliente y sus reglas. Las columnas cruzan los dos anillos de afuera y apuntan hacia adentro, a Domain. Clean decide los proyectos y hacia dónde apuntan; las rebanadas, una carpeta por caso de uso.">
+<defs><marker id="ms81" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="gs81" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M456 220 V258" marker-end="url(#ms81)"/>
-<path d="M702 220 V258" marker-end="url(#ms81)"/>
-<path d="M948 220 V258" marker-end="url(#ms81)"/>
-<path d="M702 312 V378" marker-end="url(#ms81)"/>
+<path d="M534 286 V376" marker-end="url(#ms81)"/>
+<path d="M842 286 V376" marker-end="url(#ms81)"/>
+<path d="M1150 286 V376" marker-end="url(#ms81)"/>
 </g>
-<path d="M302 92 V286 H336" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms81p)"/>
+<path d="M1338 212 H1306" fill="none" stroke="#4B5565" stroke-width="3" marker-end="url(#gs81)"/>
 </svg>
-<div class="pin col" style="left:1248px;top:300px;width:544px;height:530px;gap:14px">
-<p class="rot" style="margin:0">Lo decide</p>
-<div class="caja z1" style="padding:14px 24px;gap:6px;border:3px solid #2D5F8B"><h3 style="color:#2D5F8B">Clean (§3.4)</h3><p class="t">Los proyectos y sus referencias</p><p class="t">Lo que comparten</p></div>
-<div class="caja z4" style="padding:14px 24px;gap:6px"><h3>Las rebanadas</h3><p class="t">Las carpetas de Application</p><p class="t">Las carpetas de los hosts (opcional)</p></div>
-<div class="caja z2" style="padding:14px 24px"><p class="t">Clean sigue diciendo hacia dónde apuntan las dependencias</p></div>
-</div>
-<p class="ley">Esquemática; hipotético. Fuente: §3.9, la tabla de cómo se combina con Clean; los anillos, §3.2. Columnas: las rebanadas. Flechas: las dependencias, hacia adentro; punteada: implementa el puerto.</p>
+<p class="ley">Esquemática; hipotético. Fuente: §3.9, la tabla de cómo se combina con Clean; los anillos, §3.2. Las mismas columnas de AR-S80; en azul, lo de H1. Flechas azules: las dependencias, hacia adentro.</p>
 <div class="pie"><p>AR-S81 · §3.9 · §3.2</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Cómo se combinan. Clean pone los anillos: los proyectos, quién referencia a quién y la regla de que las dependencias apuntan hacia adentro. Las rebanadas ordenan lo de adentro: en Application, una carpeta por caso de uso, con su comando, su DTO y su caso de uso; y, si querés, también en los hosts, con su endpoint. Lo que comparten las rebanadas lo sigue poniendo Clean: la entidad Cliente con sus reglas, en Domain; el puerto IClienteRepositorio, que usan las tres; y ClienteRepositorio, en Infrastructure, que lo implementa.</aside>
+<aside>Cómo se combinan: es el dibujo de AR-S80 con los anillos de Clean alrededor. Clean pone los anillos: los proyectos, quién referencia a quién y la regla de que las dependencias apuntan hacia adentro. Las rebanadas ordenan lo de adentro: en Application, una carpeta por caso de uso, con su comando, su DTO si lo tiene y su caso de uso; y, si querés, también en los hosts, con su endpoint. Lo que comparten las rebanadas lo sigue poniendo Clean: la entidad Cliente con sus reglas, en Domain; el puerto IClienteRepositorio, en la carpeta de la funcionalidad; y ClienteRepositorio, en Infrastructure, que lo implementa. El árbol entero está en AR-S82, y el puerto que se queda, en AR-S85.</aside>
 </section>

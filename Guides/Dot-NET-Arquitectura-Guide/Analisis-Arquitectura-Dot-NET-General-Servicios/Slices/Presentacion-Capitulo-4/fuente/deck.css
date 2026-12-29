@@ -103,3 +103,5 @@ p.pin { margin: 0; }
 .portada-cap { font-size: 32px; font-weight: 700; margin: 56px 0 0; color: var(--amarillo); }
 .portada-pie p { color: var(--z3); }
 .form.llave .r { grid-template-columns: 340px 1fr; }
+
+.arbol p.v { color: #8A5A00; font-weight: 600; }

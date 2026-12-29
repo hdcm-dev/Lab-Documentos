@@ -29,6 +29,6 @@
 </div>
 </div>
 <p class="ley">Esquemática: los Diagramas 43 a 45, reducidos a las tablas de los recibos. Opinión del documento: para los recibos conviene TPH. Fuente: §5.4 y su tabla de comparación.</p>
-<div class="pie"><p>AR-S52 · §5.4 · Diagramas 43 a 45</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<div class="pie"><p>AR-S52 · §5.4 · Diagramas 43 a 45</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
 <aside>La misma jerarquía de recibos se puede guardar de tres maneras, y las reglas del dominio no cambian: cambia sólo la forma de las tablas. TPH usa una sola tabla con una columna discriminadora; TPT, una tabla para la base y una por subtipo; TPC, una tabla completa por cada tipo concreto, con la clave de una secuencia compartida. En el benchmark publicado, TPT es el más lento. El documento opina que para los recibos conviene TPH: son dos subtipos que se diferencian en una sola columna, y la consulta más común mezcla los dos tipos.</aside>
 </section>

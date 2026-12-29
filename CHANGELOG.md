@@ -2,6 +2,55 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET v0.22: la carpeta del análisis en el tiempo)
+
+Aplica lo que resolvió la mesa especial 2548, pedida por el PO, sobre cómo un par de desarrolladores con poca experiencia lleva la evolución documental del análisis. La mesa tuvo cinco comisiones con fuentes, un refutador y un jurado, y dejó un plan de 59 cambios. Se aplicaron 53 en el documento y el Anexo D y los 6 de la presentación del capítulo 1.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`**, que pasa a la v0.22:
+  - **Las entrevistas:** se pasan en limpio y se confirman con el entrevistado.
+  - **La encuesta:** es la quinta técnica, va después de las entrevistas y en el ejemplo es la Q01.
+  - **Las palabras:** cambio guardado, versión y *baseline*, cada una definida.
+  - **El registro de cambios del análisis** cubre también los requisitos, con su impacto.
+  - **El acta del 27/3** fija el *baseline* como una lista de pieza, hoja y versión, con su etiqueta en el repositorio.
+  - **Después del *baseline*,** todo cambio entra al registro, lo decide la gerente y llega al *backlog*.
+  - **Cada paso** tiene su fila «En la carpeta» (*Creás*, *Actualizás*, *Revisás*).
+  - **«Qué entregás al capítulo 2»** suma los productos vivos: qué dispara volver a cada uno y cuándo se mira.
+  - **Las hojas** se renumeran desde la 10.
+  - **Las fuentes** que no se leyeron en el original no se citan; las verificadas van al Anexo A (120 a 124) y el Anexo B lo registra.
+  - **Coherencia:** el nombre de las migraciones del ejemplo 2, «Usuario y Rol» en el repaso del capítulo 5 y «un mayorista» en §2.3.
+- **`Anexo-D-Formularios-Y-Repositorio.md`:**
+  - el índice F2 con «Código» y «Estado», y su ejemplo extendido hasta la hoja 31, que es la única línea de tiempo de la carpeta;
+  - F29 nuevo, la encuesta;
+  - F4, F14, F16, F18, F21 y F23 ajustados;
+  - la regla de los datos de personas ampliada (P0 de la mesa);
+  - el apartado «El historial»;
+  - la línea «cambia:» en cada caja del Diagrama 47;
+  - el registro en la raíz de `docs/analisis/`.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-63 con los literales del PO; «F0 a F29» y las referencias a hojas.
+- **`Slices/`:**
+  - **La presentación del capítulo 1:** las láminas de proyecto marcan lo nuevo en azul y lo que cambia en ocre. AN1 suma la encuesta Q01 y el registro en la raíz, el acta muestra el *baseline* con su etiqueta, y la lámina nueva AR-R28 es «El análisis en el tiempo».
+  - **Las presentaciones de los capítulos 2, 4 y 5 y el póster:** números de hoja nuevos, «F0 a F29», la leyenda de dos marcas y pies en v0.22. Todo regenerado: capturas, Markdown, PDF y PowerPoint.
+  - **El diseño del póster:** dice «diecinueve pasos».
+  - **El capítulo 2, AR-S24:** la cita «¿y si un mayorista quiere ver sus recibos?», como en §2.3.
+  - **Los generadores de captura y exportación:** ya no le piden nada a la red a chromium. Las fuentes se bajan a una caché local (`Generadores/fuentes_locales.py`, nuevo), y cada llamada usa perfiles propios y tiene un tiempo límite. El 29/12, con una ruta IPv6 caída, chromium se colgaba sin error.
+  - **`LEEME.md`:** el apartamiento A9 (el ocre), AR-R28, las filas de estado y la nota de los generadores.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «podes pedirle a una mesa especial que trate esos temas»;
+  - «y cuando resuelva esos temas introduzca los cambios»;
+  - «podes tambien ir actualizando el contenido del captitulo en este sentido»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 2)
 
 La presentación del capítulo 2, «Proceso: del *backlog* al incremento», con el modelo del capítulo 1: el flujo de cada paso, sus ideas y cómo queda el proyecto.

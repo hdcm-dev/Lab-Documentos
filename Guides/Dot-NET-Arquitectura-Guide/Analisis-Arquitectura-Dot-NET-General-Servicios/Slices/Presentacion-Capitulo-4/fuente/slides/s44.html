@@ -34,6 +34,6 @@
 <div class="pin caja blanco" style="left:1580px;top:684px;width:192px;height:86px;padding:6px 14px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.15">Navegador del usuario</p></div>
 <p class="pin" style="left:128px;top:798px;width:1664px;font-size:28px;font-weight:700;color:#1C2330">El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</p>
 <p class="ley">Esquemática. Fuente: §4.5.3, Diagramas 36 a 38. Los dos saltos SignalR (Diagrama 37) y el canal compartido son opinión del documento.</p>
-<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 a 38</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 a 38</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
 <aside>En B, el hub vive en el backend, al lado de la API, y la capa de aplicación publica por una interfaz propia, por ejemplo INotificador. Una SPA o una página MVC se conectan directo al hub; un host de vistas Blazor Server puede recibir el evento como cliente .NET y reenviarlo a sus circuitos, y así quedan dos saltos SignalR hasta el usuario. En A pasa algo equivalente: el Admin y el Portal son procesos distintos y también necesitan un canal compartido, como Redis pub/sub o RabbitMQ. El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</aside>
 </section>

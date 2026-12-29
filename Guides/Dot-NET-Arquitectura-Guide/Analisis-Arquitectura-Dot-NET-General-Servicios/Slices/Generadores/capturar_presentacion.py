@@ -6,13 +6,16 @@ Uso: capturar_presentacion.py <carpeta-project> <carpeta-de-salida> [id ...] [--
 - El tamaño sale de "size" en deck.json (por ejemplo "99:140"; sin "size", 16:9): el lado corto mide 1080.
 - --escala multiplica la resolución (un póster A3 a 300 dpi: 99:140 con --escala=3.24857 da 3508 x 4961).
 - --jpg guarda JPG de calidad 95 en lugar de PNG.
-Necesita chromium en el PATH (y Pillow para --jpg).
+Necesita chromium en el PATH (y Pillow para --jpg). Cada llamada usa un perfil de chromium propio, así que varias
+capturas pueden correr a la vez; una lámina que tarda más de 3 minutos corta la captura con un error.
 """
 import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from fuentes_locales import cabecera_de_fuentes
 
 
 def medidas(deck):
@@ -21,7 +24,7 @@ def medidas(deck):
 
 
 def pagina(deck, css, seccion, ancho, alto):
-    enlaces = "".join(f'<link rel="stylesheet" href="{f["href"]}">' for f in deck.get("faces", {}).values() if f.get("href"))
+    enlaces = cabecera_de_fuentes(deck)
     return ("<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">" + enlaces +
             "<style>" + css + f"\nhtml,body{{margin:0;padding:0;width:{ancho}px;height:{alto}px;overflow:hidden}}"
             f"section{{width:{ancho}px;height:{alto}px;overflow:hidden}}aside{{display:none}}</style></head><body>" +
@@ -48,8 +51,9 @@ def main():
             png = Path(tmp) / f"{ident}.png" if "jpg" in opciones else salida / f"{n:02d}-{ident}.png"
             subprocess.run(["chromium", "--headless=new", "--disable-gpu", "--hide-scrollbars",
                             f"--force-device-scale-factor={escala}", f"--window-size={ancho},{alto}",
-                            "--virtual-time-budget=8000", f"--screenshot={png}", html.as_uri()],
-                           check=True, capture_output=True)
+                            "--virtual-time-budget=8000", f"--user-data-dir={Path(tmp) / 'perfil-chromium'}",
+                            f"--screenshot={png}", html.as_uri()],
+                           check=True, capture_output=True, timeout=180)
             if "jpg" in opciones:
                 from PIL import Image
                 destino = salida / f"{n:02d}-{ident}.jpg"

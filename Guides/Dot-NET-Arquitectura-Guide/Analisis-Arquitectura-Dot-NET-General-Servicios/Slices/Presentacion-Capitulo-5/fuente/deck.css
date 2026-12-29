@@ -110,3 +110,5 @@ p.pin { margin: 0; }
 .codigo .i1 { padding-left: 29px; }
 .codigo .i2 { padding-left: 58px; }
 .codigo .i3 { padding-left: 87px; }
+
+.arbol p.v { color: #8A5A00; font-weight: 600; }

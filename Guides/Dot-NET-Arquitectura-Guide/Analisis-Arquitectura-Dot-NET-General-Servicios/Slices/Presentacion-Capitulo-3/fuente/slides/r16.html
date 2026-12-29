@@ -1,0 +1,47 @@
+<section id="r16" class="proy" lang="es">
+<p class="ojo">El proyecto · 1/4, IM1: primero la prueba</p>
+<h2>El proyecto después de las pruebas</h2>
+<p class="preg">Qué se agrega y cómo se ve</p>
+<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
+<div class="col" style="gap:0;width:560px">
+<p class="rot">El repositorio</p>
+<div class="arbol" style="width:560px">
+<p>portal-distribuidora/</p>
+<p>├── Distribuidora.sln · src/</p>
+<p>├── docs/</p>
+<p class="i1">├── analisis/ · proceso/</p>
+<p class="i1">├── decisiones/</p>
+<p class="n i1">└── diseno/</p>
+<p class="n i2">└── pruebas/ · F26</p>
+<p class="n">└── tests/</p>
+<p class="n i1">├── ClienteTests</p>
+<p class="n i1">└── CargarClienteTests</p>
+</div>
+<p class="nota" style="margin-top:16px;font-size:24px">Un plan de pruebas por historia, en la carpeta del diseño<br>Cada criterio de aceptación termina en una prueba, y ninguna necesita levantar un host</p>
+</div>
+<div class="col" style="gap:14px;flex:1">
+<div class="col" style="gap:0">
+<p class="rot">Cómo se ve: el plan de pruebas de H1 (F26) · hipotético</p>
+<div class="form denso">
+<p class="enc">Hoja 35 · 1/4 · Plan de pruebas de H1 (ciclo 1)</p>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E1 carga válida, Ana queda activa</p><p>→ una prueba de CargarCliente</p></div>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E2 DNI repetido, se rechaza (R3)</p><p class="mono" style="color:#2D5F8B">→ Dni_repetido_se_rechaza</p></div>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E3 DNI con letras, se rechaza (R1)</p><p class="mono" style="color:#2D5F8B">→ Dni_con_letras_se_rechaza</p></div>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E4 nombre vacío, se rechaza (R2)</p><p>→ una prueba de la entidad Cliente</p></div>
+<p style="font-size:24px;margin:4px 0 0">Orden: primero fallan; después, el código mínimo que las hace pasar</p>
+</div>
+</div>
+<div class="cod">
+<p class="h">tests/ · ClienteTests · E3 prueba la entidad sola</p>
+<p>public class ClienteTests</p>
+<p class="i2 c">[Fact]&#160;&#160;&#160;// E3 → R1</p>
+<p class="i2">public void Dni_con_letras_se_rechaza() =&gt;</p>
+<p class="i3">Assert.Throws&lt;ReglaDeNegocioException&gt;(() =&gt;</p>
+<p class="i3">new Cliente("30A11222", "Ana", null, null));</p>
+</div>
+</div>
+</div>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 (IM1 e IM2, 1/4, hoja 35), el árbol del repositorio y el formulario F26; la prueba, §3.6, en extracto. En azul, lo que se agrega en este paso.</p>
+<div class="pie"><p>AR-R16 · §3.6 · Anexo D</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/pruebas, con el plan de pruebas de H1 en la hoja 35, y la carpeta tests del código. El plan dice qué prueba cumple cada criterio, de E1 a E4, y en qué orden: primero fallan; después, el código mínimo que las hace pasar. La prueba de E3 prueba la entidad sola, sin base y sin host.</aside>
+</section>

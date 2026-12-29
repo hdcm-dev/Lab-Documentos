@@ -1,0 +1,31 @@
+<section id="f14" lang="es">
+<p class="ojo">Diagrama 26 · §3.6 · el diseño y el código, paso a paso</p>
+<h2>IM1 e IM2 · Pruebas, dominio y casos de uso</h2>
+<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del diseño y el código, de DI1 a IM4, unida por una línea; IM1 e IM2 se abren en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 404 H408" stroke="#2D5F8B"/></g></svg>
+<div class="riel" style="top:270px"><p>DI1 Decidir la arquitectura</p></div>
+<div class="riel" style="top:387px"><p>DI2 El esqueleto</p></div>
+<div class="riel" style="top:504px"><p>DI3 El traslado</p></div>
+<div class="riel aca" style="top:621px"><p class="ra">IM1 e IM2 Pruebas, dominio y casos de uso</p></div>
+<div class="riel" style="top:738px"><p>IM4 Las aplicaciones</p></div>
+<div class="panel">
+<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM1 e IM2: de la ficha de traslado, cada criterio una prueba, a la prueba que falla; de ahí al código mínimo que la hace pasar, a mejorar el código con las pruebas en verde y al núcleo funcionando y probado.">
+<defs><marker id="mf14" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M392 123 H444" marker-end="url(#mf14)"/><path d="M808 123 H860" marker-end="url(#mf14)"/><path d="M1044 180 V206 H628 V232" marker-end="url(#mf14)"/><path d="M808 293 H860" marker-end="url(#mf14)"/></g>
+</svg>
+<p class="tit">IM1 e IM2 Pruebas, dominio y casos de uso · estás acá</p>
+<div class="nodo" style="left:32px;top:66px;width:360px;height:114px"><p>1. La ficha de traslado: cada criterio, una prueba</p></div>
+<div class="nodo" style="left:448px;top:66px;width:360px;height:114px"><p>2. La prueba, que falla</p></div>
+<div class="nodo" style="left:864px;top:66px;width:360px;height:114px"><p>3. El código mínimo que la hace pasar: entidades y casos de uso</p></div>
+<div class="nodo" style="left:448px;top:236px;width:360px;height:114px"><p>4. Mejorar el código, con las pruebas en verde</p></div>
+<div class="nodo" style="left:864px;top:236px;width:360px;height:114px;border-color:#2D5F8B"><p><b>El núcleo, funcionando y probado</b></p></div>
+<p class="vuelta">Vueltas atrás y salidas</p>
+<div class="chips">
+<p class="chip">un criterio vago: volver al análisis<span class="a"> · 2 → análisis</span></p>
+<p class="chip">A las aplicaciones (§3.7), que lo usan<span class="a"> · núcleo → IM4</span></p>
+<p class="chip">a la persistencia (capítulo 5)<span class="a"> · núcleo → IM3</span></p>
+</div>
+</div>
+<p class="ley">Esquemática. Fuente: Diagrama 26 y «En el campo», §3.6 del documento. Punteadas: vueltas atrás.</p>
+<div class="pie"><p>AR-F14 · §3.6 · Diagrama 26</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Cuarto bloque: se construye desde la prueba. De la ficha de traslado sale una prueba por criterio, que primero falla; después, el código mínimo que la hace pasar, en las entidades y los casos de uso; y con las pruebas en verde, se mejora el código. Lo que queda es el núcleo, funcionando y probado. Si un criterio es vago y no se puede probar, se vuelve al análisis: el criterio está mal escrito.</aside>
+</section>

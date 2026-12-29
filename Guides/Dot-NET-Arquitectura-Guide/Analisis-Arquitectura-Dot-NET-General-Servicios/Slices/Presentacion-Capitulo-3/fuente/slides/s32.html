@@ -1,0 +1,21 @@
+<section id="s32" lang="es">
+<p class="ojo">§3.2 · Antes de los pasos · Diagrama 20</p>
+<h2>La regla que ordena todo</h2>
+<p class="preg">¿Hacia dónde apuntan las dependencias?</p>
+<div class="pin z2" style="left:128px;top:300px;width:1040px;height:530px;border-radius:18px;padding:10px 22px;box-sizing:border-box"><p style="font-size:24px;font-weight:700;margin:0;color:#3A4352">Frameworks y drivers: ASP.NET Core, Blazor, EF Core, SQL Server</p></div>
+<div class="pin z1" style="left:168px;top:350px;width:960px;height:450px;border-radius:16px;padding:10px 22px;box-sizing:border-box"><p style="font-size:24px;font-weight:700;margin:0;color:#3A4352">Adaptadores de interfaz: endpoints, componentes, repositorio</p></div>
+<div class="pin z4" style="left:208px;top:400px;width:880px;height:370px;border-radius:14px;padding:10px 22px;box-sizing:border-box"><p style="font-size:24px;font-weight:700;margin:0;color:#3A4352">Casos de uso: CargarCliente, DarDeBajaCliente, ListarClientes</p></div>
+<div class="pin azul" style="left:248px;top:450px;width:800px;height:290px;border-radius:12px;padding:10px 22px;box-sizing:border-box;border:3px solid #2D5F8B"><p style="font-size:24px;font-weight:700;margin:0;color:#1C2330">Entidades</p></div>
+<div class="pin nodo" style="left:448px;top:540px;width:400px;height:110px;justify-content:center;border-color:#2D5F8B"><p style="font-size:28px"><b>Cliente y sus reglas</b></p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Cuatro círculos, uno dentro de otro: frameworks y drivers, adaptadores de interfaz, casos de uso y entidades. Una flecha entra desde afuera hasta las entidades: las dependencias apuntan hacia adentro.">
+<defs><marker id="ms32" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<path d="M1068 295 H915" fill="none" stroke="#2D5F8B" stroke-width="5" marker-end="url(#ms32)"/>
+</svg>
+<div class="pin col" style="left:1216px;top:300px;width:576px;height:530px;gap:18px">
+<div class="caja z1" style="padding:20px 26px;gap:10px;border:3px solid #2D5F8B"><h3 style="color:#2D5F8B">Las dependencias apuntan hacia adentro</h3><p class="t">El código de adentro (el dominio y los casos de uso) no conoce al de afuera (la base, la API, las pantallas); el de afuera sí conoce al de adentro.</p></div>
+<div class="caja z4" style="padding:18px 26px;gap:8px"><p class="cita" style="font-size:26px">«Nada de un <i>inner circle</i> puede saber absolutamente nada de algo de un <i>outer circle</i>.»</p><p class="nota" style="font-size:24px">Robert C. Martin la llama <i>Dependency Rule</i></p></div>
+</div>
+<p class="ley">Esquemática: los círculos de Martin [28], aplicados al ABM. Fuente: §3.2 y Diagrama 20 del documento. Los círculos son esquemáticos: la correspondencia con los proyectos .NET (§3.4) no es uno a uno.</p>
+<div class="pie"><p>AR-S32 · §3.2 · Diagrama 20</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Clean Architecture se sostiene en una sola regla: las dependencias del código apuntan hacia adentro, hacia las reglas del negocio. En el ABM, en el centro están Cliente y sus reglas; alrededor, los casos de uso; después, los adaptadores, como los endpoints, los componentes y el repositorio; y afuera, ASP.NET Core, Blazor, EF Core y SQL Server. Martin la llama Dependency Rule.</aside>
+</section>

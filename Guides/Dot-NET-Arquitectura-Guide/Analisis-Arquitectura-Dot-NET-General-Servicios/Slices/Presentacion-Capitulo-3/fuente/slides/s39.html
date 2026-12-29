@@ -1,0 +1,39 @@
+<section id="s39" lang="es">
+<p class="ojo">§3.8 · Un puente · Diagramas 29 y 30 · mapa conceptual</p>
+<h2>Cada pieza del esquema clásico y su lugar en Clean</h2>
+<p class="preg">Si venís del esquema entidad–DAO–servicio–controlador</p>
+<div class="zona z4" style="left:128px;top:300px;width:420px;height:460px"><p>Esquema en capas</p></div>
+<div class="zona z1" style="left:1172px;top:300px;width:620px;height:460px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Clean Architecture (§3)</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="De la entidad POJO salen los datos y las reglas hacia Domain y las anotaciones hacia el mapeo de Infrastructure. Del DAO, la interfaz va al puerto de Application y la implementación a ClienteRepositorio, en Infrastructure. Del servicio, las reglas de una sola entidad bajan a Domain y la orquestación y R3 van al caso de uso. El controlador pasa a ser el endpoint del host.">
+<defs><marker id="ms39" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M396 70 H572 V63 H1064" marker-end="url(#ms39)"/>
+<path d="M396 100 H632 V127 H1064" marker-end="url(#ms39)"/>
+<path d="M396 190 H692 V197 H1064" marker-end="url(#ms39)"/>
+<path d="M396 210 H752 V261 H1064" marker-end="url(#ms39)"/>
+<path d="M396 296 H1002 V140 H1064" marker-end="url(#ms39)"/>
+<path d="M396 316 H812 V331 H1064" marker-end="url(#ms39)"/>
+<path d="M396 414 H872 V417 H1064" marker-end="url(#ms39)"/>
+</g>
+</svg>
+<div class="pin nodo" style="left:152px;top:344px;width:372px;height:80px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0"><p><b>Entidad (POJO)</b></p><p>datos + anotaciones del ORM</p></div>
+<div class="pin nodo" style="left:152px;top:470px;width:372px;height:56px"><p><b>DAO</b></p></div>
+<div class="pin nodo" style="left:152px;top:576px;width:372px;height:56px"><p><b>Servicio</b></p></div>
+<div class="pin nodo" style="left:152px;top:686px;width:372px;height:56px"><p><b>Controlador</b></p></div>
+<div class="pin nodo" style="left:1196px;top:336px;width:572px;height:54px;background:#DCE1E7"><p>Infrastructure: mapeo con Fluent API</p></div>
+<div class="pin nodo" style="left:1196px;top:400px;width:572px;height:54px;background:#A8C8E8;border-color:#2D5F8B"><p>Domain: Cliente con R1, R2, R4 y R5</p></div>
+<div class="pin nodo" style="left:1196px;top:470px;width:572px;height:54px;border-color:#2D5F8B"><p>Application: puerto IClienteRepositorio</p></div>
+<div class="pin nodo" style="left:1196px;top:534px;width:572px;height:54px;background:#DCE1E7"><p>Infrastructure: ClienteRepositorio</p></div>
+<div class="pin nodo" style="left:1196px;top:604px;width:572px;height:54px;border-color:#2D5F8B"><p>Application: caso de uso CargarCliente, con R3</p></div>
+<div class="pin nodo" style="left:1196px;top:690px;width:572px;height:54px;background:#ECE4D6"><p>Host: endpoint + CargarClienteComando</p></div>
+<p class="pin etq" style="left:720px;top:332px">anotaciones</p>
+<p class="pin etq" style="left:780px;top:396px">datos y reglas</p>
+<p class="pin etq" style="left:840px;top:466px">la interfaz</p>
+<p class="pin etq" style="left:900px;top:530px">la implementación</p>
+<p class="pin etq" style="left:560px;top:564px">reglas de una sola entidad</p>
+<p class="pin etq" style="left:560px;top:622px">orquestación y R3</p>
+<div class="pin caja z2" style="left:128px;top:772px;width:1664px;height:58px;padding:6px 24px;justify-content:center"><p class="t" style="font-size:24px">En el esquema en capas, todo termina apuntando a la base. En Clean, todo apunta a Domain, y la base queda en el borde, detrás de Infrastructure.</p></div>
+<p class="ley">Mapa conceptual. Fuente: §3.8, Diagrama 30 (las flechas y sus palabras) y, abajo, la conclusión del Diagrama 29. Hipotético.</p>
+<div class="pie"><p>AR-S39 · §3.8 · Diagramas 29 y 30</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Un puente para quien programa con el esquema clásico. Las piezas son casi las mismas; cambia hacia dónde apuntan las dependencias. La entidad deja de ser una fila: sus datos y sus reglas van a Domain, y las anotaciones del ORM, al mapeo en Infrastructure. El DAO se parte en dos: la interfaz, el puerto en Application, y la implementación, en Infrastructure. El servicio deja sus reglas de una sola entidad en Domain y queda como caso de uso, que orquesta y verifica R3. El controlador pasa a ser el endpoint del host, que recibe un comando.</aside>
+</section>

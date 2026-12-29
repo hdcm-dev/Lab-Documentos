@@ -1,0 +1,26 @@
+<section id="s68" lang="es">
+<p class="ojo">§3.5 · DI3 El traslado · las preguntas para crear las clases</p>
+<h2>Preguntas de juicio</h2>
+<p class="preg">Lo que la carpeta no responde se pregunta, no se inventa</p>
+<div class="cuerpo" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+<div class="caja blanco" style="padding:22px 28px;gap:16px">
+<div class="pregunta" style="padding:10px 18px"><p style="font-size:30px">Si un criterio no se puede convertir en prueba, ¿qué hago?</p></div>
+<p class="t" style="font-size:30px">Volver al capítulo 1: no es un criterio, es una intención (§1.4).</p>
+</div>
+<div class="caja blanco" style="padding:22px 28px;gap:16px">
+<div class="pregunta" style="padding:10px 18px"><p style="font-size:30px">Si el traslado me da una clase con veinte métodos, ¿está bien?</p></div>
+<p class="t" style="font-size:30px">Es la señal de que la clase junta responsabilidades de varios casos de uso: es el ClienteService de siempre.</p>
+</div>
+<div class="caja blanco" style="padding:22px 28px;gap:16px">
+<div class="pregunta" style="padding:10px 18px"><p style="font-size:30px">Si la historia nombra una pantalla, ¿la pantalla es una clase del núcleo?</p></div>
+<p class="t" style="font-size:30px">No: es una <i>boundary</i>, un adaptador del host. El núcleo no sabe de pantallas.</p>
+</div>
+<div class="caja blanco" style="padding:22px 28px;gap:16px">
+<div class="pregunta" style="padding:10px 18px"><p style="font-size:30px">Una palabra de la historia nadie la definió (¿qué es un cliente «activo»?)</p></div>
+<p class="t" style="font-size:30px">No la definís en el código. Buscás en la carpeta (P3, la tabla de traducción); si no está, la pregunta vuelve al análisis</p>
+</div>
+</div>
+<p class="ley">Fuente: §3.5, las preguntas de juicio y, abajo a la derecha, «Los casos difíciles» (Opinión; los casos son hipotéticos).</p>
+<div class="pie"><p>AR-S68 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Cuatro preguntas que avisan que el traslado no va bien. Un criterio que no se puede probar todavía es una intención, y vuelve al capítulo 1. Una clase con veinte métodos junta varios casos de uso: es el ClienteService de siempre. Una pantalla no es una clase del núcleo, sino una boundary del host. Y una palabra que nadie definió, como cliente activo, no se define en el código: se busca en la carpeta, y si no está, vuelve al análisis.</aside>
+</section>

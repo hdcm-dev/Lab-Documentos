@@ -7,7 +7,7 @@ Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquit
 
 **Descargas:** [PDF](Presentacion-Capitulo-1.pdf) · [PowerPoint](Presentacion-Capitulo-1.pptx).
 
-**Los demás capítulos:** [capítulo 2](Presentacion-Capitulo-2.md) · [capítulo 4](Presentacion-Capitulo-4.md) · [capítulo 5](Presentacion-Capitulo-5.md) · y el [póster del conjunto](AR-P00-poster-del-conjunto.jpg).
+**Los demás capítulos:** [capítulo 2](Presentacion-Capitulo-2.md) · [capítulo 3](Presentacion-Capitulo-3.md) · [capítulo 4](Presentacion-Capitulo-4.md) · [capítulo 5](Presentacion-Capitulo-5.md) · y el [póster del conjunto](AR-P00-poster-del-conjunto.jpg).
 
 **Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude. Su fuente, una página HTML por lámina, está en [`Presentacion/fuente/`](Presentacion/fuente/). [`Generadores/capturar_presentacion.py`](Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento. El estado y las reglas de las piezas están en el [LEEME](LEEME.md).
 

@@ -2,6 +2,42 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 3)
+
+La presentación del capítulo 3, «Del requisito al código», con el modelo del capítulo 1: el flujo de cada paso, sus ideas y cómo queda el proyecto. Suma lo que pidió el PO para Clean Architecture: cómo se ve el proyecto en cada paso, las preguntas para crear las clases y los mapas conceptuales que llevan las historias, los casos de uso, las reglas y las palabras del negocio al código.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Presentacion-Capitulo-3.md`:** 36 láminas en el orden del capítulo, cada una con un comentario breve.
+- **`Presentacion-Capitulo-3/`:** las capturas y, en `fuente/`, la presentación misma.
+- **`Presentacion-Capitulo-3.pdf` y `Presentacion-Capitulo-3.pptx`.**
+- **Piezas:**
+  - AR-F11 a AR-F15: el flujo de DI1, DI2, DI3, IM1 e IM2, e IM4 (Diagramas 21 a 24, 26 y 27);
+  - AR-S30 a AR-S39: el mapa y las ideas de §3.1 a §3.8;
+  - AR-S60 a AR-S69, nuevas: el traslado como asignación de responsabilidades, la historia H1 hasta su clase, las reglas a métodos, el glosario a nombres, el camino del Proceso Unificado, las preguntas de cada paso y de juicio, la ficha F25 y la inyección con la interfaz en dos lugares;
+  - AR-R11 a AR-R19: el proyecto en cada paso, del 31/3 a lo que se entrega a los capítulos 4 y 5.
+
+  Las relaciones que son lectura de la presentación llevan «(Opinión)» en la leyenda. `verificar_presentacion.py` da 0 fallas contra la v0.22; avisa sólo de títulos y rótulos propios.
+
+#### Cambiado
+
+- **`LEEME.md`:** la fila de estado de la presentación.
+- **`Capitulos-2-a-5.md`:** los códigos AR-S60 a AR-S69.
+- **`Presentacion.md`** (capítulo 1): el enlace al capítulo 3.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «hace lo mismo con los demas capitulos, por cada uno de los captitulos»;
+  - «en la parte de arquitectura clean, juga un poco como queda el proyecot, como se veria, las preguntas que debo hacer para crear las clases y trasladar las historias , o casos de usos a clases, mapas concpetuales como se traduce esos elementos de analisis al codigo , inverti diseño en esos temas»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET v0.22: la carpeta del análisis en el tiempo)
 
 Aplica lo que resolvió la mesa especial 2548, pedida por el PO, sobre cómo un par de desarrolladores con poca experiencia lleva la evolución documental del análisis. La mesa tuvo cinco comisiones con fuentes, un refutador y un jurado, y dejó un plan de 59 cambios. Se aplicaron 53 en el documento y el Anexo D y los 6 de la presentación del capítulo 1.

@@ -1,0 +1,32 @@
+<section id="s64" lang="es">
+<p class="ojo">§1.2 · §3.5 · DI3 El traslado · mapa conceptual: la palabra, al nombre de la clase</p>
+<h2>De las palabras del negocio a las del sistema</h2>
+<p class="preg">¿El nombre dice de qué negocio se trata?</p>
+<p class="pin rot" style="left:128px;top:300px;width:440px">En el negocio (quién lo dice)</p>
+<p class="pin rot" style="left:668px;top:300px;width:440px">En el sistema</p>
+<p class="pin rot" style="left:1208px;top:300px;width:584px">En el código</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Tres filas. Cliente, un comercio chico o un mayorista, es en el sistema el cliente con su tipo, y en el código la clase Cliente. Cliente activo es el cliente que no está dado de baja, lo confirma contabilidad, y en el código filtra por Activo. Comprobante con impuesto es el recibo, y en el código ReciboCompra y sus subtipos.">
+<defs><marker id="ms64" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M440 90 H536" marker-end="url(#ms64)"/><path d="M980 90 H1076" marker-end="url(#ms64)"/>
+<path d="M440 210 H536" marker-end="url(#ms64)"/><path d="M980 210 H1076" marker-end="url(#ms64)"/>
+<path d="M440 330 H536" marker-end="url(#ms64)"/><path d="M980 330 H1076" marker-end="url(#ms64)"/>
+</g>
+</svg>
+<div class="pin caja amarillo" style="left:128px;top:344px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Cliente: un comercio chico o un mayorista (la gerente)</p></div>
+<div class="pin caja z1" style="left:668px;top:344px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Cliente, con su tipo: minorista o mayorista</p></div>
+<div class="pin cod" style="left:1208px;top:344px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center;background:#EEF4FA;border:3px solid #2D5F8B"><p class="h" style="color:#2D5F8B">Domain · la entidad se llama Cliente</p><p>public sealed class Cliente</p></div>
+<div class="pin caja amarillo" style="left:128px;top:464px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Cliente activo (la gerente y contabilidad)</p></div>
+<div class="pin caja z1" style="left:668px;top:464px;width:440px;height:92px;padding:10px 20px;justify-content:center;gap:2px"><p class="t" style="font-size:24px">Cliente que no está dado de baja</p><p class="ej">Lo confirma contabilidad (P3)</p></div>
+<div class="pin cod" style="left:1208px;top:464px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center"><p class="c">// CU-04 Listado de clientes activos</p><p>.Where(u =&gt; u.Activo)</p></div>
+<div class="pin caja amarillo" style="left:128px;top:584px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Comprobante con impuesto (la gerente)</p></div>
+<div class="pin caja z1" style="left:668px;top:584px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Recibo</p></div>
+<div class="pin cod" style="left:1208px;top:584px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center;background:#EEF4FA;border:3px solid #2D5F8B"><p>ReciboCompra (abstracta)</p><p>ReciboMinorista, ReciboMayorista</p></div>
+<div class="pin fila" style="left:128px;top:700px;width:1664px;height:130px;gap:20px">
+<div class="caja z4" style="flex:1;padding:14px 24px;gap:6px"><h3 style="font-size:28px">Usuario no es cliente</h3><p class="t" style="font-size:24px">Un usuario nace con el sistema: es la cuenta con la que alguien entra.</p></div>
+<div class="caja z2" style="flex:1;padding:14px 24px;justify-content:center"><p class="t" style="font-size:24px">Evans va más lejos: propone un solo lenguaje, tomado del negocio, para todos, incluido el código.</p></div>
+</div>
+<p class="ley">Mapa conceptual. Las dos primeras columnas, de la tabla de traducción de §1.2; la tercera, del código de §3.6 y de la matriz de §1.7 («Va a ser»), en extracto. La flecha de «activo» al código es lectura propia (Opinión): el documento deja su definición abierta (P3). Hipotético.</p>
+<div class="pie"><p>AR-S64 · §1.2 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Las palabras del negocio llegan al código por la tabla de traducción del análisis, que dice de dónde sale cada palabra del sistema y qué deja abierto. Cliente se queda con su nombre: en el código la entidad se llama Cliente. El cliente activo es el que no está dado de baja, algo que confirma contabilidad. El comprobante con impuesto es el recibo, ReciboCompra y sus subtipos. Y usuario no es cliente: es la cuenta para entrar, otra cosa. Evans propone un solo lenguaje, tomado del negocio, para todos, incluido el código.</aside>
+</section>

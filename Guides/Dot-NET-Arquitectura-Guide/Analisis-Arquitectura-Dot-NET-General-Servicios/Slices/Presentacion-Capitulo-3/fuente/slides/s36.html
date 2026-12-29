@@ -1,0 +1,35 @@
+<section id="s36" lang="es">
+<p class="ojo">§3.5 · DI3 El traslado · Diagrama 25 · mapa conceptual</p>
+<h2>Las clases de análisis en la carga de un cliente</h2>
+<p class="preg">¿Cómo se traducen <i>boundary</i>, <i>control</i> y <i>entity</i> a Clean?</p>
+<p class="pin rot" style="left:128px;top:300px;width:300px">BCE (Jacobson)</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="El administrador llega por el formulario de carga y otro sistema por el endpoint de la API: son las dos boundaries. Las dos llaman a la control CargarCliente, que usa la entity Cliente, con sus reglas. Abajo, con flechas punteadas, la equivalencia con Clean: la boundary es el host, la control es el caso de uso y la entity es la entidad de Domain.">
+<defs><marker id="ms36" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms36p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M220 85 H278" marker-end="url(#ms36)"/>
+<path d="M220 225 H278" marker-end="url(#ms36)"/>
+<path d="M682 85 H722 V135 H758" marker-end="url(#ms36)"/>
+<path d="M682 225 H722 V175 H758" marker-end="url(#ms36)"/>
+<path d="M1162 155 H1238" marker-end="url(#ms36)"/>
+</g>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7">
+<path d="M482 285 V366" marker-end="url(#ms36p)"/>
+<path d="M962 225 V366" marker-end="url(#ms36p)"/>
+<path d="M1453 225 V366" marker-end="url(#ms36p)"/>
+</g>
+</svg>
+<div class="pin nodo" style="left:128px;top:350px;width:220px;height:70px;border-radius:35px;justify-content:center"><p>Administrador</p></div>
+<div class="pin nodo" style="left:128px;top:490px;width:220px;height:70px;border-radius:35px;justify-content:center"><p>Otro sistema</p></div>
+<div class="pin nodo" style="left:410px;top:330px;width:400px;height:110px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0"><p style="color:#4B5565">«boundary»</p><p><b>Formulario de carga</b></p><p style="font-style:italic;color:#4B5565">(en el esquema clásico: la vista)</p></div>
+<div class="pin nodo" style="left:410px;top:480px;width:400px;height:105px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0"><p style="color:#4B5565">«boundary»</p><p><b>Endpoint de la API</b></p></div>
+<div class="pin nodo" style="left:890px;top:385px;width:400px;height:140px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;border-color:#2D5F8B"><p style="color:#4B5565">«control»</p><p><b>CargarCliente</b></p><p style="font-style:italic;color:#4B5565">(en el esquema clásico: un método del service)</p></div>
+<div class="pin nodo" style="left:1370px;top:385px;width:422px;height:140px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;border-color:#2D5F8B"><p style="color:#4B5565">«entity»</p><p><b>Cliente, con sus reglas</b></p><p style="font-style:italic;color:#4B5565">(en el esquema clásico: la entidad plana)</p></div>
+<div class="pin" style="left:128px;top:670px;width:262px;box-sizing:border-box"><p style="font-size:24px;font-weight:700;margin:0;color:#2D5F8B">Clean (§3)</p><p style="font-size:24px;font-style:italic;margin:4px 0 0;color:#4B5565;line-height:1.2">la equivalencia con Clean es casi directa</p></div>
+<div class="pin caja z4" style="left:410px;top:670px;width:400px;height:96px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">El host: componente o endpoint</p></div>
+<div class="pin caja z1" style="left:890px;top:670px;width:400px;height:96px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">El caso de uso (CargarCliente)</p></div>
+<div class="pin caja azul" style="left:1370px;top:670px;width:422px;height:96px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">La entidad de Domain, con sus reglas</p></div>
+<p class="pin nota" style="left:410px;top:784px;width:1382px;font-style:italic">Las dos <i>boundaries</i> cambian según quién llega; la <i>control</i> y la <i>entity</i> son las mismas.</p>
+<p class="ley">Esquemática. Fuente: §3.5 y Diagrama 25; las definiciones, la guía de RUP [94]. Abajo, punteada, la equivalencia con Clean, que el documento marca como Opinión.</p>
+<div class="pie"><p>AR-S36 · §3.5 · Diagrama 25</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>El camino del Proceso Unificado reparte el caso de uso entre clases de análisis. La boundary modela la interacción con el entorno: el formulario de carga para el administrador, el endpoint para otro sistema. La control coordina un solo caso de uso, CargarCliente. La entity guarda la información y su comportamiento: Cliente, con sus reglas. La equivalencia con Clean es casi directa: la boundary es el host, la control es el caso de uso y la entity es la entidad de Domain.</aside>
+</section>

@@ -1,0 +1,31 @@
+<section id="s37" lang="es">
+<p class="ojo">§3.6 · IM1 e IM2 · mapa conceptual: el criterio, a la prueba</p>
+<h2>E2 como prueba</h2>
+<p class="preg">¿Cómo se prueba este criterio?</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Las tres partes del criterio E2 bajan a las tres partes de la prueba: Dado a Arrange, Cuando a Act y Entonces a Assert. Abajo, el código de la prueba, con las líneas de cada parte resaltadas del mismo color.">
+<defs><marker id="ms37" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M265 64 V96" marker-end="url(#ms37)"/><path d="M832 64 V96" marker-end="url(#ms37)"/><path d="M1399 64 V96" marker-end="url(#ms37)"/></g>
+</svg>
+<div class="pin caja amarillo" style="left:128px;top:300px;width:530px;height:64px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px"><b>Dado</b> que ya existe el DNI 30111222</p></div>
+<div class="pin caja amarillo" style="left:695px;top:300px;width:530px;height:64px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px"><b>Cuando</b> se intenta otra carga</p></div>
+<div class="pin caja amarillo" style="left:1262px;top:300px;width:530px;height:64px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px"><b>Entonces</b> se rechaza con el mensaje</p></div>
+<div class="pin caja z4" style="left:128px;top:400px;width:530px;height:110px;padding:10px 20px;gap:4px;justify-content:center;border:3px solid #B59E7A"><p class="t" style="font-size:26px;font-weight:700"><i>Arrange</i></p><p class="t" style="font-size:24px">Un repositorio falso en memoria y una carga previa con ese DNI</p></div>
+<div class="pin caja azul" style="left:695px;top:400px;width:530px;height:110px;padding:10px 20px;gap:4px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:26px;font-weight:700"><i>Act</i></p><p class="t" style="font-size:24px">CargarCliente.EjecutarAsync con ese DNI</p></div>
+<div class="pin caja verde" style="left:1262px;top:400px;width:530px;height:110px;padding:10px 20px;gap:4px;justify-content:center;border:3px solid #5E8F56"><p class="t" style="font-size:26px;font-weight:700"><i>Assert</i></p><p class="t" style="font-size:24px">Se espera ReglaDeNegocioException</p></div>
+<div class="pin cod" style="left:128px;top:532px;width:1664px;height:250px;padding:12px 22px">
+<p class="h">En la prueba CargarClienteTests.Dni_repetido_se_rechaza</p>
+<p class="c">[Fact]&#160;&#160;&#160;// E2 → R3</p>
+<p>public async Task Dni_repetido_se_rechaza()</p>
+<p class="i2" style="background:#ECE4D6">var carga = new CargarCliente(new RepositorioEnMemoria());&#160;&#160;&#160;// falso: guarda en una lista</p>
+<p class="i2" style="background:#ECE4D6">await carga.EjecutarAsync(new("30111222", "Ana", null, null));</p>
+<p class="i2" style="background:#B5D9AE">await Assert.ThrowsAsync&lt;ReglaDeNegocioException&gt;(() =&gt;</p>
+<p class="i3" style="background:#A8C8E8">carga.EjecutarAsync(new("30111222", "Otra", null, null)));</p>
+</div>
+<p class="pin" style="left:1560px;top:658px;width:200px;font-size:24px;font-weight:700;font-style:italic;text-align:right;color:#7A6440">Arrange</p>
+<p class="pin" style="left:1560px;top:705px;width:200px;font-size:24px;font-weight:700;font-style:italic;text-align:right;color:#3E6B37">Assert</p>
+<p class="pin" style="left:1560px;top:737px;width:200px;font-size:24px;font-weight:700;font-style:italic;text-align:right;color:#2D5F8B">Act</p>
+<p class="pin nota" style="left:128px;top:794px;width:1664px;font-size:24px">El mensaje «El DNI ya está registrado.» lo arma el caso de uso; la prueba de abajo no lo compara, y se le podría agregar</p>
+<p class="ley">Mapa conceptual. Fuente: §3.6, «Análisis: E2 como prueba» (la tabla y el código de la prueba); el patrón, Fowler y Bill Wake [115]. El mismo color une cada parte del criterio con sus líneas. Hipotético.</p>
+<div class="pie"><p>AR-S37 · §3.6</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Los criterios Dado, Cuando, Entonces se vuelven pruebas casi sin traducción: el Dado prepara el estado, el Cuando ejecuta lo que se especifica y el Entonces verifica el resultado. Es el patrón Arrange, Act, Assert. En E2, el Dado es un repositorio falso en memoria con una carga previa del DNI; el Cuando, la segunda carga con el mismo DNI; y el Entonces, que se espere la excepción de la regla. En el código, el Assert envuelve al Act en una sola sentencia.</aside>
+</section>

@@ -1,0 +1,46 @@
+<section id="s63" lang="es">
+<p class="ojo">§3.5 · DI3 El traslado · mapa conceptual: la regla, al método</p>
+<h2>Cada regla, a la clase que tiene los datos</h2>
+<p class="preg">¿Qué clase tiene la información para cumplir esta regla?</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Las reglas R1, R2, R5 y R4 van a líneas de la entidad Cliente, en Domain: la validación del DNI y del nombre, la guarda de Modificar y el método DarDeBaja. R3 va al caso de uso CargarCliente, que pregunta por el puerto, y la base la refuerza con un índice único (línea punteada). R6 va a la política de autorización del host.">
+<defs><marker id="ms63" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms63p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M432 26 L648 60" marker-end="url(#ms63)"/>
+<path d="M432 86 L648 91" marker-end="url(#ms63)"/>
+<path d="M432 158 L648 122" marker-end="url(#ms63)"/>
+<path d="M432 242 L648 153" marker-end="url(#ms63)"/>
+<path d="M432 330 L648 281" marker-end="url(#ms63)"/>
+<path d="M432 462 L648 472" marker-end="url(#ms63)"/>
+</g>
+<path d="M432 330 L648 377" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms63p)"/>
+</svg>
+<div class="pin nodo" style="left:128px;top:300px;width:432px;height:52px"><p><b>R1</b> · El DNI tiene 7 u 8 dígitos</p></div>
+<div class="pin nodo" style="left:128px;top:360px;width:432px;height:52px"><p><b>R2</b> · El nombre es obligatorio</p></div>
+<div class="pin nodo" style="left:128px;top:420px;width:432px;height:76px"><p><b>R5</b> · Un cliente dado de baja no se puede modificar</p></div>
+<div class="pin nodo" style="left:128px;top:504px;width:432px;height:76px"><p><b>R4</b> · La baja es lógica: el cliente queda inactivo, no se borra</p></div>
+<div class="pin nodo" style="left:128px;top:592px;width:432px;height:76px"><p><b>R3</b> · No puede haber dos clientes con el mismo DNI</p></div>
+<div class="pin nodo" style="left:128px;top:710px;width:432px;height:104px"><p><b>R6</b> · Sólo una persona de administración autorizada carga, modifica o da de baja clientes</p></div>
+<div class="pin cod" style="left:780px;top:300px;width:1012px;height:180px;padding:8px 22px;background:#EEF4FA;border:3px solid #2D5F8B">
+<p class="h" style="color:#2D5F8B">Domain · Cliente · con sus propios datos</p>
+<p class="i1">Dni = ValidarDni(dni);&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;// R1</p>
+<p class="i1">Nombre = ValidarNombre(nombre);&#160;&#160;&#160;// R2</p>
+<p class="i1">if (!Activo)&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;// R5</p>
+<p>public void DarDeBaja() =&gt; Activo = false;&#160;&#160;// R4: baja lógica</p>
+</div>
+<div class="pin cod" style="left:780px;top:490px;width:1012px;height:117px;padding:8px 22px;background:#E2E6EB;border:3px solid #2D5F8B">
+<p class="h" style="color:#2D5F8B">Application · CargarCliente · necesita ver a otros objetos</p>
+<p class="c">// Paso 3: R3 necesita mirar a los demás clientes,</p>
+<p>if (await repo.ExisteDniAsync(cliente.Dni, ct))</p>
+</div>
+<div class="pin cod" style="left:780px;top:617px;width:1012px;height:86px;padding:8px 22px;background:#DCE1E7">
+<p class="h">Infrastructure · AppDbContext · la base la refuerza con un índice único</p>
+<p>e.HasIndex(u =&gt; u.Dni).IsUnique();&#160;&#160;&#160;// R3 también en la base</p>
+</div>
+<div class="pin cod" style="left:780px;top:713px;width:1012px;height:86px;padding:8px 22px;background:#ECE4D6">
+<p class="h">Host · Distribuidora.Api/Program.cs · la autorización (R6)</p>
+<p>.RequireAuthorization("Administrador");&#160;&#160;&#160;// R6</p>
+</div>
+<p class="ley">Mapa conceptual. Las reglas, de §1.5; dónde va cada una, la tabla y la regla práctica de §3.5 (Opinión, a partir de GRASP: <i>Information Expert</i>); el código, de §3.6 y §3.7, en extracto. Punteada: la base refuerza R3.</p>
+<div class="pie"><p>AR-S63 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Cada regla va con quien tiene los datos para cumplirla. R1, R2, R4 y R5 las puede cumplir Cliente con sus propios datos: son las validaciones del constructor, la guarda de Modificar y el método DarDeBaja. R3, el DNI único, necesita ver a los demás clientes: la verifica el caso de uso por el puerto, y la base la refuerza con un índice único por si llegan dos cargas al mismo tiempo. R6, la autorización, va en el host, porque así la resuelve ASP.NET Core.</aside>
+</section>

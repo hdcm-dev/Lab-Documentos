@@ -1,0 +1,35 @@
+<section id="f13" lang="es">
+<p class="ojo">Diagrama 24 · §3.5 · el diseño y el código, paso a paso</p>
+<h2>DI3 · El traslado: de los requisitos a clases</h2>
+<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del diseño y el código, de DI1 a IM4, unida por una línea; DI3 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 287 H408" stroke="#2D5F8B"/></g></svg>
+<div class="riel" style="top:270px"><p>DI1 Decidir la arquitectura</p></div>
+<div class="riel" style="top:387px"><p>DI2 El esqueleto</p></div>
+<div class="riel aca" style="top:504px"><p class="ra">DI3 El traslado</p></div>
+<div class="riel" style="top:621px"><p>IM1 e IM2 Pruebas, dominio y casos de uso</p></div>
+<div class="riel" style="top:738px"><p>IM4 Las aplicaciones</p></div>
+<div class="panel">
+<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de DI3: la carpeta del análisis se reparte en tres caminos: cada regla a la clase que tiene los datos, cada historia o caso de uso a un caso de uso del código y cada criterio a una prueba. Los tres terminan en la ficha de traslado de cada historia.">
+<defs><marker id="mf13" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M332 208 H362"/><path d="M362 110 V302"/>
+<path d="M362 110 H388" marker-end="url(#mf13)"/><path d="M362 206 H388" marker-end="url(#mf13)"/><path d="M362 302 H388" marker-end="url(#mf13)"/>
+<path d="M832 110 H862"/><path d="M832 206 H862"/><path d="M832 302 H862"/><path d="M862 110 V302"/>
+<path d="M862 208 H888" marker-end="url(#mf13)"/>
+</g>
+</svg>
+<p class="tit">DI3 El traslado · estás acá</p>
+<div class="nodo" style="left:32px;top:151px;width:300px;height:114px"><p>La carpeta del análisis: historias, criterios, reglas y glosario</p></div>
+<div class="nodo" style="left:392px;top:66px;width:440px;height:88px"><p>Cada regla, a la clase que tiene los datos</p></div>
+<div class="nodo" style="left:392px;top:162px;width:440px;height:88px"><p>Cada historia o caso de uso, a un caso de uso del código</p></div>
+<div class="nodo" style="left:392px;top:258px;width:440px;height:88px"><p>Cada criterio, a una prueba</p></div>
+<div class="nodo" style="left:892px;top:151px;width:332px;height:114px;border-color:#2D5F8B"><p><b>La ficha de traslado de cada historia</b></p></div>
+<p class="vuelta">Vueltas atrás y salidas</p>
+<div class="chips">
+<p class="chip">la carpeta no responde: volver a preguntar<span class="a"> · ficha → análisis</span></p>
+<p class="chip">A las pruebas y al código (§3.6), que la siguen pieza por pieza<span class="a"> · ficha → IM1 e IM2</span></p>
+</div>
+</div>
+<p class="ley">Esquemática. Fuente: Diagrama 24 y «En el campo», §3.5 del documento. Punteadas: vueltas atrás.</p>
+<div class="pie"><p>AR-F13 · §3.5 · Diagrama 24</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>Tercer paso, la pregunta central del documento: cómo pasa lo que escribiste en el análisis a clases, métodos y pruebas. Trasladar es asignar responsabilidades: decidir qué clase sabe qué y qué clase hace qué. Cada regla va a la clase que tiene los datos, cada historia o caso de uso a un caso de uso del código y cada criterio a una prueba; todo queda en una ficha de traslado por historia. Si la carpeta no responde algo, se vuelve al análisis a preguntar: no se inventa.</aside>
+</section>

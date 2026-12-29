@@ -1,0 +1,40 @@
+<section id="r27" class="proy" lang="es">
+<p class="ojo">El proyecto · si elegiste el <i>spec</i>, §2.4</p>
+<h2>El proyecto si elegís el <i>spec</i></h2>
+<p class="preg">Qué se agrega y cómo se ve</p>
+<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
+<div class="col" style="gap:0;width:560px">
+<p class="rot">El repositorio, con lo que agrega Spec Kit</p>
+<div class="arbol" style="width:560px">
+<p>portal-distribuidora/</p>
+<p class="n">├── .specify/</p>
+<p class="n i1">└── memory/constitution.md</p>
+<p class="n">├── specs/</p>
+<p class="n i1">└── 001-cargar-cliente/</p>
+<p class="n i2">├── spec.md</p>
+<p class="n i2">├── plan.md · research.md</p>
+<p class="n i2">├── data-model.md · contracts/</p>
+<p class="n i2">└── quickstart.md · tasks.md</p>
+<p>└── docs/</p>
+<p class="i1">├── analisis/ · capítulo 1</p>
+<p class="i1">└── proceso/ · capítulo 2</p>
+</div>
+</div>
+<div class="col" style="gap:0;flex:1">
+<p class="rot">Cómo se ve: spec.md de H1 · ilustrativo</p>
+<div class="form denso" style="gap:6px">
+<p class="enc"># Feature Specification: Cargar un cliente nuevo</p>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">User Story 1</p><p>Cargar un cliente nuevo (Priority: P1)</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Why this priority</p><p>sin clientes cargados no hay pedidos.</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Independent Test</p><p>cargar a Ana y verla activa.</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Acceptance Scenarios</p><p>2. Given ya existe un cliente con DNI 30111222, When se intenta cargar otro con ese DNI, Then se rechaza con «El DNI ya está registrado.»</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Requirements</p><p>FR-001: System MUST rechazar un DNI que no tenga 7 u 8 dígitos (R1).<br>FR-003: System MUST impedir dos clientes con el mismo DNI (R3).</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Key Entities</p><p>Cliente (DNI, nombre, teléfono, email, activo).</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Success Criteria</p><p>SC-001: administración carga un cliente en menos de un minuto.</p></div>
+</div>
+</div>
+</div>
+<p class="ley">Ilustrativo. Fuente: §2.4, la formalización, y Anexo D, «Según el camino». En azul, lo que agregan los comandos de Spec Kit.</p>
+<div class="pie"><p>AR-R27 · §2.4 · Anexo D</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Si el equipo elige el camino del spec, Spec Kit agrega sus propias carpetas, que crean sus comandos: la constitution, con los principios del proyecto, y una carpeta por funcionalidad, con el spec, el plan, la investigación, el modelo de datos, los contratos y las tareas. El spec.md de H1 dice qué hace la funcionalidad y por qué, sin tecnología. Cada spec.md se escribe con las historias y las fichas de la carpeta del análisis.</aside>
+</section>

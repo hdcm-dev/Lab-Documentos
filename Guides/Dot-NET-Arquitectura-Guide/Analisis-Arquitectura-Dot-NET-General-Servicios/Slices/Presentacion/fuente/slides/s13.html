@@ -1,20 +1,19 @@
 <section id="s13" lang="es">
 <p class="ojo">§1.6 · AN6 Requisitos que pesan en la arquitectura</p>
-<h2>Del criterio al <i>quality scenario</i></h2>
+<h2>El criterio que pesa se escribe como escenario de calidad</h2>
 <p class="preg">¿Qué requisitos pesan en la arquitectura?</p>
 <div class="cuerpo fila" style="gap:24px;align-items:center">
-<div class="col" style="width:470px;gap:22px">
+<div class="col" style="width:440px;gap:22px">
 <div class="caja amarillo" style="padding:22px 26px;gap:10px"><h3>Criterio de H5</h3><p class="t" style="font-size:28px">«Hasta 50&#160;000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso.»</p></div>
-<p class="nota" style="font-size:30px;font-weight:700;color:#2D5F8B">→ ADR-0002, en §3.3</p>
 </div>
-<div class="col" style="gap:0;align-items:center;width:150px"><p class="nota" style="font-size:26px;font-weight:700;color:#2D5F8B">es un ASR</p><p class="flecha" style="font-size:56px">→</p></div>
-<div class="col" style="flex:1;gap:16px">
-<div class="fila" style="gap:16px"><div class="caja z3" style="flex:1;height:150px;justify-content:center"><h3><i>Source</i></h3><p class="t">un contador</p></div><div class="caja z3" style="flex:1;height:150px;justify-content:center"><h3><i>Stimulus</i></h3><p class="t">pide 1&#160;000&#160;000 de filas</p></div></div>
-<div class="fila" style="gap:16px"><div class="caja z3" style="flex:1;height:150px;justify-content:center"><h3><i>Environment</i></h3><p class="t">último día hábil</p></div><div class="caja z3" style="flex:1;height:150px;justify-content:center"><h3><i>Artifact</i></h3><p class="t">la exportación</p></div></div>
-<div class="fila" style="gap:16px"><div class="caja z3" style="flex:1;height:160px;justify-content:flex-start;padding-top:30px"><h3><i>Response</i></h3><p class="t">en segundo plano, con aviso</p></div><div class="caja z3" style="flex:1;height:160px;justify-content:flex-start;padding-top:30px"><h3><i>Response measure</i></h3><p class="t">el portal sigue respondiendo; el aviso, en menos de 15 minutos</p></div></div>
+<div class="col" style="gap:0;align-items:center;width:170px"><p class="nota" style="font-size:26px;font-weight:700;color:#2D5F8B;text-align:center">pesa en la arquitectura</p><p class="flecha" style="font-size:56px">→</p></div>
+<div class="col" style="flex:1;gap:14px">
+<div class="fila" style="gap:14px"><div class="caja z3" style="flex:1;height:150px;justify-content:center;gap:2px"><h3>Quién lo dispara</h3><p class="ej" style="font-size:22px">source</p><p class="t">un contador</p></div><div class="caja z3" style="flex:1;height:150px;justify-content:center;gap:2px"><h3>Qué pasa</h3><p class="ej" style="font-size:22px">stimulus</p><p class="t">pide 1&#160;000&#160;000 de filas (más de 50&#160;000)</p></div></div>
+<div class="fila" style="gap:14px"><div class="caja z3" style="flex:1;height:150px;justify-content:center;gap:2px"><h3>En qué contexto</h3><p class="ej" style="font-size:22px">environment</p><p class="t">último día hábil</p></div><div class="caja z3" style="flex:1;height:150px;justify-content:center;gap:2px"><h3>Qué parte se ve afectada</h3><p class="ej" style="font-size:22px">artifact</p><p class="t">la exportación</p></div></div>
+<div class="fila" style="gap:14px"><div class="caja z3" style="flex:1;height:180px;justify-content:center;gap:2px"><h3>Qué hace el sistema</h3><p class="ej" style="font-size:22px">response</p><p class="t">en segundo plano, con aviso</p></div><div class="caja z3" style="flex:1;height:180px;justify-content:center;gap:2px"><h3>Cómo se mide</h3><p class="ej" style="font-size:22px">response measure</p><p class="t">el portal sigue respondiendo; el aviso llega en menos de 15 minutos</p></div></div>
 </div>
 </div>
-<p class="ley">Esquemática. Las cifras son de ejemplo (hipotético). Fuente: §1.6 del documento, el <i>quality scenario</i> de la planilla (H5).</p>
+<p class="ley">Esquemática. Las cifras son de ejemplo (hipotético). En cursiva, el nombre de cada parte en inglés, como en arc42. Fuente: §1.6 del documento, el <i>quality scenario</i> de la planilla (H5).</p>
 <div class="pie"><p>AR-S13 · §1.6</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Un criterio de aceptación con números puede pesar en la arquitectura: es un ASR. El de la planilla se reescribe como escenario de calidad en seis partes: quién lo dispara, qué pide, en qué situación, sobre qué parte, qué responde el sistema y cómo se mide. La decisión que provoca, cómo se hacen las tareas largas, queda en el ADR-0002 del capítulo 3.</aside>
+<aside>Un criterio de aceptación con números puede pesar en la arquitectura: es un ASR, un requisito arquitectónicamente significativo (Architecturally Significant Requirement), con un efecto medible sobre la arquitectura y la calidad del sistema. El de la planilla se reescribe como escenario de calidad (quality scenario) en seis partes: quién lo dispara, qué pasa, en qué contexto, qué parte del sistema se ve afectada, qué hace el sistema y cómo se mide. El millón de filas es el caso «si son más» del criterio: más de 50 000. La decisión que provoca, cómo se hacen las tareas largas, queda en el ADR-0002 del capítulo 3 (§3.3).</aside>
 </section>

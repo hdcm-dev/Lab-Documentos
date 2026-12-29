@@ -1,8 +1,8 @@
 <section id="s51" lang="es">
-<p class="ojo">§5.2 · IM3 La persistencia · Diagrama 42</p>
-<h2>Relaciones: uno a uno, uno a muchos y muchos a muchos</h2>
+<p class="ojo">§5.2 · IM3 La persistencia · Diagrama 42 · relaciones</p>
+<h2>En la base, cada relación es una FK y una regla de borrado</h2>
 <p class="preg">¿Cómo lleva EF Core cada relación a la base?</p>
-<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Cuatro filas, una por asociación del Diagrama 42: Cliente y Domicilio, uno a uno, como composición; Cliente y ReciboCompra, uno a muchos; Usuario y Rol, muchos a muchos; Cliente y Usuario, uno a uno opcional.">
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Cuatro filas, una por asociación del Diagrama 42: Cliente y Domicilio, uno a uno, como composición; Cliente y ReciboCompra, uno a muchos; Usuario y Rol, muchos a muchos; Cliente y Usuario, uno a uno opcional. A la derecha de cada fila, lo que pasa en la base.">
 <defs><marker id="ms51" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms51d" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 5 L5 0 L10 5 L5 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M240 109 H480" marker-start="url(#ms51d)"/>
@@ -11,31 +11,23 @@
 <path d="M240 520 H476" marker-end="url(#ms51)"/>
 </g>
 </svg>
-<div class="pin caja z3" style="left:128px;top:300px;width:240px;height:118px;justify-content:center;align-items:center"><h3>Cliente</h3></div>
-<p class="pin" style="left:378px;top:318px;width:60px;font-size:24px;color:#4B5565">1</p>
-<p class="pin" style="left:528px;top:318px;width:72px;font-size:24px;color:#4B5565;text-align:right">0..1</p>
-<p class="pin" style="left:368px;top:366px;width:240px;font-size:24px;font-style:italic;color:#4B5565;text-align:center">composición</p>
-<div class="pin caja z1" style="left:608px;top:300px;width:260px;height:118px;justify-content:center;align-items:center"><h3>Domicilio</h3></div>
-<div class="pin caja blanco" style="left:892px;top:300px;width:900px;height:118px;padding:8px 22px;gap:2px;justify-content:center"><h3 style="font-size:28px">Uno a uno</h3><p class="t" style="font-size:24px;line-height:1.2">Cliente es el principal; Domicilio, el dependiente que lleva la FK</p><p class="t" style="font-size:24px;line-height:1.2">Con <b>Cascade</b>, borrar el cliente borra su domicilio</p></div>
-<div class="pin caja z3" style="left:128px;top:437px;width:240px;height:118px;justify-content:center;align-items:center"><h3>Cliente</h3></div>
-<p class="pin" style="left:378px;top:455px;width:60px;font-size:24px;color:#4B5565">1</p>
-<p class="pin" style="left:528px;top:455px;width:60px;font-size:24px;color:#4B5565;text-align:right">*</p>
-<p class="pin" style="left:368px;top:503px;width:240px;font-size:24px;font-style:italic;color:#4B5565;text-align:center">emite</p>
-<div class="pin caja z1" style="left:608px;top:437px;width:260px;height:118px;justify-content:center;align-items:center"><h3>ReciboCompra</h3></div>
-<div class="pin caja blanco" style="left:892px;top:437px;width:900px;height:118px;padding:8px 22px;gap:2px;justify-content:center"><h3 style="font-size:28px">Uno a muchos</h3><p class="t" style="font-size:24px;line-height:1.2">La FK ClienteId está en cada recibo.</p><p class="t" style="font-size:24px;line-height:1.2"><b>Restrict</b> impide borrar un cliente que tiene recibos.</p></div>
-<div class="pin caja z2" style="left:128px;top:574px;width:240px;height:118px;justify-content:center;align-items:center"><h3>Usuario</h3></div>
-<p class="pin" style="left:378px;top:592px;width:60px;font-size:24px;color:#4B5565">*</p>
-<p class="pin" style="left:528px;top:592px;width:72px;font-size:24px;color:#4B5565;text-align:right">*</p>
-<p class="pin" style="left:368px;top:640px;width:240px;font-size:24px;font-style:italic;color:#4B5565;text-align:center">asociación</p>
-<div class="pin caja z2" style="left:608px;top:574px;width:260px;height:118px;justify-content:center;align-items:center"><h3>Rol</h3></div>
-<div class="pin caja blanco" style="left:892px;top:574px;width:900px;height:118px;padding:8px 22px;gap:2px;justify-content:center"><h3 style="font-size:28px">Muchos a muchos</h3><p class="t" style="font-size:24px;line-height:1.2">Sin una clase para la tabla de unión, EF la crea por convención.</p><p class="t mono" style="font-size:24px;line-height:1.2">UsingEntity(j =&gt; j.ToTable("UsuarioRoles"))</p></div>
-<div class="pin caja z3" style="left:128px;top:711px;width:240px;height:118px;justify-content:center;align-items:center"><h3>Cliente</h3></div>
-<p class="pin" style="left:378px;top:729px;width:72px;font-size:24px;color:#4B5565">0..1</p>
-<p class="pin" style="left:528px;top:729px;width:72px;font-size:24px;color:#4B5565;text-align:right">0..1</p>
-<p class="pin" style="left:368px;top:777px;width:240px;font-size:24px;font-style:italic;color:#4B5565;text-align:center">su cuenta</p>
-<div class="pin caja z2" style="left:608px;top:711px;width:260px;height:118px;justify-content:center;align-items:center"><h3>Usuario</h3></div>
-<div class="pin caja blanco" style="left:892px;top:711px;width:900px;height:118px;padding:8px 22px;gap:2px;justify-content:center"><h3 style="font-size:28px">Uno a uno opcional</h3><p class="t" style="font-size:24px;line-height:1.2">un cliente no es un usuario; puede tener una cuenta, si entra al sistema</p></div>
-<p class="ley">Esquemática: las cuatro asociaciones del Diagrama 42, una por fila; la herencia de los recibos sigue en §5.3. Fuente: §5.2 y Diagrama 42 del documento.</p>
+<div class="pin caja z3" style="left:128px;top:300px;width:240px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Cliente</h3></div>
+<p class="pin" style="left:368px;top:314px;width:240px;font-size:24px;color:#4B5565;text-align:center">uno a uno</p>
+<div class="pin caja z1" style="left:608px;top:300px;width:260px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Domicilio</h3><p class="t" style="font-size:22px;font-weight:700;color:#2D5F8B">lleva la FK</p></div>
+<div class="pin caja blanco" style="left:892px;top:300px;width:900px;height:118px;padding:8px 26px;justify-content:center"><p class="t" style="font-size:28px">Con <b>Cascade</b>, borrar el cliente borra su domicilio</p></div>
+<div class="pin caja z3" style="left:128px;top:437px;width:240px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Cliente</h3></div>
+<p class="pin" style="left:368px;top:451px;width:240px;font-size:24px;color:#4B5565;text-align:center">uno a muchos</p>
+<div class="pin caja z1" style="left:608px;top:437px;width:260px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>ReciboCompra</h3><p class="t" style="font-size:22px;font-weight:700;color:#2D5F8B">lleva la FK</p></div>
+<div class="pin caja blanco" style="left:892px;top:437px;width:900px;height:118px;padding:8px 26px;justify-content:center"><p class="t" style="font-size:28px"><b>Restrict</b> impide borrar un cliente que tiene recibos</p></div>
+<div class="pin caja z2" style="left:128px;top:574px;width:240px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Usuario</h3></div>
+<p class="pin" style="left:368px;top:588px;width:240px;font-size:24px;color:#4B5565;text-align:center">muchos a muchos</p>
+<div class="pin caja z2" style="left:608px;top:574px;width:260px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Rol</h3></div>
+<div class="pin caja blanco" style="left:892px;top:574px;width:900px;height:118px;padding:8px 26px;justify-content:center"><p class="t" style="font-size:28px">Una tabla de unión, UsuarioRoles, que crea EF</p></div>
+<div class="pin caja z3" style="left:128px;top:711px;width:240px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Cliente</h3><p class="t" style="font-size:22px;font-weight:700;color:#2D5F8B">lleva la FK</p></div>
+<p class="pin" style="left:368px;top:725px;width:240px;font-size:24px;color:#4B5565;text-align:center">uno a uno, opcional</p>
+<div class="pin caja z2" style="left:608px;top:711px;width:260px;height:118px;justify-content:center;align-items:center;gap:2px"><h3>Usuario</h3></div>
+<div class="pin caja blanco" style="left:892px;top:711px;width:900px;height:118px;padding:8px 26px;justify-content:center"><p class="t" style="font-size:28px">Un cliente no es un usuario; puede tener una cuenta, si entra al sistema</p></div>
+<p class="ley">Esquemática: las cuatro asociaciones del Diagrama 42, una por fila. FK: la clave foránea, la columna que apunta a la otra tabla. Rombo: composición. Fuente: §5.2 y Diagrama 42 del documento.</p>
 <div class="pie"><p>AR-S51 · §5.2 · Diagrama 42</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>El domicilio es uno a uno: la clave foránea la lleva el domicilio y, con Cascade, se borra junto con el cliente. Los recibos son uno a muchos, con Restrict: no se puede borrar un cliente que tiene recibos. La cuenta de usuario y sus roles son muchos a muchos, con una tabla de unión que EF crea por convención. Y un cliente no es un usuario: puede tener una cuenta, si entra al sistema.</aside>
+<aside>En la base, cada relación del modelo se vuelve una clave foránea del lado que depende, y una regla de borrado. El domicilio es uno a uno, una composición: Cliente es el principal; Domicilio, el dependiente que lleva la FK, y con Cascade borrar el cliente borra su domicilio. Los recibos son uno a muchos: la FK ClienteId está en cada recibo, y Restrict impide borrar un cliente que tiene recibos. La cuenta de usuario y sus roles son muchos a muchos: sin una clase para la tabla de unión, EF la crea por convención, y acá se le da nombre con UsingEntity(j =&gt; j.ToTable("UsuarioRoles")). Y un cliente no es un usuario: puede tener una cuenta, si entra al sistema; la FK UsuarioId queda en Clientes. En el Diagrama 42 las asociaciones se llaman composición, emite, asociación y su cuenta, con las multiplicidades 1 y 0..1, 1 y *, * y *, y 0..1 y 0..1. La herencia de los recibos sigue en §5.3.</aside>
 </section>

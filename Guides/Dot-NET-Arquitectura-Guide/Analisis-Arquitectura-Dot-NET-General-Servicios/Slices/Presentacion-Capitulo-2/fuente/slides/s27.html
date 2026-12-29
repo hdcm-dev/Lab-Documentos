@@ -1,25 +1,28 @@
 <section id="s27" lang="es">
 <p class="ojo">§2.1 · PL1 La lista de trabajo</p>
-<h2>El requisito derivado</h2>
+<h2>Cada ítem técnico tiene el requisito que lo pide</h2>
 <p class="preg">¿Lo funcional da origen a lo técnico? En parte.</p>
-<div class="cuerpo col" style="gap:26px">
-<div class="fila" style="gap:28px;align-items:stretch;height:430px">
-<div class="caja z3" style="flex:1;padding:30px 36px;gap:18px;border:3px solid #2D5F8B">
-<h3 style="font-size:36px">Sí, para los requisitos derivados</h3>
-<p class="t" style="font-size:28px">ISO/IEC/IEEE 29148 llama <i>derived requirement</i> al que se deduce</p>
-<p class="cita" style="font-size:30px">«al reunir y organizar los requisitos en una configuración y una solución particulares del sistema»</p>
-<p class="ej" style="font-size:28px">La cola de trabajos del caso del Excel es eso: sale de la solución elegida.</p>
+<div class="cuerpo">
+<div class="pin caja z3" style="left:0;top:0;width:860px;height:236px;padding:24px 32px;gap:12px;border:3px solid #2D5F8B">
+<h3 style="font-size:34px">Sí: el requisito derivado</h3>
+<p class="t" style="font-size:28px">sale de la solución elegida (así lo llama la norma ISO/IEC/IEEE 29148)</p>
+<p class="ej" style="font-size:26px">Ej.: la cola de trabajos para exportaciones grandes (T1)</p>
 </div>
-<div class="caja z4" style="flex:1;padding:30px 36px;gap:18px;border:3px dashed #4B5565">
-<h3 style="font-size:36px">No, para la calidad y las restricciones</h3>
-<p class="t" style="font-size:28px">Los requisitos de calidad y las <i>constraints</i> no se deducen de los funcionales: los traen los <i>stakeholders</i>.</p>
-<p class="cita" style="font-size:30px">«impuesta desde afuera»</p>
-<p class="ej" style="font-size:28px">El <i>operator</i> pide que el portal no se caiga; contabilidad, que el archivo sea .xlsx.</p>
+<div class="pin caja z4" style="left:0;top:282px;width:860px;height:236px;padding:24px 32px;gap:12px;border:3px dashed #4B5565">
+<h3 style="font-size:34px">No: la calidad y las restricciones</h3>
+<p class="t" style="font-size:28px">no se deducen de lo funcional: las traen los interesados, desde afuera</p>
+<p class="ej" style="font-size:26px">Ej.: el operador pide que el portal no se caiga; contabilidad, que el archivo sea .xlsx</p>
 </div>
+<div class="pin caja" style="left:1124px;top:166px;width:540px;height:186px;padding:24px 32px;gap:10px;background:#2D5F8B;justify-content:center">
+<h3 style="font-size:36px;color:#F6F4EF">Un ítem técnico de la lista</h3>
+<p class="t" style="font-size:28px;color:#F6F4EF">con el requisito que lo pide</p>
 </div>
-<p class="nota" style="font-size:30px;font-weight:600;color:#1C2330">Cada ítem técnico tiene el requisito que lo pide.</p>
+<svg class="pin" style="left:0;top:0" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Dos flechas llegan al mismo destino, un ítem técnico: una desde el requisito derivado, que sale de la solución elegida; otra desde la calidad y las restricciones, que traen los interesados.">
+<defs><marker id="ms27" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="4"><path d="M864 118 H990 Q1020 118 1040 150 L1118 236" marker-end="url(#ms27)"/><path d="M864 400 H990 Q1020 400 1040 368 L1118 282" marker-end="url(#ms27)"/></g>
+</svg>
 </div>
-<p class="ley">Esquemática. Los ejemplos son del ejercicio, hipotético. Las citas son de ISO/IEC/IEEE 29148 [100]; la segunda define una <i>constraint</i> (3.1.7). Fuente: §2.1.</p>
+<p class="ley">Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: §2.1; las definiciones, ISO/IEC/IEEE 29148 [100], que llama <i>constraint</i> a la restricción (3.1.7).</p>
 <div class="pie"><p>AR-S27 · §2.1</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>¿Lo funcional da origen a lo técnico? En parte. Sí para los requisitos derivados, que según ISO/IEC/IEEE 29148 se deducen al reunir y organizar los requisitos en una solución particular del sistema: la cola de trabajos sale de la solución elegida. No para la calidad y las restricciones, que traen los interesados: que el portal no se caiga, que el archivo sea .xlsx. Por eso cada ítem técnico tiene el requisito que lo pide.</aside>
+<aside>¿Lo funcional da origen a lo técnico? En parte. Sí para los requisitos derivados: ISO/IEC/IEEE 29148 llama derived requirement al que se deduce «al reunir y organizar los requisitos en una configuración y una solución particulares del sistema»; la cola de trabajos (T1) es eso: sale de la solución elegida. No para la calidad y las restricciones (las constraints): no se deducen de los funcionales, las traen los interesados (los stakeholders); una constraint es «impuesta desde afuera». El operador (el operator) pide que el portal no se caiga; contabilidad, que el archivo sea .xlsx. Los dos caminos terminan en lo mismo: cada ítem técnico de la lista tiene el requisito que lo pide, y si no hay requisito que lo pida, no va.</aside>
 </section>

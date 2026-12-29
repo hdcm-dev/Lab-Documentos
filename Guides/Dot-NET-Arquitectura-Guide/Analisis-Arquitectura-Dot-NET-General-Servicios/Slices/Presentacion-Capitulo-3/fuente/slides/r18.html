@@ -1,44 +1,38 @@
 <section id="r18" class="proy" lang="es">
 <p class="ojo">El proyecto · después de IM4</p>
-<h2>El proyecto después de las aplicaciones</h2>
-<p class="preg">Qué se agrega y cómo se ve</p>
-<div class="cuerpo fila" style="gap:32px;align-items:flex-start">
-<div class="col" style="gap:0;width:612px">
-<p class="rot">El repositorio: src/</p>
-<div class="arbol" style="width:612px">
-<p>src/</p>
-<p>├── Distribuidora.Domain/</p>
-<p>├── Distribuidora.Application/</p>
-<p>├── Distribuidora.Infrastructure/</p>
-<p>├── Distribuidora.Api/</p>
-<p class="v i1">└── Program.cs · cambia</p>
-<p>└── Distribuidora.Web/</p>
-<p class="v i1">├── Program.cs · cambia</p>
-<p class="n i1">└── Components/Pages/Clientes.razor</p>
+<h2>El endpoint y el componente hacen el mismo trabajo</h2>
+<p class="preg">Arman el comando, llaman al caso de uso y muestran el resultado o el mensaje de la regla</p>
+<div class="cuerpo col" style="gap:16px">
+<div class="arbol" style="width:1664px;padding:12px 24px">
+<p class="v">src/Distribuidora.Api/Program.cs · cambia</p>
+<p class="v">src/Distribuidora.Web/Program.cs · cambia</p>
+<p class="n">src/Distribuidora.Web/Components/Pages/Clientes.razor · nuevo</p>
 </div>
-<p class="nota" style="margin-top:16px;font-size:24px">El componente hace el mismo trabajo que el endpoint: arma el comando, llama al caso de uso y muestra el resultado o el mensaje de la regla.</p>
+<div class="fila" style="gap:24px;align-items:stretch">
+<div class="cod" style="width:820px;flex:none;padding:10px 20px">
+<p class="h" style="color:#2D5F8B">Api/Program.cs · el endpoint</p>
+<p class="c" style="font-size:22px">var clientes = app.MapGroup("/api/v1/clientes")</p>
+<p class="c i2" style="font-size:22px">.RequireAuthorization("Administrador");</p>
+<p class="h" style="font-size:20px;color:#8A5A00;margin:0 0 2px 58px">↑ la autorización (R6), en el borde</p>
+<p style="font-size:22px;background:#A8C8E8">var id = await cu.EjecutarAsync(cmd, ct);</p>
+<p class="c" style="font-size:22px">return Results.Created(</p>
+<p class="c i2" style="font-size:22px">$"/api/v1/clientes/{id}", new { id });</p>
+<p style="font-size:22px;background:#F3DE7A">catch (ReglaDeNegocioException ex)</p>
+<p style="font-size:22px;background:#B5D9AE">return Results.UnprocessableEntity(</p>
+<p class="i2" style="font-size:22px;background:#B5D9AE">new { error = ex.Message });</p>
 </div>
-<div class="col" style="gap:14px;flex:1">
-<div class="cod" style="padding:10px 22px">
-<p class="h" style="color:#2D5F8B">Distribuidora.Api/Program.cs · el endpoint</p>
-<p>var clientes = app.MapGroup("/api/v1/clientes")</p>
-<p class="i2">.RequireAuthorization("Administrador");&#160;&#160;&#160;// R6</p>
-<p>var id = await cu.EjecutarAsync(cmd, ct);</p>
-<p>return Results.Created($"/api/v1/clientes/{id}", new { id });&#160;// E1</p>
-<p class="c">catch (ReglaDeNegocioException ex)&#160;&#160;&#160;// E2, E3, E4</p>
-<p>return Results.UnprocessableEntity(new { error = ex.Message });</p>
-</div>
-<div class="cod" style="padding:10px 22px">
-<p class="h" style="color:#2D5F8B">Distribuidora.Web/Components/Pages/Clientes.razor · el componente</p>
-<p>@inject CargarCliente Carga</p>
-<p>await Carga.EjecutarAsync(new CargarClienteComando(</p>
-<p class="i2">nuevo.Dni, nuevo.Nombre, nuevo.Telefono, nuevo.Email));</p>
-<p class="c">catch (ReglaDeNegocioException ex)</p>
-<p class="i2">error = ex.Message;</p>
+<div class="cod" style="width:820px;flex:none;padding:10px 20px">
+<p class="h" style="color:#2D5F8B">Web/…/Clientes.razor · el componente</p>
+<p class="c" style="font-size:22px">@inject CargarCliente Carga</p>
+<p style="font-size:22px;background:#A8C8E8">await Carga.EjecutarAsync(new CargarClienteComando(</p>
+<p class="i2" style="font-size:22px;background:#A8C8E8">nuevo.Dni, nuevo.Nombre,</p>
+<p class="i2" style="font-size:22px;background:#A8C8E8">nuevo.Telefono, nuevo.Email));</p>
+<p style="font-size:22px;background:#F3DE7A">catch (ReglaDeNegocioException ex)</p>
+<p class="i2" style="font-size:22px;background:#B5D9AE">error = ex.Message;</p>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: §3.7, el código de la API y de Blazor, en extracto (líneas sueltas); las rutas, las de sus encabezados. El Diagrama 47 no le pone fecha a IM4. En azul, lo que se agrega en este paso; en ocre, lo que cambia.</p>
+<p class="ley">Hipotético. Fuente: §3.7, el código de la API y de Blazor, en extracto (líneas sueltas). Azul: llaman al caso de uso; amarillo: atrapan la excepción de la regla; verde: muestran el mensaje. Arriba, en azul lo que se agrega y en ocre lo que cambia.</p>
 <div class="pie"><p>AR-R18 · §3.7</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Las aplicaciones completan lo que el esqueleto dejó sin contenido en los hosts: los endpoints y el composition root en el Program.cs de cada uno, y agregan el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.</aside>
+<aside>Las aplicaciones completan lo que el esqueleto dejó sin contenido en los hosts: los endpoints y el composition root en el Program.cs de cada uno, y agregan el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla; las líneas del mismo color se corresponden. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores llegan como ReglaDeNegocioException desde el núcleo. En el código del documento, la respuesta Created corresponde a E1, la carga válida, y el catch a E2, E3 y E4, los rechazos. El Diagrama 47 no le pone fecha a IM4; las rutas completas son Distribuidora.Api/Program.cs y Distribuidora.Web/Components/Pages/Clientes.razor.</aside>
 </section>

@@ -1,0 +1,19 @@
+<section id="s57b" lang="es">
+<p class="ojo">§5.7 · IM3 La persistencia · compilación</p>
+<h2>Compilar consultas o el modelo mejora poco: medí antes</h2>
+<p class="preg">¿Cuánto se gana al compilar?</p>
+<div class="cuerpo col" style="gap:20px">
+<div class="caja z4" style="padding:14px 24px"><p class="t" style="font-size:28px">EF ya compila cada consulta y la guarda en una caché.</p></div>
+<div class="caja blanco" style="padding:18px 24px;gap:12px">
+<p class="rot" style="margin:0">Benchmark de la documentación de EF Core [52] · menos es mejor</p>
+<div class="fila" style="gap:16px;align-items:center"><p class="t" style="width:300px;font-size:26px">Consulta común</p><div style="width:1000px;height:44px;background:#B9C2CD;border-radius:4px"></div><p class="t" style="font-size:28px;font-weight:700;white-space:nowrap">671,6 µs</p></div>
+<div class="fila" style="gap:16px;align-items:center"><p class="t" style="width:300px;font-size:26px">Consulta compilada</p><div style="width:840px;height:44px;background:#2D5F8B;border-radius:4px"></div><p class="t" style="font-size:28px;font-weight:700;white-space:nowrap">564,2 µs</p></div>
+<p class="t" style="font-size:24px;color:#4B5565;padding-left:316px">La compilada se saltea la búsqueda en la caché: gana poco.</p>
+</div>
+<div class="caja z1" style="padding:14px 24px;gap:4px"><p class="t" style="font-size:28px"><b>El modelo compilado</b> acelera el arranque de modelos grandes; con un modelo chico como este no hace falta (opinión).</p></div>
+<p class="cita" style="padding-left:24px">La documentación pide: «hacé un <i>benchmark</i> en tu plataforma antes de tomar cualquier decisión»</p>
+</div>
+<p class="ley">Esquemática; las barras, a escala. Las cifras son las del benchmark de la documentación de EF Core [52]. Fuente: §5.7 del documento.</p>
+<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<aside>Preparar una consulta tiene un costo que EF ya ahorra: «EF guarda las consultas en caché según la forma del query tree». Para una consulta muy usada existe la consulta compilada (EF.CompileAsyncQuery), que se saltea la búsqueda en la caché y es la forma más optimizada de ejecutar una consulta en EF Core. La mejora es chica: en el benchmark de la documentación, 564,2 µs contra 671,6 µs, y la propia página pide «hacé un benchmark en tu plataforma antes de tomar cualquier decisión». El modelo compilado (dotnet ef dbcontext optimize) puede mejorar el tiempo de arranque en aplicaciones con modelos grandes, pero hay que regenerarlo cada vez que cambia el modelo y tiene limitaciones, como los Global query filters. El documento opina que con un modelo chico como este no hace falta: conviene medir el arranque antes de agregarlo.</aside>
+</section>

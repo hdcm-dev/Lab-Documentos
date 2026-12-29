@@ -19,7 +19,7 @@
    "h": 58,
    "zona": "amarillo",
    "tam": 4.4,
-   "titulo": "Criterio de H5",
+   "titulo": "Criterio",
    "texto": "«Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso.»",
    "fuente": "| Criterio que resulta ASR | «Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso.» |"
   },
@@ -56,7 +56,7 @@
    "tam": 4.4,
    "titulo": "*Source*",
    "texto": "un contador",
-   "fuente": "*Source:* un contador. *Stimulus:* pide la planilla con 1 000 000 de filas. *Environment:* último día hábil, con el portal en uso. *Artifact:* la exportación. *Response:* el archivo se genera en segundo plano y se avisa. *Response measure:* el portal sigue respondiendo"
+   "fuente": "*Source:* un contador. *Stimulus:* pide la planilla con 1 000 000 de filas. *Environment:* último día hábil, con el portal en uso. *Artifact:* la exportación. *Response:* el archivo se genera en segundo plano y se avisa. *Response measure:* el portal sigue respondiendo como siempre, y el aviso llega en menos de 15 minutos"
   },
   {
    "tipo": "caja",
@@ -69,7 +69,7 @@
    "zona": "Z3",
    "tam": 4.4,
    "titulo": "*Stimulus*",
-   "texto": "pide 1 000 000 de filas"
+   "texto": "1 000 000 de filas"
   },
   {
    "tipo": "caja",
@@ -121,18 +121,7 @@
    "zona": "Z3",
    "tam": 4.4,
    "titulo": "*Response measure*",
-   "texto": "el portal sigue respondiendo"
-  },
-  {
-   "tipo": "texto",
-   "x": 10,
-   "y": 146,
-   "w": 100,
-   "tam": 4.6,
-   "negrita": true,
-   "color": "azul",
-   "texto": "→ ADR-0002, en §3.3",
-   "fuente": "| Decisión (ADR) | «ADR-0002 Exportaciones grandes con una cola de trabajos»"
+   "texto": "el portal sigue respondiendo; el aviso llega en menos de 15 minutos"
   }
  ]
 }

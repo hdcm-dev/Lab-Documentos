@@ -1,29 +1,25 @@
 <section id="s54" lang="es">
-<p class="ojo">§5.9 · IM3 La persistencia · Diagrama 46</p>
-<h2>El ciclo de una migración</h2>
+<p class="ojo">§5.9 · IM3 La persistencia · Diagrama 46 · el ciclo de una migración</p>
+<h2>Cada cambio del modelo sigue el mismo ciclo hasta la base</h2>
 <p class="preg">¿Cómo llega un cambio del modelo a la base?</p>
-<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="El ciclo de una migración en dos filas: en la primera, de izquierda a derecha, el cambio en el modelo, dotnet ef migrations add, los tres archivos y la revisión con commit; baja a la segunda fila, que va de derecha a izquierda: la CI, el script o bundle, aplicar en la base y la tabla de historial.">
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="El ciclo de una migración en dos filas, las dos de izquierda a derecha: en la primera, el cambio en el modelo, dotnet ef migrations add, la migración en Migrations y la revisión con commit; la flecha baja y vuelve al principio de la segunda: la CI, el script o ejecutable, aplicar en la base y la tabla de historial.">
 <defs><marker id="ms54" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M374 110 H426" marker-end="url(#ms54)"/><path d="M804 110 H856" marker-end="url(#ms54)"/><path d="M1234 110 H1286" marker-end="url(#ms54)"/>
-<path d="M1477 170 V226" marker-end="url(#ms54)"/>
-<path d="M1290 290 H1238" marker-end="url(#ms54)"/><path d="M860 290 H808" marker-end="url(#ms54)"/><path d="M430 290 H378" marker-end="url(#ms54)"/>
+<path d="M1477 170 V212 H187 V246" marker-end="url(#ms54)"/>
+<path d="M374 310 H426" marker-end="url(#ms54)"/><path d="M804 310 H856" marker-end="url(#ms54)"/><path d="M1234 310 H1286" marker-end="url(#ms54)"/>
 </g>
 </svg>
 <div class="pin caja z1" style="left:128px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">Cambio en el modelo (entidad o configuración)</p></div>
-<div class="pin caja blanco" style="left:558px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t mono" style="font-size:24px;font-weight:600">dotnet ef migrations add</p></div>
-<div class="pin caja z1" style="left:988px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 18px;gap:2px"><p class="t" style="font-size:26px;font-weight:700">3 archivos en Migrations/</p><p class="t" style="font-size:26px">migración, Designer, snapshot</p></div>
+<div class="pin caja blanco" style="left:558px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 16px"><p class="t mono" style="font-size:22px;font-weight:600;white-space:nowrap">dotnet ef migrations add</p></div>
+<div class="pin caja z1" style="left:988px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 18px;gap:4px;border:2px solid #2D5F8B"><p class="t" style="font-size:26px">La migración, en Migrations/</p><p class="t" style="font-size:24px;font-weight:700;color:#2D5F8B">versión en el código</p></div>
 <div class="pin caja z1" style="left:1418px;top:300px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">Revisión y commit</p></div>
-<div class="pin caja z2" style="left:1418px;top:480px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">CI: has-pending-model-changes</p></div>
-<div class="pin caja z2" style="left:988px;top:480px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">script o bundle</p></div>
-<div class="pin caja z2" style="left:558px;top:480px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">Aplicar en la base</p></div>
-<div class="pin caja z6" style="left:128px;top:480px;width:374px;height:120px;justify-content:center;align-items:center;padding:12px 18px;border:3px solid #2D5F8B;border-radius:60px"><p class="t mono" style="font-size:24px;font-weight:600">__EFMigrationsHistory</p></div>
-<div class="pin fila" style="left:128px;top:650px;width:1664px;height:180px;gap:24px;align-items:stretch">
-<div class="caja z4" style="flex:1;padding:18px 26px;gap:6px"><h3 style="font-size:30px">En el código</h3><p class="t" style="font-size:26px">Cada migración es un archivo cuyo nombre empieza con una marca de tiempo</p></div>
-<div class="caja z4" style="flex:1;padding:18px 26px;gap:6px"><h3 style="font-size:30px">En cada base</h3><p class="t" style="font-size:26px">«EF Core anota todas las <i>migrations</i> aplicadas en una <i>history table</i> especial»</p></div>
-<div class="caja blanco" style="flex:1;padding:18px 26px;gap:6px"><h3 style="font-size:30px">No es versionado semántico (1.2.3)</h3><p class="t" style="font-size:26px">es una secuencia lineal de cambios.</p></div>
-</div>
-<p class="ley">Esquemática: el Diagrama 46, en dos filas; la segunda se lee de derecha a izquierda. Fuente: §5.9 del documento, «Cómo genera y versiona EF Core las migraciones».</p>
+<div class="pin caja z2" style="left:128px;top:500px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">La CI controla que no falte una migración</p></div>
+<div class="pin caja z2" style="left:558px;top:500px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">Script o ejecutable (<i>bundle</i>)</p></div>
+<div class="pin caja z2" style="left:988px;top:500px;width:374px;height:120px;justify-content:center;padding:12px 18px"><p class="t" style="font-size:26px">Aplicar en la base</p></div>
+<div class="pin caja z6" style="left:1418px;top:500px;width:374px;height:120px;justify-content:center;align-items:center;padding:12px 18px;gap:4px;border:3px solid #2D5F8B;border-radius:60px"><p class="t mono" style="font-size:24px;font-weight:600">__EFMigrationsHistory</p><p class="t" style="font-size:24px;font-weight:700;color:#2D5F8B">versión en la base</p></div>
+<div class="pin caja blanco" style="left:128px;top:680px;width:1664px;height:90px;justify-content:center;padding:14px 28px"><p class="t" style="font-size:28px"><b>No es versionado semántico (1.2.3):</b> es una secuencia lineal de cambios.</p></div>
+<p class="ley">Esquemática: el Diagrama 46, en dos filas. Fuente: §5.9 del documento, «Cómo genera y versiona EF Core las migraciones».</p>
 <div class="pie"><p>AR-S54 · §5.9 · Diagrama 46</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Cada cambio del modelo sigue el mismo ciclo. Se genera la migración, que deja tres archivos en la carpeta Migrations; se revisa y se hace el commit; la CI controla que nadie cambió el modelo sin generar su migración; se prepara un script o un bundle y se aplica en la base, que la anota en su tabla de historial. Hay versionado en dos lugares, en el código y en cada base, pero no es versionado semántico: es una secuencia lineal de cambios.</aside>
+<aside>Cada cambio del modelo sigue el mismo ciclo. Se genera la migración, que deja tres archivos en la carpeta Migrations: la migración, el Designer y el snapshot; se revisa y se hace el commit. La CI controla que nadie cambió el modelo sin generar su migración, con dotnet ef migrations has-pending-model-changes. Se prepara un script o un bundle, un ejecutable autónomo, y se aplica en la base, que la anota en su tabla de historial, __EFMigrationsHistory: «EF Core anota todas las migrations aplicadas en una history table especial». Hay versionado en dos lugares: en el código, donde cada migración es un archivo cuyo nombre empieza con una marca de tiempo, y en cada base. Pero no es versionado semántico: es una secuencia lineal de cambios, y cada migración se aplica una sola vez por base, en orden.</aside>
 </section>

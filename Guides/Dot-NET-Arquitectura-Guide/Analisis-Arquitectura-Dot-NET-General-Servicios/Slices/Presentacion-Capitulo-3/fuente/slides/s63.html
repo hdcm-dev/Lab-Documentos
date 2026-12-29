@@ -1,14 +1,12 @@
 <section id="s63" lang="es">
 <p class="ojo">§3.5 · DI3 El traslado · mapa conceptual: la regla, al método</p>
-<h2>Cada regla, a la clase que tiene los datos</h2>
+<h2>Así quedan las seis reglas en el código</h2>
 <p class="preg">¿Qué clase tiene la información para cumplir esta regla?</p>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Las reglas R1, R2, R5 y R4 van a líneas de la entidad Cliente, en Domain: la validación del DNI y del nombre, la guarda de Modificar y el método DarDeBaja. R3 va al caso de uso CargarCliente, que pregunta por el puerto, y la base la refuerza con un índice único (línea punteada). R6 va a la política de autorización del host.">
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Una llave junta las reglas R1, R2, R5 y R4, y una sola flecha las lleva a la entidad Cliente, en Domain: la validación del DNI y del nombre, la guarda de Modificar y el método DarDeBaja. R3 va al caso de uso CargarCliente, que pregunta por el puerto, y la base la refuerza con un índice único (línea punteada). R6 va a la política de autorización del host.">
 <defs><marker id="ms63" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms63p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M432 26 L648 60" marker-end="url(#ms63)"/>
-<path d="M432 86 L648 91" marker-end="url(#ms63)"/>
-<path d="M432 158 L648 122" marker-end="url(#ms63)"/>
-<path d="M432 242 L648 153" marker-end="url(#ms63)"/>
+<path d="M440 4 Q462 4 462 30 V118 Q462 140 484 140 Q462 140 462 162 V250 Q462 276 440 276"/>
+<path d="M490 140 L648 92" marker-end="url(#ms63)"/>
 <path d="M432 330 L648 281" marker-end="url(#ms63)"/>
 <path d="M432 462 L648 472" marker-end="url(#ms63)"/>
 </g>
@@ -40,6 +38,7 @@
 <p class="h">Host · Distribuidora.Api/Program.cs · la autorización (R6)</p>
 <p>.RequireAuthorization("Administrador");&#160;&#160;&#160;// R6</p>
 </div>
+<p class="pin" style="left:566px;top:686px;font-size:22px;font-weight:700;color:#4B5565">la base refuerza R3</p>
 <p class="ley">Mapa conceptual. Las reglas, de §1.5; dónde va cada una, la tabla y la regla práctica de §3.5 (Opinión, a partir de GRASP: <i>Information Expert</i>); el código, de §3.6 y §3.7, en extracto. Punteada: la base refuerza R3.</p>
 <div class="pie"><p>AR-S63 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Cada regla va con quien tiene los datos para cumplirla. R1, R2, R4 y R5 las puede cumplir Cliente con sus propios datos: son las validaciones del constructor, la guarda de Modificar y el método DarDeBaja. R3, el DNI único, necesita ver a los demás clientes: la verifica el caso de uso por el puerto, y la base la refuerza con un índice único por si llegan dos cargas al mismo tiempo. R6, la autorización, va en el host, porque así la resuelve ASP.NET Core.</aside>

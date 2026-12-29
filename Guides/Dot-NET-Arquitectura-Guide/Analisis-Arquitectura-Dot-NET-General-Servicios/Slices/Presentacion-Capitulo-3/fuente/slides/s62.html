@@ -1,43 +1,32 @@
 <section id="s62" lang="es">
 <p class="ojo">§3.5 · DI3 El traslado · mapa conceptual: el caso de uso, a la clase</p>
-<h2>El camino del Proceso Unificado</h2>
-<p class="preg">CU-01, paso a paso, en el código de CargarCliente</p>
-<div class="pin caja z4" style="left:128px;top:300px;width:472px;height:482px;padding:0;display:block">
-<p class="pin" style="left:20px;top:14px;width:432px;font-size:26px;font-weight:700;margin:0">CU-01 Cargar un cliente nuevo</p>
-<p class="pin" style="left:20px;top:52px;width:432px;font-size:24px;font-weight:700;margin:0;color:#4B5565">Escenario principal</p>
-<p class="pin" style="left:20px;top:86px;width:432px;font-size:24px;line-height:1.2;margin:0">1. La persona de administración ingresa DNI, nombre, teléfono y email.</p>
-<p class="pin" style="left:20px;top:150px;width:432px;font-size:24px;line-height:1.2;margin:0">2. El sistema valida los datos (R1, R2).</p>
-<p class="pin" style="left:20px;top:214px;width:432px;font-size:24px;line-height:1.2;margin:0">3. El sistema verifica que el DNI no esté registrado (R3).</p>
-<p class="pin" style="left:44px;top:278px;width:408px;font-size:24px;line-height:1.2;margin:0;font-style:italic;color:#4B5565">3a. El DNI ya está registrado: el sistema lo informa y vuelve al paso 1.</p>
-<p class="pin" style="left:20px;top:372px;width:432px;font-size:24px;line-height:1.2;margin:0">4. El sistema registra al cliente como activo.</p>
-<p class="pin" style="left:20px;top:438px;width:432px;font-size:24px;line-height:1.2;margin:0">5. El sistema confirma la carga.</p>
+<h2>Cada paso del caso de uso es una línea del método</h2>
+<p class="preg">Si escribiste casos de uso: CU-01, paso a paso, en el código de CargarCliente</p>
+<div class="pin caja z4" style="left:128px;top:300px;width:500px;height:500px;padding:16px 18px;gap:8px">
+<p style="font-size:26px;font-weight:700;margin:0">CU-01 Cargar un cliente nuevo</p>
+<p style="font-size:24px;font-weight:700;margin:0;color:#4B5565">Escenario principal</p>
+<p style="font-size:24px;line-height:1.2;margin:0;padding:2px 8px">1. La persona de administración ingresa DNI, nombre, teléfono y email.</p>
+<p style="font-size:24px;line-height:1.2;margin:0;padding:4px 8px;background:#A8C8E8;border-radius:6px">2. El sistema valida los datos (R1, R2).</p>
+<p style="font-size:24px;line-height:1.2;margin:0;padding:4px 8px;background:#F3DE7A;border-radius:6px">3. El sistema verifica que el DNI no esté registrado (R3).</p>
+<p style="font-size:24px;line-height:1.2;margin:0 0 0 24px;padding:4px 8px;background:#EFA59B;border-radius:6px">3a. El DNI ya está registrado: el sistema lo informa y vuelve al paso 1.</p>
+<p style="font-size:24px;line-height:1.2;margin:0;padding:4px 8px;background:#B5D9AE;border-radius:6px">4. El sistema registra al cliente como activo.</p>
+<p style="font-size:24px;line-height:1.2;margin:0;padding:4px 8px;background:#FCFBF8;border:2px solid #5F6775;border-radius:6px">5. El sistema confirma la carga.</p>
 </div>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Cada paso de CU-01 apunta a una línea de CargarCliente: el paso 2, a crear el Cliente, que valida R1 y R2; el paso 3, a preguntar por el puerto si el DNI existe; la extensión 3a, a la excepción con el mismo mensaje; el paso 4, a guardar; y el paso 5, a devolver el id para que el host arme la confirmación.">
-<defs><marker id="ms62" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms62p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M472 165 H510 V175 H588" marker-end="url(#ms62)"/>
-<path d="M472 243 H522 V284 H588" marker-end="url(#ms62)"/>
-<path d="M472 401 H546 V346 H588" marker-end="url(#ms62)"/>
-<path d="M472 452 H558 V377 H588" marker-end="url(#ms62)"/>
-</g>
-<path d="M472 307 H534 V315 H588" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms62p)"/>
-</svg>
-<div class="pin cod" style="left:720px;top:300px;width:1072px;height:412px;background:#E2E6EB;border:3px solid #2D5F8B">
+<div class="pin cod" style="left:668px;top:300px;width:1124px;height:424px;background:#E2E6EB;border:3px solid #2D5F8B">
 <p class="h" style="color:#2D5F8B">Application · CargarCliente</p>
-<p>public sealed class CargarCliente(IClienteRepositorio repo)</p>
-<p class="i1">public async Task&lt;int&gt; EjecutarAsync(</p>
-<p class="i2">CargarClienteComando cmd, CancellationToken ct = default)</p>
-<p class="i2 c">// Paso 2: R1 y R2 las valida la entidad al construirse</p>
-<p class="i2">var cliente = new Cliente(cmd.Dni, cmd.Nombre,</p>
-<p class="i3">cmd.Telefono, cmd.Email);</p>
-<p class="i2 c">// Paso 3: R3 necesita mirar a los demás clientes,</p>
-<p class="i2">if (await repo.ExisteDniAsync(cliente.Dni, ct))</p>
-<p class="i3">throw new ReglaDeNegocioException("El DNI ya está registrado.");</p>
-<p class="i2">await repo.AgregarAsync(cliente, ct);&#160;&#160;&#160;// paso 4</p>
-<p class="i2">return cliente.Id;&#160;&#160;&#160;// paso 5: el host arma la confirmación</p>
+<p class="c">public sealed class CargarCliente(IClienteRepositorio repo)</p>
+<p class="c i1">public async Task&lt;int&gt; EjecutarAsync(</p>
+<p class="c i2">CargarClienteComando cmd, CancellationToken ct = default)</p>
+<p class="i2" style="background:#A8C8E8;color:#4B5565">// Paso 2: R1 y R2 las valida la entidad al construirse</p>
+<p class="i2" style="background:#A8C8E8">var cliente = new Cliente(cmd.Dni, cmd.Nombre,</p>
+<p class="i3" style="background:#A8C8E8">cmd.Telefono, cmd.Email);</p>
+<p class="i2" style="background:#F3DE7A;color:#4B5565">// Paso 3: R3 necesita mirar a los demás clientes,</p>
+<p class="i2" style="background:#F3DE7A">if (await repo.ExisteDniAsync(cliente.Dni, ct))</p>
+<p class="i3" style="background:#EFA59B">throw new ReglaDeNegocioException("El DNI ya está registrado.");</p>
+<p class="i2" style="background:#B5D9AE">await repo.AgregarAsync(cliente, ct);&#160;&#160;&#160;// paso 4</p>
+<p class="i2" style="background:#FCFBF8;outline:2px solid #5F6775;outline-offset:-2px">return cliente.Id;&#160;&#160;&#160;// paso 5: el host arma la confirmación</p>
 </div>
-<p class="pin nota" style="left:720px;top:726px;width:1072px;font-size:24px"><i>«la secuencia de mensajes de un interaction diagram se traduce en una serie de sentencias en las definiciones de los métodos.»</i></p>
-<p class="ley">Mapa conceptual. Abajo, la cita de Larman [110]. CU-01, de §1.4: la extensión 3a va debajo del paso 3, que es el que la provoca. El código, de §3.6, en extracto: sus comentarios nombran cada paso. Punteada: la extensión 3a, a la excepción con el mismo mensaje (Opinión). Hipotético.</p>
+<p class="ley">Mapa conceptual. CU-01, de §1.4; el código, de §3.6, en extracto, con comentarios que nombran cada paso. El mismo color une cada paso con sus líneas; en gris, la firma del método. La extensión 3a, a la excepción: Opinión. Hipotético.</p>
 <div class="pie"><p>AR-S62 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Si escribiste casos de uso, cada caso de uso termina siendo una clase, CargarCliente, y sus pasos son las sentencias de su método. El paso 2 lo cumple la entidad al construirse; el paso 3 pregunta por el puerto si el DNI ya existe, y la extensión 3a es la excepción con el mismo mensaje; el paso 4 guarda y el paso 5 devuelve el id para que el host arme la confirmación. Larman lo dice así: los mensajes de un diagrama de interacción se vuelven las sentencias de los métodos.</aside>
+<aside>El camino del Proceso Unificado: si escribiste casos de uso, cada caso de uso termina siendo una clase, CargarCliente, y sus pasos son las sentencias de su método. El paso 2 lo cumple la entidad al construirse; el paso 3 pregunta por el puerto si el DNI ya existe, y la extensión 3a es la excepción con el mismo mensaje; el paso 4 guarda y el paso 5 devuelve el id para que el host arme la confirmación. La extensión 3a va debajo del paso 3, que es el que la provoca, y corresponde a la excepción con el mismo mensaje. El paso 1 no tiene línea propia: lo hace el host, que arma el comando. Las líneas en gris son la firma del método. Larman lo dice así: «la secuencia de mensajes de un interaction diagram se traduce en una serie de sentencias en las definiciones de los métodos.» Es decir, los mensajes de un diagrama de interacción se vuelven las sentencias de los métodos.</aside>
 </section>

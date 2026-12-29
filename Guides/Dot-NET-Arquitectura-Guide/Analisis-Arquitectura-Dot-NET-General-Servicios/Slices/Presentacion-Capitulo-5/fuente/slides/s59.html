@@ -1,18 +1,40 @@
 <section id="s59" lang="es">
 <p class="ojo">§5.9 · IM3 La persistencia · un cambio que rompe</p>
-<h2>Ejemplo 2: el teléfono pasa de entero a texto</h2>
-<p class="preg">¿Cómo se cambia una columna que todavía lee un host vivo?</p>
-<div class="cuerpo">
-<table class="tabla" style="font-size:24px;background:#FCFBF8;line-height:1.25">
-<tr><th style="width:190px">Paso</th><th style="width:420px">Base</th><th style="width:360px">Migración</th><th style="width:400px">Hosts vivos</th><th>Condición para dar el paso</th></tr>
-<tr><td><b>Inicio</b></td><td>Telefono entero, obligatorio</td><td>—</td><td>v1</td><td>—</td></tr>
-<tr><td><b>1. Expandir</b></td><td>se agrega TelefonoTexto, Telefono admite nulos, se copian los datos</td><td>AgregarTelefonoTexto</td><td>v1</td><td>ninguna: v1 no nota el cambio</td></tr>
-<tr><td><b>2. Migrar</b></td><td>igual, más una copia final</td><td>CopiaFinalTelefono, al terminar</td><td>v1 y v2 conviven; v2 escribe las dos columnas</td><td>—</td></tr>
-<tr><td><b>3a. Contraer</b></td><td>igual</td><td>se genera BorrarTelefonoViejo, pero no se aplica</td><td>v2 y v3 conviven; v3 escribe sólo TelefonoTexto</td><td>no queda ningún v1</td></tr>
-<tr style="background:#A8C8E8"><td><b>3b. Contraer</b></td><td>se borra Telefono</td><td>se aplica BorrarTelefonoViejo</td><td>v3</td><td>no queda ningún v2</td></tr>
-</table>
+<h2>Nunca cambiar ni quitar lo que todavía lee una versión en uso</h2>
+<p class="preg">¿Cómo se pasa el teléfono de número a texto?</p>
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Línea de tiempo en cinco estaciones: inicio, expandir, migrar, contraer dejando de usar la columna vieja y contraer borrándola. En cada una, las columnas del teléfono en la tabla Clientes y las versiones de la aplicación en uso.">
+<defs><marker id="ms59" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M294 135 H340" marker-end="url(#ms59)"/><path d="M638 135 H683" marker-end="url(#ms59)"/><path d="M981 135 H1026" marker-end="url(#ms59)"/><path d="M1324 135 H1370" marker-end="url(#ms59)"/><path d="M1004 86 V124" stroke-dasharray="4 4"/><path d="M1347 86 V124" stroke-dasharray="4 4"/></g>
+</svg>
+<p class="pin" style="left:972px;top:302px;width:320px;font-size:24px;font-weight:700;color:#2D5F8B;text-align:center">cuando no queda ningún v1</p>
+<p class="pin" style="left:1315px;top:302px;width:320px;font-size:24px;font-weight:700;color:#2D5F8B;text-align:center">cuando no queda ningún v2</p>
+<div class="pin caja z1" style="left:128px;top:350px;width:290px;height:370px;padding:14px 16px;gap:10px;">
+<p class="t" style="font-size:26px;font-weight:700;line-height:1.15;height:60px">Inicio</p>
+<div style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;overflow:hidden"><p class="t mono" style="font-size:22px;font-weight:700;padding:4px 10px">Clientes</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">Telefono<br><span style="font-family:'Public Sans',Arial,sans-serif;font-weight:400;font-size:22px">entero</span></p></div>
+<div style="margin-top:auto"><p class="rot" style="margin:0 0 6px;font-size:22px">En uso</p><div class="fila" style="gap:8px"><p class="chip" style="font-size:24px;padding:2px 14px">v1</p></div></div>
 </div>
-<p class="ley"><b style="color:#1C2330">La regla que se repite en los dos ejemplos: nunca cambiar ni quitar algo que todavía lee un host vivo.</b> Ilustrativo, para el esquema A. Fuente: §5.9 del documento, ejemplo 2.</p>
+<div class="pin caja z1" style="left:472px;top:350px;width:290px;height:370px;padding:14px 16px;gap:10px;">
+<p class="t" style="font-size:26px;font-weight:700;line-height:1.15;height:60px">1. Expandir</p>
+<div style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;overflow:hidden"><p class="t mono" style="font-size:22px;font-weight:700;padding:4px 10px">Clientes</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">Telefono<br><span style="font-family:'Public Sans',Arial,sans-serif;font-weight:400;font-size:22px">admite nulos</span></p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#A8C8E8;padding:6px 10px;border-top:1px solid #C3CBD4;">TelefonoTexto<br><span style="font-family:'Public Sans',Arial,sans-serif;font-weight:400;font-size:22px">nueva</span></p></div>
+<div style="margin-top:auto"><p class="rot" style="margin:0 0 6px;font-size:22px">En uso</p><div class="fila" style="gap:8px"><p class="chip" style="font-size:24px;padding:2px 14px">v1</p></div></div>
+</div>
+<div class="pin caja z1" style="left:815px;top:350px;width:290px;height:370px;padding:14px 16px;gap:10px;">
+<p class="t" style="font-size:26px;font-weight:700;line-height:1.15;height:60px">2. Migrar</p>
+<div style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;overflow:hidden"><p class="t mono" style="font-size:22px;font-weight:700;padding:4px 10px">Clientes</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">Telefono</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">TelefonoTexto</p></div>
+<div style="margin-top:auto"><p class="rot" style="margin:0 0 6px;font-size:22px">En uso</p><div class="fila" style="gap:8px"><p class="chip" style="font-size:24px;padding:2px 14px">v1</p><p class="chip" style="font-size:24px;padding:2px 14px">v2</p></div></div>
+</div>
+<div class="pin caja z1" style="left:1158px;top:350px;width:290px;height:370px;padding:14px 16px;gap:10px;">
+<p class="t" style="font-size:26px;font-weight:700;line-height:1.15;height:60px">3a. Contraer: dejar de usarla</p>
+<div style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;overflow:hidden"><p class="t mono" style="font-size:22px;font-weight:700;padding:4px 10px">Clientes</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">Telefono</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">TelefonoTexto</p></div>
+<div style="margin-top:auto"><p class="rot" style="margin:0 0 6px;font-size:22px">En uso</p><div class="fila" style="gap:8px"><p class="chip" style="font-size:24px;padding:2px 14px">v2</p><p class="chip" style="font-size:24px;padding:2px 14px">v3</p></div></div>
+</div>
+<div class="pin caja z1" style="left:1502px;top:350px;width:290px;height:370px;padding:14px 16px;gap:10px;">
+<p class="t" style="font-size:26px;font-weight:700;line-height:1.15;height:60px">3b. Contraer: borrarla</p>
+<div style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;overflow:hidden"><p class="t mono" style="font-size:22px;font-weight:700;padding:4px 10px">Clientes</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;text-decoration:line-through;color:#5F6775;">Telefono</p><p class="t mono" style="font-size:22px;font-weight:600;line-height:1.2;background:#FCFBF8;padding:6px 10px;border-top:1px solid #C3CBD4;">TelefonoTexto</p></div>
+<div style="margin-top:auto"><p class="rot" style="margin:0 0 6px;font-size:22px">En uso</p><div class="fila" style="gap:8px"><p class="chip" style="font-size:24px;padding:2px 14px">v3</p></div></div>
+</div>
+<div class="pin caja z4" style="left:128px;top:744px;width:1664px;height:86px;justify-content:center;padding:10px 26px"><p class="t" style="font-size:26px">«Expandir agrega lo nuevo y afloja lo viejo; migrar mueve los hosts de a uno; contraer quita lo viejo cuando ya nadie lo usa.»</p></div>
+<p class="ley">Ilustrativo, para el esquema A. Host: cada aplicación desplegada que usa la base (el Portal, el Admin); v1, v2 y v3, sus versiones en uso. En azul, la columna nueva; tachada, la que se borra. Fuente: §5.9 del documento.</p>
 <div class="pie"><p>AR-S59 · §5.9</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en la versión 1, así que el cambio se hace en tres tiempos. Primero se expande: se agrega una columna de texto, la vieja pasa a admitir nulos y se copian los datos. Después se migra: los hosts pasan a la versión 2 de a uno y escriben las dos columnas. Al final se contrae, en dos pasos: la versión 3 deja de usar la columna vieja, y se la borra cuando ya no queda ningún host v2 que la lea.</aside>
+<aside>Es el ejemplo 2 del documento; la regla se repite en los dos ejemplos (el 1, agregar el email, aparece en el código del proyecto, más adelante): nunca cambiar ni quitar algo que todavía lee un host vivo. Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en la versión 1, así que el cambio se hace en tres tiempos. Primero se expande, con la migración AgregarTelefonoTexto: se agrega una columna de texto, la vieja pasa a admitir nulos y se copian los datos; v1 no nota el cambio. Después se migra: los hosts pasan a la versión 2 de a uno y escriben las dos columnas; al terminar, la migración CopiaFinalTelefono repite la copia. Al final se contrae, en dos pasos: en el 3a se despliega la versión 3, que deja de usar la columna vieja, cuando no queda ningún v1; la migración BorrarTelefonoViejo se genera, pero no se aplica. En el 3b se aplica y se borra la columna, cuando ya no queda ningún host v2 que la lea. Ilustrativo, para el esquema A: el Portal y el Admin comparten la entidad y la base.</aside>
 </section>

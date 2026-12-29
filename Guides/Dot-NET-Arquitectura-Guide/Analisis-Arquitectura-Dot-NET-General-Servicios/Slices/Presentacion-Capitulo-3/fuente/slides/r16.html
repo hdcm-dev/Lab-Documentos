@@ -1,47 +1,39 @@
 <section id="r16" class="proy" lang="es">
 <p class="ojo">El proyecto · 1/4, IM1: primero la prueba</p>
-<h2>El proyecto después de las pruebas</h2>
+<h2>Cada criterio, una prueba; ninguna necesita levantar un host</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
 <div class="cuerpo fila" style="gap:36px;align-items:flex-start">
 <div class="col" style="gap:0;width:560px">
 <p class="rot">El repositorio</p>
 <div class="arbol" style="width:560px">
 <p>portal-distribuidora/</p>
-<p>├── Distribuidora.sln · src/</p>
-<p>├── docs/</p>
-<p class="i1">├── analisis/ · proceso/</p>
-<p class="i1">├── decisiones/</p>
-<p class="n i1">└── diseno/</p>
-<p class="n i2">└── pruebas/ · F26</p>
+<p>├── docs/ · lo de antes</p>
+<p class="n i1">└── diseno/pruebas/</p>
 <p class="n">└── tests/</p>
 <p class="n i1">├── ClienteTests</p>
 <p class="n i1">└── CargarClienteTests</p>
 </div>
-<p class="nota" style="margin-top:16px;font-size:24px">Un plan de pruebas por historia, en la carpeta del diseño<br>Cada criterio de aceptación termina en una prueba, y ninguna necesita levantar un host</p>
+<p class="nota" style="margin-top:16px;font-size:24px">Un plan de pruebas por historia, en la carpeta del diseño.</p>
 </div>
-<div class="col" style="gap:14px;flex:1">
+<div class="col" style="gap:18px;flex:1">
 <div class="col" style="gap:0">
-<p class="rot">Cómo se ve: el plan de pruebas de H1 (F26) · hipotético</p>
-<div class="form denso">
-<p class="enc">Hoja 39 · 1/4 · Plan de pruebas de H1 (ciclo 1)</p>
+<p class="rot">Cómo se ve: el plan de pruebas de H1 · hipotético</p>
+<div class="form" style="gap:8px">
+<p class="enc">Plan de pruebas de H1 (ciclo 1)</p>
 <div class="r" style="grid-template-columns:470px 1fr"><p>E1 carga válida, Ana queda activa</p><p>→ una prueba de CargarCliente</p></div>
-<div class="r" style="grid-template-columns:470px 1fr"><p>E2 DNI repetido, se rechaza (R3)</p><p class="mono" style="color:#2D5F8B">→ Dni_repetido_se_rechaza</p></div>
-<div class="r" style="grid-template-columns:470px 1fr"><p>E3 DNI con letras, se rechaza (R1)</p><p class="mono" style="color:#2D5F8B">→ Dni_con_letras_se_rechaza</p></div>
-<div class="r" style="grid-template-columns:470px 1fr"><p>E4 nombre vacío, se rechaza (R2)</p><p>→ una prueba de la entidad Cliente</p></div>
-<p style="font-size:24px;margin:4px 0 0">Orden: primero fallan; después, el código mínimo que las hace pasar</p>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E2 DNI repetido, se rechaza</p><p class="mono" style="color:#2D5F8B">→ Dni_repetido_se_rechaza</p></div>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E3 DNI con letras, se rechaza</p><p class="mono" style="color:#2D5F8B">→ Dni_con_letras_se_rechaza</p></div>
+<div class="r" style="grid-template-columns:470px 1fr"><p>E4 nombre vacío, se rechaza</p><p>→ una prueba de la entidad Cliente</p></div>
 </div>
 </div>
-<div class="cod">
-<p class="h">tests/ · ClienteTests · E3 prueba la entidad sola</p>
-<p>public class ClienteTests</p>
-<p class="i2 c">[Fact]&#160;&#160;&#160;// E3 → R1</p>
-<p class="i2">public void Dni_con_letras_se_rechaza() =&gt;</p>
-<p class="i3">Assert.Throws&lt;ReglaDeNegocioException&gt;(() =&gt;</p>
-<p class="i3">new Cliente("30A11222", "Ana", null, null));</p>
+<div class="cod" style="border:3px solid #2D5F8B">
+<p class="h" style="color:#2D5F8B">La prueba de E3: sólo la entidad, sin base y sin host</p>
+<p>Assert.Throws&lt;ReglaDeNegocioException&gt;(() =&gt;</p>
+<p class="i1">new Cliente("30A11222", "Ana", null, null));</p>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 (IM1 e IM2, 1/4, hoja 39), el árbol del repositorio y el formulario F26; la prueba, §3.6, en extracto. En azul, lo que se agrega en este paso.</p>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 (IM1 e IM2, 1/4), el árbol del repositorio y el formulario F26 (hoja 39 · 1/4); la prueba, §3.6, en extracto. En azul, lo que se agrega en este paso.</p>
 <div class="pie"><p>AR-R16 · §3.6 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/pruebas, con el plan de pruebas de H1 en la hoja 39, y la carpeta tests del código. El plan dice qué prueba cumple cada criterio, de E1 a E4, y en qué orden: primero fallan; después, el código mínimo que las hace pasar. La prueba de E3 prueba la entidad sola, sin base y sin host.</aside>
+<aside>Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/pruebas, con el plan de pruebas de H1 (formulario F26, hoja 39), y la carpeta tests del código, con ClienteTests y CargarClienteTests. Lo demás del repositorio (la solución, src/, el análisis, el proceso y las decisiones) ya estaba. El plan dice qué prueba cumple cada criterio, de E1 a E4, y en qué orden: primero fallan; después, el código mínimo que las hace pasar. Cada criterio prueba una regla: E2, el DNI repetido, prueba R3; E3, el DNI con letras, R1; E4, el nombre vacío, R2. Cada criterio de aceptación termina en una prueba, y ninguna necesita levantar un host. La prueba de E3 construye la entidad sola, sin base y sin host: es el método Dni_con_letras_se_rechaza de ClienteTests, marcada con [Fact].</aside>
 </section>

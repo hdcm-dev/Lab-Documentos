@@ -1,31 +1,37 @@
 <section id="s69" lang="es">
-<p class="ojo">§3.1 · Antes de los pasos · Diagrama 19</p>
-<h2>La misma inyección, con la interfaz en dos lugares</h2>
+<p class="ojo">§3.1 · Antes de los pasos · Diagrama 19, la misma inyección con la interfaz en dos lugares</p>
+<h2>Inyectar no es invertir: cuenta dónde vive la interfaz</h2>
 <p class="preg">¿Inyectar el DAO ya es invertir la dependencia?</p>
-<div class="zona z4" style="left:128px;top:300px;width:1664px;height:190px"><p>Capas con inyección: la interfaz vive en la DAL</p></div>
-<div class="zona z1" style="left:128px;top:505px;width:1664px;height:190px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Clean: la interfaz vive en Application</p></div>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="400" viewBox="0 0 1664 400" aria-label="Arriba, en capas: el servicio de la BLL tiene una referencia de compilación a IClienteDao, que vive en la DAL junto con ClienteDao, que la implementa. Abajo, en Clean: CargarCliente usa IClienteRepositorio, que vive en Application; ClienteRepositorio, en Infrastructure, la implementa y referencia a Application.">
-<defs><marker id="ms69" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms69p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
-<g fill="none" stroke="#4B5565" stroke-width="2" stroke-dasharray="10 6"><rect x="640" y="46" width="1004" height="136" rx="12"/><rect x="20" y="251" width="1004" height="136" rx="12"/></g>
-<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M400 128 H656" marker-end="url(#ms69)"/><path d="M400 333 H656" marker-end="url(#ms69)"/></g>
-<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7"><path d="M1240 128 H1024" marker-end="url(#ms69p)"/><path d="M1240 333 H1024" marker-end="url(#ms69p)"/></g>
+<div class="zona z4" style="left:128px;top:300px;width:1664px;height:200px"><p>En capas: la interfaz vive en la DAL</p></div>
+<div class="zona z1" style="left:128px;top:516px;width:1664px;height:200px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">En Clean: la interfaz vive en Application</p></div>
+<div class="pin" style="left:150px;top:342px;width:410px;height:146px;border:2px dashed #4B5565;border-radius:12px"></div>
+<div class="pin" style="left:770px;top:342px;width:1000px;height:146px;border:2px dashed #4B5565;border-radius:12px"></div>
+<div class="pin" style="left:150px;top:558px;width:1020px;height:146px;border:2px dashed #2D5F8B;border-radius:12px"></div>
+<div class="pin" style="left:1360px;top:558px;width:410px;height:146px;border:2px dashed #2D5F8B;border-radius:12px"></div>
+<p class="pin" style="left:166px;top:346px;font-size:22px;font-weight:700;color:#4B5565">BLL · la lógica</p>
+<p class="pin" style="left:786px;top:346px;font-size:22px;font-weight:700;color:#4B5565">DAL · el acceso a datos</p>
+<p class="pin" style="left:166px;top:562px;font-size:22px;font-weight:700;color:#2D5F8B">Application</p>
+<p class="pin" style="left:1376px;top:562px;font-size:22px;font-weight:700;color:#2D5F8B">Infrastructure</p>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Arriba, en capas: el Servicio, en la BLL, tiene una referencia para compilar hacia IClienteDao, que vive en la DAL junto con ClienteDao, que la implementa. La flecha que cruza de un proyecto a otro va de la BLL a la DAL. Abajo, en Clean: CargarCliente usa IClienteRepositorio, los dos en Application; ClienteRepositorio, en Infrastructure, la implementa y la referencia. La flecha que cruza de un proyecto a otro se da vuelta: va de Infrastructure a Application.">
+<defs><marker id="ms69" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms69p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<path d="M537 428 H782" fill="none" stroke="#2D5F8B" stroke-width="7" marker-end="url(#ms69)"/>
+<path d="M1378 644 H1158" fill="none" stroke="#2D5F8B" stroke-width="7" marker-end="url(#ms69)"/>
+<path d="M1378 428 H1156" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms69p)"/>
+<path d="M537 644 H784" fill="none" stroke="#4B5565" stroke-width="3" marker-end="url(#ms69p)"/>
 </svg>
-<p class="pin" style="left:780px;top:350px;font-size:24px;font-weight:700;color:#4B5565">DAL</p>
-<p class="pin" style="left:160px;top:555px;font-size:24px;font-weight:700;color:#2D5F8B">Application</p>
-<div class="pin nodo" style="left:168px;top:383px;width:360px;height:90px"><p>Servicio (BLL)</p></div>
-<div class="pin nodo" style="left:788px;top:383px;width:360px;height:90px"><p>IClienteDao (DAL)</p></div>
-<div class="pin nodo" style="left:1368px;top:383px;width:360px;height:90px"><p>ClienteDao (DAL)</p></div>
-<div class="pin nodo" style="left:168px;top:588px;width:360px;height:90px"><p>CargarCliente (Application)</p></div>
-<div class="pin nodo" style="left:788px;top:588px;width:360px;height:90px;border-color:#2D5F8B"><p><b>IClienteRepositorio (Application)</b></p></div>
-<div class="pin nodo" style="left:1368px;top:588px;width:360px;height:90px"><p>ClienteRepositorio (Infrastructure)</p></div>
-<p class="pin etq" style="left:548px;top:370px;width:220px;text-align:center">referencia de<br>compilación</p>
-<p class="pin etq" style="left:1158px;top:392px;width:200px;text-align:center">implementa</p>
-<p class="pin etq" style="left:1158px;top:572px;width:200px;text-align:center">implementa y<br>referencia</p>
-<div class="pin caja blanco" style="left:128px;top:712px;width:1664px;height:118px;justify-content:center;gap:6px;padding:10px 28px">
-<p class="t" style="font-size:26px">Con la interfaz en Application, la referencia se da vuelta: la DAL (Infrastructure) conoce a Application, y Application no sabe que existe una base.</p>
-<p class="ej" style="font-size:26px">«la DI es el cableado, la IoC es la dirección y el DIP es la forma.»</p>
+<div class="pin nodo" style="left:175px;top:388px;width:360px;height:80px"><p>Servicio</p></div>
+<div class="pin nodo" style="background:#F3DE7A;left:792px;top:388px;width:360px;height:80px"><p><b>IClienteDao</b></p></div>
+<div class="pin nodo" style="left:1382px;top:388px;width:360px;height:80px"><p>ClienteDao</p></div>
+<div class="pin nodo" style="left:175px;top:604px;width:360px;height:80px"><p>CargarCliente</p></div>
+<div class="pin nodo" style="background:#F3DE7A;left:792px;top:604px;width:360px;height:80px"><p><b>IClienteRepositorio</b></p></div>
+<div class="pin nodo" style="left:1382px;top:604px;width:360px;height:80px"><p>ClienteRepositorio</p></div>
+<p class="pin" style="left:562px;top:438px;width:206px;text-align:center;font-size:22px;font-weight:700;line-height:1.1;color:#2D5F8B">referencia<br>(para compilar)</p>
+<p class="pin" style="left:1172px;top:654px;width:186px;text-align:center;font-size:22px;font-weight:700;line-height:1.1;color:#2D5F8B">referencia<br>(para compilar)</p>
+<p class="pin" style="left:1180px;top:392px;width:180px;text-align:center;font-size:22px;color:#4B5565">implementa</p>
+<div class="pin caja blanco" style="left:128px;top:734px;width:1664px;height:84px;justify-content:center;padding:10px 28px">
+<p class="t" style="font-size:26px">Con la interfaz en Application, la referencia se da vuelta: Application no sabe que existe una base.</p>
 </div>
-<p class="ley">Esquemática. Fuente: §3.1 y Diagrama 19 del documento; la primera frase de abajo es Opinión del documento; la cita, Schuchert [91]. Punteadas: implementa. Recuadro punteado: el proyecto donde vive la interfaz.</p>
+<p class="ley">Esquemática. Fuente: §3.1 y Diagrama 19 del documento; la frase de abajo es Opinión del documento. Recuadros punteados: los proyectos. Amarillo: la interfaz. Flecha gruesa: la que cruza de un proyecto a otro; abajo, también implementa la interfaz.</p>
 <div class="pie"><p>AR-S69 · §3.1 · Diagrama 19</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Inyección de dependencias no es lo mismo que inversión de dependencias: en el esquema en capas también se inyectaba el DAO. La diferencia está en dónde vive la interfaz. Con la interfaz en la DAL, el servicio sigue referenciando a la DAL para compilar; con la interfaz en Application, la referencia se da vuelta y Application no sabe que existe una base. Schuchert lo resume: la DI es el cableado, la IoC es la dirección y el DIP es la forma.</aside>
+<aside>Inyección de dependencias no es lo mismo que inversión de dependencias: en el esquema en capas también se inyectaba el DAO con un contenedor. La BLL es la capa de la lógica de negocio; la DAL, la del acceso a datos. La diferencia está en dónde vive la interfaz. Con la interfaz en la DAL, la inyección desacopla en tiempo de ejecución, pero el proyecto del servicio sigue referenciando a la DAL para compilar: la flecha gruesa va de la BLL a la DAL. Con la interfaz en Application, la referencia se da vuelta: la DAL (Infrastructure) conoce a Application, y Application no sabe que existe una base. Mirá la flecha gruesa: en la fila de abajo va al revés. Schuchert lo resume: «la DI es el cableado, la IoC es la dirección y el DIP es la forma.» La DI (inyección de dependencias) es el cableado: el registro en Program.cs; la IoC (inversión del control), la dirección: ASP.NET Core llama al endpoint cuando llega el POST; el DIP (principio de inversión de dependencias), la forma: los métodos de IClienteRepositorio salen de lo que necesita CargarCliente, no de lo que ofrece EF Core.</aside>
 </section>

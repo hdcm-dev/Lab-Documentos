@@ -1,39 +1,31 @@
 <section id="r14" class="proy" lang="es">
-<p class="ojo">El proyecto · 28/4, ciclo 3, después de DI3</p>
-<h2>El proyecto después del traslado</h2>
+<p class="ojo">El proyecto · ciclo 1, después de DI3</p>
+<h2>El traslado deja una ficha por historia, antes de programar</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
-<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:548px">
+<div class="cuerpo fila" style="gap:0;align-items:flex-start">
+<div class="col" style="gap:0;width:700px">
 <p class="rot">El repositorio</p>
-<div class="arbol" style="width:548px">
+<div class="arbol" style="width:700px">
 <p>portal-distribuidora/</p>
-<p>├── Distribuidora.sln · src/ · tests/</p>
+<p>├── Distribuidora.sln · src/</p>
 <p>└── docs/</p>
-<p class="i1">├── analisis/ · proceso/</p>
-<p class="i1">├── decisiones/</p>
-<p class="i1">├── diseno/</p>
-<p class="n i2">├── traslado/ · F25</p>
-<p class="i2">└── pruebas/ · F26</p>
-<p class="i1">├── despliegue.md · F27</p>
-<p class="i1">└── plantillas/</p>
+<p class="i1">├── analisis/ · proceso/ · decisiones/</p>
+<p class="i1">└── diseno/</p>
+<p class="n i2" style="background:#A8C8E8;border-radius:6px">└── traslado/ · una ficha por historia</p>
 </div>
-<p class="nota" style="margin-top:16px;font-size:24px">Una ficha de traslado por historia, en la carpeta del diseño (docs/diseno/traslado/), antes de programar.</p>
 </div>
+<svg width="140" height="300" viewBox="0 0 140 300" style="flex-shrink:0;margin-top:40px" aria-label="Una flecha va de la carpeta traslado a la ficha de traslado de H1."><defs><marker id="mr14" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs><path d="M0 203 H60 V110 H132" fill="none" stroke="#2D5F8B" stroke-width="4" marker-end="url(#mr14)"/></svg>
 <div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: la ficha de traslado de H8 (F25) · hipotético</p>
-<div class="form medio denso">
-<p class="enc">Hoja 42 · 28/4 (ciclo 3) · Ficha de traslado de H8</p>
-<div class="r"><p class="k">Historia</p><p>H8 Emitir recibo con impuesto</p></div>
-<div class="r"><p class="k">Caso de uso</p><p>EmitirRecibo (Application) — RF6: sólo a un cliente mayorista se le emiten recibos mayoristas</p></div>
-<div class="r"><p class="k">Entidades</p><p>ReciboCompra (abstracta), ReciboMinorista, ReciboMayorista (Domain)</p></div>
-<div class="r"><p class="k">Reglas → métodos</p><p>RF1, RF2 · CalcularImpuesto() en cada subtipo<br>RF3 · validación de CodigoImportacion en ReciboMayorista<br>RF4 · validación del importe en ReciboCompra<br>RF5 · el impuesto se calcula y se guarda al emitir</p></div>
-<div class="r"><p class="k">Criterios → pruebas</p><p>EF1 a EF4 · una prueba por criterio, sobre las entidades</p></div>
-<div class="r"><p class="k">Puertos</p><p>IReciboRepositorio (Application) y su adaptador (Infrastructure)</p></div>
-<div class="r"><p class="k">ADR</p><p>ADR-0003, la herencia en la base (§5.4)</p></div>
+<p class="rot">Cómo se ve: la ficha de H1 (F25), campo por campo en la lámina anterior</p>
+<div class="form ancho" style="gap:14px;padding:22px 28px;border:3px solid #2D5F8B">
+<p class="enc">Ficha de traslado de H1</p>
+<div class="r" style="grid-template-columns:200px 1fr"><p class="k">Qué abrís</p><p>La hoja de H1 (hoja 27), la lista de reglas (hoja 30) y el glosario</p></div>
+<div class="r" style="grid-template-columns:200px 1fr"><p class="k">Qué escribís</p><p>Adónde va cada pieza</p></div>
+<div class="r" style="grid-template-columns:200px 1fr"><p class="k">Cuándo</p><p>antes de programar</p></div>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 («DI3 El traslado de H8 · 28/4, ciclo 3»), el árbol del repositorio y el formulario F25 (el ejemplo de §3.5). En azul, lo que se agrega en este paso; lo demás ya estaba el 28/4.</p>
+<p class="ley">Hipotético. Fuente: §3.5 y «Cómo arranca el ciclo 1» (paso 4, la ficha de traslado de H1); el árbol del repositorio, Anexo D. En azul, lo que se agrega en este paso. El ejemplo lleno de F25, el de H8, está en las notas.</p>
 <div class="pie"><p>AR-R14 · §3.5 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>El traslado deja una ficha por historia en docs/diseno/traslado, antes de programar. La del ejemplo es la de H8, el recibo con impuesto, hoja 42 del 28/4, en el ciclo 3: por eso el repositorio ya tiene las pruebas, el despliegue y el código de los ciclos anteriores. La ficha dice el caso de uso, las entidades, qué método cumple cada regla, qué prueba cumple cada criterio, los puertos y el ADR que la afecta.</aside>
+<aside>El traslado deja una ficha por historia en la carpeta del diseño, docs/diseno/traslado, antes de programar. En el ciclo 1, la de H1: se abre con la hoja de H1 (hoja 27), la lista de reglas (hoja 30) y el glosario, y dice adónde va cada pieza; la lámina anterior la recorre campo por campo. El ejemplo lleno de F25 en el documento es otra historia, de otro momento: la ficha de H8, emitir recibo con impuesto, hoja 42 del 28/4, en el ciclo 3, cuando el repositorio ya tiene las pruebas, el despliegue y el código de los ciclos anteriores. Dice: caso de uso EmitirRecibo (Application), con RF6, sólo a un cliente mayorista se le emiten recibos mayoristas; entidades ReciboCompra (abstracta), ReciboMinorista y ReciboMayorista (Domain); reglas → métodos: RF1 y RF2, CalcularImpuesto() en cada subtipo; RF3, la validación de CodigoImportacion en ReciboMayorista; RF4, la validación del importe en ReciboCompra; RF5, el impuesto se calcula y se guarda al emitir; criterios → pruebas: EF1 a EF4, una prueba por criterio, sobre las entidades; puertos: IReciboRepositorio (Application) y su adaptador (Infrastructure); ADR: ADR-0003, la herencia en la base (§5.4). Lo único que agrega H8 es eso: la ficha puede pedir un ADR nuevo. RF son las reglas de facturación y EF los criterios de los recibos.</aside>
 </section>

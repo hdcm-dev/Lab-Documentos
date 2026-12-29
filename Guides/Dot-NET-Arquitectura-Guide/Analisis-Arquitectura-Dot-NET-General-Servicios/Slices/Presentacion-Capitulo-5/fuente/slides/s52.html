@@ -18,6 +18,6 @@
 </div>
 </div>
 <p class="ley">Esquemática: los Diagramas 43 a 45, reducidos a las tablas de los recibos. En gris, los datos comunes (Id, Numero, ClienteId, FechaUtc, ImporteUsd, ImpuestoUsd); en azul, las columnas que difieren. Fuente: §5.4 y su tabla de comparación.</p>
-<div class="pie"><p>AR-S52 · §5.4 · Diagramas 43 a 45</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-S52 · §5.4 · Diagramas 43 a 45</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La misma jerarquía de recibos se puede guardar de tres maneras, y las reglas del dominio no cambian: cambia sólo la forma de las tablas. TPH (table per hierarchy) usa una sola tabla con una columna discriminadora, Tipo, que dice de qué tipo es cada fila; CodigoImportacion queda NULL en los minoristas. TPT (table per type) usa una tabla para la base y una por subtipo. TPC (table per concrete type) usa una tabla completa por cada tipo concreto, y el Id sale de una secuencia compartida. El documento opina que para los recibos conviene TPH: son dos subtipos que se diferencian en una sola columna, y la consulta más común, todos los recibos de un cliente, mezcla los dos tipos. La velocidad no es la razón de la elección. En el benchmark publicado [47], TPT es el más lento: 149,0 ms para TPH, 312,9 ms para TPT y 158,2 ms para TPC.</aside>
 </section>

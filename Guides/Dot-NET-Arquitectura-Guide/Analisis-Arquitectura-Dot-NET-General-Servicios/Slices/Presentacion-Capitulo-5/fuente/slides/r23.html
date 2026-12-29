@@ -28,6 +28,6 @@
 </div>
 </div>
 <p class="ley">Hipotético. Fuente: Anexo D, el árbol del repositorio y el formulario de la ficha de migración; la carpeta Migrations/, de §5.9. En azul, lo nuevo.</p>
-<div class="pie"><p>AR-R23 · Anexo D</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-R23 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, docs/diseno/migraciones/, una ficha por cada migración que se aplica en producción (el formulario F28 del Anexo D, Diagrama 47). El resto del árbol no cambia: docs/ tiene además analisis/ y proceso/, decisiones/ (F24), diseno/traslado/ (F25), diseno/pruebas/ (F26) y despliegue.md (F27); src/ tiene Distribuidora.Domain, Application, Api y Web; y está tests/. La ficha es la Hoja 43 · 10/5 (ciclo 3): la de la primera migración del teléfono, AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen. Dice que el cambio rompe a las aplicaciones v1, cómo se hace en dos tiempos (expand/contract; la columna vieja se quita en el paso 3b de §5.9), quién hace el respaldo y cómo se vuelve atrás. Además, el script se generó con EF Core y lo revisó el equipo antes de aplicar, y la ventana fue el domingo 10/5, a la mañana. La aplicó quien mantiene el servidor, y quedó verificada el 10/5.</aside>
 </section>

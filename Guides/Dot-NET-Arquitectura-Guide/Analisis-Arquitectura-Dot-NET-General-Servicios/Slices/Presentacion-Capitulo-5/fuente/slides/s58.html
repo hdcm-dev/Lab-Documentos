@@ -17,6 +17,6 @@
 <p class="t" style="grid-column:3;grid-row:5;font-size:26px;align-self:center">el esquema completo: sirve para mirar, no para actualizar una base existente</p>
 </div>
 <p class="ley">Esquemática. Los comandos llevan los mismos --project y --startup-project de §5.9. Fuente: §5.8 del documento.</p>
-<div class="pie"><p>AR-S58 · §5.8</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-S58 · §5.8</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Del modelo al SQL que se revisa y se entrega. Los comandos completos del documento son: dotnet ef migrations add RolesDomicilioYRecibos, para generar la migración con roles, domicilio y recibos; dotnet ef migrations script &lt;última aplicada&gt; RolesDomicilioYRecibos, el SQL de esa migración, para revisarlo o entregarlo a un DBA, quien administra la base; dotnet ef migrations script --idempotent, el SQL idempotente, que sirve para una base en cualquier punto del historial porque consulta el historial y aplica sólo lo que falta; y dotnet ef dbcontext script, que da el esquema completo sin pasar por las migraciones: no sirve para actualizar una base existente, pero sí para mirarlo. Como ejercicio, el documento propone cambiar la estrategia de la jerarquía (TPH, TPT, TPC), correr dotnet ef dbcontext script con cada una y comparar el SQL: es la forma más directa de ver qué hace cada estrategia.</aside>
 </section>

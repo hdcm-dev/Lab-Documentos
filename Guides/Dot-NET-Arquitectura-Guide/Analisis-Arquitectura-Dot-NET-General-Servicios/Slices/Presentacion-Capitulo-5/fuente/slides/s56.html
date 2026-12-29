@@ -24,6 +24,6 @@
 <p class="t" style="font-size:26px">Toda compra mayorista paga un impuesto del 5 %</p>
 </div>
 <p class="ley">Esquemática; en amarillo, el método que cada subtipo completa. Las reglas fiscales son inventadas para el ejemplo: no corresponden a ninguna normativa real. Fuente: §5.3 del documento y la lista de reglas de §1.5.</p>
-<div class="pie"><p>AR-S56 · §5.3</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-S56 · §5.3</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La herencia, primero en el dominio: la clase base, ReciboCompra, tiene lo común (Id, Numero, ClienteId, FechaUtc, ImporteUsd e ImpuestoUsd) y deja el cálculo del impuesto a cada subtipo: cada subtipo sabe qué impuesto le corresponde. Las reglas son las de facturación del capítulo 1 (RF, §1.5). El minorista paga el 50 % si la compra supera los USD 1.000 (RF1): sobre el total, por recibo, y exactamente USD 1.000 no paga; en el código, TopeSinImpuestoUsd = 1000m y TasaSiExcede = 0.50m. El mayorista paga el 5 % (RF2, Tasa = 0.05m) e informa un código de importación con formato IMP-000000 (RF3), el campo CodigoImportacion que vuelve en §5.4. El impuesto se calcula una vez, al emitir, y queda guardado (RF5). Las reglas son inventadas para el ejemplo.</aside>
 </section>

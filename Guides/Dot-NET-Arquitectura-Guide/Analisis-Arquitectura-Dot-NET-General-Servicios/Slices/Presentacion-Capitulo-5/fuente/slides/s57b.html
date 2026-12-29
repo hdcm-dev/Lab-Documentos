@@ -14,6 +14,6 @@
 <p class="cita" style="padding-left:24px">La documentación pide: «hacé un <i>benchmark</i> en tu plataforma antes de tomar cualquier decisión»</p>
 </div>
 <p class="ley">Esquemática; las barras, a escala. Las cifras son las del benchmark de la documentación de EF Core [52]. Fuente: §5.7 del documento.</p>
-<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Preparar una consulta tiene un costo que EF ya ahorra: «EF guarda las consultas en caché según la forma del query tree». Para una consulta muy usada existe la consulta compilada (EF.CompileAsyncQuery), que se saltea la búsqueda en la caché y es la forma más optimizada de ejecutar una consulta en EF Core. La mejora es chica: en el benchmark de la documentación, 564,2 µs contra 671,6 µs, y la propia página pide «hacé un benchmark en tu plataforma antes de tomar cualquier decisión». El modelo compilado (dotnet ef dbcontext optimize) puede mejorar el tiempo de arranque en aplicaciones con modelos grandes, pero hay que regenerarlo cada vez que cambia el modelo y tiene limitaciones, como los Global query filters. El documento opina que con un modelo chico como este no hace falta: conviene medir el arranque antes de agregarlo.</aside>
 </section>

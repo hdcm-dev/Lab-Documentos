@@ -461,3 +461,12 @@ Juzgué las 16 láminas que leyó el lector en frío, de la 03-s50 a la 18-r25. 
 | 16-r23 | con esfuerzo | **afinar** | 1) Dibujar la relación: una flecha de «migraciones/ · una ficha por migración» a la ficha, con el rótulo «la ficha vive acá». 2) Alinear el «Cómo» con s59: «expandir, migrar y contraer: se agrega TelefonoTexto; la vieja se borra cuando no quede ninguna app v2». Se quitan «en dos tiempos» y «host». 3) «La aplicó»: dejar «quien mantiene el servidor» y llevar «Verificada: sí, el 10/5» a las notas, que ya tienen la fecha y la ventana. 4) Opcional, con la flecha ya dibujada: un título de una sola oración, «Cada migración que va a producción deja su ficha junto al código». |
 | 17-r24 | con esfuerzo | **afinar** | 1) Poner la idea en el título: «Cada migración trae Up para aplicar el cambio y Down para revertirlo». 2) Cambiar el comentario por «// admite nulos: la versión 1 de la app, todavía en uso, inserta sin Email». 3) Mostrar por foco: resaltar `AddColumn<string>(… nullable: true)` y `DropColumn(…)`, y poner en gris las firmas y las llaves. 4) Cambiar el rótulo del código por «Cómo se ve: AgregarEmail, la migración que suma el email del cliente · ilustrativo». En el árbol, el snapshot pasa a «foto del modelo, contra la que EF compara el próximo cambio». 5) Quitar de la leyenda «en ocre, lo que cambia en este paso». |
 | 18-r25 | si | **pasa** | Pasa. Opcional: que la caja del medio diga qué es TPH, «La decisión: los recibos, en una sola tabla (TPH)». Así llena el hueco que hoy tiene la caja y no depende de haber retenido s52. |
+
+## Segunda ronda: las dos que no se entendían (29/12, tarde)
+
+| Lámina | Qué se hizo | Lector en frío | Veredicto |
+|---|---|---|---|
+| AR-S09 (capítulo 1) | Redibujada sobre un eje de tiempo común, con un carril por camino y sólo el momento en que se detallan los requisitos; el resto, a las notas | «sí»: «según el método de desarrollo, los requisitos se detallan en momentos distintos» | **pasa** |
+| AR-S81 (capítulo 3) | Redibujada como una grilla: los proyectos de Clean en las filas, las rebanadas en las columnas y lo compartido aparte | «sí»: «Clean fija los proyectos y las rebanadas verticales organizan las carpetas» | **afinar** (retoques de texto, aplicados) |
+
+Las dos quedaron entendidas en frío. Los retoques que propuso el juez se aplicaron: el verbo de la pregunta de AR-S09, y la pregunta, la fila de lo compartido y la leyenda de AR-S81.

@@ -1,0 +1,18 @@
+<section id="s59" lang="es">
+<p class="ojo">§5.9 · IM3 La persistencia · un cambio que rompe</p>
+<h2>Ejemplo 2: el teléfono pasa de entero a texto</h2>
+<p class="preg">¿Cómo se cambia una columna que todavía lee un host vivo?</p>
+<div class="cuerpo">
+<table class="tabla" style="font-size:24px;background:#FCFBF8;line-height:1.25">
+<tr><th style="width:190px">Paso</th><th style="width:420px">Base</th><th style="width:360px">Migración</th><th style="width:400px">Hosts vivos</th><th>Condición para dar el paso</th></tr>
+<tr><td><b>Inicio</b></td><td>Telefono entero, obligatorio</td><td>—</td><td>v1</td><td>—</td></tr>
+<tr><td><b>1. Expandir</b></td><td>se agrega TelefonoTexto, Telefono admite nulos, se copian los datos</td><td>AgregarTelefonoTexto</td><td>v1</td><td>ninguna: v1 no nota el cambio</td></tr>
+<tr><td><b>2. Migrar</b></td><td>igual, más una copia final</td><td>CopiaFinalTelefono, al terminar</td><td>v1 y v2 conviven; v2 escribe las dos columnas</td><td>—</td></tr>
+<tr><td><b>3a. Contraer</b></td><td>igual</td><td>se genera BorrarTelefonoViejo, pero no se aplica</td><td>v2 y v3 conviven; v3 escribe sólo TelefonoTexto</td><td>no queda ningún v1</td></tr>
+<tr style="background:#A8C8E8"><td><b>3b. Contraer</b></td><td>se borra Telefono</td><td>se aplica BorrarTelefonoViejo</td><td>v3</td><td>no queda ningún v2</td></tr>
+</table>
+</div>
+<p class="ley"><b style="color:#1C2330">La regla que se repite en los dos ejemplos: nunca cambiar ni quitar algo que todavía lee un host vivo.</b> Ilustrativo, para el esquema A. Fuente: §5.9 del documento, ejemplo 2.</p>
+<div class="pie"><p>AR-S59 · §5.9</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en la versión 1, así que el cambio se hace en tres tiempos. Primero se expande: se agrega una columna de texto, la vieja pasa a admitir nulos y se copian los datos. Después se migra: los hosts pasan a la versión 2 de a uno y escriben las dos columnas. Al final se contrae, en dos pasos: la versión 3 deja de usar la columna vieja, y se la borra cuando ya no queda ningún host v2 que la lea.</aside>
+</section>

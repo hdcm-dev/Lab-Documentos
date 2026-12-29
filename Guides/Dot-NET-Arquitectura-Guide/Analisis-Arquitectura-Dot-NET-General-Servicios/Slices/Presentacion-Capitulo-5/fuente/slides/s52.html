@@ -1,0 +1,34 @@
+<section id="s52" lang="es">
+<p class="ojo">§5.4 · IM3 La persistencia · Diagramas 43 a 45</p>
+<h2>TPH, TPT y TPC</h2>
+<p class="preg">¿Cómo se guarda la jerarquía de recibos?</p>
+<div class="cuerpo fila" style="gap:28px;align-items:stretch">
+<div class="caja z1" style="flex:1;padding:17px 21px;gap:10px;border:3px solid #2D5F8B">
+<h3 style="font-size:34px">TPH · <i>table per hierarchy</i></h3>
+<p class="t" style="font-size:26px">una tabla para toda la jerarquía</p>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">Recibos</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id · Numero · ClienteId · Tipo · FechaUtc · ImporteUsd · ImpuestoUsd · CodigoImportacion</p></div>
+<p class="t" style="font-size:24px;line-height:1.25">Una columna discriminadora dice de qué tipo es cada fila.</p>
+<p class="t" style="font-size:24px;line-height:1.25"><b>CodigoImportacion</b> · NULL en minoristas</p>
+<div class="fila" style="margin-top:auto;gap:12px;align-items:baseline"><p class="rot" style="margin:0">Benchmark publicado [47]</p><p class="t" style="font-size:32px;font-weight:700">149,0 ms</p></div>
+</div>
+<div class="caja z1" style="flex:1;padding:20px 24px;gap:10px">
+<h3 style="font-size:34px">TPT · <i>table per type</i></h3>
+<p class="t" style="font-size:26px">una tabla por cada tipo</p>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">Recibos</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id · Numero · ClienteId · FechaUtc · ImporteUsd · ImpuestoUsd</p></div>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">RecibosMinoristas</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id</p></div>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">RecibosMayoristas</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id · CodigoImportacion</p></div>
+<div class="fila" style="margin-top:auto;gap:12px;align-items:baseline"><p class="rot" style="margin:0">Benchmark publicado [47]</p><p class="t" style="font-size:32px;font-weight:700">312,9 ms</p></div>
+</div>
+<div class="caja z1" style="flex:1;padding:20px 24px;gap:10px">
+<h3 style="font-size:34px">TPC · <i>table per concrete type</i></h3>
+<p class="t" style="font-size:26px">una tabla completa por cada tipo concreto</p>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">RecibosMinoristas</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id · Numero · ClienteId · FechaUtc · ImporteUsd · ImpuestoUsd</p></div>
+<div class="caja blanco" style="padding:10px 16px;gap:4px;border-radius:8px"><p class="t mono" style="font-size:24px;font-weight:600">RecibosMayoristas</p><p class="t" style="font-size:24px;line-height:1.25;color:#4B5565">Id · Numero · ClienteId · FechaUtc · ImporteUsd · ImpuestoUsd · CodigoImportacion</p></div>
+<p class="t" style="font-size:24px;line-height:1.25"><b>Id</b> · de una secuencia compartida</p>
+<div class="fila" style="margin-top:auto;gap:12px;align-items:baseline"><p class="rot" style="margin:0">Benchmark publicado [47]</p><p class="t" style="font-size:32px;font-weight:700">158,2 ms</p></div>
+</div>
+</div>
+<p class="ley">Esquemática: los Diagramas 43 a 45, reducidos a las tablas de los recibos. Opinión del documento: para los recibos conviene TPH. Fuente: §5.4 y su tabla de comparación.</p>
+<div class="pie"><p>AR-S52 · §5.4 · Diagramas 43 a 45</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>La misma jerarquía de recibos se puede guardar de tres maneras, y las reglas del dominio no cambian: cambia sólo la forma de las tablas. TPH usa una sola tabla con una columna discriminadora; TPT, una tabla para la base y una por subtipo; TPC, una tabla completa por cada tipo concreto, con la clave de una secuencia compartida. En el benchmark publicado, TPT es el más lento. El documento opina que para los recibos conviene TPH: son dos subtipos que se diferencian en una sola columna, y la consulta más común mezcla los dos tipos.</aside>
+</section>

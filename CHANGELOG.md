@@ -2,6 +2,31 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (se borra Concepts/)
+
+El PO pidió borrar `Concepts/`. Desde el 28/12 sólo tenía la portada del Framework Concept, que ya vive en [UICascaron-Framework/UICascaron](https://github.com/UICascaron-Framework/UICascaron). La última versión de la carpeta completa sigue en el commit `00eb564` y la entrada del 28/12 cuenta la mudanza.
+
+### Concepts/
+
+#### Quitado
+
+- **`Framework-Concept/README.md`**, la portada, y con ella la carpeta `Concepts/`.
+
+### Raíz y guías
+
+#### Cambiado
+
+- **`README.md`:** sale la fila de `Concepts/` de la tabla de estructura.
+- **`Guides/Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion/`:** `DocsAsCode-Developer-Guide-Parte-II.md` cita este CHANGELOG en lugar de la portada; `DocsAsCode-Developer-Guide-Parte-V-a.md` y `Examples/Como-Intervenir-Lab-Documentos.md` dicen que las guías viven en `Guides/`.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literal):** «este `/LAB/Lab-Documentos/Lab-Documentos/Concepts` podes borrarlo».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (el Framework Concept se muda a UICascaron: cierre del paso 7)
 
 Cierra el paso 7 de la propuesta de creación de UICascaron (versión 1.2, aprobada por el PO el 3/12/2026): el Framework Concept sale de Lab-Documentos y queda una portada que apunta a su repositorio. El paso 2, copiar el material a UICascaron, ya estaba hecho, y el material siguió creciendo allá.

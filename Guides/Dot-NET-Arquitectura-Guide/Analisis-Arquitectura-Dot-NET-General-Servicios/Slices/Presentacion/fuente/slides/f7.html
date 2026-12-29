@@ -1,0 +1,31 @@
+<section id="f7" lang="es">
+<p class="ojo">Diagrama 11 · §1.7 · el análisis, paso a paso</p>
+<h2>AN7 · Validar con el cliente</h2>
+<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del análisis, de AN1 a AN7, unida por una línea; AN7 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 521 H408" stroke="#2D5F8B"/></g></svg>
+<div class="riel" style="top:270px"><p>AN1 Escuchar</p></div>
+<div class="riel" style="top:348px"><p>AN2 Separar</p></div>
+<div class="riel" style="top:426px"><p>AN3 Elegir el camino</p></div>
+<div class="riel" style="top:504px"><p>AN4 Escribir</p></div>
+<div class="riel" style="top:582px"><p>AN5 Reglas del negocio</p></div>
+<div class="riel" style="top:660px"><p>AN6 Requisitos que pesan en la arquitectura</p></div>
+<div class="riel aca" style="top:738px"><p class="ra">AN7 Validar con el cliente</p></div>
+<div class="panel">
+<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de AN7: la verificación, la reunión con quien usa cada cosa y el acta con lo aprobado.">
+<defs><marker id="mf7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M392 208 H444" marker-end="url(#mf7)"/><path d="M808 208 H860" marker-end="url(#mf7)"/></g>
+</svg>
+<p class="tit">AN7 Validar con el cliente · estás acá</p>
+<div class="nodo" style="left:32px;top:151px;width:360px;height:114px"><p>La verificación: cada requisito, bien formado</p></div>
+<div class="nodo" style="left:448px;top:151px;width:360px;height:114px"><p>La reunión con quien usa cada cosa, con ejemplos y no leyendo el documento</p></div>
+<div class="nodo" style="left:864px;top:151px;width:360px;height:114px;border-color:#2D5F8B"><p><b>El acta: lo aprobado, fechado (el <i>baseline</i>)</b></p></div>
+<p class="vuelta">Vueltas atrás</p>
+<div class="chips">
+<p class="chip">un pedido nuevo<span class="a"> · reunión → AN2</span></p>
+<p class="chip">un ejemplo que no coincide<span class="a"> · reunión → AN4</span></p>
+<p class="chip">una regla discutida<span class="a"> · reunión → AN5</span></p>
+</div>
+</div>
+<p class="ley">Esquemática. Fuente: Diagrama 11, §1.7 del documento. Punteadas en el diagrama: vueltas atrás.</p>
+<div class="pie"><p>AR-S22 · §1.7 · Diagrama 11</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Séptimo y último paso del análisis: validar. Primero se verifica que cada requisito esté bien formado; después, una reunión con quien usa cada cosa, con ejemplos y no leyendo el documento. Lo aprobado queda en un acta fechada: el baseline. Lo que aparece en la reunión vuelve al paso que corresponde: un pedido nuevo a separar, un ejemplo que no coincide a escribir, una regla discutida a las reglas.</aside>
+</section>

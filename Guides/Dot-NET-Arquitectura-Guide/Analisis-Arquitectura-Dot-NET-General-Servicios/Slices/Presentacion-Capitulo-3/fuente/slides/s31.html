@@ -1,10 +1,10 @@
 <section id="s31" lang="es">
 <p class="ojo">§3.1 · Antes de los pasos · Diagrama 18</p>
 <h2>Los dos lados del hexágono en el ABM</h2>
-<p class="preg">¿Qué es un puerto?</p>
-<div class="zona z4" style="left:128px;top:300px;width:440px;height:420px"><p>Lado que maneja (driving)</p></div>
-<div class="zona z1" style="left:640px;top:300px;width:580px;height:420px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
-<div class="zona z2" style="left:1350px;top:300px;width:442px;height:420px"><p>Lado manejado (driven)</p></div>
+<p class="preg">¿Qué hay de cada lado del puerto: el que maneja y el manejado?</p>
+<div class="zona z4" style="left:128px;top:300px;width:440px;height:396px"><p>Lado que maneja (driving)</p></div>
+<div class="zona z1" style="left:640px;top:300px;width:580px;height:396px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
+<div class="zona z2" style="left:1350px;top:300px;width:442px;height:396px"><p>Lado manejado (driven)</p></div>
 <svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="El endpoint, el componente Blazor y la prueba llaman a los casos de uso de Application, el puerto de entrada. Los casos de uso usan IClienteRepositorio, el puerto de salida. ClienteRepositorio, del lado manejado, lo implementa (línea punteada) y llega a la base.">
 <defs><marker id="ms31" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms31p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
@@ -23,8 +23,8 @@
 <div class="pin nodo" style="left:1370px;top:356px;width:398px;height:84px"><p>Base</p></div>
 <div class="pin nodo" style="left:1370px;top:560px;width:398px;height:110px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>ClienteRepositorio</b></p><p>adaptador con EF Core</p></div>
 <p class="pin etq" style="left:1225px;top:572px;width:120px;text-align:center">implementa</p>
-<div class="pin caja z4" style="left:128px;top:740px;width:1664px;height:90px;justify-content:center;padding:10px 28px"><p class="t" style="font-size:26px"><b>Un puerto</b> es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los <b>adaptadores</b>, afuera, la cumplen.</p></div>
+<div class="pin caja z4" style="left:128px;top:710px;width:1664px;height:120px;justify-content:center;padding:8px 28px;gap:4px"><p class="t" style="font-size:24px"><b>Un puerto</b> es el borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como IClienteRepositorio).</p><p class="t" style="font-size:24px">Los <b>adaptadores</b> están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (ClienteRepositorio).</p></div>
 <p class="ley">Esquemática. Fuente: §3.1 y Diagrama 18 del documento; el puerto y el adaptador, Cockburn [87]. Punteada: implementa.</p>
-<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>La idea central de §3.1 es el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da. Del lado que maneja están el endpoint, el componente y la prueba, que llaman a los casos de uso, el puerto de entrada. Del lado manejado, ClienteRepositorio, el adaptador con EF Core, implementa IClienteRepositorio, el puerto de salida que define Application.</aside>
+<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>La idea central de §3.1 es el puerto: el borde del núcleo, escrito en su idioma. Del lado que maneja están el endpoint, el componente y la prueba, los adaptadores de entrada, que llaman a los casos de uso: el puerto de entrada, lo que la aplicación ofrece. Del lado manejado, ClienteRepositorio, el adaptador de salida con EF Core, cumple IClienteRepositorio: el puerto de salida, lo que la aplicación necesita, que define Application.</aside>
 </section>

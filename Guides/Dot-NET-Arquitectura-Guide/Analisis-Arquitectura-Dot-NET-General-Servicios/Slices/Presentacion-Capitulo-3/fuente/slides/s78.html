@@ -1,0 +1,43 @@
+<section id="s78" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · el puerto: cómo se aplica</p>
+<h2>Del puerto al adaptador, a la inyección y a la prueba</h2>
+<p class="preg">Cómo se aplica en el ejercicio</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Cuatro pasos en fila, unidos por flechas: Application define IClienteRepositorio; Infrastructure lo implementa con ClienteRepositorio; Program.cs lo conecta: llama a AddInfraestructura, que registra el adaptador; la prueba pasa RepositorioEnMemoria. Abajo, el quinto: si cambia la base, cambia un adaptador.">
+<defs><marker id="ms78" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M394 160 H422" marker-end="url(#ms78)"/>
+<path d="M818 160 H846" marker-end="url(#ms78)"/>
+<path d="M1242 160 H1270" marker-end="url(#ms78)"/>
+</g>
+</svg>
+<div class="pin caja z1" style="left:128px;top:300px;width:392px;height:330px;border:3px solid #2D5F8B;gap:10px;padding:20px 20px">
+<p class="rot" style="color:#2D5F8B;margin:0">1 · Application</p>
+<h3>Lo define quien lo necesita</h3>
+<div class="cod" style="padding:8px 10px;background:#F3DE7A;border-color:#F3DE7A"><p style="font-size:20px">public interface</p><p class="i1" style="font-size:20px">IClienteRepositorio</p></div>
+<p class="ej">Partís del caso de uso, no de la base</p>
+</div>
+<div class="pin caja blanco" style="left:552px;top:300px;width:392px;height:330px;gap:10px;padding:20px 20px">
+<p class="rot" style="margin:0">2 · Infrastructure</p>
+<h3>Lo implementa un adaptador de afuera</h3>
+<div class="cod" style="padding:8px 10px"><p style="font-size:20px">ClienteRepositorio</p><p class="i1" style="font-size:20px">: IClienteRepositorio</p></div>
+<p class="ej">Infrastructure referencia a Application, y no al revés</p>
+</div>
+<div class="pin caja blanco" style="left:976px;top:300px;width:392px;height:330px;gap:10px;padding:20px 20px">
+<p class="rot" style="margin:0">3 · el host, Program.cs</p>
+<h3>Se conecta en un solo lugar, el host</h3>
+<div class="cod" style="padding:8px 10px"><p style="font-size:20px">builder.Services</p><p class="i1" style="font-size:20px">.AddInfraestructura(…)</p></div>
+<p class="ej">AddInfraestructura, en Infrastructure, registra el adaptador; cada host la llama</p>
+</div>
+<div class="pin caja blanco" style="left:1400px;top:300px;width:392px;height:330px;gap:10px;padding:20px 20px">
+<p class="rot" style="margin:0">4 · tests</p>
+<h3>Se prueba con otro adaptador</h3>
+<div class="cod" style="padding:8px 10px"><p style="font-size:20px">new CargarCliente(</p><p style="font-size:20px">new RepositorioEnMemoria())</p></div>
+<p class="ej">un falso que guarda en una lista</p>
+</div>
+<div class="pin caja z4" style="left:128px;top:656px;width:1664px;height:110px;justify-content:center;padding:10px 28px;gap:6px">
+<p class="t" style="font-size:26px"><b>5 · Si mañana la base es otra, cambia un adaptador.</b> Las reglas y sus pruebas no se tocan.</p>
+</div>
+<p class="ley">Fuente: §3.1, «Cómo se aplica, paso a paso»; el código, de §3.6 y §3.7 (la prueba, de E2). Los fragmentos de código están recortados. Amarillo: el puerto.</p>
+<div class="pie"><p>AR-S78 · §3.1 · cómo se aplica</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>El puerto se aplica en cuatro pasos, y el quinto es la ganancia. Primero lo define quien lo necesita, Application, con los métodos que pide el caso de uso. Después lo implementa un adaptador de afuera, ClienteRepositorio en Infrastructure, que para eso referencia a Application. Tercero, se conecta en un solo lugar: el Program.cs de cada host llama a AddInfraestructura, que vive en Infrastructure y registra la implementación con AddScoped; es el composition root, y CargarCliente recibe el puerto por el constructor sin saber cuál le tocó. Cuarto, la prueba de E2 le pasa otro adaptador, un falso en memoria, y prueba la regla sin base. Si mañana cambia la base, se escribe otro adaptador y se cambia una línea del registro: las reglas y sus pruebas no se tocan. Es el mismo camino del ejemplo de Cockburn.</aside>
+</section>

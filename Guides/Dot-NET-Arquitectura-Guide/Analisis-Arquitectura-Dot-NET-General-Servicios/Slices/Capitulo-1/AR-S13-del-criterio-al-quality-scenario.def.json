@@ -4,7 +4,7 @@
  "pregunta": "¿Qué requisitos pesan en la arquitectura?",
  "seccion": "§1.6",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.23",
+ "version_documento": "0.24",
  "nombre_corto": "Análisis de arquitectura .NET",
  "fecha": "29/12/2026",
  "leyenda": "Esquemática. Las cifras son de ejemplo (hipotético). Fuente: §1.6 del documento, el *quality scenario* de la planilla (H5).",

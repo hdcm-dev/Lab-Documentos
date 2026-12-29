@@ -1,0 +1,46 @@
+<section id="s75" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · cómo reconocerla</p>
+<h2>Lo que decide son las referencias, no los nombres</h2>
+<p class="preg">¿Cuál tenés delante?</p>
+<div class="zona z1" style="left:128px;top:300px;width:404px;height:448px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Hexagonal</p></div>
+<div class="zona z1" style="left:548px;top:300px;width:404px;height:448px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Onion</p></div>
+<div class="zona z1" style="left:968px;top:300px;width:404px;height:448px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Clean</p></div>
+<div class="zona z4" style="left:1388px;top:300px;width:404px;height:448px"><p style="color:#4B5565">Capas (§3.8)</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Cuatro columnas. En la hexagonal, Onion y Clean, el adaptador de arriba y el de abajo apuntan los dos hacia el del medio, el adentro, que tiene la interfaz del repositorio (en amarillo). En el esquema en capas, las flechas bajan de la UI a la BLL y de la BLL a la DAL, y la interfaz está en la DAL, al lado de su implementación.">
+<defs><marker id="ms75" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M202 186 V228" marker-end="url(#ms75)"/>
+<path d="M202 322 V280" marker-end="url(#ms75)"/>
+<path d="M622 186 V228" marker-end="url(#ms75)"/>
+<path d="M622 322 V280" marker-end="url(#ms75)"/>
+<path d="M1042 186 V228" marker-end="url(#ms75)"/>
+<path d="M1042 322 V280" marker-end="url(#ms75)"/>
+<path d="M1462 186 V228" marker-end="url(#ms75)"/>
+<path d="M1462 278 V320" marker-end="url(#ms75)"/>
+</g>
+</svg>
+<p class="pin mono" style="left:146px;top:346px;width:368px;font-size:22px;line-height:1.3;color:#1C2330">Ports · Adapters<br>Driving · Driven</p>
+<div class="pin nodo" style="left:172px;top:438px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">Adapters.Api</p></div>
+<div class="pin nodo" style="left:172px;top:530px;width:316px;height:48px;justify-content:center;background:#F3DE7A;"><p class="mono" style="font-size:22px">Application</p></div>
+<div class="pin nodo" style="left:172px;top:622px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">Adapters.SqlServer</p></div>
+<p class="pin" style="left:146px;top:680px;width:368px;font-size:22px;line-height:1.2;color:#1C2330"><span class="rot" style="font-size:22px;color:#1C2330">La interfaz:</span> En Ports, del lado manejado</p>
+<p class="pin mono" style="left:566px;top:346px;width:368px;font-size:22px;line-height:1.3;color:#1C2330">Core · Domain.Model<br>Domain.Services</p>
+<div class="pin nodo" style="left:592px;top:438px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">UI.Api</p></div>
+<div class="pin nodo" style="left:592px;top:530px;width:316px;height:48px;justify-content:center;background:#F3DE7A;"><p class="mono" style="font-size:22px">Core</p></div>
+<div class="pin nodo" style="left:592px;top:622px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">Infrastructure</p></div>
+<p class="pin" style="left:566px;top:680px;width:368px;font-size:22px;line-height:1.2;color:#1C2330"><span class="rot" style="font-size:22px;color:#1C2330">La interfaz:</span> En Core, en la capa que rodea al modelo</p>
+<p class="pin mono" style="left:986px;top:346px;width:368px;font-size:22px;line-height:1.3;color:#1C2330">Domain · Application<br>Infrastructure</p>
+<div class="pin nodo" style="left:1012px;top:438px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">Api</p></div>
+<div class="pin nodo" style="left:1012px;top:530px;width:316px;height:48px;justify-content:center;background:#F3DE7A;"><p class="mono" style="font-size:22px">Application → Domain</p></div>
+<div class="pin nodo" style="left:1012px;top:622px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">Infrastructure</p></div>
+<p class="pin" style="left:986px;top:680px;width:368px;font-size:22px;line-height:1.2;color:#1C2330"><span class="rot" style="font-size:22px;color:#1C2330">La interfaz:</span> En Application</p>
+<p class="pin mono" style="left:1406px;top:346px;width:368px;font-size:22px;line-height:1.3;color:#1C2330">UI · BLL · DAL<br>ClienteService · ClienteDao</p>
+<div class="pin nodo" style="left:1432px;top:438px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">UI</p></div>
+<div class="pin nodo" style="left:1432px;top:530px;width:316px;height:48px;justify-content:center;"><p class="mono" style="font-size:22px">BLL</p></div>
+<div class="pin nodo" style="left:1432px;top:622px;width:316px;height:48px;justify-content:center;background:#F3DE7A;"><p class="mono" style="font-size:22px">DAL</p></div>
+<p class="pin" style="left:1406px;top:680px;width:368px;font-size:22px;line-height:1.2;color:#1C2330"><span class="rot" style="font-size:22px;color:#1C2330">La interfaz:</span> En la DAL, al lado de su implementación</p>
+<div class="pin caja blanco" style="left:128px;top:760px;width:1664px;height:70px;justify-content:center;padding:6px 24px"><p class="t" style="font-size:22px;line-height:1.2"><b>Abrí el <span class="mono">.csproj</span> del proyecto que tiene las reglas:</b> si referencia al proyecto de datos, o si Domain referencia a EF Core, es el esquema en capas, se llame como se llame. Si sólo Application referencia a EF Core, sin puerto de repositorio, es una variante de Clean, con su precio (AR-S85).</p></div>
+<p class="ley">Opinión del documento: las señales que suelen aparecer; ninguna es obligatoria. Fuente: §3.1, la tabla de señales. Flechas: referencias entre proyectos. Amarillo: dónde vive la interfaz del repositorio.</p>
+<div class="pie"><p>AR-S75 · §3.1 · cómo reconocerla</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Los nombres ayudan, pero se mezclan: hay soluciones Clean con una carpeta Ports y esquemas en capas con un proyecto Core. Lo que decide es hacia dónde apuntan las referencias. En la hexagonal, en Onion y en Clean, el proyecto de datos referencia al de las reglas, y la interfaz del repositorio vive adentro: en Ports, en Core o en Application. En el esquema en capas, las referencias bajan de la UI a la BLL y de la BLL a la DAL, y la interfaz, si la hay, vive en la DAL, al lado de su implementación. La prueba rápida: abrí el .csproj del proyecto que tiene las reglas; si referencia al proyecto de datos, o si Domain referencia a EF Core, es el esquema en capas, se llame como se llame. Si sólo Application referencia a EF Core, sin un puerto de repositorio, es una variante de Clean, como la plantilla de Taylor, y tiene su precio: lo cuenta §3.9.</aside>
+</section>

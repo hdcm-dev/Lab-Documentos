@@ -1,0 +1,34 @@
+<section id="s76" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · el puerto: la necesidad</p>
+<h2>Sin puerto, las reglas quedan atadas a la base</h2>
+<p class="preg">¿Qué se rompe si el caso de uso habla directo con EF Core?</p>
+<div class="pin cod" style="left:128px;top:300px;width:990px;height:322px">
+<p class="h">Application, sin puerto</p>
+<p style="font-size:22px;background:#EFA59B;border-radius:4px">public sealed class CargarCliente(AppDbContext db)</p>
+<p style="font-size:22px">{</p>
+<p class="c i1" style="font-size:22px">…</p>
+<p class="i1" style="font-size:22px;background:#EFA59B;border-radius:4px">if (await db.Clientes.AnyAsync(u =&gt; u.Dni == cliente.Dni, ct))</p>
+<p class="i2" style="font-size:22px">throw new ReglaDeNegocioException("El DNI ya está registrado.");</p>
+<p class="i1" style="font-size:22px">db.Clientes.Add(cliente);</p>
+<p class="i1" style="font-size:22px">await db.SaveChangesAsync(ct);</p>
+<p class="c i1" style="font-size:22px">…</p>
+<p style="font-size:22px">}</p>
+</div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Dos líneas del código, marcadas: la clase que recibe AppDbContext y la línea de R3 escrita en EF Core. De la primera sale una flecha a «La flecha sale hacia afuera». De la segunda salen dos: a «Para probar R3 necesitás una base» y a «Cambiar la base es tocar la regla».">
+<defs><marker id="ms76" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M990 60 H1046" marker-end="url(#ms76)"/>
+<path d="M990 146 H1016 V185 H1046" marker-end="url(#ms76)"/>
+<path d="M1016 185 V315 H1046" marker-end="url(#ms76)"/>
+</g>
+</svg>
+<div class="pin caja blanco" style="left:1180px;top:300px;width:612px;height:116px;justify-content:center;border-left:8px solid #EFA59B;padding:12px 22px"><h3>La flecha sale hacia afuera</h3><p class="t" style="font-size:24px">Application referencia a Infrastructure</p></div>
+<div class="pin caja blanco" style="left:1180px;top:428px;width:612px;height:116px;justify-content:center;border-left:8px solid #EFA59B;padding:12px 22px"><h3>Para probar R3 necesitás una base</h3><p class="t" style="font-size:24px">E2 ya no puede usar un repositorio en memoria</p></div>
+<div class="pin caja blanco" style="left:1180px;top:556px;width:612px;height:116px;justify-content:center;border-left:8px solid #EFA59B;padding:12px 22px"><h3>Cambiar la base es tocar la regla</h3><p class="t" style="font-size:24px">hay que reescribir CargarCliente, donde vive R3</p></div>
+<div class="pin caja z4" style="left:128px;top:706px;width:1664px;height:90px;justify-content:center;padding:10px 28px;gap:6px">
+<p class="t" style="font-size:26px">Cockburn le encuentra una sola causa: <span style="font-style:italic">«el entrelazado entre la lógica del negocio y la interacción con entidades externas»</span>.</p>
+</div>
+<p class="ley">Código ilustrativo, no se compiló: el caso de uso de §3.6 escrito sin puerto. Fuente: §3.1, «La necesidad»; la cita, Cockburn [87]. En rojo, las dos líneas que atan la regla a la base.</p>
+<div class="pie"><p>AR-S76 · §3.1 · la necesidad del puerto</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Antes del nombre, la necesidad. Si CargarCliente recibe el AppDbContext y verifica R3 con una consulta de EF Core, funciona, pero se rompen tres cosas. Application tiene que referenciar a Infrastructure, y la flecha sale hacia afuera, contra la regla de dependencias. Para probar R3 hace falta una base: la prueba de E2 ya no puede usar un repositorio en memoria. Y si mañana cambia la base, o los clientes los da otro sistema, hay que reescribir el caso de uso, que es donde vive la regla. Cockburn ve el mismo problema en la pantalla y en la base, y le encuentra una sola causa: el entrelazado entre la lógica del negocio y la interacción con lo de afuera.</aside>
+</section>

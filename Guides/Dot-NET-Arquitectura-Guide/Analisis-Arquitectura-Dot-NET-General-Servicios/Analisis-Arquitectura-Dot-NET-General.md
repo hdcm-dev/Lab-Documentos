@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.23 · 29/12/2026 · las cuatro hojas que faltaban en el índice, la encuesta en el plan del análisis y las correcciones de una revisión de calidad independiente (D-64)
+> Borrador v0.24 · 29/12/2026 · el capítulo 3: del análisis a la arquitectura del código, las tres arquitecturas con el puerto y Clean con rebanadas verticales (D-65)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -30,7 +30,8 @@
   - [Qué entregás al capítulo 3](#qué-entregás-al-capítulo-3)
   - [Preguntas de repaso del capítulo 2](#preguntas-de-repaso-del-capítulo-2)
 - [Capítulo 3. Del requisito al código](#capítulo-3-del-requisito-al-código)
-  - [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto)
+  - [El recorrido del código: adónde va cada requisito, qué hacés una vez y qué repetís](#el-recorrido-del-código-adónde-va-cada-requisito-qué-hacés-una-vez-y-qué-repetís)
+  - [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto)
   - [3.2 La regla que ordena todo](#32-la-regla-que-ordena-todo)
   - [3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)](#33-decidir-y-registrar-la-arquitectura-el-adr-paso-de-diseño-di1)
   - [3.4 El esqueleto del proyecto (paso de diseño DI2)](#34-el-esqueleto-del-proyecto-paso-de-diseño-di2)
@@ -38,6 +39,7 @@
   - [3.6 Pruebas, dominio y casos de uso (pasos de implementación IM1 e IM2)](#36-pruebas-dominio-y-casos-de-uso-pasos-de-implementación-im1-e-im2)
   - [3.7 Los hosts: API REST y Blazor (paso de implementación IM4)](#37-los-hosts-api-rest-y-blazor-paso-de-implementación-im4)
   - [3.8 Si venís del esquema entidad–DAO–servicio–controlador](#38-si-venís-del-esquema-entidaddaoserviciocontrolador)
+  - [3.9 Clean con rebanadas verticales](#39-clean-con-rebanadas-verticales)
   - [Qué entregás a los capítulos 4 y 5](#qué-entregás-a-los-capítulos-4-y-5)
   - [Preguntas de repaso del capítulo 3](#preguntas-de-repaso-del-capítulo-3)
 - [Capítulo 4. Despliegue: núcleo compartido o backend con API](#capítulo-4-despliegue-núcleo-compartido-o-backend-con-api)
@@ -144,7 +146,7 @@ Alguien te habla y, de pronto, tenés que analizar, diseñar y construir una pie
 | IM | Implementación: construir y probar | IM1, escribir las pruebas |
 | EN | Entrega: mostrarle al cliente lo construido | EN2, la revisión con el cliente |
 
-Las flechas llenas son el recorrido; las punteadas, las vueltas atrás: cuando falta algo, se vuelve a un paso anterior. **No hace falta entender ahora el nombre de cada caja.** Cada paso se explica en su sección y el mapa reaparece al empezar cada capítulo. Por ahora basta con ver el orden.
+Las flechas llenas son el recorrido; las punteadas, las vueltas atrás: cuando falta algo, se vuelve a un paso anterior. **No hace falta entender ahora el nombre de cada caja.** Cada paso se explica en su sección y el mapa reaparece al empezar cada capítulo. Por ahora basta con ver el orden de las zonas y de dónde sale cada paso. Adentro de un ciclo, el orden es otro: el plan, el ADR, el esqueleto y la primera historia (el recorrido del código, al empezar el capítulo 3).
 
 **Diagrama 1. El recorrido completo: de la conversación a la pieza de software**
 
@@ -3449,67 +3451,316 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **En este tramo del viaje cambiás otra vez de sombrero: diseñás y construís.** Llegás con las carpetas del análisis y del proceso en la mano, y eso es lo que evita inventar. Lo que no está en la carpeta se pregunta, no se supone: es el antídoto del clavo ardiente (§1.1).
 
-**Los pasos del diseño y la implementación, y qué vas a lograr en cada uno.** En el mapa se llaman DI (diseño) e IM (implementación). El despliegue (DI4) es el capítulo 4, y la persistencia (IM3), el 5.
+**Los pasos del diseño y la implementación, y qué vas a lograr en cada uno.** En el mapa se llaman DI (diseño) e IM (implementación). El despliegue (DI4) es el capítulo 4. La persistencia (IM3) empieza con el repositorio de §3.6 y sigue en el 5.
 
 | Paso | Qué vas a lograr | Sección |
 |---|---|---|
-| Antes de los pasos | Entender por qué Clean Architecture ordena el código así, si venís de las capas | §3.1 y §3.2 |
+| La puerta del capítulo | Ver adónde va cada cosa que definiste y en qué orden se trabaja | [El recorrido del código](#el-recorrido-del-código-adónde-va-cada-requisito-qué-hacés-una-vez-y-qué-repetís), abajo |
+| Antes de los pasos | Reconocer la hexagonal, Onion y Clean en un proyecto, entender el puerto (por qué hace falta y cómo se aplica) y la regla que ordena todo | §3.1 y §3.2 |
 | DI1 Decidir la arquitectura | Decidir la arquitectura y dejarla registrada en un ADR | §3.3 |
 | DI2 El esqueleto | Armar los proyectos de la solución y sus referencias | §3.4 |
 | DI3 El traslado | Llevar historias, criterios y reglas a clases, métodos y pruebas | §3.5 |
 | IM1 e IM2 Pruebas, dominio y casos de uso | Escribir primero la prueba de cada criterio, y después el código que la hace pasar | §3.6 |
 | IM4 Las aplicaciones | Construir la API y la herramienta de administración sobre el mismo núcleo | §3.7 |
 | Un puente | Si venís del esquema entidad–DAO–servicio–controlador, ver a dónde va cada pieza | §3.8 |
+| Otra forma de ordenar | Si trabajás con Clean y rebanadas verticales, ordenar adentro por funcionalidad: una carpeta por caso de uso | §3.9 |
 
-### 3.1 De las capas a Clean, y qué es un puerto
+### El recorrido del código: adónde va cada requisito, qué hacés una vez y qué repetís
 
-**De qué se trata.** Antes de decidir la arquitectura hay que entender qué cambia entre la forma de organizar el código que casi todos conocen, las capas, y la que se impone hoy, Clean Architecture. No es un paso del recorrido: es lo que hay que saber para darlos. La idea central es el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da.
+**De qué se trata.** Es la puerta del capítulo. Terminaste el análisis, tenés la lista de trabajo y el plan del primer ciclo, y vas a crear el proyecto de código. Acá está adónde va, en la arquitectura, cada cosa que definiste, por el camino de las historias y por el de los casos de uso, y en qué orden se trabaja. Se lee de corrido; la tabla del final es para consultar. El detalle está en cada paso, de §3.3 a §3.7, y los formularios, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+
+**El software empieza a existir acá.** En los capítulos 1 y 2, todo fue carpeta: treinta y cinco hojas al terminar el análisis, el 27/3, y después la lista de trabajo y el plan del primer ciclo. Ni una clase. Recién ahora «el diseño y el código empiezan con el primer ciclo, el 31/3» (Anexo D, Diagrama 47). No es demora, es el antídoto que dice la apertura: con las carpetas en la mano, cada clase sale de una hoja.
+
+**La respuesta corta a «qué hacés una vez y qué repetís».** Una vez por proyecto, decidís la estructura (el ADR-0001) y armás el esqueleto de la solución. En cada ciclo, hacés un plan al empezar y una revisión al terminar. Y por cada historia o caso de uso, de a uno y de punta a punta, repetís la misma cadena: la ficha de traslado, las pruebas, el dominio y el caso de uso, la persistencia y la aplicación. (**Opinión**: es una síntesis de §2.2, de §3.3 a §3.7 y del Diagrama 47.)
+
+#### El mapa: adónde va cada cosa, por los dos caminos
+
+**Trasladar es asignar responsabilidades** (§3.5): cada cosa que definiste va al lugar de la solución que tiene con qué cumplirla. Los lugares son los cinco proyectos del esqueleto (§3.4), la carpeta de las pruebas y la de las decisiones.
+
+**Cómo leer la tabla.** La primera columna dice qué es cada lugar. Las otras dos, qué llega ahí según lo que escribiste en el análisis: historias con criterios, o casos de uso. El ejemplo es la carga de un cliente, H1 y CU-01 (§1.4). Tres aclaraciones antes de leerla:
+
+- **El núcleo** es Domain más Application. Un **puerto** es su borde, escrito en su idioma: el de entrada es lo que la aplicación ofrece (la clase del caso de uso, `CargarCliente`), y el de salida, lo que necesita de afuera (una interfaz, `IClienteRepositorio`). Los **adaptadores** están afuera: los de entrada lo llaman (Api, Web, una prueba) y los de salida lo cumplen (`ClienteRepositorio`) (§3.1).
+- **Los *hosts*** son las aplicaciones, Api y Web: reciben el pedido y llaman al núcleo (§3.7).
+- ***Boundary*, *control* y *entity*** son las tres clases de análisis del Proceso Unificado: la que habla con el entorno, la que coordina un caso de uso y la que guarda la información con sus reglas (§3.5).
+
+| El lugar de la solución | Si escribiste historias (Scrum + XP) | Si escribiste casos de uso (Proceso Unificado) |
+|---|---|---|
+| **Domain.** Lo que el negocio define: las entidades, con sus reglas adentro. `Cliente` | El glosario le da los nombres. Las reglas que la entidad cumple sola, con sus datos: R1, R2, R4 y R5 | Lo mismo. La clase *entity* |
+| **Application.** Lo que el sistema hace: una clase por caso de uso, `CargarCliente`, y los puertos | La historia H1. Las reglas que necesitan mirar a otros: R3, el DNI único | El caso de uso CU-01: la clase *control*. Los pasos del escenario principal son las líneas de su método |
+| **Infrastructure.** Lo que necesita de afuera: la base, la cola. Los adaptadores que cumplen los puertos | Lo que hay que guardar, las tareas largas: el repositorio de clientes, con el índice único que refuerza R3, y la cola de la planilla (T1) | Lo mismo |
+| **Api y Web,** los *hosts*. Quién entra y por dónde: el *endpoint* y el componente | El «Como persona de administración» y la regla R6: la política de autorización | La clase *boundary* y la precondición (**Opinión**) |
+| **`tests/`.** Cómo se confirma | Un criterio, una prueba: de E1 a E4 | Un escenario, una prueba: la prueba del DNI repetido verifica la extensión 3a |
+| **`docs/decisiones/`.** Lo que obliga a decidir: los ADR | Los requisitos que pesan en la arquitectura (hoja 32) | Lo mismo: el ADR sirve a cualquier proceso iterativo (§3.3) |
+
+**Adónde va cada regla** es la regla práctica de §3.5 (**Opinión**, allá y acá): la que la entidad cumple con sus datos va a la entidad; la que necesita mirar a otros, al caso de uso, por un puerto; y la que dice quién puede hacer qué (R6), al *host*. Las demás reglas propias de esta aplicación van al caso de uso, como RF6 en `EmitirRecibo`.
+
+**Dónde convergen los dos caminos.** En el diseño, antes de la primera clase. Con historias, la historia, sus criterios y sus reglas se reparten directamente; con casos de uso, el reparto pasa antes por las clases de análisis (Diagrama 25). De ahí en más hay un solo camino: `CargarCliente` en Application, `Cliente` en Domain, la misma prueba del DNI repetido y el mismo ADR-0001. Con el camino cambia la hoja de la que sale cada pieza, no la pieza. Es lo que dice §3.5: «Hay dos caminos de entrada, según la corriente que elegiste, y un solo destino: las capas de Clean.» El ejercicio usa los dos a la vez: arriba de `CargarCliente` dice `// CU-01 Cargar un cliente nuevo`, y su prueba dice `// E2 → R3` (§3.6).
+
+**Si elegiste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
+
+**Mucho no va al código, y sirve igual.** Las entrevistas, el mapa de interesados, el objetivo y el alcance, el acta y el *baseline* no se vuelven clases: dicen quién valida, qué rol da permisos, qué queda afuera y contra qué versión se prueba. La lista de trabajo y el plan del ciclo tampoco: dicen qué se traslada primero.
+
+#### La ficha de traslado: la hoja donde se decide
+
+**El mapa se aplica de a una historia, en una hoja: la ficha de traslado** (F25, §3.5). Es el puente entre las carpetas y el código: la abrís con la hoja de la historia, la lista de reglas y el glosario al lado, y en cada línea decidís un destino. Va en `docs/diseno/traslado/`, antes de programar, y las pruebas y el código la siguen «al pie de la letra».
+
+| Línea de la ficha | Qué decidís | Con H1 (la tabla de traslado de §3.5) |
+|---|---|---|
+| Historia | De qué hoja sale | H1, cargar un cliente nuevo (hoja 27) |
+| Caso de uso | La clase de Application | `CargarCliente` |
+| Entidades | Las clases de Domain | `Cliente` |
+| Reglas → dónde | Quién tiene los datos para cumplir cada regla | R1 y R2, el constructor de `Cliente`; R3, el caso de uso; R6, el *host* |
+| Criterios → pruebas | Qué prueba confirma cada criterio | De E1 a E4, una prueba por criterio |
+| Puertos | Qué necesita el caso de uso de afuera | `IClienteRepositorio`; su adaptador, en Infrastructure |
+| ADR | Qué decisión la condiciona | ADR-0001 (en la ficha de H8, el ADR-0003) |
+| Lo que la carpeta no responde | Qué vuelve al análisis | Una pregunta, P__ |
+
+El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 es de las hojas que el ejemplo no numera (Anexo D): su contenido es la tabla de traslado de §3.5, y en una carpeta real toma el número siguiente.
+
+**Con casos de uso, la misma ficha anota el reparto** (**Opinión**: el F25 está escrito para una historia): donde dice «Historia» va CU-01, y donde dice «Criterios», sus escenarios.
+
+**Con la ficha va el plan de pruebas** (F26, §3.6): qué prueba cumple cada criterio, y que falle antes de escribir el código. El de H1 es la hoja 39.
+
+**Si la carpeta no responde, se vuelve al análisis.** Una palabra que nadie definió, o una regla que ninguna hoja dice, no se resuelven en el código: van como pregunta a la hoja de preguntas abiertas (F7) o, si cambian algo aprobado, al registro de cambios (F18) (§3.5, «Los casos difíciles»). Es la última línea de la ficha.
+
+#### El tiempo: qué hacés una vez y qué repetís
+
+**El mapa dice adónde; esta tabla dice cuándo** (**Opinión**: ordena en el tiempo lo que dicen §2.2, §3.3 a §3.7 y el Diagrama 47). Las hojas y las fechas son las del ejercicio, hipotético. La sección de cada paso de este capítulo está en la tabla de la apertura.
+
+| Cuándo | Qué hacés | Qué dejás | Formulario |
+|---|---|---|---|
+| **Una vez por proyecto**, al empezar el primer ciclo | DI1. El ADR que fija la estructura | El ADR-0001, Clean Architecture (hoja 38, 1/4) | F24 |
+| | DI2. El esqueleto | `Distribuidora.sln` con sus cinco proyectos; compila vacía | — |
+| **En cada ciclo** (o iteración) | PL2, al empezar. El plan del ciclo (§2.2) | El objetivo, las tareas de cada ítem y la *Definition of Done* (ciclo 1: hoja 37, 31/3) | F22 |
+| | EN1 y EN2, al terminar. Entregar y revisar (§2.3) | El acta de la revisión (ciclo 1: hoja 40, 13/4) | F23 |
+| | PL1. La lista se ajusta (§2.1) | Una versión nueva de la lista de trabajo | F21 |
+| **Por cada historia** (o caso de uso) | DI3. El traslado | La ficha de traslado | F25 |
+| | IM1. Las pruebas primero | El plan de pruebas y las pruebas, que fallan | F26 |
+| | IM2. El dominio y el caso de uso | Las clases de Domain y de Application; las pruebas pasan | — |
+| | IM3. La persistencia (sigue en el capítulo 5) | El repositorio, su mapeo y su migración, en Infrastructure | F28 |
+| | IM4. Las aplicaciones | El *endpoint* y el componente, sin reglas propias | — |
+| **Cuando toca decidir** | DI1 otra vez. Una decisión que no fija la estructura | Otro ADR: en el ejercicio, el 0002 y el 0003 | F24 |
+| | DI4. El despliegue (capítulo 4): una vez, cuando ya hay núcleo y aplicaciones que lo usan | La lista de control (hoja 41, 20/4) y el ADR-0004 | F27 |
+| **Cuando la carpeta no responde** | Volver al análisis (§1.1 y §3.5) | Una pregunta o un cambio | F7 o F18 |
+
+**La tabla agrupa por frecuencia, no por fecha.** En el ciclo 1, el orden es: el plan del ciclo, el ADR-0001, el esqueleto y la cadena de H1. Son los pasos de «Cómo arranca el ciclo 1», más abajo.
+
+**El esqueleto no es un ciclo aparte.** Se arma una sola vez, pero adentro del ciclo 1 y con la primera historia: un *sprint* sólo de infraestructura no deja nada usable que mostrar. §2.2 propone «una rebanada delgada de H1 que atraviese todas las capas: el esqueleto se construye mientras se construye la carga de un cliente» (esa rebanada es lo que se entrega en un ciclo; la rebanada vertical de §3.9 es otra cosa: dónde vive el código). Por eso la primera tarea de H1 en el plan es crear la solución. El ejercicio no le da hoja ni fecha: el Diagrama 47 lo pone entre el ADR-0001 y la primera prueba, los dos del 1/4.
+
+**Los demás ADR se escriben cuando toca decidir, no todos al principio** (§3.3). El ADR-0002 dice cómo se hace la cola de trabajos (T1), que ya estaba en la lista por el requisito de la planilla; el ejercicio no le da fecha ni hoja. El ADR-0003, la herencia de los recibos, sale de las reglas de H8, y lo nombra su ficha de traslado en el ciclo 3 (hoja 42, 28/4). El ADR-0004, el despliegue, quedó abierto desde el ADR-0001; se trabaja en el ciclo 2, con la lista de control del 20/4, y sigue propuesto.
+
+#### Cómo arranca el ciclo 1: H1, de la hoja a la aplicación
+
+**Es el ciclo 1 del ejercicio, del 31/3 al 13/4, con H1 (cargar un cliente nuevo) y H4 (ver la lista de clientes).** En cada paso: qué abrís, qué escribís y dónde queda. El código está en §3.6 y §3.7; acá no se repite.
+
+| En el ciclo 1 | Qué abrís | Qué escribís | Dónde queda |
+|---|---|---|---|
+| 1. El plan del ciclo 1 (PL2; hoja 37, 31/3) | La lista de trabajo (hoja 36): H1 y H4 son los dos primeros ítems | El objetivo, las tareas de cada historia y la *Definition of Done* | `docs/proceso/sprints/` |
+| 2. El ADR-0001 (DI1; hoja 38, 1/4) | Los requisitos que pesan en la arquitectura (hoja 32): dos aplicaciones que comparten clientes y reglas | La decisión: Clean Architecture, con las dependencias hacia adentro | `docs/decisiones/` |
+| 3. El esqueleto (DI2) | El ADR-0001 | La solución, con Domain, Application, Infrastructure, Api y Web; compila vacía | `Distribuidora.sln` y `src/` |
+| 4. La ficha de traslado de H1 (DI3) | La hoja de H1 (hoja 27), la lista de reglas (hoja 30) y el glosario | Adónde va cada pieza: la tabla de «La ficha de traslado», más arriba | `docs/diseno/traslado/` |
+| 5. Las pruebas, que fallan (IM1; su plan es la hoja 39, 1/4) | Los criterios, de E1 a E4 | El plan de pruebas y las cuatro pruebas, con un repositorio falso en memoria. Fallan: todavía no hay código | `docs/diseno/pruebas/` y `tests/` |
+| 6. La entidad y el caso de uso (IM2) | La ficha de traslado | `Cliente`, que valida R1 y R2: pasan E3 y E4. Después `CargarCliente`, que verifica R3 por el puerto `IClienteRepositorio`: pasan E2 y E1 | Domain y Application |
+| 7. El repositorio (IM3) | La ficha de traslado, en el puerto y en R3 | `ClienteRepositorio`, con EF Core, el índice único por DNI y su migración | Infrastructure |
+| 8. Las aplicaciones (IM4) | La lista de reglas, en R6 | El *endpoint* `POST /api/v1/clientes`, sólo para administración, y el componente `Clientes.razor`. Llaman a `CargarCliente`, sin reglas propias | Api y Web |
+
+**Los pasos 3 y 5 a 8 son las siete tareas de H1 en el plan** (hoja 37). El ADR, la ficha de traslado y el plan de pruebas son hojas del diseño, que el plan no lista como tareas. Las fechas son las del ejercicio: el 31/3, el plan; el 1/4, el ADR-0001 y el plan de pruebas; los demás pasos no tienen fecha.
+
+**Después viene H4, con la misma cadena** (`ListarClientes` y `GET /api/v1/clientes`), y el 13/4, la revisión (hoja 40): la gerente y administración ven las dos historias funcionando.
+
+**Si escribiste casos de uso, cambian cuatro pasos:**
+
+- **En el 1,** el plan es el de la iteración (§2.5): en el ejercicio, la iteración 1 de *elaboration*, con CU-01 y el listado.
+- **En el 4,** abrís CU-01 (§1.4) y repartís su comportamiento en *boundary*, *control* y *entity* (Diagrama 25); el diagrama de secuencia baja sus pasos a mensajes (Diagrama 28).
+- **En el 5,** hay una prueba por escenario: la del DNI repetido verifica la extensión 3a.
+- **En el 6,** las líneas del método siguen los pasos 2 a 5 del escenario principal. Con historias nadie te da ese orden: lo fijás vos en la ficha (**Opinión**).
+
+El ADR, el esqueleto, el repositorio y las aplicaciones no cambian.
+
+#### El ciclo siguiente, y la vuelta del código a la hoja
+
+**En el ciclo 2, del 14/4 al 27/4, el esqueleto ya existe.** Cada historia nueva suma sus clases a los proyectos que ya están. Lo que se repite es la cadena, de la ficha a la aplicación. El plan elige del tope de la lista, que la revisión del 13/4 ajustó: H5 subió al primer lugar, y con ella el ítem técnico T1 (§2.3).
+
+**Del código se vuelve a la hoja.** La prueba `Dni_repetido_se_rechaza` lleva el comentario `// E2 → R3`. El plan de pruebas de H1 (hoja 39) dice que cumple E2. Y E2 está en la hoja de H1 (hoja 27), que dice de qué ficha de requisito y de qué entrevista sale. Es la cadena del Diagrama 13 (§1.7), recorrida al revés.
+
+**Opinión: tres marcas alcanzan** para que esa vuelta exista, y los formularios del Anexo D ya las prevén:
+
+- **el código del criterio, de la regla o del caso de uso,** en un comentario, al lado de la línea que lo cumple (`// E2 → R3`, `// R1`, `// CU-01`);
+- **la ficha de traslado y el plan de pruebas** de cada historia (F25 y F26);
+- **la línea «Lo pide» de cada ADR** (F24). El ADR-0001 del ejercicio sigue la plantilla de Nygard, que no la trae.
+
+Si una regla aparece en dos lugares del código, o un criterio no tiene prueba, el traslado no se hizo (§3.5).
+
+#### Para consultar: los productos de las carpetas, y adónde va cada uno
+
+**Para cuando tengas una hoja en la mano y quieras saber qué se hace con ella.** Los productos van agrupados; la hoja y la fecha de cada uno en el ejercicio están en el Diagrama 47 del [Anexo D](Anexo-D-Formularios-Y-Repositorio.md). La matriz de trazabilidad de §1.7 ya lo anticipa para H1, H5 y H8, en su columna «Va a ser (capítulo 3)».
+
+| Producto de la carpeta (formulario) | Adónde va |
+|---|---|
+| La portada, la lista para antes de salir, la carátula y el índice, el pedido de reunión, el plan del análisis y el cierre del paso (F0 a F3, F19 y F8) | **No van al código.** Ordenan el trabajo: el número de hoja es el que nombran una ficha o un ADR |
+| Las entrevistas, las observaciones, las guías y la encuesta (F4, F17 y F29) | **No van directo.** Llegan por una ficha de requisito, una historia o una regla, que dice de qué hoja sale |
+| El inventario, las fichas de los documentos y la descripción de un proceso (F6, F15 y F20) | **No van directo.** Dan los campos de los requisitos y de las reglas: el código de importación del recibo termina en `CodigoImportacion` |
+| El mapa de interesados (F5) | **No va al código.** Dice quién valida y qué roles hay; el rol con permisos propios llega por la regla R6 |
+| El objetivo y el alcance (F16) | **No va al código.** La meta vuelve en el *Product Goal*; lo que «no incluye» no tiene caso de uso (**Opinión**) |
+| Las preguntas abiertas y el registro de cambios (F7 y F18) | **Sólo cuando se cierran.** P3, respondida, es la propiedad `Activo` de `Cliente`; C1, aprobado, volvió como la historia H7 |
+| La ficha de requisito (F9) | **Se reparte.** El requisito, a la historia; las *conditions* con números, a los requisitos que pesan; las *constraints* impuestas se respetan sin decidirlas |
+| El glosario y la tabla de traducción | **Domain:** los nombres de las clases |
+| La decisión del camino (F10) | **No va al código.** Dice por cuál de las dos columnas del mapa llegás |
+| La historia o el caso de uso (F11) | **Application:** la clase del caso de uso. El «para…» no va: ordena la lista |
+| Los criterios o los escenarios de un caso de uso | **`tests/`:** una prueba por cada uno |
+| Las tarjetas de Example Mapping | **Como lo que son:** las azules, reglas o criterios; las verdes, los datos de las pruebas; las rojas, preguntas abiertas |
+| La lista de reglas (F12) | **Domain, Application o el *host*,** según quién tiene los datos para cumplir cada una |
+| Los requisitos que pesan en la arquitectura (F13) | **A un ADR** (F24), y de ahí al esqueleto o a un adaptador de Infrastructure |
+| El acta de validación y el *baseline* (F14) | **No van al código.** Fijan la versión contra la que se prueba |
+| La lista de trabajo (F21) | **No va al código.** Dice qué se traslada primero; el ítem técnico T1 termina en Infrastructure |
+| El plan del ciclo, o de la iteración, y la *Definition of Done* (F22) | **Las tareas son las piezas,** en el orden en que se construyen; la *Definition of Done* dice cuándo una pieza cuenta |
+| El acta de la revisión (F23) | **No va al código.** Ajusta la lista y manda lo nuevo al análisis |
+
+#### Para seguir: las preguntas de cada paso
+
+**Las preguntas para crear las clases están en cada paso**, en su parte «En el campo»: «¿qué requisito pide esta decisión?» ([§3.3](#en-el-campo-la-mesa-de-diseño)); «¿el nombre dice de qué negocio se trata?» ([§3.4](#en-el-campo-el-repositorio)); «¿de qué hoja de la carpeta sale esto?», «¿qué clase tiene la información para cumplir esta regla?» y «¿cómo se prueba este criterio?» ([§3.5](#en-el-campo-la-mesa-de-diseño-con-la-carpeta-abierta)); y «¿qué criterio prueba esta prueba?» ([§3.6](#en-el-campo-el-repositorio-y-la-integración)).
+
+### 3.1 Hexagonal, Onion y Clean, y qué es un puerto
+
+**De qué se trata.** Antes de decidir la arquitectura conviene reconocer las tres que vas a encontrar en proyectos .NET: la hexagonal, Onion y Clean. Comparten una regla, las dependencias apuntan hacia adentro, y una pieza, el puerto: el borde del núcleo, escrito en su idioma, que dice lo que la aplicación ofrece y lo que necesita, sin saber quién está del otro lado. No es un paso del diseño ni del código: es lo que hay que saber para darlos. Vas a ver la misma solución bajo cada una, cómo reconocerlas y el puerto a fondo: por qué hace falta y cómo se aplica.
 
 #### Lo esencial
 
-**El caso evidente.** La carga de un cliente necesita guardar el cliente. En las capas, el servicio llama directo al DAO de la base. Con un puerto, el caso de uso dice «necesito algo que guarde clientes» (una interfaz), y la base es uno de los que pueden cumplirlo; una prueba, otro.
+**El caso evidente.** La carga de un cliente necesita saber si el DNI ya existe y guardar el cliente. Si el caso de uso se lo pregunta directo a la base, R3 queda atada a EF Core: probarla pide una base, y cambiar la base es tocar la regla. Con un puerto, el caso de uso dice «necesito algo que guarde clientes» (una interfaz), y la base es uno de los que pueden cumplirlo; una prueba, otro.
 
-**En una línea.** Un **puerto** es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los **adaptadores**, afuera, la cumplen.
+**En una línea.** Un **puerto** es el borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como `IClienteRepositorio`). Los **adaptadores** están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (`ClienteRepositorio`). Las tres arquitecturas lo usan igual: cambian en cuánto ordenan el adentro.
 
-#### Más a fondo: de las capas a los puertos
+#### Más a fondo: tres arquitecturas, una regla
 
-**Contexto.** Abrís el editor. La forma de organizar el código que conocés es la de capas: la vista llama al servicio, el servicio al DAO, el DAO a la base. Con la llegada del código asistido por IA se está imponiendo Clean Architecture (observación de quien escribe el documento). ¿Qué cambia y por qué?
+**Contexto.** Conocés las capas: la vista llama al servicio, el servicio al DAO, el DAO a la base (§3.8). Con el código asistido por IA se impone Clean Architecture (observación de quien escribe el documento), que reúne propuestas anteriores; dos te las vas a cruzar con su nombre.
 
-**De las capas a Clean.** El esquema en capas (UI, BLL, DAL) se describe en §3.8. Clean reúne propuestas anteriores: *"Over the last several years we’ve seen a whole range of ideas regarding the architecture of systems. These include:"* («en los últimos años vimos toda una serie de ideas sobre la arquitectura de sistemas. Entre ellas:»), y la lista incluye *"Hexagonal Architecture (a.k.a. Ports and Adapters) by Alistair Cockburn"* («la *Hexagonal Architecture* (alias *Ports and Adapters*) de Alistair Cockburn») y *"Onion Architecture by Jeffrey Palermo"* («la *Onion Architecture* de Jeffrey Palermo»). Y concluye: *"Though these architectures all vary somewhat in their details, they are very similar."* («aunque estas arquitecturas varían algo en sus detalles, son muy parecidas.») [28]
+| | Hexagonal (*Ports and Adapters*) | Onion | Clean |
+|---|---|---|---|
+| Quién y cuándo | Alistair Cockburn, 2005 [87] | Jeffrey Palermo, 2008 [88] | Robert C. Martin, 2012 [28] |
+| Qué define | Un adentro, la aplicación, que habla por puertos con lo de afuera; cada tecnología se enchufa con un adaptador, de uno de dos lados | Capas concéntricas dentro del núcleo, el *application core*: el *Domain Model* en el centro y, alrededor, *Domain Services* y *Application Services*, como las nombra su diagrama. *"Only the interface is in the application core."* («en el núcleo de la aplicación sólo está la interfaz.») | Cuatro círculos con nombre, de las entidades a los *frameworks*, y la regla que los ordena (§3.2) |
+| Qué deja abierto | Cómo se ordena el adentro: el artículo trata a la aplicación como un todo (**Opinión**: lectura de quien escribe) | Cuántas capas: *"The number of layers in the application core will vary"* («la cantidad de capas del *application core* varía») | Cuántos círculos: *"the circles are schematic"* (§3.2) |
 
-**El puerto viene de la arquitectura hexagonal** (Cockburn, 2005) [87]:
+**La regla común: las dependencias apuntan hacia adentro.** Cockburn la dice con el adentro y el afuera: *"The rule to obey is that code pertaining to the inside part should not leak into the outside part."* («la regla que hay que respetar es que el código que pertenece a la parte de adentro no se filtre a la de afuera.») [87] Palermo, con las capas: *"code cannot depend on layers further out from the core."* («el código no puede depender de capas más alejadas del núcleo.») [88] Martin la llama *Dependency Rule* (§3.2). El mecanismo también es el mismo, la inversión de dependencias: *"The Onion Architecture relies heavily on the Dependency Inversion principle."* («la *Onion Architecture* se apoya mucho en el *Dependency Inversion principle*.») [88]
 
-- **Su propósito:** *"Allow an application to equally be driven by users, programs, automated test or batch scripts"* («permitir que una aplicación sea manejada por igual por usuarios, programas, pruebas automáticas o *batch scripts*»).
-  - *Ejemplo en el ABM:* `CargarCliente` se puede ejecutar desde el componente Blazor, desde la API, desde una prueba (`CargarClienteTests`) o desde un proceso nocturno que importe clientes de un archivo (este último es hipotético).
-- **El puerto:** *"A port identifies a purposeful conversation."* («un *port* identifica una conversación con un propósito.»); *"The protocol takes the form of an application program interface (API)."* («el protocolo toma la forma de una *application program interface (API)*.»)
-  - *Ejemplo en el ABM:* `IClienteRepositorio` es la conversación «consultar y guardar clientes». Su protocolo son los cinco métodos que tiene en §3.6.
-- **El adaptador:** *"For each external device there is an adapter that converts the API definition to the signals needed by that device"* («por cada dispositivo externo hay un *adapter* que convierte la definición de la API en las señales que ese dispositivo necesita»).
-  - *Ejemplo en el ABM:* `ClienteRepositorio` convierte `AgregarAsync` en un `INSERT`, a través de EF Core. Del otro lado del hexágono, el endpoint convierte un `POST` con JSON en un `CargarClienteComando`.
-- **Dos lados:** *"A primary actor is an actor that drives the application"* («un *primary actor* es un actor que maneja la aplicación»); *"A secondary actor is one that the application drives"* («un *secondary actor* es uno al que la aplicación maneja»); *"They could be also called driving adapters and driven adapters."* («también se los podría llamar *driving adapters* y *driven adapters*.»)
-  - *Ejemplo en el ABM:* una persona de administración, a través del formulario, y una prueba automática son *primary actors*. La base SQL Server es un *secondary actor*.
-- **El hexágono no importa:** *"The hexagon is not a hexagon because the number six is important"* («el hexágono no es un hexágono porque el número seis sea importante»); *"The term hexagonal architecture comes from this visual effect."* («el término *hexagonal architecture* viene de ese efecto visual.»)
+**Cómo se relacionan.**
 
-**Onion (Palermo, 2008) pone la interfaz en el centro** [88]:
+- **Clean reúne a las otras dos.** Martin las pone primeras en la lista de propuestas que reúne, que sigue con *Screaming Architecture*, DCI y BCE (§3.2), y concluye: *"Though these architectures all vary somewhat in their details, they are very similar."* («aunque estas arquitecturas varían algo en sus detalles, son muy parecidas.») [28]
+- **Onion reconoce a la hexagonal:** *"Hexagonal architecture and Onion Architecture share the following premise: Externalize infrastructure and write adapter code so that the infrastructure does not become tightly coupled."* («la *Hexagonal architecture* y la *Onion Architecture* comparten esta premisa: sacar la infraestructura afuera y escribir código adaptador para que la infraestructura no quede acoplada.») [88]
+- **Opinión.** Toda solución Clean es hexagonal en sus bordes: sus adaptadores cumplen puertos. Al revés no: una solución hexagonal puede tener el adentro sin ordenar, con las reglas de la entidad y las del caso de uso en la misma clase. Onion y Clean ordenan ese adentro; Clean, además, le pone nombre a cada círculo. Este documento usa Clean, y de la hexagonal toma el puerto y el adaptador.
 
-- *"The fundamental rule is that all code can depend on layers more central"* («la regla fundamental es que todo el código puede depender de capas más centrales»), y *"code cannot depend on layers further out from the core."* («el código no puede depender de capas más alejadas del núcleo.»)
-- *"Only the interface is in the application core."* («en el núcleo de la aplicación sólo está la interfaz.»); *"Out on the edge, we would find a class that implements a repository interface."* («afuera, en el borde, está la clase que implementa una *repository interface*.»)
-- *"The Onion Architecture relies heavily on the Dependency Inversion principle."* («la *Onion Architecture* se apoya mucho en el *Dependency Inversion principle*.»)
+#### La misma solución, en tres árboles
 
-**Clean usa el mismo mecanismo:** *"We usually resolve this apparent contradiction by using the Dependency Inversion Principle."* («esta contradicción aparente la resolvemos con el *Dependency Inversion Principle*.»); *"So we have the use case call an interface (Shown here as Use Case Output Port) in the inner circle, and have the presenter in the outer circle implement it."* («hacemos que el *use case* llame a una interfaz (acá, *Use Case Output Port*) del círculo de adentro, y que el *presenter* del círculo de afuera la implemente.») [28]
+**Ilustrativo.** Ni Cockburn ni Palermo ni Martin prescriben una estructura de carpetas para .NET: los tres árboles son una lectura de quien escribe (**Opinión**). Es la misma solución del ejercicio (§3.6), con la prueba de E2 y su falso en memoria; cambia dónde cae cada pieza y cómo se llama lo que la contiene. A la derecha, qué es cada parte en el vocabulario de esa arquitectura.
 
-**Qué es un puerto, conceptualmente.** Es la conversación que la aplicación necesita tener con el exterior, escrita como interfaz y **en el idioma de la aplicación**, no en el de la tecnología. Por eso lo define Application: describe lo que el caso de uso necesita (`ExisteDniAsync`, `AgregarAsync`), no lo que la base sabe hacer. Schuchert lo dice así: *"The interface should comprise methods that make sense to goals of a user in a domain, not to a database."* («la interfaz debería tener métodos que tengan sentido para los objetivos de un usuario en un dominio, no para una base de datos.») [91]
+**Hexagonal: un adentro y puertos de los dos lados.**
 
-*Ejemplo en el ABM* (ilustrativo):
-
-```csharp
-// En el idioma de la aplicación: lo que el caso de uso necesita
-Task<bool> ExisteDniAsync(string dni, CancellationToken ct);
-
-// En el idioma de la base: el caso de uso tendría que saber SQL
-Task<int> EjecutarEscalarAsync(string sql, object parametros);
+```text
+src/
+├─ Distribuidora.Application          la aplicación: el adentro del hexágono
+│  ├─ Cliente                         adentro, sin un orden que el patrón fije
+│  ├─ CargarCliente                   el caso de uso, detrás del puerto de entrada
+│  └─ Ports/
+│     ├─ Driving/ICargarCliente       puerto que maneja la aplicación (primario)
+│     └─ Driven/IClienteRepositorio   puerto que la aplicación maneja (secundario)
+├─ Distribuidora.Adapters.Api         adaptador primario: el endpoint POST
+├─ Distribuidora.Adapters.Web         adaptador primario: Clientes.razor
+└─ Distribuidora.Adapters.SqlServer   adaptador secundario: ClienteRepositorio, con EF Core
+tests/
+├─ CargarClienteTests                 adaptador primario: la prueba
+└─ RepositorioEnMemoria               adaptador secundario: el falso, en memoria
 ```
 
-En el ABM de §3 hay puertos de los dos lados:
+**Onion: el núcleo en capas, con la interfaz cerca del centro.**
+
+```text
+src/
+├─ Distribuidora.Core                       el application core
+│  ├─ Domain.Model/Cliente                  el centro: estado y comportamiento
+│  ├─ Domain.Services/IClienteRepositorio   primera capa alrededor: repository interfaces
+│  └─ Application.Services/CargarCliente    una capa más afuera, todavía en el núcleo
+├─ Distribuidora.Infrastructure             afuera (Infrastructure): ClienteRepositorio
+├─ Distribuidora.UI.Api                     afuera (UI): el endpoint POST
+└─ Distribuidora.UI.Web                     afuera (UI): Clientes.razor
+tests/                                      afuera (Tests)
+├─ CargarClienteTests
+└─ RepositorioEnMemoria
+```
+
+**Clean: los círculos con nombre, como en el ejercicio (§3.4 y el árbol del [Anexo D](Anexo-D-Formularios-Y-Repositorio.md)).**
+
+```text
+src/
+├─ Distribuidora.Domain           entidades
+│  └─ Cliente
+├─ Distribuidora.Application      casos de uso, con sus puertos
+│  ├─ CargarCliente
+│  └─ IClienteRepositorio
+├─ Distribuidora.Infrastructure   adaptador; EF Core es el framework
+│  └─ ClienteRepositorio
+├─ Distribuidora.Api              adaptador: el endpoint POST; ASP.NET Core es el framework
+└─ Distribuidora.Web              adaptador: Clientes.razor; Blazor es el framework
+tests/                            afuera: las pruebas
+├─ CargarClienteTests
+└─ RepositorioEnMemoria
+```
+
+**Qué mirar.** `IClienteRepositorio` está siempre adentro, y `ClienteRepositorio`, siempre afuera. Cambia dónde cae la interfaz: en los puertos del lado manejado, en la hexagonal; en Onion, en *"The first layer around the Domain Model"* («la primera capa alrededor del *Domain Model*») [88]; en Clean, con los casos de uso. `Cliente` tiene lugar propio, en el centro, en Onion y en Clean. `ICargarCliente` es ilustrativo: en §3.6 el puerto de entrada es la clase del caso de uso.
+
+#### Cómo reconocer cada una en un proyecto
+
+**Las señales** (**Opinión**: son las que suelen aparecer; ninguna es obligatoria):
+
+| Señal | Hexagonal | Onion | Clean | Capas (§3.8) |
+|---|---|---|---|---|
+| Nombres de proyectos o carpetas | `Ports` y `Adapters`; a veces `Driving` y `Driven`, o `In` y `Out` | `Core`, con `Domain.Model`, `Domain.Services` y `Application.Services` | `Domain`, `Application` e `Infrastructure` | `UI` o `Web`, `BLL` o `Services`, `DAL` o `Data`; clases `ClienteService` y `ClienteDao` |
+| Dónde está la interfaz del repositorio | En `Ports`, del lado manejado | En `Core`, en la capa que rodea al modelo | En `Application` | En la DAL, al lado de su implementación, o no hay interfaz |
+| Hacia dónde apuntan las referencias | De los adaptadores a la aplicación | De todo hacia `Core` | De todo hacia `Domain`; `Infrastructure` referencia a `Application` | De arriba hacia abajo: UI, BLL, DAL |
+
+**Lo que decide son las referencias, no los nombres** (**Opinión**). En la práctica los nombres se mezclan: hay soluciones Clean con una carpeta `Ports` y esquemas en capas con un proyecto `Core`. Para saber cuál tenés delante, abrí el `.csproj` del proyecto que tiene las reglas:
+
+- si tiene un `ProjectReference` al proyecto de datos, o si Domain tiene un `PackageReference` a EF Core, las dependencias apuntan hacia afuera: es el esquema en capas, se llame como se llame (§3.8);
+- si sólo Application referencia a EF Core, sin un puerto de repositorio, es una variante de Clean, como la plantilla de Taylor, con su precio (§3.9);
+- si no los tiene, y es el proyecto de datos el que referencia al de las reglas, es una de las tres; los nombres y cuánto se ordena el adentro te dicen cuál.
+
+#### El puerto: por qué hace falta y cómo se aplica
+
+**La necesidad: sin puerto, las reglas quedan atadas a la base.** Así se vería `CargarCliente` hablándole directo a EF Core (*código ilustrativo, no se compiló*):
+
+```csharp
+// Application, sin puerto: el caso de uso usa el DbContext de Infrastructure
+public sealed class CargarCliente(AppDbContext db)
+{
+    public async Task<int> EjecutarAsync(CargarClienteComando cmd, CancellationToken ct = default)
+    {
+        var cliente = new Cliente(cmd.Dni, cmd.Nombre, cmd.Telefono, cmd.Email);
+        if (await db.Clientes.AnyAsync(u => u.Dni == cliente.Dni, ct))   // R3, escrita en EF Core
+            throw new ReglaDeNegocioException("El DNI ya está registrado.");
+        db.Clientes.Add(cliente);
+        await db.SaveChangesAsync(ct);
+        return cliente.Id;
+    }
+}
+```
+
+Funciona, y se rompen tres cosas:
+
+1. **La flecha sale hacia afuera.** Application referencia a Infrastructure para conocer `AppDbContext`, contra la regla de §3.2.
+2. **Para probar R3 necesitás una base.** La prueba de E2, `Dni_repetido_se_rechaza`, ya no puede usar un repositorio en memoria: es la dificultad que Microsoft señala en el esquema en capas (§3.8) [2].
+3. **Cambiar la base es tocar la regla.** Si mañana los clientes se guardan en otra base, o los da otro sistema por una API (hipotético), hay que reescribir `CargarCliente`, donde vive R3.
+
+Cockburn ve el mismo problema del lado de la pantalla y del lado de la base, y le encuentra una sola causa: *"the entanglement between the business logic and the interaction with external entities"* («el entrelazado entre la lógica del negocio y la interacción con entidades externas») [87]. De ahí sale el propósito del patrón: *"Allow an application to equally be driven by users, programs, automated test or batch scripts, and to be developed and tested in isolation from its eventual run-time devices and databases."* («permitir que una aplicación sea manejada por igual por usuarios, programas, pruebas automáticas o *batch scripts*, y que se desarrolle y se pruebe aislada de los dispositivos y las bases con que va a correr.»)
+
+- *Ejemplo en el ABM:* `CargarCliente` se puede ejecutar desde el componente Blazor, desde la API, desde una prueba o desde un proceso nocturno que importe clientes de un archivo (hipotético). Sin puerto, los cuatro necesitan la base de verdad.
+
+**Qué es: una conversación con un propósito.** El nombre viene de los puertos de una computadora: *"any device that adheres to the protocols of a port can be plugged into it"* («cualquier dispositivo que respete los protocolos de un *port* se puede enchufar en él») [87].
+
+- **El puerto:** *"A port identifies a purposeful conversation."* («un *port* identifica una conversación con un propósito.»); *"The protocol takes the form of an application program interface (API)."* («el protocolo toma la forma de una *application program interface (API)*.») *Ejemplo en el ABM:* `IClienteRepositorio` es la conversación «consultar y guardar clientes». Su protocolo son los cinco métodos que tiene en §3.6.
+- **El adaptador:** *"For each external device there is an adapter that converts the API definition to the signals needed by that device"* («por cada dispositivo externo hay un *adapter* que convierte la definición de la API en las señales que ese dispositivo necesita»), y *"There will typically be multiple adapters for any one port"* («normalmente hay varios *adapters* para un mismo *port*») [87]. *Ejemplo en el ABM:* `ClienteRepositorio` convierte `AgregarAsync` en un `INSERT`, con EF Core; `RepositorioEnMemoria`, en un agregado a una lista. Del otro lado, el endpoint convierte un `POST` con JSON en un `CargarClienteComando`.
+- **En Clean, el mismo concepto:** *"So we have the use case call an interface (Shown here as Use Case Output Port) in the inner circle, and have the presenter in the outer circle implement it."* («hacemos que el *use case* llame a una interfaz (acá, *Use Case Output Port*) del círculo de adentro, y que el *presenter* del círculo de afuera la implemente.») [28]
+
+**En el idioma de la aplicación, no en el de la tecnología.** Por eso lo define Application: describe lo que el caso de uso necesita, `ExisteDniAsync(dni, ct)`, y no lo que la base sabe hacer, como un `EjecutarEscalarAsync(sql, parametros)` que obligaría al caso de uso a saber SQL (ilustrativo). Schuchert: *"The interface should comprise methods that make sense to goals of a user in a domain, not to a database."* («la interfaz debería tener métodos que tengan sentido para los objetivos de un usuario en un dominio, no para una base de datos.») [91]
+
+**Hay puertos de los dos lados:** *"A primary actor is an actor that drives the application"* («un *primary actor* es un actor que maneja la aplicación»); *"A secondary actor is one that the application drives"* («un *secondary actor* es uno al que la aplicación maneja»); *"They could be also called driving adapters and driven adapters."* («también se los podría llamar *driving adapters* y *driven adapters*.») [87] En el ABM, la persona de administración y la prueba son *primary actors*; la base, un *secondary actor*. Y el hexágono es sólo el dibujo: *"The hexagon is not a hexagon because the number six is important"* («el hexágono no es un hexágono porque el número seis sea importante»).
 
 **Diagrama 18. Los dos lados del hexágono en el ABM**
 
@@ -3536,21 +3787,42 @@ flowchart LR
     RE -.->|"implementa"| PR
 ```
 
-- **Puerto de entrada:** lo que la aplicación ofrece. Los adaptadores que la manejan son el endpoint, el componente y la prueba. En §3.6 el puerto de entrada son las clases de caso de uso; también podría ser una interfaz.
+- **Puerto de entrada:** lo que la aplicación ofrece. Lo manejan el endpoint, el componente y la prueba. En §3.6 son las clases de caso de uso; también podría ser una interfaz.
 - **Puerto de salida:** lo que la aplicación necesita. Lo define Application (`IClienteRepositorio`) y lo implementa un adaptador de Infrastructure (`ClienteRepositorio`).
 
-**Inyección de dependencias no es lo mismo que inversión de dependencias.** En el esquema en capas también se inyectaba el DAO con un contenedor. La diferencia está en **dónde vive la interfaz**:
+**Cómo se aplica, paso a paso, en el ejercicio.** Es el camino del ejemplo de Cockburn, que pasa el adaptador, el de verdad o el falso, *"into the constructor of the application itself"* («en el constructor de la aplicación misma») [87].
 
-- Schuchert separa tres ideas que suelen mezclarse [91]:
-  - *"DI is about how one object acquires a dependency."* («la DI trata de cómo un objeto obtiene una dependencia.»)
-    - *Ejemplo en el ABM:* `CargarCliente` recibe `IClienteRepositorio` por su constructor; no lo crea.
-  - *"IoC is about who initiates the call."* («la IoC trata de quién inicia la llamada.»)
-    - *Ejemplo en el ABM:* nuestro código no llama al endpoint: lo llama ASP.NET Core cuando llega el `POST`.
-  - *"DI is about wiring, IoC is about direction, and DIP is about shape."* («la DI es el cableado, la IoC es la dirección y el DIP es la forma.»)
-    - *Ejemplo en el ABM:* el cableado es el registro en `Program.cs`; la dirección, que el *framework* nos llama; la forma, los métodos de `IClienteRepositorio`, que salen de lo que necesita `CargarCliente` y no de lo que ofrece EF Core.
-  - *"Is the DIP the same as DI, or IoC? No, but they play nice together."* («¿el DIP es lo mismo que la DI o la IoC? No, pero se llevan bien.»)
-- El nombre *Dependency Injection* nació para precisar: *"Inversion of Control is too generic a term, and thus people find it confusing."* («*Inversion of Control* es un término demasiado genérico, y por eso confunde.») [92] En .NET, la DI es *"a technique for achieving Inversion of Control (IoC) between classes and their dependencies"* («una técnica para lograr *Inversion of Control (IoC)* entre las clases y sus dependencias») [93].
-- En el esquema en capas, las dependencias de compilación van *"from the top to the bottom"* («de arriba hacia abajo») [2]. En Clean, *"Infrastructure should have a reference to the Application Core project"* («*Infrastructure* debería tener una referencia al proyecto del *Application Core*») [2].
+1. **Lo define quien lo necesita: Application.** Partís del caso de uso, no de la base: `CargarCliente` necesita `ExisteDniAsync` y `AgregarAsync`; la baja y el listado suman los otros tres métodos (§3.6).
+2. **Lo implementa un adaptador de afuera: Infrastructure.** `ClienteRepositorio` lo cumple con EF Core (§3.6). Infrastructure referencia a Application, y no al revés (Diagrama 23, §3.4).
+3. **Se conecta en un solo lugar, el host.** `AddInfraestructura` registra `AddScoped<IClienteRepositorio, ClienteRepositorio>()`, y la llama el `Program.cs` de cada host, el *composition root* (§3.4 y §3.7). `CargarCliente` recibe el puerto por el constructor, sin saber cuál le tocó.
+4. **Se prueba con otro adaptador.** La prueba de E2 le pasa `RepositorioEnMemoria`, un falso que guarda en una lista (§3.6), el que Cockburn llama *"an adapter to a "mock" database, one that sits in memory"* («un *adapter* a una base *mock*, que vive en memoria») [87]. §3.6 lo usa sin mostrarlo; así podría ser (*ilustrativo, no se compiló*):
+
+   ```csharp
+   // tests/: otro adaptador del mismo puerto, para probar los casos de uso sin base
+   sealed class RepositorioEnMemoria : IClienteRepositorio
+   {
+       private readonly List<Cliente> clientes = [];
+       private int ultimoId;
+       public Task<bool> ExisteDniAsync(string dni, CancellationToken ct) =>
+           Task.FromResult(clientes.Any(c => c.Dni == dni));
+       public Task<Cliente?> ObtenerAsync(int id, CancellationToken ct) =>
+           Task.FromResult(clientes.FirstOrDefault(c => c.Id == id));
+       public Task<IReadOnlyList<Cliente>> ListarActivosAsync(CancellationToken ct) =>
+           Task.FromResult<IReadOnlyList<Cliente>>(clientes.Where(c => c.Activo).ToList());
+       public Task AgregarAsync(Cliente cliente, CancellationToken ct)
+       {
+           // Le da un Id, como la base. Id tiene private set: el falso lo asigna por reflexión (ilustrativo)
+           typeof(Cliente).GetProperty(nameof(Cliente.Id))!.SetValue(cliente, ++ultimoId);
+           clientes.Add(cliente);
+           return Task.CompletedTask;
+       }
+       public Task ActualizarAsync(Cliente cliente, CancellationToken ct) => Task.CompletedTask;   // la lista ya tiene el objeto
+   }
+   ```
+
+5. **Si mañana la base es otra, cambia un adaptador.** Otro adaptador del mismo puerto y una línea del registro; `Cliente`, `CargarCliente` y sus pruebas no se tocan. Si la base cambia, *"the conversation across the API should not change."* («la conversación a través de la API no debería cambiar.») [87]
+
+**Inyección de dependencias no es lo mismo que inversión de dependencias.** El paso 3 inyecta; lo que da vuelta la dependencia es el paso 1: **dónde vive la interfaz**. En el esquema en capas también se inyectaba el DAO con un contenedor. Schuchert lo resume: *"DI is about wiring, IoC is about direction, and DIP is about shape."* («la DI es el cableado, la IoC es la dirección y el DIP es la forma.») [91] En el ABM, el cableado es el registro en `Program.cs`; la dirección, que ASP.NET Core llama al endpoint cuando llega el `POST`; la forma, los métodos de `IClienteRepositorio`, que salen de lo que necesita `CargarCliente` y no de lo que ofrece EF Core. El nombre *Dependency Injection* nació para precisar *Inversion of Control*, *"too generic a term"* («un término demasiado genérico») [92]; en .NET, la DI es una técnica para lograr la IoC entre las clases y sus dependencias [93].
 
 **Diagrama 19. La misma inyección, con la interfaz en dos lugares**
 
@@ -3568,14 +3840,22 @@ flowchart LR
 
 **Opinión.** Con la interfaz en la DAL, la inyección desacopla en tiempo de ejecución: el servicio no crea el DAO. Pero el proyecto del servicio sigue referenciando a la DAL para compilar. Con la interfaz en Application, la referencia se da vuelta: la DAL (Infrastructure) conoce a Application, y Application no sabe que existe una base. Si en tu esquema clásico la interfaz del DAO vivía en la capa de servicios, ya estabas aplicando la inversión, aunque no le pusieras ese nombre.
 
+**Los errores típicos** (**Opinión**; los ejemplos son hipotéticos):
+
+- **El puerto en el idioma de la tecnología.** Un `IRepository<T>` genérico que devuelve `IQueryable<T>` le deja la consulta al caso de uso: la arma con LINQ, la traduce EF Core, y la regla vuelve a depender de la base. El puerto dice qué se necesita (`ExisteDniAsync`), no cómo se busca.
+- **El puerto que la aplicación no necesita.** Una interfaz «por las dudas», como un `ICliente` para la entidad, es una pieza sin enchufe: nadie más la va a cumplir. Cockburn elige pocos: *"My selection tends to favor a small number, two, three or four ports"* («mi elección tiende a un número chico: dos, tres o cuatro *ports*») [87].
+- **La interfaz al lado de su implementación.** Con `IClienteRepositorio` en Infrastructure, la inyección funciona, pero Application tiene que referenciar a Infrastructure para conocerla: la referencia no se da vuelta. Es la mitad de arriba del Diagrama 19.
+
+**Cuándo no hace falta un puerto** (**Opinión**). Cada puerto es una pieza más. Hace falta donde hay algo afuera que cambia o que querés reemplazar en una prueba: la base, un servidor de correo, otro sistema. Para lo de adentro, no: `CargarCliente` crea el `Cliente` con `new`. Y si las reglas son pocas y cada una vive en un solo lugar, alcanza el esquema en capas (§3.8). Palermo, de su propia propuesta: *"This architecture is not appropriate for small websites."* («esta arquitectura no es apropiada para sitios web chicos.») [88]
 
 #### Repaso del paso
 
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés qué cambia entre las capas y Clean Architecture. → [Lo esencial](#lo-esencial-11) y [Más a fondo](#más-a-fondo-de-las-capas-a-los-puertos)
-2. Sabés qué es un puerto: una interfaz del núcleo que dice lo que necesita. → [Lo esencial](#lo-esencial-11)
-3. Sabés qué es un adaptador: el que cumple el puerto, afuera. → [Más a fondo](#más-a-fondo-de-las-capas-a-los-puertos)
+1. Sabés qué comparten la hexagonal, Onion y Clean, y en qué se distinguen. → [Más a fondo](#más-a-fondo-tres-arquitecturas-una-regla)
+2. Ante un proyecto, sabés cuál de las tres es, o si es el esquema en capas, por sus referencias. → [Los tres árboles](#la-misma-solución-en-tres-árboles) y [Cómo reconocerla](#cómo-reconocer-cada-una-en-un-proyecto)
+3. Sabés por qué hace falta un puerto y qué es. → [Lo esencial](#lo-esencial-11) y [El puerto](#el-puerto-por-qué-hace-falta-y-cómo-se-aplica)
+4. Sabés aplicarlo: quién lo define, quién lo implementa, dónde se conecta, cómo se prueba y cuándo sobra. → [El puerto](#el-puerto-por-qué-hace-falta-y-cómo-se-aplica)
 
 ### 3.2 La regla que ordena todo
 
@@ -4122,7 +4402,7 @@ Las dos *boundaries* cambian según quién llega; la *control* y la *entity* son
 
 **El diagrama de secuencia es la herramienta para bajar un caso de uso al diseño.** *"A sequence diagram is a Unified Modeling Language (UML) diagram that illustrates the sequence of messages between objects in an interaction."* («un *sequence diagram* es un diagrama de UML que muestra la secuencia de mensajes entre objetos en una *interaction*.») [72] *"One of the primary uses of sequence diagrams is in the transition from requirements expressed as use cases"* («uno de los usos principales de los *sequence diagrams* es la transición desde requisitos expresados como *use cases*»); *"use cases are often refined into one or more sequence diagrams."* («los *use cases* suelen refinarse en uno o más *sequence diagrams*.») [73] Los Diagramas 28, 34 y 37 de este documento son de ese tipo. Diagrama 28, por ejemplo, refina CU-01: los pasos 2 a 4 del escenario principal son los mensajes de `CargarCliente` a `Cliente` y al repositorio.
 
-**El caso dudoso: «un método por historia en `ClienteService`».** Es lo que sale naturalmente si venís de las capas: H1, H2, H3 y H4 terminan como cuatro métodos de un mismo servicio, y las reglas quedan adentro de esos métodos. Funciona, pero es el *Transaction Script* con un modelo anémico (§3.8): la regla R2 vive en la carga y en la modificación, dos veces. En Clean, cada historia es una clase de caso de uso y cada regla vive una sola vez, en la entidad.
+**El caso dudoso: «un método por historia en `ClienteService`».** Es lo que sale naturalmente si venís de las capas: H1, H2, H3 y H4 terminan como cuatro métodos de un mismo servicio, y las reglas quedan adentro de esos métodos. Funciona, pero es el *Transaction Script* con un modelo anémico (§3.8): la regla R2 vive en la carga y en la modificación, dos veces. En Clean, cada historia es una clase de caso de uso y cada regla vive una sola vez, en la entidad. Si además le das a cada caso de uso su carpeta, es la rebanada vertical de [§3.9](#39-clean-con-rebanadas-verticales).
 
 **Preguntas de juicio:**
 
@@ -4835,7 +5115,7 @@ El estilo procedural también tiene su patrón, el *Transaction Script*: *"Organ
 - *"This means that the BLL, which usually holds the most important logic in the application, is dependent on data access implementation details (and often on the existence of a database)."* («esto significa que la BLL, que suele tener la lógica más importante de la aplicación, depende de detalles de implementación del acceso a datos (y muchas veces, de que exista una base).»)
 - *"Testing business logic in such an architecture is often difficult, requiring a test database."* («probar la lógica de negocio en una arquitectura así suele ser difícil, y requiere una base de prueba.») [2]
 
-**En Clean, esa dependencia se invierte:** *"Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core."* («en lugar de que la lógica de negocio dependa del acceso a datos o de otras cuestiones de infraestructura, esa dependencia se invierte: la infraestructura y los detalles de implementación dependen del *Application Core*.») [2] Inyectar el DAO con un contenedor no alcanza para esto: la diferencia entre inyección e inversión está en [§3.1](#31-de-las-capas-a-clean-y-qué-es-un-puerto). Es el principio de inversión de dependencias: *"The direction of dependency within the application should be in the direction of abstraction, not implementation details."* («la dirección de las dependencias dentro de la aplicación debería ir hacia la abstracción, no hacia los detalles de implementación.») [76]
+**En Clean, esa dependencia se invierte:** *"Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core."* («en lugar de que la lógica de negocio dependa del acceso a datos o de otras cuestiones de infraestructura, esa dependencia se invierte: la infraestructura y los detalles de implementación dependen del *Application Core*.») [2] Inyectar el DAO con un contenedor no alcanza para esto: la diferencia entre inyección e inversión está en [§3.1](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto). Es el principio de inversión de dependencias: *"The direction of dependency within the application should be in the direction of abstraction, not implementation details."* («la dirección de las dependencias dentro de la aplicación debería ir hacia la abstracción, no hacia los detalles de implementación.») [76]
 
 **Diagrama 29. Las dependencias en los dos esquemas**
 
@@ -4991,6 +5271,8 @@ public class ClientesController(ClienteService servicio) : ControllerBase
 
 **Opinión: criterio práctico.** Si las reglas son pocas y cada una vive en un solo lugar, el esquema en capas alcanza: es un *Transaction Script* [79] y no hay nada que proteger. La señal para pasar a Clean es que **la misma regla aparece en dos servicios**, o que hace falta probar las reglas sin levantar una base.
 
+**Otra alternativa: ordenar por funcionalidad.** Las capas no son la única forma de repartir el código. Las rebanadas verticales lo ordenan por pedido, no por capa [125], y se combinan con Clean: los proyectos y la regla de dependencias quedan, y adentro cada caso de uso tiene su carpeta ([§3.9](#39-clean-con-rebanadas-verticales)).
+
 **Lectura relacionada en este repositorio.** La [guía de arquitectura .NET](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md) desarrolla este paso con código compilado:
 - [§7.4](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md#74-cómo-se-traduce-el-vocabulario-de-siempre-al-de-esta-guía): cómo se traduce el vocabulario de siempre (clase plana, servicio, DTO, `DbContext`);
 - [§7.5](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md#75-por-qué-no-alcanza-con-una-sola-clase-plana): por qué no alcanza una sola clase plana;
@@ -5006,6 +5288,151 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 1. Sabés a dónde va cada pieza del esquema clásico. → [Más a fondo](#más-a-fondo-pieza-por-pieza)
 2. Sabés qué cambia de fondo: hacia dónde apuntan las dependencias. → [Lo esencial](#lo-esencial-18)
 
+### 3.9 Clean con rebanadas verticales
+
+**De qué se trata.** Si trabajás con Clean y rebanadas verticales juntas, acá ves qué pone cada una y cómo queda el ejercicio. Clean pone los proyectos y la regla de dependencias (§3.2 y §3.4); las rebanadas ordenan por funcionalidad lo que hay adentro. No es otro código: son las clases de §3.6 y §3.7, en otras carpetas.
+
+#### Lo esencial
+
+**En una línea.** Una **rebanada vertical** junta por funcionalidad todo lo de un caso de uso, en una carpeta con su nombre en cada proyecto; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
+
+#### Más a fondo: qué es una rebanada y por qué existe
+
+**Jimmy Bogard la define por el pedido, no por la capa:** *"In this style, my architecture is built around distinct requests, encapsulating and grouping all concerns from front-end to back."* («en este estilo, la arquitectura se construye alrededor de pedidos distintos, y encapsula y agrupa todo lo que les concierne, del *front-end* al *back*.») Su regla: *"Minimize coupling between slices, and maximize coupling in a slice."* («minimizá el acoplamiento entre rebanadas y maximizalo dentro de una rebanada.») [125]
+
+**Existe por dos costos de ordenar sólo por tipo de archivo:**
+
+- **Un cambio chico toca todas las capas.** *"When adding or changing a feature in an application, I'm typically touching many different "layers" in an application."* («cuando agrego o cambio una funcionalidad de una aplicación, por lo general toco muchas “capas” distintas de la aplicación.») [125] Microsoft propone *"to organize application code by feature instead of by file type"* («organizar el código por funcionalidad en lugar de por tipo de archivo») [126].
+- **Las funcionalidades se acoplan en un servicio gordo.** Es el caso dudoso de §3.5: H1 a H4 como cuatro métodos de `ClienteService`. Clean lo parte en un caso de uso por historia; la rebanada le da a cada uno su carpeta.
+
+Es la imagen de §2.2, «una rebanada delgada de H1 que atraviese todas las capas»: allá, lo que entregás en un ciclo; acá, dónde vive su código.
+
+#### Cómo se combina con Clean
+
+**Bogard presenta las rebanadas como alternativa a las capas, a Onion y a Clean [125]; dos plantillas de Clean para .NET las usan adentro.** La de Jason Taylor: *"Features are organised as vertical slices inside each layer."* («las funcionalidades se organizan como rebanadas verticales dentro de cada capa.») [127] La de Steve Smith ordena igual sus casos de uso [128].
+
+**Clean por afuera, rebanadas por adentro:**
+
+| Qué | Lo decide | En el ejercicio |
+|---|---|---|
+| Los proyectos y sus referencias | Clean (§3.4) | Domain, Application, Infrastructure, Api y Web, sin cambios |
+| Las carpetas de Application | Las rebanadas | `Clientes/` y, adentro, una por caso de uso: su comando, su caso de uso y su DTO |
+| Las carpetas de los hosts (opcional) | Las rebanadas | `Api/Clientes/`, un *endpoint* por caso de uso |
+| Lo que comparten | Clean | `Cliente` y sus reglas, en Domain; el puerto, en `Clientes/`; `ClienteRepositorio`, en Infrastructure |
+
+**Dos tensiones** (**Opinión**, salvo las citas):
+
+- **Una regla que comparten varias rebanadas no se copia: va adonde están sus datos** (§3.5). R2 vale en la carga (H1) y en la modificación (H2), y `Cliente` la cumple con sus datos: vive en la entidad. R3, el DNI único, también vale en las dos, pero tiene que mirar a los demás clientes: va al caso de uso, por el puerto. R6 vale de H1 a H4 y dice quién puede: va al *host*. Ninguna rebanada copia una regla ni llama a otra. Copiar R2 en cada rebanada es tener la regla dos veces. Steve Smith, en su plantilla de un solo proyecto: *"Feature slices don't depend on each other. Anything they share belongs in the domain."* («las rebanadas no dependen unas de otras. Todo lo que comparten pertenece al dominio.») [128] Para R2 es así; R6 es de esta aplicación, no del dominio, y va al *host*.
+- **Saltear una capa tiene precio.** La plantilla de Taylor no tiene repositorio, y su ADR anota el costo: *"Functional tests must run against a real database."* («las pruebas funcionales tienen que correr contra una base real.») [127] Es la consecuencia del primer error típico de §3.1 (la regla vuelve a depender de la base), pero elegida a sabiendas y anotada. El mismo ADR aclara que, si se combina Clean con DDD, el repositorio vuelve a ser la elección. En el ejercicio, el puerto se queda: deja probar R3 sin base (§3.6).
+
+#### El ejercicio, organizado por rebanadas
+
+**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo de archivo, sueltos como en §3.6, y a la derecha por funcionalidad). H1 vive en tres carpetas con el mismo nombre: el caso de uso en Application, su *endpoint* en Api y su prueba en `tests/`.
+
+```text
+Por tipo de archivo (§3.4 a §3.7)      Clean con rebanadas
+src/                                   src/
+├─ Distribuidora.Domain/               ├─ Distribuidora.Domain/
+│  ├─ Cliente.cs                       │  ├─ Cliente.cs
+│  └─ ReglaDeNegocioException.cs       │  └─ ReglaDeNegocioException.cs
+├─ Distribuidora.Application/          ├─ Distribuidora.Application/
+│  ├─ CargarCliente.cs                 │  ├─ Clientes/
+│  ├─ CargarClienteComando.cs          │  │  ├─ IClienteRepositorio.cs     lo usan las tres
+│  ├─ ClienteDto.cs                    │  │  ├─ CargarCliente/              H1
+│  ├─ DarDeBajaCliente.cs              │  │  │  ├─ CargarClienteComando.cs
+│  ├─ IClienteRepositorio.cs           │  │  │  └─ CargarCliente.cs
+│  ├─ ListarClientes.cs                │  │  ├─ ListarClientes/             H4
+│  └─ RegistroAplicacion.cs            │  │  │  ├─ ClienteDto.cs
+│                                      │  │  │  └─ ListarClientes.cs
+│                                      │  │  └─ DarDeBajaCliente/           H3
+│                                      │  │     └─ DarDeBajaCliente.cs
+│                                      │  └─ RegistroAplicacion.cs
+├─ Distribuidora.Infrastructure/       ├─ Distribuidora.Infrastructure/
+│  ├─ AppDbContext.cs                  │  ├─ AppDbContext.cs
+│  └─ ClienteRepositorio.cs            │  └─ ClienteRepositorio.cs
+├─ Distribuidora.Api/                  ├─ Distribuidora.Api/
+│  └─ Program.cs    con los endpoints  │  ├─ Program.cs                     el grupo y R6
+│                                      │  └─ Clientes/
+│                                      │     ├─ CargarClienteEndpoint.cs
+│                                      │     ├─ ListarClientesEndpoint.cs
+│                                      │     └─ DarDeBajaClienteEndpoint.cs
+└─ Distribuidora.Web/                  └─ Distribuidora.Web/
+   └─ Components/Pages/Clientes.razor     └─ Components/Pages/Clientes.razor
+tests/                                 tests/
+├─ ClienteTests.cs                     ├─ Domain/ClienteTests.cs
+├─ CargarClienteTests.cs               ├─ Clientes/CargarCliente/CargarClienteTests.cs
+└─ RepositorioEnMemoria.cs             └─ Clientes/RepositorioEnMemoria.cs
+```
+
+**Opinión: el puerto queda en la carpeta de la funcionalidad mientras lo use una sola.** Hoy `IClienteRepositorio` lo usan sólo las rebanadas de clientes. En el capítulo 5 lo usa también `EmitirRecibo`: entonces pasa a una carpeta compartida de Application (por ejemplo, `Application/Comun/`), no a una rebanada, para que una funcionalidad no dependa de la carpeta de otra.
+
+**El código de la rebanada** (ilustrativo, no se compiló): el de §3.6 y §3.7, repartido en archivos, con los mismos cuerpos. `Clientes.razor` junta tres rebanadas y se queda donde está, con `@using Distribuidora.Application.Clientes`.
+
+```csharp
+// Application/Clientes/CargarCliente/: el comando y el caso de uso de §3.6
+// El espacio de nombres es el de la funcionalidad: el de la carpeta se llamaría igual que la clase
+namespace Distribuidora.Application.Clientes;
+
+public sealed record CargarClienteComando(string Dni, string Nombre, string? Telefono, string? Email);
+public sealed class CargarCliente(IClienteRepositorio repo) { /* EjecutarAsync, el de §3.6 */ }
+
+// Api/Clientes/CargarClienteEndpoint.cs: el MapPost de §3.7, en la carpeta de la funcionalidad
+using Distribuidora.Application.Clientes;
+
+namespace Distribuidora.Api.Clientes;
+
+public static class CargarClienteEndpoint
+{
+    public static RouteGroupBuilder MapCargarCliente(this RouteGroupBuilder clientes)
+    {
+        clientes.MapPost("/", async (CargarClienteComando cmd, CargarCliente cu, CancellationToken ct) =>
+        { /* el try/catch de §3.7: E1 a E4 */ });
+        return clientes;
+    }
+}
+
+// Api/Program.cs: el grupo y R6, como en §3.7; cada rebanada suma una línea
+var clientes = app.MapGroup("/api/v1/clientes").RequireAuthorization("Administrador");
+clientes.MapListarClientes();
+clientes.MapCargarCliente();
+clientes.MapDarDeBajaCliente();
+```
+
+**No hace falta ninguna biblioteca** (**Opinión**). Las dos plantillas despachan los comandos con un mediador [127] [128]: es una opción, con un paquete más y un salto que no se ve al leer el código. La [guía de arquitectura .NET](../Guia-Interactiva/Dot-NET-Arquitectura-Guide.md) del repositorio (§4.9) llega a lo mismo y registra el cambio de licencia de MediatR.
+
+#### De la historia a la rebanada
+
+**Cada historia, o cada caso de uso, da una rebanada.** Es el traslado de §3.5, con una carpeta como destino. El reparto es el de la ficha de traslado del recorrido; lo nuevo es la carpeta, y qué queda dentro de la rebanada y qué fuera:
+
+| Del análisis | Dónde queda, en H1 |
+|---|---|
+| La historia o el caso de uso | Dentro de la rebanada: `Application/Clientes/CargarCliente/` |
+| Las reglas que miran a otros | Dentro: R3, en `CargarCliente`, por el puerto |
+| Sus criterios | Dentro: E1 y E2, en `tests/Clientes/CargarCliente/` |
+| Las reglas que la entidad cumple con sus datos | Fuera de la rebanada: R1 y R2, en `Cliente`; sus pruebas, E3 y E4, en `tests/Domain/` |
+| Quién puede | Fuera: R6, en el grupo de *endpoints* de `Program.cs` |
+
+**La ficha de traslado (F25) es el plano de la rebanada:** «Caso de uso» es la carpeta; «Reglas → dónde», qué queda adentro y qué va a la entidad; «Criterios → pruebas», sus pruebas. **Opinión:** anotá la carpeta en «Caso de uso». Cuando entre H2, se suma `ModificarCliente/`.
+
+#### Las pruebas, por rebanada
+
+- **No cambia:** un criterio, una prueba escrita antes que el código, con los mismos nombres; el núcleo se prueba sin base, con el repositorio en memoria (§3.6).
+- **Cambia dónde viven** (**Opinión**): las del caso de uso, en la carpeta de su rebanada; las de la entidad, aparte, porque sus reglas sirven a todas.
+
+#### Cuándo conviene y cuándo no
+
+- **El límite lo pone Bogard:** *"If your team does not understand when a "service" is doing too much to push logic to the domain, this pattern is likely not for you."* («si tu equipo no se da cuenta de cuándo un “servicio” hace demasiado y hay que llevar la lógica al dominio, este patrón probablemente no sea para vos.») [125]
+- **Se decide al empezar, en el ADR-0001.** Ordenar por rebanadas es parte de la estructura, y el ADR que la fija se escribe al empezar el ciclo 1 (§3.3). El ADR-0001 del ejercicio no las nombra, y el documento muestra el ejercicio por tipo de archivo (§3.4 a §3.7); esta sección lo reorganiza.
+- **Opinión:** si el equipo las adopta, conviene hacerlo desde el primer ciclo, porque cada historia ya es una clase (§3.5). No conviene como permiso para copiar reglas: R2 en dos rebanadas es el servicio gordo partido en carpetas (§3.8).
+
+#### Repaso del paso
+
+Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
+
+1. Sabés qué pone Clean y qué ponen las rebanadas. → [Cómo se combina con Clean](#cómo-se-combina-con-clean)
+2. Podés armar el árbol del ejercicio por funcionalidad. → [El ejercicio, organizado por rebanadas](#el-ejercicio-organizado-por-rebanadas)
+3. Cada historia da una carpeta, y cada regla va adonde están sus datos: a la entidad, a la rebanada o al *host*. → [De la historia a la rebanada](#de-la-historia-a-la-rebanada)
+
 ### Qué entregás a los capítulos 4 y 5
 
 - **ADR-0001 y ADR-0002**, y la lista de los ADR pendientes (§3.3).
@@ -5018,12 +5445,13 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 ### Preguntas de repaso del capítulo 3
 
 1. **¿Hacia dónde apuntan las dependencias en Clean?** Hacia adentro: los hosts e Infrastructure dependen de Application y de Domain, nunca al revés (§3.2).
-2. **¿Qué es un puerto?** Una interfaz que el núcleo define para lo que necesita de afuera; el adaptador de Infrastructure la implementa (§3.1).
+2. **¿Qué es un puerto?** El borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como `IClienteRepositorio`). Los adaptadores están afuera: Api, Web y la prueba llaman al de entrada, y `ClienteRepositorio` cumple el de salida (§3.1).
 3. **¿Toda decisión técnica va a un ADR?** No; sólo las significativas para la arquitectura. El resto va al plan del *sprint* y al código (§3.3).
 4. **La historia H1, ¿en qué clase termina?** En el caso de uso `CargarCliente`, en Application. Sus criterios, en pruebas; sus reglas, en `Cliente` o en el caso de uso (§3.5).
 5. **¿Dónde va R3, el DNI único, y por qué no en la entidad?** En el caso de uso, a través del puerto, porque la entidad no ve a los demás clientes. La base lo refuerza con un índice único (§3.5).
 6. **¿La *control class* del Proceso Unificado es un `Service`?** Cumple la misma función de coordinar, pero es propia de uno o pocos casos de uso; en Clean es la clase del caso de uso (§3.5).
 7. **¿Qué se escribe primero, la prueba o el código?** En TDD, la prueba de cada criterio, y se la ve fallar (§3.6).
+8. **Con Clean y rebanadas verticales, ¿dónde va H1 y dónde va R2?** H1, en su carpeta, `Clientes/CargarCliente/`, dentro de Application; R2, en la entidad `Cliente`: la comparten la carga y la modificación, y no se copia en cada rebanada, sino que va adonde están sus datos, como R3 va al caso de uso por el puerto y R6 al *host* (§3.9).
 
 ## Capítulo 4. Despliegue: núcleo compartido o backend con API
 
@@ -5507,7 +5935,7 @@ Para imprimir: F27, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md). El AD
 
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés las tres opciones: el núcleo en cada aplicación, un servidor con API o una sola aplicación. → [Lo esencial](#lo-esencial-19) y [§4.3](#43-los-dos-esquemas)
+1. Sabés las tres opciones: el núcleo en cada aplicación, un servidor con API o una sola aplicación. → [Lo esencial](#lo-esencial-20) y [§4.3](#43-los-dos-esquemas)
 2. Sabés qué contrato une a las piezas en cada opción: la base o la API. → [§4.1](#41-el-planteo-en-una-línea)
 3. Sabés cómo se cambia el contrato sin romper: *expand/contract* en la base, versiones en la API. → [§4.5](#45-los-problemas-del-planteo-uno-por-uno)
 4. No decidiste por moda: cada opción tiene su requisito. → [Los casos difíciles](#los-casos-difíciles-15)
@@ -6603,7 +7031,7 @@ Para imprimir: F28, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
 1. Sabés que un cliente no es un usuario: el usuario es la cuenta, y en el modelo son dos entidades. → [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
-2. Mapeaste las relaciones de uno a uno, de uno a muchos y de muchos a muchos. → [Lo esencial](#lo-esencial-20) y [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
+2. Mapeaste las relaciones de uno a uno, de uno a muchos y de muchos a muchos. → [Lo esencial](#lo-esencial-21) y [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
 3. Elegiste cómo se guarda la herencia de los recibos (TPH, TPT o TPC) y lo dejaste en un ADR. → [§5.4](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc)
 4. Sabés cuándo un cambio rompe y cómo se hace en dos tiempos. → [§5.9](#59-migraciones-cómo-evoluciona-la-base) y [Los casos difíciles](#los-casos-difíciles-16)
 5. Ninguna migración se aplica sin script revisado, respaldo y camino de vuelta. → [En el campo](#en-el-campo-aplicar-una-migración-en-producción)
@@ -6779,6 +7207,13 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 123. GitHub Docs, "Removing sensitive data from a repository". https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository · Consultada el 2026-12-29.
 124. IEEE Computer Society, *Guide to the Software Engineering Body of Knowledge* (SWEBOK), capítulo 6, "Software Configuration Management". Versión wiki, editada por última vez el 26/08/2015. https://swebok.wikiworks.com/Chapter_6:_Software_Configuration_Management · Consultada el 2026-12-29.
 
+*Referencias agregadas con §3.9, Clean con rebanadas verticales (29/12/2026).*
+
+125. Jimmy Bogard, "Vertical Slice Architecture", 19 de abril de 2018. https://www.jimmybogard.com/vertical-slice-architecture/ · Consultada el 2026-12-29.
+126. Microsoft (Steve Smith), "Develop ASP.NET Core MVC apps", sección "Feature organization", en el mismo libro que [2]. https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/develop-asp-net-core-mvc-apps#feature-organization · Consultada el 2026-12-29.
+127. Jason Taylor, *Clean Architecture Solution Template*: la documentación, "Architecture overview" (https://cleanarchitecture.jasontaylor.dev/docs/architecture/) y "Application layer" (https://cleanarchitecture.jasontaylor.dev/docs/architecture/application-layer/), y el repositorio jasontaylordev/CleanArchitecture en el *commit* daf46a6 del 07/12/2026, con `docs/decisions/ADR-001-Use-EFCore-In-Application-Layer.md` y el `README.md`. https://github.com/jasontaylordev/CleanArchitecture/tree/daf46a6d250f85cf27e0489229f05cd3ccdde891 · Consultada el 2026-12-29.
+128. Steve Smith, *Clean Architecture* (plantillas `dotnet new`), repositorio ardalis/CleanArchitecture en el *commit* 871e44b del 23/12/2026: `README.md`, `src/Clean.Architecture.UseCases/README.md` y `docs/content/templates/minimal-clean.md`. https://github.com/ardalis/CleanArchitecture/tree/871e44bb1733ccd087d1ae4d825d1894ab326b09 · Consultada el 2026-12-29.
+
 ## Anexo B. Verificación de fuentes
 
 *Las secciones F0 a F3 y 1 a 8 que se nombran en este anexo son las de la versión anterior a la reestructuración (v0.13). F0 pasó a los capítulos 1 y 3; F1, al capítulo 3; F2, al 5; F3, a §3.8; y las secciones 1 a 8, al capítulo 4.*
@@ -6863,6 +7298,21 @@ El código C# no se compiló.
 
 No se citan, porque no se pudieron leer en el original: los nombres de las tareas del BABOK v3 (*Prepare for Elicitation*, *Confirm Elicitation Results*) y de su técnica *Survey or Questionnaire*, cuyas fichas en el sitio del IIBA piden iniciar sesión; y los libros de Wiegers y Beatty (2013), Lauesen (2002), Dillman, Smyth y Christian (2014), Kvale y Brinkmann (2009), Mayer (2009) y van Merriënboer y Kirschner (2018). Lo que el texto decía con ellos quedó como **Opinión**.
 
+**Verificación del 29/12/2026 (fase 2560).** Las citas de §3.1 se contrastaron ese día con el texto original:
+- de Cockburn [87], la página entera, en su versión actual del sitio del autor: las dieciséis citas de §3.1, entre ellas las nuevas (el *port* como dispositivo que se enchufa, la regla del adentro y el afuera, el entrelazado, los varios *adapters* por *port*, el constructor, la base *mock* en memoria, la conversación que no cambia y los dos, tres o cuatro *ports*);
+- de Palermo [88], la parte 1 del artículo: las siete citas, entre ellas las nuevas (la premisa que comparte con la hexagonal, la primera capa alrededor del *Domain Model*, la cantidad de capas que varía y los sitios web chicos). Los nombres *Domain Services* y *Application Services* salen de la figura del artículo;
+- de Martin [28], el artículo de 2012: las tres citas de §3.1.
+
+Las de Schuchert [91] y de [92] ya estaban en el documento y se verificaron el 22/12.
+
+**Verificación del 29/12/2026 (fase 2561).** Las citas de §3.9 se contrastaron ese día con el texto original:
+- de Bogard [125], la página entera del artículo;
+- de Microsoft [126], la sección *Feature organization*, con la página fechada el 30/10/2026;
+- de Taylor [127], las dos páginas de la documentación y, en el *commit* citado, el ADR-001, el `README.md` y el árbol de `src/Application/` y `src/Web/Endpoints/`;
+- de Smith [128], en el *commit* citado, los tres archivos nombrados y el árbol de `src/Clean.Architecture.UseCases/`. La frase sobre las rebanadas que no dependen unas de otras es de su plantilla de un solo proyecto, y así se dice en §3.9.
+
+No se abrieron, y por eso no se citan: el artículo «Feature Slices for ASP.NET Core MVC» de *MSDN Magazine* que recomienda [126], y la página de DevIQ sobre *Vertical Slices* a la que enlaza. Lo que §3.9 dice del espacio de nombres va como **Opinión**.
+
 ## Anexo C. Índice de diagramas
 
 | # | Diagrama | Sección |
@@ -6884,8 +7334,8 @@ No se citan, porque no se pudieron leer en el original: los nombres de las tarea
 | 15 | El proceso, paso a paso: estás en la lista de trabajo | [2.1 El *Product Backlog* (paso de planificación PL1)](#21-el-product-backlog-paso-de-planificación-pl1) |
 | 16 | El proceso, paso a paso: estás en el ciclo de trabajo | [2.2 El *sprint* (paso de planificación PL2)](#22-el-sprint-paso-de-planificación-pl2) |
 | 17 | El proceso, paso a paso: estás en entregar y revisar | [2.3 Entrega y revisión (pasos de entrega EN1 y EN2)](#23-entrega-y-revisión-pasos-de-entrega-en1-y-en2) |
-| 18 | Los dos lados del hexágono en el ABM | [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto) |
-| 19 | La misma inyección, con la interfaz en dos lugares | [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto) |
+| 18 | Los dos lados del hexágono en el ABM | [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto) |
+| 19 | La misma inyección, con la interfaz en dos lugares | [3.1 Hexagonal, Onion y Clean, y qué es un puerto](#31-hexagonal-onion-y-clean-y-qué-es-un-puerto) |
 | 20 | Los círculos aplicados al ABM | [3.2 La regla que ordena todo](#32-la-regla-que-ordena-todo) |
 | 21 | El diseño y el código, paso a paso: estás en decidir la arquitectura | [3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)](#33-decidir-y-registrar-la-arquitectura-el-adr-paso-de-diseño-di1) |
 | 22 | El diseño y el código, paso a paso: estás en el esqueleto | [3.4 El esqueleto del proyecto (paso de diseño DI2)](#34-el-esqueleto-del-proyecto-paso-de-diseño-di2) |

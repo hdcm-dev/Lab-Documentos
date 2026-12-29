@@ -1,0 +1,36 @@
+<section id="s77" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · el puerto: qué es</p>
+<h2>Un puerto, varios adaptadores</h2>
+<p class="preg">La conversación que la aplicación necesita, en su idioma</p>
+<div class="zona z1" style="left:128px;top:300px;width:800px;height:400px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Dentro de Application, CargarCliente usa IClienteRepositorio, el puerto, con sus cinco métodos. Afuera, tres adaptadores lo implementan (líneas punteadas): ClienteRepositorio, con EF Core y SQL Server; RepositorioEnMemoria, en las pruebas; y otro adaptador, hipotético, para otra base u otro sistema.">
+<defs><marker id="ms77" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms77p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<path d="M282 185 H340" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#ms77)"/>
+<g fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7">
+<path d="M952 80 H776" marker-end="url(#ms77p)"/>
+<path d="M952 208 H776" marker-end="url(#ms77p)"/>
+<path d="M952 336 H776" marker-end="url(#ms77p)"/>
+</g>
+</svg>
+<div class="pin nodo" style="left:160px;top:440px;width:250px;height:90px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>CargarCliente</b></p><p style="font-style:italic;color:#4B5565">caso de uso</p></div>
+<div class="pin caja amarillo" style="left:470px;top:345px;width:434px;height:300px;padding:16px 22px;gap:4px">
+<h3 class="mono" style="font-size:26px">IClienteRepositorio</h3>
+<p class="ej" style="margin-bottom:8px">lo que la aplicación necesita</p>
+<p class="mono" style="font-size:22px">ExisteDniAsync</p>
+<p class="mono" style="font-size:22px">ObtenerAsync</p>
+<p class="mono" style="font-size:22px">ListarActivosAsync</p>
+<p class="mono" style="font-size:22px">AgregarAsync</p>
+<p class="mono" style="font-size:22px">ActualizarAsync</p>
+</div>
+<p class="pin etq" style="left:930px;top:338px;width:150px;text-align:center">implementa</p>
+<div class="pin nodo" style="left:1080px;top:330px;width:712px;height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><p class="mono"><b>ClienteRepositorio</b></p><p style="color:#4B5565">Infrastructure · con EF Core</p></div>
+<div class="pin nodo" style="left:1080px;top:458px;width:712px;height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><p class="mono"><b>RepositorioEnMemoria</b></p><p style="color:#4B5565">tests · un falso que guarda en una lista</p></div>
+<div class="pin nodo" style="left:1080px;top:586px;width:712px;height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;border-style:dashed"><p><b>Otro adaptador, mañana</b></p><p style="color:#4B5565">otra base u otro sistema · hipotético</p></div>
+<div class="pin caja z4" style="left:128px;top:716px;width:1664px;height:114px;justify-content:center;padding:8px 28px;gap:6px">
+<p class="t" style="font-size:25px"><span class="rot" style="font-size:25px;color:#1C2330;font-weight:400">Cockburn:</span> <span style="font-style:italic">«un <i>port</i> identifica una conversación con un propósito.»</span> · <span style="font-style:italic">«normalmente hay varios <i>adapters</i> para un mismo <i>port</i>»</span></p>
+<p class="t" style="font-size:25px">En el idioma de la aplicación: <span class="mono">ExisteDniAsync(dni, ct)</span>, no <span class="mono">EjecutarEscalarAsync(sql, parametros)</span></p>
+</div>
+<p class="ley">Esquemática. Fuente: §3.1, «Qué es» y «En el idioma de la aplicación»; las citas, Cockburn [87]. Punteadas: implementa. El tercer adaptador es hipotético.</p>
+<div class="pie"><p>AR-S77 · §3.1 · qué es un puerto</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>El nombre viene de los puertos de una computadora: cualquier dispositivo que respete el protocolo se puede enchufar. Un puerto es el borde del núcleo, en el idioma de la aplicación; el de salida es una conversación con un propósito, escrita como interfaz: IClienteRepositorio es la conversación consultar y guardar clientes, y sus métodos salen de lo que necesita el caso de uso, no de lo que sabe hacer la base. Del otro lado se enchufan los adaptadores: ClienteRepositorio, con EF Core; RepositorioEnMemoria, en las pruebas; y mañana otro, si cambia la base. CargarCliente no sabe cuál le tocó.</aside>
+</section>

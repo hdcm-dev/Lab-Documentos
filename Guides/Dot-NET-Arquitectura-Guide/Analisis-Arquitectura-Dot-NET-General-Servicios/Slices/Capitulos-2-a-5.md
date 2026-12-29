@@ -14,7 +14,7 @@ Diseño preliminar, alineado con el documento v0.14: un slice de mapa por capít
 | AR-S26 | 2.5 | El plan de iteración del Proceso Unificado | §2.5 |
 | AR-P03 | Capítulo 3 | Póster: del requisito al código | Capítulo 3 completo |
 | AR-S30 | Capítulo 3 | Mapa del capítulo 3 | El encabezado del capítulo |
-| AR-S31 | 3.1 | De las capas a Clean: el puerto | Diagramas 8 y 9 |
+| AR-S31 | 3.1 | Hexagonal, Onion y Clean: los dos lados del hexágono en el ABM | Diagrama 18 |
 | AR-S32 | 3.2 | La regla de dependencias | Diagrama 20 |
 | AR-S33 | 3.3 | Historia → ASR → ADR, y los niveles del qué y del cómo | La tabla de niveles y los ADR del ejercicio |
 | AR-S34 | 3.4 | El esqueleto: proyectos y referencias | Diagrama 23 |
@@ -24,6 +24,7 @@ Diseño preliminar, alineado con el documento v0.14: un slice de mapa por capít
 | AR-S38 | 3.7 | Dos hosts, un núcleo | Diagrama 28 |
 | AR-S39 | 3.8 | Cada pieza del esquema clásico y su lugar en Clean | Diagramas 14 y 15 |
 | AR-S60 a AR-S69 | Capítulo 3 | Láminas nuevas de la presentación: el traslado, sus mapas conceptuales y las preguntas para crear las clases | [Presentacion-Capitulo-3.md](Presentacion-Capitulo-3.md) |
+| AR-S70 a AR-S85 | Capítulo 3, §3.1 y §3.9 | Láminas nuevas de la presentación: el recorrido del código (AR-S70 a AR-S73), las tres arquitecturas y el puerto (AR-S74 a AR-S79) y Clean con rebanadas verticales (AR-S80 a AR-S85) | El recorrido del código, §3.1 y §3.9; [Presentacion-Capitulo-3.md](Presentacion-Capitulo-3.md) |
 | AR-P04 | Capítulo 4 | Póster: núcleo compartido o backend con API | Capítulo 4 completo |
 | AR-S40 | Capítulo 4 | Mapa del capítulo 4 | El encabezado del capítulo |
 | AR-S41 | 4.3 | Esquema A y esquema B | Diagramas 16 y 17 |

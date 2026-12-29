@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.23 · 29/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.24 · 29/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -61,7 +61,7 @@ flowchart TB
     EN -.->|"una necesidad nueva, y los productos vivos se revisan"| AN1A
 ```
 
-**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3. Las hojas del proceso y del diseño (36 a 43) van seguidas en el ejemplo, pero entre ellas nacen otras que el ejemplo no numera: la lista de trabajo versión 2, el plan y la revisión de cada ciclo siguiente, y los ADR-0002 a 0004. En una carpeta real, cada una toma el número siguiente.
+**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3. Las hojas del proceso y del diseño (36 a 43) van seguidas en el ejemplo, pero entre ellas nacen otras que el ejemplo no numera: la lista de trabajo versión 2, el plan y la revisión de cada ciclo siguiente, las fichas de traslado de H1 a H7 y los planes de pruebas de las historias que no son H1, y los ADR-0002 a 0004. En una carpeta real, cada una toma el número siguiente.
 
 ## El repositorio del proyecto: dónde va cada hoja
 

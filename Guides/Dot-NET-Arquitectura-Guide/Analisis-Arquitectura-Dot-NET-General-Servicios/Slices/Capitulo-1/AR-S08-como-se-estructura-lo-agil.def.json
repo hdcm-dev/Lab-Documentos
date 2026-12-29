@@ -4,7 +4,7 @@
   "pregunta": "¿Scrum o XP? ¿Dónde están las historias?",
   "seccion": "§1.3",
   "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.23",
+  "version_documento": "0.24",
   "nombre_corto": "Análisis de arquitectura .NET",
   "fecha": "29/12/2026",
   "leyenda": "Esquemática. Fuente: §1.3 del documento, Diagrama 6 (el agrupamiento de las prácticas de XP es propio del documento).",

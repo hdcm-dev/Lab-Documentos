@@ -2,6 +2,31 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 5)
+
+La presentación del capítulo 5, «Persistencia con Entity Framework Core», con el modelo del capítulo 1: el flujo del paso IM3, sus ideas y cómo queda el proyecto.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Presentacion-Capitulo-5.md`:** 16 láminas en el orden del capítulo, cada una con un comentario breve.
+- **`Presentacion-Capitulo-5/`:** las capturas y, en `fuente/`, la presentación misma. El `deck.css` es el del capítulo 1, más clases al final para el código (`.mono`, `.codigo` y sus hijas), que evitan que la fuente una «=>» en una flecha.
+- **`Presentacion-Capitulo-5.pdf` y `Presentacion-Capitulo-5.pptx`.**
+- **Piezas:** AR-S50 a AR-S59 (el mapa y las ideas de §5.1 a §5.9), AR-F17 (el flujo de IM3, Diagrama 41) y AR-R23 a AR-R25 (el proyecto: la ficha de migración F28, la carpeta de migraciones con su código y qué se entrega). `verificar_presentacion.py` da 0 fallas; avisa sólo de tres rótulos propios.
+
+#### Cambiado
+
+- **`LEEME.md`:** la fila de estado de la presentación.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literal):** «hace lo mismo con los demas capitulos, por cada uno de los captitulos».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: los códigos de las láminas de flujo y de proyecto)
 
 Corrección de la entrada siguiente. Las láminas nuevas de la presentación del capítulo 1 se habían numerado como slices, AR-S16 a AR-S30. Esos códigos chocaban con los que el diseño de los capítulos 2 a 5 ya tenía reservados (desde AR-S20). Ahora cada clase de lámina tiene su código: el flujo de un paso es AR-Fnn y el proyecto después de un paso es AR-Rnn, de corrido para todo el documento.

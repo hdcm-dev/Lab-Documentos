@@ -1,0 +1,23 @@
+<section id="s57" lang="es">
+<p class="ojo">§5.6 y §5.7 · IM3 La persistencia</p>
+<h2>Compilación: del modelo al SQL</h2>
+<p class="preg">¿Qué SQL corre, y cuánto cuesta prepararlo?</p>
+<div class="cuerpo fila" style="gap:28px;align-items:stretch">
+<div class="caja z1" style="width:980px;padding:22px 30px;gap:14px">
+<h3 style="font-size:32px">Consultas sobre el modelo</h3>
+<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.Include(u =&gt; u.Domicilio)</p><p class="t" style="font-size:26px">«para indicar qué <i>related data</i> se incluyen en los resultados de la consulta»</p></div>
+<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.Recibos.Where(r =&gt; r.ClienteId == id)</p><p class="t" style="font-size:26px">cada elemento es ReciboMinorista o ReciboMayorista</p></div>
+<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.RecibosMayoristas</p><p class="t" style="font-size:26px">«al consultar <i>derived entities</i> que usan el patrón TPH, EF Core agrega un <i>predicate</i>»<br>sobre la columna discriminadora</p></div>
+<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.ToQueryString()</p><p class="t" style="font-size:26px">«el SQL que ejecutaría la consulta»</p></div>
+</div>
+<div class="caja z2" style="flex:1;padding:22px 30px;gap:14px">
+<h3 style="font-size:32px">Compilación</h3>
+<p class="t" style="font-size:26px">«EF guarda las consultas en caché según la forma del <i>query tree</i>»</p>
+<div class="col" style="gap:4px;margin-top:6px"><p class="rot" style="margin:0">La consulta compilada</p><p class="t" style="font-size:32px;font-weight:700">564,2 µs contra 671,6 µs</p><p class="t" style="font-size:26px">«hacé un <i>benchmark</i> en tu plataforma antes de tomar cualquier decisión»</p></div>
+<div class="col" style="gap:4px;margin-top:6px"><p class="rot" style="margin:0">El modelo compilado (Opinión)</p><p class="t" style="font-size:28px;font-weight:700">con un modelo chico como este no hace falta</p><p class="t" style="font-size:26px">Conviene medir el arranque antes de agregarlo.</p></div>
+</div>
+</div>
+<p class="ley">Esquemática. Las cifras son las del benchmark de la documentación de EF Core [52]. Fuente: §5.6 y §5.7 del documento.</p>
+<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Lo que EF hace con las consultas. Include trae los datos relacionados en la misma consulta; la de todos los recibos de un cliente trae minoristas y mayoristas mezclados; la de mayoristas agrega un filtro sobre la columna discriminadora; y ToQueryString muestra el SQL sin ejecutarlo, útil para comparar TPH, TPT y TPC. EF guarda cada consulta en caché según su forma; la consulta compilada mejora poco, y el modelo compilado, opina el documento, no hace falta con un modelo chico como este.</aside>
+</section>

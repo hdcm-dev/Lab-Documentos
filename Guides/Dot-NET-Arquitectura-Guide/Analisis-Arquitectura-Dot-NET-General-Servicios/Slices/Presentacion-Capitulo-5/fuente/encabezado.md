@@ -1,0 +1,18 @@
+# Presentación del capítulo 5: persistencia con Entity Framework Core
+
+Las láminas del capítulo 5 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 16 y cuentan dos cosas a la vez:
+
+- **El tema.** El capítulo es un solo paso, el IM3. Abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento (Diagrama 41), con la cadena del paso a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas, de §5.1 a §5.9 (AR-S51 a AR-S59; AR-S50 es el mapa del capítulo).
+- **Cómo evoluciona el proyecto.** Al cerrar el paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve la ficha de migración: el formulario lleno F28 del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). Otra muestra la carpeta de las migraciones en el código, con un fragmento de la migración del documento, y la última, qué se entrega.
+
+**Descargas:** [PDF](Presentacion-Capitulo-5.pdf) · [PowerPoint](Presentacion-Capitulo-5.pptx).
+
+**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude, con el estilo de la [presentación del capítulo 1](Presentacion.md). Su fuente, una página HTML por lámina, está en [`Presentacion-Capitulo-5/fuente/`](Presentacion-Capitulo-5/fuente/). [`Generadores/capturar_presentacion.py`](Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos y las reglas fiscales, inventadas, como en el documento; el código es ilustrativo y no se compiló. El estado y las reglas de las piezas están en el [LEEME](LEEME.md).
+
+| Bloque | Láminas |
+|---|---|
+| Apertura | 1 a 3: la portada, el recorrido completo y el mapa del capítulo |
+| IM3 La persistencia | 4: el flujo del paso |
+| El mapeo (§5.1 a §5.5) | 5 a 9 |
+| Del modelo al SQL (§5.6 a §5.9) | 10 a 13 |
+| Cerrar la persistencia | 14 a 16: el proyecto después de IM3, el código y qué entregás |

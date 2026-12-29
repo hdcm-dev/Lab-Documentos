@@ -1,0 +1,20 @@
+<section id="s53" lang="es">
+<p class="ojo">§5.5 · IM3 La persistencia</p>
+<h2>¿El domicilio es herencia o composición?</h2>
+<p class="preg">«es un» o «tiene un»</p>
+<div class="cuerpo col" style="gap:24px">
+<div class="fila" style="gap:24px;align-items:stretch;height:250px">
+<div class="caja z3" style="flex:1;padding:26px 32px;gap:12px"><h3 style="font-size:38px">Herencia: «es un».</h3><p class="t" style="font-size:30px">Un ReciboMayorista es un ReciboCompra.</p><p class="t" style="font-size:28px;color:#3A4352">Conviene cuando los subtipos tienen datos o comportamiento propios</p></div>
+<div class="caja z1" style="flex:1;padding:23px 29px;gap:12px;border:3px solid #2D5F8B"><h3 style="font-size:38px">Composición: «tiene un», y la parte no vive sin el todo.</h3><p class="t" style="font-size:30px">Un Cliente tiene un domicilio, y ese domicilio no existe sin el cliente.</p></div>
+</div>
+<p class="t" style="font-size:30px;font-weight:700;margin:4px 0 0">La composición es una idea del dominio. En EF Core se puede guardar de tres maneras:</p>
+<div class="fila" style="gap:24px;align-items:stretch;height:172px">
+<div class="caja blanco" style="flex:1;padding:20px 28px;gap:10px"><h3 style="font-size:30px">1. Entidad 1 a 1 (§5.2)</h3><p class="t" style="font-size:28px">propia (Domicilios)</p></div>
+<div class="caja blanco" style="flex:1;padding:20px 28px;gap:10px"><h3 style="font-size:30px">2. Tipo propio (<span class="mono">OwnsOne</span>)</h3><p class="t" style="font-size:28px">columnas dentro de la tabla Clientes</p></div>
+<div class="caja blanco" style="flex:1;padding:20px 28px;gap:10px"><h3 style="font-size:30px">3. Tipo complejo (<span class="mono">ComplexProperty</span>)</h3><p class="t" style="font-size:28px">«no tiene identidad propia»</p></div>
+</div>
+</div>
+<p class="ley">Esquemática. Debajo de cada manera, dónde quedan los datos o qué la distingue. Fuente: §5.5 del documento y su tabla de las tres maneras.</p>
+<div class="pie"><p>AR-S53 · §5.5</p><p>Análisis de arquitectura .NET · v0.21 · 00b679dac30f</p></div>
+<aside>Herencia y composición expresan cosas distintas. La herencia es «es un»: un recibo mayorista es un recibo, y conviene cuando los subtipos tienen datos o comportamiento propios. La composición es «tiene un», y la parte no vive sin el todo: el domicilio no existe sin el cliente. En EF Core se puede guardar como entidad 1 a 1, como tipo propio o como tipo complejo; el documento opina que, si el domicilio sólo importa por su valor, el tipo complejo expresa mejor la composición.</aside>
+</section>

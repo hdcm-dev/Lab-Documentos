@@ -747,7 +747,7 @@ P7   ¿Hay compras minoristas que no pagan impuesto?
 CIERRE DEL PASO: ESCUCHAR (AN1)                         Hoja ____   Fecha: ________
 
 Qué se sabe:   ___________________________________________________________________
-               (ej.: quiénes son los interesados, mapa versión 3; cómo se trabaja hoy; el objetivo y el alcance, en borrador)
+               (ej.: quiénes son los interesados, mapa versión 3; cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18))
 Qué no:        ___________________________________________________________________
                (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema)
 Qué sigue:     ___________________________________________________________________
@@ -760,7 +760,7 @@ Revisó:        ____________________________  (ej.: la gerente, que confirmó el
 ```text
 Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
-Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, en borrador
+Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes) y P9 (quién mantiene el servidor)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
 ```
@@ -919,7 +919,7 @@ Hoja 32 · 25/3                Requisitos que pesan en la arquitectura
 1. La planilla del mes
    Sale de:     ficha de requisito n.º 1 (hoja 21); historia H5
    Escenario:   un contador pide la planilla con 1 000 000 de filas, el último día hábil, con el portal en uso: se genera en segundo plano y se avisa; el portal sigue respondiendo
-   Provoca:     cómo se hacen las tareas largas (se decide en §3.3, ADR-0002)
+   Provoca:     cómo se hacen las tareas largas (se decide después, en un ADR: §3.3)
    Pendiente:   P5 (cuántos clientes): el millón de filas es un valor provisorio
 
 2. Dos aplicaciones que comparten clientes y reglas

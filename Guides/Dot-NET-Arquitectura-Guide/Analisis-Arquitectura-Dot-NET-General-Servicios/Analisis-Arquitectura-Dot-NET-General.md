@@ -357,7 +357,8 @@ portal-distribuidora/                    el repositorio, el 4/3
     │   ├── preguntas-abiertas.md        F7 · hoja 6 (4/3): P1, P2…
     │   └── 01-escuchar/                 paso de análisis AN1 (§1.1)
     │       ├── preparar.md              F1 y F3: la lista para antes de salir y el pedido de la reunión
-    │       └── E01-gerente.md           F4 · hoja 3 (4/3): la entrevista 1, con la gerente
+    │       ├── E01-gerente.md           F4 · hoja 3 (4/3): la entrevista 1, con la gerente
+    │       └── objetivo-y-alcance.md    F16 · hoja 7 (4/3): la versión 1, preliminar
     └── plantillas/                      F0 a F29, en Markdown, para copiar
 ```
 
@@ -371,6 +372,7 @@ portal-distribuidora/                    el repositorio, el 4/3
 | `interesados.md` | 4 · 4/3 | [F5 Mapa de interesados](Anexo-D-Formularios-Y-Repositorio.md#f5-mapa-de-interesados-en-el-campo-el-mapa-de-interesados-11) | Quién más tiene algo que decir: la versión 1 del mapa |
 | `documentos.md` | 5 · 4/3 | [F6 Inventario de documentos](Anexo-D-Formularios-Y-Repositorio.md#f6-inventario-de-documentos-en-el-campo-el-inventario-de-documentos-11) | Los papeles del negocio: qué es cada uno, quién lo dio y cuándo, y dónde está |
 | `preguntas-abiertas.md` | 6 · 4/3 | [F7 Ficha de pregunta abierta](Anexo-D-Formularios-Y-Repositorio.md#f7-ficha-de-pregunta-abierta-en-el-campo-las-preguntas-abiertas-11) | Lo que todavía no se sabe, con su número, para preguntarlo |
+| `01-escuchar/objetivo-y-alcance.md` | 7 · 4/3 | [F16 Cómo trabaja la organización, objetivo y alcance](Anexo-D-Formularios-Y-Repositorio.md#f16-cómo-trabaja-la-organización-objetivo-y-alcance-11) | Para qué es el sistema y qué entra: la versión 1, preliminar |
 
 **Cómo se ve cada archivo el 4/3** (hipotético). Cada uno es un recorte del ejemplo lleno de su formulario en el Anexo D, en el estado de ese día. Sirve para ver cuánto lleva cada hoja: casi todas entran en media página.
 
@@ -431,6 +433,7 @@ Hoja  Fecha  Qué es
   4   4/3    Mapa de interesados, versión 1
   5   4/3    Inventario de documentos
   6   4/3    Preguntas abiertas
+  7   4/3    Objetivo y alcance, versión 1
 ```
 
 `01-escuchar/E01-gerente.md`, la entrevista 1 (F4), recortada; la hoja completa está en [«En el campo»](#en-el-campo-con-el-anotador-en-la-organización):
@@ -478,6 +481,14 @@ P3  ¿Cuándo un cliente está «activo»?
 P4  ¿Cuál es el impuesto de cada tipo de venta?
 P5  ¿Cuántos clientes hay? ¿Cuántos pedidos por mes?
 P6  ¿Me pasan una copia de cada planilla y un comprobante de cada tipo?
+```
+
+`01-escuchar/objetivo-y-alcance.md`, el objetivo y el alcance (F16), versión 1, recortado; el ejemplo completo está más abajo, en este mismo paso:
+
+```text
+OBJETIVO Y ALCANCE                       Hoja 7   Fecha: 4/3   Versión: 1, preliminar
+Meta:      dejar de perder días con las planillas, con la facturación al día
+Objetivo:  contabilidad factura cada mes sin cargar datos a mano, desde el cierre de marzo; responsable: la gerente
 ```
 
 #### Lo esencial
@@ -1147,7 +1158,7 @@ La respuesta de P7 abrió otra pregunta, la P10. Es lo normal: cada respuesta af
 ```text
 Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
-Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, en borrador
+Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes) y P9 (quién mantiene el servidor)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
 ```
@@ -2404,7 +2415,7 @@ Hoja 32 · 25/3                Requisitos que pesan en la arquitectura
 1. La planilla del mes
    Sale de:     ficha de requisito n.º 1 (hoja 21); historia H5
    Escenario:   un contador pide la planilla con 1 000 000 de filas, el último día hábil, con el portal en uso: se genera en segundo plano y se avisa; el portal sigue respondiendo
-   Provoca:     cómo se hacen las tareas largas (se decide en §3.3, ADR-0002)
+   Provoca:     cómo se hacen las tareas largas (se decide después, en un ADR: §3.3)
    Pendiente:   P5 (cuántos clientes): el millón de filas es un valor provisorio
 
 2. Dos aplicaciones que comparten clientes y reglas
@@ -3817,7 +3828,7 @@ Este paso ocurre en una mesa con el equipo, con la carpeta del análisis abierta
 
 **Cómo ordenás lo que juntás.** Un ADR por decisión, numerado y fechado, en `docs/decisiones/`. El ejemplo es el ADR-0001 de la formalización, la hoja 38 del 1/4. Para imprimir: F24, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
-**Cuando terminás: a dónde va cada ADR.** Al esqueleto (§3.4), que pone en práctica el ADR-0001, y a la lista de trabajo, si la decisión pide un ítem técnico, como la cola de trabajos (T1).
+**Cuando terminás: a dónde va cada ADR.** Al esqueleto (§3.4), que pone en práctica el ADR-0001, y a la lista de trabajo, si la decisión pide o precisa un ítem técnico: la cola de trabajos (T1) ya estaba en la lista por el ASR de H5, y el ADR-0002 dice cómo se hace.
 
 
 #### Repaso del paso

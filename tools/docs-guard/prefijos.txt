@@ -16,7 +16,8 @@ MARCO   interno   documento del marco de referencia
 MAPA    interno   mapa conceptual
 ANX     interno   anexo
 IDX     interno   índice
-# Framework Concept (Concepts/Framework-Concept): espacio propio para no chocar con los cuerpos de Guides/
+# Framework Concept: espacio propio para no chocar con los cuerpos de Guides/. La carpeta se mudó a UICascaron el
+# 2026-12-28; el prefijo queda reservado para que las citas viejas no choquen con IDs nuevos.
 FC      interno   documento del Framework Concept (FC-TEM-nn, FC-GUIA-INDICE, FC-MARCO-REFERENCIA, FC-ANEXO-99)
 # Cuerpo de la guía del sistema documentador (N09 §7)
 AUD     interno   registro de audiencias (doc_type: registro-audiencias; resolución 399 del expediente 0003, A-12)

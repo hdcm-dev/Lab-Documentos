@@ -2,6 +2,48 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-28 (el Framework Concept se muda a UICascaron: cierre del paso 7)
+
+Cierra el paso 7 de la propuesta de creación de UICascaron (versión 1.2, aprobada por el PO el 3/12/2026): el Framework Concept sale de Lab-Documentos y queda una portada que apunta a su repositorio. El paso 2, copiar el material a UICascaron, ya estaba hecho, y el material siguió creciendo allá.
+
+### Concepts/Framework-Concept/
+
+#### Quitado
+
+- **La carpeta entera** (280 archivos: el marco, los temas 00 a 08, el anexo 99, las guías, los conocimientos, las decisiones y la demo). Su última versión está en el commit `00eb564` (14/12/2026), y la historia completa queda en este repositorio.
+
+#### Añadido
+
+- **`README.md`:** la portada nueva. Apunta a [UICascaron-Framework/UICascaron](https://github.com/UICascaron-Framework/UICascaron), a la última versión de la carpeta en `00eb564` y a los prompts y la bitácora en Lab-Documentos.Documentacion.
+
+### .github/
+
+#### Quitado
+
+- **`workflows/framework-concept-demo.yml`** (la compuerta de la demo: `alcance`, `compuerta`, `apk` y `fw-ok`) y **`workflows/framework-concept-ios.yml`** (la compilación de iOS al llegar a `main`). Eran de la demo y se fueron con ella.
+
+#### Cambiado
+
+- **La protección de `main`:** el control exigido pasa de `fw-ok` a `docs-guard`, en modo estricto, como antes. Se cambió en la configuración del repositorio antes del merge, con el OK del PO, porque sin el workflow `fw-ok` no se reporta más y ningún PR podría fusionarse.
+- **`pull_request_template.md`:** quedan los dos campos generales. Los dos de tienda eran de la demo.
+
+### Raíz, herramientas y guías
+
+#### Cambiado
+
+- **`README.md`:** la fila de `Concepts/` apunta a la portada.
+- **`.gitignore`:** sale la excepción de `versiones.env` de la demo.
+- **`tools/docs-guard/prefijos.txt`:** el prefijo `FC` queda reservado, con la mudanza anotada.
+- **`Guides/Documentacion-Tecnica/Sistema-De-Documentacion-E-Integracion/`:** `DocsAsCode-Developer-Guide-Parte-II.md` y `TEM-01-Sistema-Documentador.md` dicen que el cuarto workflow era la compuerta del Framework Concept y que se mudó. Las salidas registradas de los ensayos no se tocan, porque son de commits anteriores.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-28. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (28/12, literal):** a la propuesta de cerrar el paso 7, con el cambio del control exigido de `fw-ok` a `docs-guard`: «dale tomo tu propuesta». Antes: «esta `/LAB/Lab-Documentos/Lab-Documentos/Concepts` no debia desaparecer, eso se traladaba a UICascaron , se hizo?».
+- **Alcance:** este PR y el cambio del control exigido en la protección de `main`.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-28 (análisis de arquitectura .NET: cada archivo del proyecto después de la primera reunión)
 
 El responsable del producto (PO) pidió que, después del árbol del proyecto de la primera reunión (§1.1), el análisis muestre un ejemplo breve de cada documento, para entender su dimensión.

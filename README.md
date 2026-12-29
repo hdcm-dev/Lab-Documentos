@@ -61,7 +61,7 @@ Al lado de la guía, en [`Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectur
 | Carpeta | Contenido |
 | --- | --- |
 | [`Guides/`](Guides/README.md) | Guías de estudio, agrupadas por categoría |
-| [`Concepts/`](Concepts/) | Material conceptual de apoyo |
+| [`Concepts/`](Concepts/Framework-Concept/README.md) | Portada del Framework Concept, que se mudó a su propio repositorio, UICascaron |
 | [`scripts/`](scripts/) | Verificación local de la documentación |
 | [`tools/docs-guard/`](tools/docs-guard/README.md) | Controles de la compuerta de documentación y del carril programado |
 | [`CHANGELOG.md`](CHANGELOG.md) | Cambios del repositorio y delegaciones vigentes |

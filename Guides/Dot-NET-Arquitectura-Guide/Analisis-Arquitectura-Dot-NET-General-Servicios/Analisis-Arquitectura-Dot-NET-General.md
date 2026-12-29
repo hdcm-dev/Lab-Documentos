@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.21 · 27/12/2026 · los cinco capítulos con la misma técnica; el código habla como el negocio (`Cliente`); el Anexo D, aparte
+> Borrador v0.22 · 29/12/2026 · la carpeta del análisis en el tiempo: entrevistas confirmadas, encuestas, versiones, registro de cambios y *baseline* con etiqueta (D-63)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -242,6 +242,8 @@ Y cierra con un **repaso del paso:** la lista de lo que tenés que poder recorda
 
 En este borrador, los pasos de los cinco capítulos ya tienen todas sus partes y su repaso.
 
+**Dos hilos: el tema y la carpeta** (**Opinión**). Cada paso se lee con dos hilos a la vez. Uno es el tema: qué es un interesado, un requisito o una regla. El otro es la carpeta del análisis, que crece hoja por hoja con tres reglas: toda hoja lleva número y fecha, nada se borra y el índice manda (§1.1, «En el campo»). Para no perder el segundo hilo, cada paso trae en «Preparar el escenario» una fila «En la carpeta», con lo que creás, lo que actualizás y lo que revisás antes de cerrar, y el repaso del paso lo vuelve a pedir. La carpeta entera, paso por paso, está en el Diagrama 47, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md#el-proyecto-en-su-evolución-el-mapa).
+
 **Las marcas del texto:**
 
 - Un número entre corchetes, por ejemplo [3], remite a la fuente en el [Anexo A](#anexo-a-referencias).
@@ -258,8 +260,9 @@ En este borrador, los pasos de los cinco capítulos ya tienen todas sus partes y
 | AN1 a AN7, PL1 y PL2, DI1 a DI4, IM1 a IM4, EN1 y EN2 | Los pasos del mapa: análisis, planificación, diseño, implementación y entrega | §I.3 |
 | P1, P2… | Las preguntas abiertas de la carpeta del análisis; P, de pregunta | §1.1, «En el campo» |
 | D1 a D5 | Los documentos del inventario; D, de documento | §1.1, «En el campo» |
-| F0 a F28 | Los formularios para imprimir de la carpeta del análisis; F, de formulario | Anexo D |
-| C1, C2… | Las propuestas de cambio del objetivo y el alcance; C, de cambio | §1.1, formalización, punto 4 |
+| F0 a F29 | Los formularios para imprimir de la carpeta del análisis; F, de formulario | Anexo D |
+| E01, O01, Q01… | Las hojas de entrevista, de observación y de encuesta de la carpeta del análisis; el número va con dos cifras, para no confundirlas con los criterios E1 a E4 | §1.1, «En el campo» |
+| C1, C2… | Las propuestas de cambio del análisis: al objetivo, al alcance o a un requisito ya confirmado; C, de cambio | §1.1, formalización, punto 4 |
 | H1 a H8 | Las historias de usuario del ejercicio | §1.4 |
 | E1 a E4 | Los criterios de aceptación de la carga de un cliente (H1); E, de escenario | §1.4 |
 | EF1 a EF4 | Los criterios de aceptación de los recibos (H8); EF, de escenario de facturación | §1.4 |
@@ -328,6 +331,7 @@ Antes de leer el paso, y antes de salir, conviene saber qué tiene que estar lis
 | **Qué leer antes** | Lo público de la organización: su sitio, si tiene, qué vende y a quién. Si el pedido nombra una norma, por ejemplo la de un impuesto, buscarla |
 | **Qué puede salir mal** | Que alguien no tenga tiempo, que no quiera que lo miren trabajar o que un papel diga otra cosa que una persona. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Tenés día y hora para la primera reunión, sabés con quién, la carpeta está abierta y llevás tus preguntas escritas |
+| **En la carpeta** | *Creás:* la portada (F0), la carátula y el índice (F2), el plan (F19), una hoja por entrevista u observación (F4: E01, O01…), el mapa de interesados (F5), el inventario (F6) con una ficha por documento (F15), las preguntas abiertas (F7), la guía de cada entrevista siguiente (F17), la encuesta si hace falta (F29: Q01), el objetivo y el alcance (F16), el registro de cambios del análisis (F18, con la primera propuesta) y el cierre (F8). *Actualizás:* el índice, con cada hoja, su código y su estado; el mapa y el objetivo y el alcance, con una versión nueva cuando cambian; la línea «Estado» de la portada. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 **Ejemplo: el pedido de la primera reunión** (hipotético). Lo que pide es tiempo y ayuda para coordinar, nada más; los papeles se piden en la reunión:
 
@@ -354,7 +358,7 @@ portal-distribuidora/                    el repositorio, el 4/3
     │   └── 01-escuchar/                 paso de análisis AN1 (§1.1)
     │       ├── preparar.md              F1 y F3: la lista para antes de salir y el pedido de la reunión
     │       └── E01-gerente.md           F4 · hoja 3 (4/3): la entrevista 1, con la gerente
-    └── plantillas/                      F0 a F28, en Markdown, para copiar
+    └── plantillas/                      F0 a F29, en Markdown, para copiar
 ```
 
 | Archivo | Hoja y fecha | Formulario del Anexo D | Qué queda escrito |
@@ -432,7 +436,7 @@ Hoja  Fecha  Qué es
 `01-escuchar/E01-gerente.md`, la entrevista 1 (F4), recortada; la hoja completa está en [«En el campo»](#en-el-campo-con-el-anotador-en-la-organización):
 
 ```text
-Hoja 3 · 4/3                Entrevista n.º 1            Técnica: entrevista
+Hoja 3 · 4/3 · E01          Entrevista n.º 1            Técnica: entrevista
 Con quién:   la gerente, que contrató el desarrollo (acquirer)
  2. Qué pide              «Queremos que los clientes puedan pedir por internet y que las planillas salgan solas»
  3. Para qué              «Todos los meses perdemos días con las planillas»
@@ -505,7 +509,18 @@ Sacar las necesidades a la luz, preguntándoles a todos ellos, se llama **elicit
 - la **entrevista**: preguntarle a una persona o a un grupo y registrar las respuestas;
 - la **observación**: mirar a la persona mientras trabaja, en su lugar de trabajo;
 - el **análisis de documentos**: leer lo que ya existe, como planillas, recibos, formularios o manuales;
-- el **taller** (*requirements workshop*): una reunión guiada con varios *stakeholders* elegidos, para definir o refinar requisitos.
+- el **taller** (*requirements workshop*): una reunión guiada con varios *stakeholders* elegidos, para definir o refinar requisitos;
+- la **encuesta** (*survey*), con su **cuestionario** (*questionnaire*): las mismas preguntas, con opciones de respuesta, a muchas personas, para contar cuántas eligen cada opción. La norma 29148 nombra las encuestas estructuradas entre las técnicas de la elicitación (en la evidencia de abajo, 3.1.20).
+
+**Cuándo sirve cada una** (**Opinión**: la tabla es una propuesta, armada con las definiciones del BABOK [99]):
+
+| Técnica | Sirve para | No sirve para | En el ejercicio |
+|---|---|---|---|
+| Entrevista | Entender el porqué, descubrir lo que nadie anotó y seguir el hilo de una respuesta | Saber cuántos piensan lo mismo | La gerente, administración y contabilidad (E01 a E03) |
+| Observación | Ver cómo se trabaja de verdad, también lo que nadie cuenta | Saber qué opinan, o lo que no pasa mientras mirás | Administración cargando un cliente (O01) |
+| Encuesta | Contar, en muchas personas dispersas, cuántas eligen cada opción | Descubrir opciones nuevas o el porqué: sólo cuenta lo que se preguntó | Una muestra de los clientes minoristas y mayoristas (Q01) |
+
+La encuesta va después de las entrevistas: la entrevista te da las opciones, y la encuesta las cuenta.
 
 **Qué buscar.** El SWEBOK enumera seis fuentes de requisitos y pide identificarlas y evaluarlas todas [101]. Cada una es una pregunta para la entrevista (la última columna es propia):
 
@@ -555,6 +570,8 @@ Las definiciones de *acquirer*, *customer*, *supplier*, *operator* y *developer*
 - *observation*: *"Studying and analyzing one or more stakeholders in their work environment in order to elicit requirements."* («estudiar y analizar a uno o más *stakeholders* en su entorno de trabajo para elicitar requisitos.»)
 - *document analysis*: *"An examination of the documentation of an existing system in order to elicit requirements."* («examinar la documentación de un sistema existente para elicitar requisitos.»)
 - *requirements workshop*: *"A structured meeting in which a carefully selected group of stakeholders collaborate to define and/or refine requirements under the guidance of a skilled neutral facilitator."* («una reunión estructurada en la que un grupo de *stakeholders* elegido con cuidado colabora para definir o refinar requisitos, guiado por un facilitador neutral y experimentado.»)
+- *survey*: *"Collecting and measuring the opinions or experiences of a group of people through a series of questions."* («reunir y medir las opiniones o las experiencias de un grupo de personas por medio de una serie de preguntas.»)
+- *questionnaire*: *"A set of defined questions, with a choice of answers, used to collect information from respondents."* («un conjunto de preguntas definidas, con opciones de respuesta, que se usa para reunir información de quienes responden.»)
 - *stakeholder list*: *"A catalogue of the stakeholders affected by a change, business need, or proposed solution, and a description of their attributes and characteristics related to their involvement in the initiative."* («un catálogo de los *stakeholders* afectados por un cambio, una necesidad de negocio o una solución propuesta, con una descripción de sus atributos y características en relación con su participación en la iniciativa.»)
 
 </details>
@@ -701,6 +718,7 @@ En una o dos oraciones  lo anterior, de corrido
 ```text
 OBJETIVO Y ALCANCE                                Fecha: ___________
 Versión: ___   Reemplaza a: ___   Incorpora los cambios: C___
+Estado: [ ] a discutir  [ ] aprobada  [ ] fijada en el baseline del ___
 
 Meta        el estado que se quiere alcanzar, en palabras (cualitativa)
 Objetivo    qué se logra · cómo se mide · quién responde · para cuándo
@@ -743,6 +761,7 @@ Versión:   1, preliminar, después de la primera reunión (4/3)
 - **Decide quien está a cargo de pactar el producto con vos**: quien contrató, la gerente en el ejercicio, porque ordena las prioridades y paga. Si en la primera reunión hay varios gerentes, se pregunta ahí mismo «¿quién decide si algo entra o sale?», y la respuesta queda en la carátula. Quien propone no decide, y vos tampoco.
 - **Un cambio aprobado hace una versión nueva** del objetivo y el alcance, que dice qué cambios incorpora. La versión anterior queda.
 - **Al validar con el cliente (§1.7), la última versión se aprueba y se fecha:** desde ahí es el *baseline*, y cambiarla pasa por un control de cambios formal.
+- **¿Cambio o corrección?** Todo cambio a algo que ya confirmó un interesado es una propuesta con su número C en el registro, aunque parezca chico. Vale para el objetivo y el alcance, y también para los requisitos que vienen después: una ficha (§1.2), una historia (§1.4), una regla (§1.5) o un requisito que pesa en la arquitectura (§1.6). Lo propone cualquiera y lo decide quien contrató. Una corrección que no cambia el sentido, como una errata o una frase mejor escrita, se guarda con su mensaje y sin número C (**Opinión**: el criterio es una propuesta; el SWEBOK pone la gestión de cambios en el centro de la gestión de los requisitos [101]).
 
 El PMI llama *change request* a la propuesta formal de modificar un documento o un *baseline*, y *change control* al proceso en el que esas modificaciones se identifican, se documentan y se aprueban o se rechazan. El BABOK agrega para qué sirve: que el impacto de un cambio se entienda y se acuerde antes de hacerlo [107] [99].
 
@@ -753,27 +772,39 @@ El PMI llama *change request* a la propuesta formal de modificar un documento o 
 - PMI, *change control*: *"A process whereby modifications to documents, deliverables, or baselines associated with the project are identified, documented, approved, or rejected."* («un proceso por el cual las modificaciones a documentos, entregables o *baselines* del proyecto se identifican, se documentan y se aprueban o se rechazan.»)
 - PMI, *baseline*: *"The approved version of a work product that can be changed using formal change control procedures and is used as the basis for comparison to actual results."* («la versión aprobada de un producto de trabajo, que se puede cambiar mediante procedimientos formales de control de cambios y que sirve de base para comparar los resultados reales.»)
 - BABOK, *change control*: *"Controlling changes to requirements and designs so that the impact of requested changes is understood and agreed-to before the changes are made."* («controlar los cambios a los requisitos y a los diseños, para que el impacto de los cambios pedidos se entienda y se acuerde antes de hacerlos.»)
+- SWEBOK, §7.2 [101]: *"Change management is central to the management of requirements. This topic describes the role of change management, the procedures that need to be in place, and the analysis that should be applied to proposed changes."* («la gestión de cambios es central en la gestión de los requisitos. Este tema describe el papel de la gestión de cambios, los procedimientos que tienen que existir y el análisis que hay que aplicar a los cambios propuestos.»)
+- SWEBOK, §7.4 [101]: *"Tracing is fundamental to performing impact analysis when requirements change."* («la trazabilidad es fundamental para analizar el impacto cuando los requisitos cambian.»)
 
 </details>
 
-**Ejemplo: el registro de cambios del objetivo y el alcance** (hoja 13 de la carpeta, abierta el 9/3; hipotético). Para imprimir: [F18](Anexo-D-Formularios-Y-Repositorio.md#f18-registro-de-cambios-del-objetivo-y-el-alcance-11), en el Anexo D.
+**Ejemplo: el registro de cambios del análisis** (hoja 14 de la carpeta, abierta el 9/3; hipotético). Nace con el objetivo y el alcance, y después recibe también los cambios a los requisitos ya confirmados. Cada propuesta dice su impacto y qué hojas se actualizan si se aprueba: es el disparo de la actualización. Para imprimir: [F18](Anexo-D-Formularios-Y-Repositorio.md#f18-registro-de-cambios-del-análisis-11), en el Anexo D.
 
 ```text
-Hoja 13 · abierta el 9/3      Registro de cambios del objetivo y el alcance
+Hoja 14 · abierta el 9/3      Registro de cambios del análisis
 
 C1   9/3   Alcance: que los clientes carguen ellos mismos la dirección de su comercio
            Lo propone: administración (hoja 7, entrevista 2, el 6/3): «cada vez que un cliente se muda, nos llama para que se la cambiemos»
+           Impacto: una función más en el alcance; administración deja de cambiar direcciones a mano
            Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
+           Al aprobarse se actualizan: hoja 15 (objetivo y alcance, versión 2) e índice (hoja 2)
 
 C2   9/3   Alcance: conectar la planilla con el sistema contable
-           Lo propone: contabilidad (hoja 11, entrevista 3), para no copiar las facturas a mano
+           Lo propone: contabilidad (hoja 12, entrevista 3), para no copiar las facturas a mano
+           Impacto: suma una conexión con otro sistema, el contable
            Decide: la gerente · rechazado el 11/3: queda para más adelante, en
            «no incluye»
+           Al aprobarse se actualizan: no corresponde; la versión 2 lo anota en «no incluye»
 ```
 
 El cambio C1 vuelve más adelante como una historia: la del domicilio, H7 (§1.4).
 
-**Las versiones, una detrás de otra.** Es un solo documento, el objetivo y el alcance, con versiones. Cada versión es una hoja nueva (en el repositorio, un cambio con su mensaje), dice a cuál reemplaza y cuál es su estado, y la anterior queda en la carpeta. En el ejercicio (hipotético):
+**Tres palabras para no confundirse.** En la carpeta de papel, una hoja nueva se ve. En el repositorio, el mismo archivo cambia muchas veces, y conviene separar tres cosas (**Opinión**: la definición de versión es una propuesta; las otras dos siguen a las fuentes):
+
+- **Un cambio guardado** es cada vez que guardás algo en el repositorio, con un mensaje que dice qué cambió y por qué. En git se llama ***commit***. En la carpeta del análisis, el mensaje empieza con el número de hoja: «Hoja 9: mapa de interesados, versión 2».
+- **Una versión** es un cambio de contenido acordado. Lleva un número entero en la cabecera de la hoja («Versión: 2») y una línea «Estado», y ocupa una hoja nueva en el índice. El documento vivo se sigue editando en el mismo archivo, y sus versiones anteriores quedan en el historial del repositorio. Una corrección que no cambia el sentido, como una errata, es un cambio guardado, pero no una versión.
+- **El *baseline*** es lo aprobado y fijado en una fecha, que desde ahí cambia sólo por el control de cambios. La norma 29148 lo define como la versión aprobada formalmente, fijada en un momento de su ciclo de vida (§1.8). En el repositorio se marca con una **etiqueta** (en git, un *tag*): un nombre puesto a un cambio guardado, para volver a él cuando haga falta. Cómo se guarda y cómo se etiqueta está en el Anexo D, [«El historial»](Anexo-D-Formularios-Y-Repositorio.md#el-historial-un-cambio-guardado-por-hoja).
+
+**Las versiones, una detrás de otra.** Es un solo documento, el objetivo y el alcance, con versiones. Cada versión es una hoja nueva (en el repositorio, un cambio con su mensaje), dice a cuál reemplaza y cuál es su estado, y la anterior queda en la carpeta (en el repositorio, en el historial). En el ejercicio (hipotético):
 
 | Versión | Fecha | Estado | De dónde sale | Quién la confirma |
 |---|---|---|---|---|
@@ -782,7 +813,7 @@ El cambio C1 vuelve más adelante como una historia: la del domicilio, H7 (§1.4
 | 2, aprobada | 11/3 | Aprobada | La reunión de revisión: la gerente aprueba C1 y rechaza C2 | La gerente, el 11/3 |
 | *Baseline* | 27/3 | Fijada | La validación con el cliente (§1.7): la versión 2 aprobada se fija junto con el resto del análisis | La gerente, en el acta de validación |
 
-La propuesta y la aprobada son dos hojas distintas: la propuesta muestra lo que se discutió, y la aprobada, lo que se decidió. Desde el *baseline*, un cambio ya no se decide en una charla: pasa por el control de cambios formal, con la lista de trabajo del capítulo 2.
+La propuesta y la aprobada son dos hojas distintas: la propuesta muestra lo que se discutió, y la aprobada, lo que se decidió. Desde el *baseline*, un cambio ya no se decide en una charla: es un C en el registro de cambios del análisis, que decide la gerente, y si se aprueba entra a la lista de trabajo del capítulo 2 (§1.7, «Cuando terminás»).
 
 **Cómo sabés de qué entrevista sale cada cambio.** Por la cadena de números, que se recorre en las dos direcciones:
 
@@ -838,12 +869,13 @@ Hasta acá, la teoría del paso y sus productos. Esta parte es la dimensión pr�
 | Plan del análisis | Las tareas, quién, cuánto duran, de qué dependen y qué hoja deja cada una, con su diagrama de Gantt (Anexo D) | Antes de salir; versión nueva cada vez que algo se corre |
 | Portada del proyecto | Qué es el proyecto, para quién, en qué estado está, dónde está cada cosa y por dónde empezar a leer | Antes de salir; se actualiza al cerrar cada paso |
 | Carátula | El pedido con sus palabras, quién lo hizo y cuándo | Antes de salir |
-| Índice | Una línea por hoja: número, fecha y qué es | Antes de salir; crece con cada hoja |
+| Índice | Una línea por hoja: número, fecha, código, qué es, estado y a cuál reemplaza | Antes de salir; crece con cada hoja |
 | Entrevista u observación | Lo que dijo o hizo una persona, con la plantilla del anotador | En cada reunión |
+| Encuesta | El cuestionario, su prueba, el resultado en totales y el cruce con las entrevistas | Después de las entrevistas, si los interesados son muchos |
 | Descripción de un proceso | Cómo se hace hoy una tarea, paso a paso: qué la dispara, quién, con qué, cuánto tarda y qué falla | Cuando alguien cuenta o muestra un proceso |
 | Mapa de interesados | Quién es quién, qué le importa, cuánto pesa y si ya lo escuchaste | En la primera reunión; cambia con cada una |
 | Guía de la entrevista siguiente | Para qué es, qué llevar, qué confirmar y qué preguntar | Antes de cada entrevista, desde la segunda |
-| Registro de cambios del objetivo y el alcance | Cada propuesta de cambio, quién la hizo, quién decidió y qué | Con la primera propuesta |
+| Registro de cambios del análisis | Cada propuesta de cambio al objetivo, al alcance o a un requisito ya confirmado: quién la hizo, su impacto, quién decidió, qué y qué hojas se actualizan | Con la primera propuesta |
 | Inventario de documentos | Qué papeles te dieron, quién y cuándo, y qué muestran | Con el primer papel |
 | Preguntas abiertas | Lo que falta saber, de dónde nació cada pregunta y a quién se le hace | En la primera reunión; se cierra pregunta por pregunta |
 | Cierre del paso | Qué se sabe, qué no y qué sigue | Al terminar el paso |
@@ -889,7 +921,7 @@ Hoja  Fecha  Qué es
 **La hoja de cada entrevista.** Este es el ejemplo de la primera entrevista, con la gerente. Se llenó sólo con lo que dijo en el encargo (§I.2), usando la plantilla de la formalización. Lo que no dijo no se inventa: queda anotado como pregunta, entre signos de interrogación (¿…?), y pasa a las preguntas abiertas.
 
 ```text
-Hoja 3 · 4/3                Entrevista n.º 1            Técnica: entrevista
+Hoja 3 · 4/3 · E01          Entrevista n.º 1            Técnica: entrevista
 Con quién:   la gerente, que contrató el desarrollo
 Qué es:      acquirer
 
@@ -916,6 +948,8 @@ Qué es:      acquirer
     P5 ¿Cuántos clientes hay? ¿Cuántos pedidos por mes?
     P6 ¿Me pasan una copia de cada planilla y un comprobante de cada tipo?
 ```
+
+**Pasar en limpio y confirmar** (**Opinión**: los plazos y el resumen son una propuesta). En la reunión anotás rápido, con el anotador. Ese mismo día, o al siguiente, pasás la hoja en limpio: completás lo que quedó a medias, ponés las marcas y armás las fichas de las preguntas. Después le mandás a la persona entrevistada un resumen corto de lo que entendiste: qué pidió, para qué, las palabras que usó y lo que quedó como pregunta. Si confirma, la hoja queda confirmada. Si corrige algo, la corrección se anota debajo, con su fecha, sin borrar lo anterior, y se guarda con un mensaje que dice por qué cambió. El estado de cada entrevista (hecha, en limpio o confirmada) va al índice, en su columna «Estado», y no a la hoja: así se ve en un solo lugar qué falta confirmar. Si querés grabar la reunión, pedís permiso antes y lo anotás en la hoja; la grabación no entra al repositorio (Anexo D, [las reglas de la carpeta](Anexo-D-Formularios-Y-Repositorio.md#el-repositorio-del-proyecto-dónde-va-cada-hoja)).
 
 Es el escenario que anticipaba el SWEBOK: hay un dolor y un deseo, pero faltan la medida del éxito, las cantidades y los ejemplos. Los huecos no son un fracaso: son la lista de preguntas de la próxima entrevista. Las respuestas aparecen en los pasos siguientes: la de P4, en el recibo con impuesto (§1.4); la de P5, en el volumen de la planilla (§1.2 y §1.6).
 
@@ -962,18 +996,18 @@ La misma lista, en la grilla:
 **Qué hacés con la grilla** (**Opinión**):
 
 - **A los *players*** los escuchás primero y validás con ellos (§1.7).
-- **A los *subjects*** los escuchás en su tarea, con entrevista y observación: saben cómo se trabaja de verdad.
+- **A los *subjects*** los escuchás en su tarea: con entrevista y observación si son pocos; con una encuesta a una muestra, y una o dos entrevistas cortas, si son muchos. Saben cómo se trabaja de verdad.
 - **De los *context setters*** averiguás temprano sus límites: qué aguanta el servidor, qué dice la norma. No piden nada, pero pueden frenarlo todo.
 - **A la *crowd*** la tenés en cuenta, sin entrevistarla.
 
-Dos de las seis filas no las nombró nadie: una salió de una pregunta tuya y la otra, de un impuesto. **Un interesado que nadie nombró también es un hallazgo.** El mapa cambia con cada reunión, y cada versión nueva es una hoja nueva que dice a cuál reemplaza.
+Dos de las seis filas no las nombró nadie: una salió de una pregunta tuya y la otra, de un impuesto. **Un interesado que nadie nombró también es un hallazgo.** El mapa cambia con cada reunión, y cada versión nueva es una hoja nueva que dice a cuál reemplaza. En el ejercicio, la fila de minoristas y mayoristas cambia con la encuesta (hipotético): en la versión 2 del mapa (hoja 9, 6/3), su columna «¿Escuchado?» dice «pendiente: encuesta Q01, del 7/3 al 9/3», y en la versión 3, «sí: encuesta Q01, del 7/3 al 9/3».
 
 **Preparar la entrevista siguiente.** El mapa dice a quién escuchar después; el objetivo y el alcance preliminares dicen qué confirmar con esa persona. Antes de cada entrevista armás una guía corta: para qué es la entrevista, qué llevás, qué parte del objetivo y el alcance tiene que confirmar esa persona, qué preguntas abiertas le tocan y qué preguntar por cada fuente. La guía no es un cuestionario para leer en voz alta: es lo que no te podés olvidar (**Opinión**). Para imprimir: [F17](Anexo-D-Formularios-Y-Repositorio.md#f17-guía-de-la-entrevista-siguiente-en-el-campo-11), en el Anexo D.
 
-**Ejemplo: la guía de la entrevista con contabilidad** (hoja 10 de la carpeta; hipotético):
+**Ejemplo: la guía de la entrevista con contabilidad** (hoja 11 de la carpeta; hipotético):
 
 ```text
-Hoja 10 · 9/3                 Guía de la entrevista 3: contabilidad
+Hoja 11 · 9/3                 Guía de la entrevista 3: contabilidad
 
 Para qué:        confirmar lo que le toca del objetivo y el alcance (versión 1) y entender la planilla de fin de mes
 Qué llevo:       la planilla D1, impresa; el objetivo y el alcance, versión 1
@@ -982,6 +1016,36 @@ Sus preguntas:   P3 (qué es «activo»), P5 (cuántos clientes), P6 (copia de c
 Por fuente:      hoy: ¿cómo arman la planilla?  reglas: ¿a qué cliente se le factura? cantidades: ¿cuántas filas?  ejemplos: la del mes pasado, fila por fila
 Quién más:       ¿alguien más recibe la planilla o la usa?
 ```
+
+**La guía y el cuestionario.** La guía es lo que no te podés olvidar en una conversación, y se adapta a lo que te van contando. El cuestionario es lo contrario: las mismas preguntas cerradas para todos, con sus opciones a la vista, porque no vas a estar ahí para repreguntar. Por eso se arma con las opciones que ya dieron las entrevistas, y se prueba antes con dos o tres personas, en voz alta, para ver si se entiende (**Opinión**).
+
+**Ejemplo: la encuesta a los clientes** (hoja 10 de la carpeta; hipotético). Los minoristas y los mayoristas son muchos y están dispersos: no se los puede entrevistar a todos. Después de la entrevista con administración (E02, hoja 7), que propuso que los clientes carguen su dirección, se arma una encuesta corta para una muestra. Va en una sola hoja con dos partes, el cuestionario y el resultado, y cierra el 9/3, antes de que la gerente decida el cambio C1 (11/3). La marca **[ENCUESTA n=22/40]** dice siempre sobre cuántas respuestas se midió: 22 de 40 enviadas. Para imprimir: [F29](Anexo-D-Formularios-Y-Repositorio.md#f29-encuesta-cuestionario-y-resultado-en-el-campo-11), en el Anexo D.
+
+```text
+Hoja 10 · 6/3                 Encuesta Q01: los clientes · cuestionario y resultado
+
+1. CUESTIONARIO
+Para qué:     la propuesta de administración en E02 (hoja 7): que los clientes carguen ellos mismos la dirección de su comercio; y cómo piden hoy
+A quién:      los clientes minoristas y mayoristas · muestra: 40, la mitad de cada tipo, elegidos al azar de la lista de administración
+Cómo llega:   por mensaje, con un enlace      Anónima: sí
+Preguntas:    1. Si pudiera cambiar usted mismo la dirección de su comercio en el portal, ¿lo haría? (sí / no / no sé; sale de E02)
+              2. ¿Cómo hace hoy sus pedidos? (por teléfono / por mensaje / de otra forma; sale de E01)
+              3. ¿Algo más que quiera contarnos? (la única abierta)
+Probada:      el 6/3, con 2 clientes, en voz alta: no entendían «dirección de entrega»; se cambió por «la dirección de su comercio»
+Abierta:      del 7/3 al 9/3
+La lista de contactos y las respuestas de cada persona: fuera del repositorio, en la carpeta aparte
+
+2. RESULTADO                                                  Cierre: 9/3
+Se mandaron 40 · respondieron 22 (55 %)
+Pregunta 1:   sí 15 · no 5 · no sé 2                         [ENCUESTA n=22/40]
+Pregunta 2:   por teléfono 12 · por mensaje 9 · de otra forma 1   [ENCUESTA n=22/40]
+Pregunta 3:   4 comentarios; ninguno abre una pregunta nueva
+Cruce:        E02 dijo «cada vez que un cliente se muda, nos llama para que se la cambiemos» · la encuesta: 15 de 22 la cargarían · coincide → la propuesta sigue: es C1 en el registro (hoja 14)
+              E01 dijo que los pedidos llegan «por teléfono y por mensaje» · la encuesta: 21 de 22 · coincide
+Sigue:        P12: ¿por qué 5 de 22 no la cargarían? Se pregunta en una o dos entrevistas cortas con clientes
+```
+
+Si un resultado no coincide con la entrevista que dio la opción, no elegís vos: se abre una pregunta (P) o, si toca algo ya confirmado, una propuesta de cambio (C).
 
 **El inventario de documentos.** Cada papel que recibís, o que pediste y no llegó, es una fila. Lleva un número (D1, D2…; D, de documento), para poder nombrarlo desde las otras hojas. Es la técnica del análisis de documentos [99] puesta en una hoja.
 
@@ -1005,10 +1069,10 @@ La planilla D1 es, además, de donde salen los campos del requisito de §1.2: DN
 4. **Cómo se genera:** quién la arma, cuándo, con qué datos y de dónde salen, y a quién va.
 5. **Qué le duele hoy.**
 
-**Ejemplo: la ficha de la planilla de contabilidad** (hoja 12 de la carpeta; hipotético). La planilla de pedidos lleva su propia ficha.
+**Ejemplo: la ficha de la planilla de contabilidad** (hoja 13 de la carpeta; hipotético). La planilla de pedidos lleva su propia ficha.
 
 ```text
-Hoja 12 · 9/3                 Ficha de documento: la planilla de fin de mes (D1)
+Hoja 13 · 9/3                 Ficha de documento: la planilla de fin de mes (D1)
 
 De qué se trata:  la lista de los clientes activos del mes, para facturar.
                   La usa contabilidad; la mencionó la gerente.
@@ -1080,7 +1144,7 @@ La respuesta de P7 abrió otra pregunta, la P10. Es lo normal: cada respuesta af
 **La hoja de cierre del paso.** Cuando las entrevistas dejan de traer novedades, cerrás el paso con una hoja que dice tres cosas (hipotética):
 
 ```text
-Hoja 15 · 13/3                Cierre del paso: escuchar (AN1)
+Hoja 16 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, en borrador
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes) y P9 (quién mantiene el servidor)
@@ -1094,7 +1158,7 @@ Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se lleva
 | *Stakeholder* y su clasificación | A quién visitás; la línea «Qué es» de cada hoja |
 | *Stakeholder list* y la grilla de poder e interés | El mapa de interesados, en dos partes: la lista y la grilla |
 | Elicitación proactiva | Llevar las preguntas escritas y buscar a los que nadie nombró |
-| Técnicas: entrevista, observación, documentos, taller | Cómo juntás la información de cada uno; la línea «Técnica» de la hoja |
+| Técnicas: entrevista, observación, documentos, taller, encuesta | Cómo juntás la información de cada uno; la línea «Técnica» de la hoja; la encuesta, en su propia hoja (Q01) |
 | Análisis de documentos | El inventario de documentos |
 | *Issue log* y *assumption log* | La hoja de preguntas abiertas, con sus marcas [DICHO], [OBSERVADO] e [INFIERO] |
 | Las seis fuentes de requisitos | Las partes 1 a 9 del anotador |
@@ -1130,6 +1194,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 6. Ordenaste lo que juntaste en la carpeta: hojas numeradas y fechadas, el inventario con la ficha de cada documento y las preguntas abiertas con su contexto. → [En el campo](#en-el-campo-con-el-anotador-en-la-organización)
 7. Sabés qué hacer cuando algo sale mal: no completás con suposiciones ni decidís por otro. → [Los casos difíciles](#los-casos-difíciles)
 8. Cerraste el paso con una hoja que dice qué se sabe, qué no y qué sigue. → [En el campo](#en-el-campo-con-el-anotador-en-la-organización), al final
+9. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario)
 
 ### 1.2 Necesidad, solución y requisito (paso de análisis AN2)
 
@@ -1166,10 +1231,11 @@ flowchart TB
 |---|---|
 | **De dónde venís** | Del paso 1, con la carpeta del análisis: las hojas de entrevista, el inventario de documentos, las preguntas abiertas y la hoja de cierre |
 | **Qué tener listo** | De cada hoja de entrevista, las partes 2 y 3 («qué pide» y «para qué») y la 6 («cantidades y tiempos»). La planilla de contabilidad (D1). Una ficha de requisito por pedido, que se ve en la formalización y se imprime del Anexo D (F9) |
-| **A quién pedir** | A quien hizo cada pedido, un rato corto para repreguntar lo que falte: el «para qué», si no quedó anotado, y los números |
+| **A quién pedir** | A quien hizo cada pedido, un rato corto para repreguntar lo que falte: el «para qué», si no quedó anotado, y los números. Si hace falta una entrevista nueva, su hoja va igual a `01-escuchar/`, con el código siguiente (E04, si la última fue E03) y «Pedida desde: AN2» en la cabecera (**Opinión**) |
 | **Qué leer antes** | Las frases textuales de la parte 2, una por una, y las preguntas abiertas que tocan cantidades (en el ejercicio, P5) |
 | **Qué puede salir mal** | Que el cliente insista con la solución que pidió, o que nadie sepa los números. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Cada pedido tiene su frase textual y su «para qué», o una pregunta abierta que lo busca |
+| **En la carpeta** | *Creás:* una ficha de requisito por pedido (F9), en `02-requisitos/`, desde la hoja 17. *Actualizás:* el índice; las preguntas abiertas que se responden; si una ficha cambia algo ya confirmado, un C en el registro de cambios. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -1320,14 +1386,14 @@ Este paso se hace más en el escritorio que en la organización: la carpeta del 
 4. «¿Y si son más?», por cada condición: la respuesta es otro requisito o un límite.
 5. «¿Esto lo exige alguien de afuera?», para separar las *constraints* de las preferencias.
 
-**Cómo ordenás lo que juntás.** Una ficha de requisito por pedido, en la carpeta, con su número de hoja. La ficha dice de qué hoja de entrevista sale el pedido, qué documentos usa y qué preguntas abiertas la afectan. Así, cuando una pregunta se responde, sabés qué ficha cambiar.
+**Cómo ordenás lo que juntás.** Una ficha de requisito por pedido, en la carpeta, con su número de hoja. La ficha dice de qué hoja de entrevista sale el pedido, qué documentos usa y qué preguntas abiertas la afectan. Así, cuando una pregunta se responde, sabés qué ficha cambiar. Si la ficha ya la confirmó un interesado, el cambio va al registro de cambios del análisis con su número C: es el criterio «¿cambio o corrección?» de §1.1 (el objetivo y el alcance, punto 4).
 
-**Ejemplo: la ficha de requisito de la planilla** (hoja 16 de la carpeta; hipotético):
+**Ejemplo: la ficha de requisito de la planilla** (hoja 17 de la carpeta; hipotético):
 
 ```text
-Hoja 16 · 16/3                Ficha de requisito n.º 1
+Hoja 17 · 16/3                Ficha de requisito n.º 1
 
-Sale de:      hoja 3 (entrevista 1, la gerente), parte 2; hoja 11 (entrevista 3, contabilidad); D1, la planilla del mes pasado
+Sale de:      hoja 3 (E01, la gerente), parte 2; hoja 12 (E03, contabilidad); D1, la planilla del mes pasado
 Pedido:       [DICHO] contabilidad: «necesito la planilla de los clientes activos en
               Excel, como la armo ahora»
 Necesidad:    contabilidad necesita los clientes activos del mes para facturar
@@ -1362,6 +1428,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 4. Escribiste cada requisito con sus condiciones y sus limitaciones, y a cada condición le preguntaste «¿y si no?». → [Más a fondo](#más-a-fondo-de-la-necesidad-al-requisito)
 5. Convertiste los deseos sin número en preguntas. → [Los casos difíciles](#los-casos-difíciles-1)
 6. Dejaste una ficha de requisito por pedido, con de dónde sale y qué preguntas abiertas la afectan. → [En el campo](#en-el-campo-con-la-carpeta-sobre-la-mesa)
+7. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-1)
 
 ### 1.3 Elegir el camino (paso de análisis AN3)
 
@@ -1399,6 +1466,7 @@ flowchart TB
 | **Qué leer antes** | El Diagrama 5 y la tabla «cuándo elegir cada camino», al final de «Más a fondo» |
 | **Qué puede salir mal** | Que el cliente no pueda revisar seguido, que el contrato cierre todo o que el camino ya venga impuesto. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Sabés cada cuánto revisa el cliente, qué tan cerrado está el alcance y qué sabe hacer el equipo |
+| **En la carpeta** | *Creás:* la hoja de decisión del camino (F10, `03-camino.md`, hoja 21). *Actualizás:* el índice y la línea «Estado» de la portada. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -1749,12 +1817,12 @@ Este paso no se hace en la organización del cliente sino con tu equipo, alreded
 
 **Cómo ordenás lo que juntás.** La decisión de la formalización va a la carpeta como una hoja más, con dos líneas nuevas: de dónde salen los datos y qué haría cambiar la decisión.
 
-**Ejemplo: la hoja de decisión del camino** (hoja 20 de la carpeta; hipotético):
+**Ejemplo: la hoja de decisión del camino** (hoja 21 de la carpeta; hipotético):
 
 ```text
-Hoja 20 · 18/3                Decisión del camino
+Hoja 21 · 18/3                Decisión del camino
 
-Sale de:        hoja 15 (cierre del paso 1: quedan P5 y P9 abiertas); hoja 19 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Sale de:        hoja 16 (cierre del paso 1: quedan P5 y P9 abiertas); hoja 20 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
 Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
 Camino elegido: Scrum + XP
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
@@ -1784,6 +1852,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 3. Conocés los caminos: Scrum + XP, el Proceso Unificado, la cascada y la especificación. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos)
 4. Elegiste uno con su porqué y con lo que haría cambiarlo, sabiendo que lo ágil no es analizar menos. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos) y [Los casos difíciles](#los-casos-difíciles-2)
 5. Dejaste la hoja de decisión del camino. → [En el campo](#en-el-campo-la-mesa-de-trabajo-con-el-equipo)
+6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-2)
 
 ### 1.4 Escribir los requisitos (paso de análisis AN4)
 
@@ -1824,6 +1893,7 @@ flowchart TB
 | **Qué leer antes** | Las reglas que ya aparecieron en las entrevistas (parte 5) y las preguntas abiertas que todavía no tienen respuesta |
 | **Qué puede salir mal** | Una historia demasiado grande, criterios sin números o un cliente que describe la pantalla en lugar de la necesidad. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Cada pedido tiene su ficha, y sabés con quién vas a escribir los ejemplos de cada historia |
+| **En la carpeta** | *Creás:* una hoja por historia (F11), en `04-historias/`, desde la hoja 23. *Actualizás:* el índice, con el estado de cada historia; el estado de las fichas de las que sale cada una; las preguntas abiertas. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -1994,15 +2064,15 @@ Este paso se hace sentado con quien sabe del tema, con las tarjetas sobre la mes
 
 **Cómo ordenás lo que juntás.** Una hoja por historia en la carpeta, con sus criterios y sus reglas. Las tarjetas rojas de la sesión pasan a la hoja de preguntas abiertas, con su número.
 
-**Ejemplo: la hoja de la historia de la carga** (hoja 22 de la carpeta; hipotético):
+**Ejemplo: la hoja de la historia de la carga** (hoja 23 de la carpeta; hipotético):
 
 ```text
-Hoja 22 · 20/3                Historia H1
+Hoja 23 · 20/3                Historia H1
 
 Como:       persona de administración
 Quiero:     cargar un cliente nuevo con su DNI, nombre, teléfono y email
 Para:       que pueda pedir por internet
-Sale de:    ficha de requisito n.º 2 (hoja 17); hoja 7 (entrevista 2, administración)
+Sale de:    ficha de requisito n.º 2 (hoja 18); hoja 7 (entrevista 2, administración)
 Criterios:  E1 a E4, escritos con administración el 20/3
 Reglas:     R1, R2, R3 y R6 (§1.5)
 Preguntas:  ninguna abierta
@@ -2028,6 +2098,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 3. En la sesión de ejemplos, las dudas fueron tarjetas rojas y pasaron a las preguntas abiertas. → [Más a fondo](#más-a-fondo-historias-criterios-y-casos-de-uso) y [En el campo](#en-el-campo-la-sesión-de-ejemplos-con-el-cliente)
 4. Partiste las historias grandes y separaste la pantalla de lo que quiere lograr quien la usa. → [Los casos difíciles](#los-casos-difíciles-3)
 5. Mandaste las frases que valen siempre al paso 5, y los números de tiempo y de volumen, al paso 6. → [En el campo](#en-el-campo-la-sesión-de-ejemplos-con-el-cliente)
+6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-3)
 
 ### 1.5 Reglas de negocio (paso de análisis AN5)
 
@@ -2066,6 +2137,7 @@ flowchart TB
 | **Qué leer antes** | Los criterios con «siempre», «nunca», «todo» o «ningún»: casi siempre esconden una regla |
 | **Qué puede salir mal** | Que nadie sepa de dónde sale una regla, o que dos áreas la cuenten distinto. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Tenés juntas, en una lista, las frases que valen siempre, cada una con la historia donde apareció |
+| **En la carpeta** | *Creás:* la lista de reglas del negocio (F12, `05-reglas.md`, hoja 26). *Actualizás:* el índice; las preguntas abiertas que la lista responde; si una regla cambia una historia ya confirmada, un C en el registro de cambios. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -2166,10 +2238,10 @@ Este paso se hace en el escritorio, con una vuelta corta para confirmar cada reg
 
 **Cómo ordenás lo que juntás.** Una sola hoja con la lista de reglas, que crece. Cada regla lleva número, enunciado, de dónde salió, quién la fija y en qué historias aparece. Si una regla cambia, la fila no se borra: se agrega la versión nueva con su fecha.
 
-**Ejemplo: una fila de la lista de reglas** (hoja 25 de la carpeta; hipotético):
+**Ejemplo: una fila de la lista de reglas** (hoja 26 de la carpeta; hipotético):
 
 ```text
-Hoja 25 · 23/3                Reglas del negocio
+Hoja 26 · 23/3                Reglas del negocio
 
 RF2   Toda compra mayorista paga un impuesto del 5 %
       Sale de:     hoja 3 (entrevista 1, la gerente), parte 5; recibo mayorista D3
@@ -2198,6 +2270,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 3. Distinguiste las reglas de toda la empresa de las de esta aplicación. → [Más a fondo](#más-a-fondo-qué-es-una-regla-y-dónde-vale)
 4. De cada regla anotaste de dónde sale, quién la fija y cada cuánto cambia. → [Los casos difíciles](#los-casos-difíciles-4) y [En el campo](#en-el-campo-la-lista-de-reglas-con-quien-las-fija)
 5. Dejaste la lista de reglas, que las historias nombran por su número. → [En el campo](#en-el-campo-la-lista-de-reglas-con-quien-las-fija)
+6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-4)
 
 ### 1.6 Los requisitos que pesan en la arquitectura (paso de análisis AN6)
 
@@ -2236,6 +2309,7 @@ flowchart TB
 | **Qué leer antes** | Los criterios y las condiciones con «todos», «siempre», «al mismo tiempo» o un número grande |
 | **Qué puede salir mal** | Que nadie sepa los volúmenes, o que nadie se haga cargo del servidor. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Tenés juntas las condiciones con números y sabés con quién hablar del servidor |
+| **En la carpeta** | *Creás:* la hoja de los requisitos que pesan en la arquitectura (F13, `06-arquitectura.md`, hoja 28). *Actualizás:* el índice; las preguntas abiertas de números (P5, P9). *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -2321,13 +2395,13 @@ Este paso se hace en el escritorio con la carpeta, más una charla corta con qui
 
 **Cómo ordenás lo que juntás.** Una hoja aparte con los requisitos que pesan en la arquitectura. Cada uno dice de dónde sale, su escenario medible y qué decisión provoca; la decisión misma se escribe después, en el diseño.
 
-**Ejemplo: la hoja de los requisitos que pesan en la arquitectura** (hoja 27 de la carpeta; hipotético):
+**Ejemplo: la hoja de los requisitos que pesan en la arquitectura** (hoja 28 de la carpeta; hipotético):
 
 ```text
-Hoja 27 · 25/3                Requisitos que pesan en la arquitectura
+Hoja 28 · 25/3                Requisitos que pesan en la arquitectura
 
 1. La planilla del mes
-   Sale de:     ficha de requisito n.º 1 (hoja 16); historia H5
+   Sale de:     ficha de requisito n.º 1 (hoja 17); historia H5
    Escenario:   un contador pide la planilla con 1 000 000 de filas, el último día hábil, con el portal en uso: se genera en segundo plano y se avisa; el portal sigue respondiendo
    Provoca:     cómo se hacen las tareas largas (se decide en §3.3, ADR-0002)
    Pendiente:   P5 (cuántos clientes): el millón de filas es un valor provisorio
@@ -2357,6 +2431,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 3. Escribiste cada uno como un escenario medible, en seis partes. → [Más a fondo](#más-a-fondo-requisitos-arquitectónicamente-significativos)
 4. Anotaste lo que viene «más adelante» como un cambio probable, no como un requisito de ahora. → [Los casos difíciles](#los-casos-difíciles-5)
 5. Dejaste la hoja con esos requisitos y la decisión que provoca cada uno. → [En el campo](#en-el-campo-la-charla-con-quien-mantiene-el-servidor)
+6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-5)
 
 ### 1.7 Validar con el cliente (paso de análisis AN7)
 
@@ -2395,6 +2470,7 @@ flowchart TB
 | **Qué leer antes** | La lista de control de la verificación, en la formalización: conviene pasarla antes de la reunión, para no llevar requisitos mal formados |
 | **Qué puede salir mal** | Que el cliente apruebe sin leer, que aparezca un pedido nuevo o que alguien no venga. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Pasaste la verificación, cada interesado tiene su resumen y la reunión tiene fecha |
+| **En la carpeta** | *Creás:* el acta (F14, `07-validacion/acta-01.md`, hoja 31). *Actualizás:* el índice (la hoja 31, y el estado «aprobada en el acta» o «fijada en el baseline» de cada pieza); las preguntas abiertas (P5 y P9, con quién las trae); el registro de cambios, con el pedido nuevo (C3); la línea «Estado» de la portada; y ponés la etiqueta del *baseline*. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -2441,7 +2517,7 @@ flowchart LR
 
 - **Verificar es revisar el escrito.** En el ejercicio: ¿la planilla (H5) tiene su medida? Sí. ¿La modificación (H2) tiene criterios? Todavía no, y está bien: se escriben en el refinamiento. ¿La regla del nombre obligatorio (R2) y su criterio (E4) dicen lo mismo? Sí, son coherentes.
 - **Validar es volver a preguntar.** A contabilidad: «¿esta planilla, con estas columnas, les sirve para facturar?». A la gerente: «¿el impuesto del 50 % es sobre el total de la compra?».
-- **El caso dudoso: contabilidad pide otra columna después de aprobar.** No es un olvido del analista ni un fracaso: es un cambio sobre la *baseline*. Se anota, se ordena en el *backlog* y se decide cuándo entra.
+- **El caso dudoso: contabilidad pide otra columna después de aprobar.** No es un olvido del analista ni un fracaso: es un cambio sobre el *baseline*. Es un C en el registro de cambios del análisis, que decide la gerente; si se aprueba, entra al *backlog* con «Sale de: C__» y se ordena para decidir cuándo entra (en «En el campo», después del *baseline*).
 
 **Ejemplo en el ABM** (ilustrativo): la necesidad sería «que administración cargue cada cliente una sola vez»; el pedido, «cargar los clientes nuevos»; el requisito, la historia de la carga (H1) con sus criterios (E1 a E4, §1.4) y las reglas de los usuarios (R1 a R6, §1.5). En este ejemplo, R3 («no puede haber dos clientes con el mismo DNI») la descubre el analista al preguntar por el caso borde: en Example Mapping sería una tarjeta azul, con el criterio del DNI repetido (E2) como su ejemplo verde.
 
@@ -2478,14 +2554,14 @@ Verificación (cada requisito)
 Validación (con cada stakeholder)
   [ ] lo revisó quien lo usa, no sólo quien lo paga
   [ ] los ejemplos con números dan lo que el cliente espera
-  [ ] lo aprobado quedó fechado como baseline
+  [ ] lo aprobado quedó fechado y fijado como baseline, con su etiqueta anotada, subida con git push origin <etiqueta>
 ```
 
-| Necesidad | Historia | Criterios | Reglas | Va a ser (capítulo 3) |
-|---|---|---|---|---|
-| Cargar cada cliente una sola vez | Cargar un cliente nuevo (H1) | E1 a E4 | R1, R2, R3, R6 | `Cliente`, `CargarCliente`, sus pruebas |
-| Facturar cada mes | Planilla de contabilidad (H5) | El mapa de Example Mapping; el *quality scenario* | — | La exportación y la decisión de la cola (ADR) |
-| Emitir el comprobante con su impuesto | Recibo con impuesto (H8) | EF1 a EF4 | RF1 a RF6 | `ReciboCompra` y sus subtipos |
+| Necesidad | Sale de (E__ / C__) | Historia | Criterios | Reglas | Va a ser (capítulo 3) |
+|---|---|---|---|---|---|
+| Cargar cada cliente una sola vez | E02 | Cargar un cliente nuevo (H1) | E1 a E4 | R1, R2, R3, R6 | `Cliente`, `CargarCliente`, sus pruebas |
+| Facturar cada mes | E01 y E03 | Planilla de contabilidad (H5) | El mapa de Example Mapping; el *quality scenario* | — | La exportación y la decisión de la cola (ADR) |
+| Emitir el comprobante con su impuesto | E01 | Recibo con impuesto (H8) | EF1 a EF4 | RF1 a RF6 | `ReciboCompra` y sus subtipos |
 
 #### Los casos difíciles
 
@@ -2520,20 +2596,27 @@ Este paso vuelve a la organización: una reunión con quienes usan o reciben cad
 
 **Cómo ordenás lo que juntás.** Un acta de la reunión en la carpeta: quiénes vinieron, qué se revisó, qué se aprobó, qué cambió y qué sigue abierto. Lo aprobado queda fechado: es la versión sobre la que se miden los cambios desde ahí (el *baseline*).
 
-**Ejemplo: el acta de la validación** (hoja 30 de la carpeta; hipotético):
+**Ejemplo: el acta de la validación** (hoja 31 de la carpeta; hipotético):
 
 ```text
-Hoja 30 · 27/3                Acta de validación
+Hoja 31 · 27/3                Acta de validación
 
 Vinieron:     la gerente, contabilidad y administración
-Se revisó:    H1 a H8 con sus ejemplos; la lista de reglas; los requisitos que pesan en la arquitectura (hoja 27)
-Aprobado:     H1, H5 y H8, con sus ejemplos; H2 a H4, H6 y H7 como enunciado (sus criterios se escriben en el refinamiento); reglas R1 a R6 y RF1 a RF6
+Se revisó:    el objetivo y el alcance, versión 2 (hoja 15); H1 a H8 con sus ejemplos; la lista de reglas (hoja 26); los requisitos que pesan en la arquitectura (hoja 28)
+Aprobado:     el objetivo y el alcance, versión 2; H1, H5 y H8, con sus ejemplos; H2 a H4, H6 y H7 como enunciado (sus criterios se escriben en el refinamiento); reglas R1 a R6 y RF1 a RF6
 Cambió:       nada de lo revisado
 Pedido nuevo: avisar por correo cuando la planilla esté lista (contabilidad):
-              va al paso 2 como ficha nueva
+              → C3 en el registro de cambios (hoja 14); si se aprueba, va al paso 2 como ficha nueva
 Abierto:      P5 (cuántos clientes): contabilidad lo trae con el cierre de marzo; hasta entonces, las cifras de la planilla siguen siendo provisorias
               P9 (quién mantiene el servidor): la gerente lo averigua
-Baseline:     lo aprobado, al 27/3
+Baseline:     lo aprobado, al 27/3; cada pieza, con su hoja, su versión y su nivel:
+                objetivo y alcance ........... hoja 15 · versión 2
+                H1, H5 y H8 .................. desde la hoja 23 (H1) · versión 1 · con criterios
+                H2 a H4, H6 y H7 ............. versión 1 · enunciado
+                reglas R1 a R6 y RF1 a RF6 ... hoja 26 · versión 1
+                requisitos que pesan ......... hoja 28 · versión 1
+Lo aprobó:    la gerente, con su firma en esta hoja
+Etiqueta:     analisis-baseline, puesta en el mismo cambio guardado que esta acta
 ```
 
 **Qué de la teoría estás aplicando:**
@@ -2542,10 +2625,12 @@ Baseline:     lo aprobado, al 27/3
 |---|---|
 | Verificación: requisitos bien formados | La lista de control, pasada antes de la reunión |
 | Validación: el sistema correcto, el que quieren los interesados | Los ejemplos con números, revisados por quien usa cada cosa |
-| *Baseline* | La línea «Baseline» del acta, con su fecha |
+| *Baseline* | La línea «Baseline» del acta, con su fecha y la lista de lo fijado; el acta y la etiqueta, en el mismo cambio guardado (*commit*) |
 | Trazabilidad | La línea «Sale de» de cada hoja, que permite volver de una historia a la entrevista donde nació |
 
 **Cuando terminás: a dónde va lo aprobado.** Al capítulo 2: las historias aprobadas forman la lista de trabajo (§2.1). Lo que cambió vuelve al paso que corresponde, y lo que sigue abierto pasa a la lista de trabajo como pregunta o como riesgo.
+
+**Después del *baseline*: un solo canal para cambiar lo aprobado.** Desde el 27/3, todo cambio a algo aprobado es un C en el registro de cambios del análisis (la hoja 14), con su impacto, aunque llegue en una revisión del ciclo (§2.3). Lo propone cualquiera y lo decide la gerente, que en Scrum es la *Product Owner* (§2.1). Si se aprueba, entra a la lista de trabajo con «Sale de: C__», y las hojas que nombra su renglón «Al aprobarse se actualizan» suben de versión. Para ver qué cambió desde lo aprobado, se compara contra la etiqueta: `git diff analisis-baseline -- docs/analisis/`. No hace falta una revisión formal del repositorio (un *pull request*) para cada cambio: alcanza con el registro y la decisión de la gerente (**Opinión**; el PMI llama *change control* a este proceso [107], y la regla del cambio o la corrección es la de §1.1, en el objetivo y el alcance, punto 4).
 
 #### Repaso del paso
 
@@ -2556,6 +2641,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 3. Lo que cambió volvió a su paso, lo nuevo fue al paso 2 y lo que sigue abierto viaja como pregunta o como riesgo. → [Los casos difíciles](#los-casos-difíciles-6) y [En el campo](#en-el-campo-la-reunión-de-validación)
 4. Dejaste el acta con lo aprobado y fechado: el *baseline*. → [En el campo](#en-el-campo-la-reunión-de-validación)
 5. Podés seguir cada requisito hacia arriba, hasta la necesidad, y hacia abajo, hasta el código. → [Más a fondo](#más-a-fondo-verificación-validación-y-trazabilidad)
+6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-6)
 
 ### 1.8 Vocabulario de la norma: definiciones para el trabajo del analista
 
@@ -2638,6 +2724,31 @@ flowchart TB
 
 ### Qué entregás al capítulo 2
 
+**Los productos vivos: cuándo se vuelven a mirar** (**Opinión**: el principio y la tabla son una propuesta). Varias hojas de la carpeta no terminan el 27/3: siguen vivas mientras se construye. Cada una se actualiza **por evento**, cuando pasa algo (un cambio aprobado, una respuesta, un interesado nuevo, un número que llega), y además se mira **por calendario**, en momentos fijos, aunque no haya pasado nada. Durante el análisis, el calendario es la fila «En la carpeta» de cada paso, y el evento lo dispara el renglón «Al aprobarse se actualizan» del registro de cambios. Desde el 30/3, en Scrum + XP, el calendario son dos momentos que se presentan en el capítulo 2: el refinamiento de la lista de trabajo (§2.1), que la *Scrum Guide* llama una actividad continua, y la revisión de cada ciclo, la *Sprint Review* (§2.3), donde lo que se mostró puede ajustar la lista [61]. Cuando en una revisión no cambia nada del análisis, su acta lo dice en la línea «Análisis tocado: … · sin cambios en: ___» (F23). Quién lo hace no cambia: el par hace el cambio, y lo que cambia algo ya confirmado lo decide la gerente, con un C en el registro.
+
+| Producto | Qué lo dispara | Cuándo se mira en Scrum + XP | Dónde queda |
+|---|---|---|---|
+| El mapa de interesados (F5) | Alguien nombra a una persona o un área nueva; cambia quién decide | En cada revisión del ciclo: ¿vino o se nombró alguien nuevo? | Una versión nueva del mapa; la línea «Análisis tocado» del acta de la revisión (F23) |
+| El objetivo y el alcance (F16) | Un C aprobado en el registro; un pedido que no entra | En cada revisión del ciclo, contra el objetivo del producto | El registro de cambios (F18) y una versión nueva |
+| Las preguntas abiertas (F7) | Una respuesta; una contradicción; el resultado de una encuesta | En cada refinamiento: los ítems de arriba de la lista no llevan preguntas abiertas (§2.1) | El estado de cada pregunta |
+| Las fichas de requisito (F9) | Un pedido nuevo, en la validación o en una revisión | Cuando aparece: vuelve al paso 2 | `02-requisitos/`, y un C en el registro si toca algo aprobado |
+| Las historias y sus criterios (F11) | Un ejemplo que no coincide; una regla nueva; la respuesta a una pregunta | En el refinamiento, antes de elegirla; en la revisión, lo que vio el cliente | La hoja de la historia y la lista de trabajo |
+| Las reglas del negocio (F12) | Una excepción; cambia la norma del regulador | En el refinamiento de cada historia que la toca | La lista de reglas |
+| Los requisitos que pesan en la arquitectura (F13) | Llega un número (P5); una medición real | En la revisión, si llegaron datos; al escribir o revisar un ADR (§3.3) | La hoja 28 y el ADR |
+| La encuesta (F29) | Hace falta contar algo en muchas personas | Si hace falta, otra encuesta (Q02) después de una entrega | Una hoja nueva, con su código |
+
+Es lo que la norma 29148 pide a la ingeniería de requisitos: establecer los requisitos y también mantenerlos (§1.8, *requirements engineering*).
+
+<details>
+<summary>Evidencia: el refinamiento y la revisión del ciclo (<em>Scrum Guide</em> [61])</summary>
+
+- *"This is an ongoing activity to add details, such as a description, order, and size."* («es una actividad continua para agregar detalles, como la descripción, el orden y el tamaño.»), dicho del *Product Backlog refinement*.
+- *"The purpose of the Sprint Review is to inspect the outcome of the Sprint and determine future adaptations."* («el propósito de la *Sprint Review* es revisar el resultado del *Sprint* y decidir las adaptaciones futuras.»)
+- *"The Scrum Team presents the results of their work to key stakeholders and progress toward the Product Goal is discussed."* («el *Scrum Team* presenta los resultados de su trabajo a los *stakeholders* clave, y se discute el avance hacia el *Product Goal*.»)
+- *"The Product Backlog may also be adjusted to meet new opportunities."* («el *Product Backlog* también se puede ajustar para aprovechar nuevas oportunidades.»)
+
+</details>
+
 Todo lo de esta lista está en **la carpeta del análisis**, con su índice al día: cada pieza es una hoja numerada y fechada, y dice de qué hoja anterior sale. El capítulo 2 arranca abriendo la carpeta.
 
 - **El mapa de interesados** y el ***concept of operations*** (§1.1).
@@ -2648,6 +2759,7 @@ Todo lo de esta lista está en **la carpeta del análisis**, con su índice al d
 - **Los ASR**: el volumen de la planilla (H5) con su *quality scenario*, y las dos aplicaciones (§1.6).
 - **La validación**: el acta con lo aprobado y fechado, y la matriz de trazabilidad (§1.7).
 - **Las preguntas que siguen abiertas**, cada una con su contexto (§1.1, §1.7).
+- **El registro de cambios del análisis**, al 27/3: C1 y C2, con lo que se decidió, y C3, el pedido nuevo del acta (§1.1, §1.7). Desde ahí sigue vivo: es el único canal para cambiar lo aprobado.
 
 **Resumen: cada pieza y su origen.** Las cuatro últimas filas son de arquitectura del código y anticipan el capítulo 3.
 
@@ -2814,7 +2926,7 @@ Con esto ya podés armarla. Pero la lista se refina todo el tiempo, y hay quien 
 **Formalización: el *backlog* del ejercicio** (orden y razones hipotéticos):
 
 ```text
-Hoja 31 · 30/3          Lista de trabajo, versión 1 (la ordenó la gerente)
+Hoja 32 · 30/3          Lista de trabajo, versión 1 (la ordenó la gerente)
 
 Product Goal: que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
 
@@ -2859,7 +2971,7 @@ Este paso ocurre en una reunión con quien decide (en el ejercicio, la gerente),
 2. Al equipo: «¿esto entra en un ciclo?» y «¿qué hace falta antes, técnicamente?».
 3. A vos mismo: «¿cada ítem técnico tiene un requisito que lo pida?».
 
-**Cómo ordenás lo que juntás.** La lista es una hoja más, ahora en la carpeta del proceso (`docs/proceso/backlog.md`), con versión. Cada cambio de orden lleva su porqué y quién lo decidió, igual que el registro de cambios del análisis. El ejemplo es la lista de la formalización, la hoja 31 del 30/3. Para imprimir: F21, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+**Cómo ordenás lo que juntás.** La lista es una hoja más, ahora en la carpeta del proceso (`docs/proceso/backlog.md`), con versión. Cada cambio de orden lleva su porqué y quién lo decidió, igual que el registro de cambios del análisis. El ejemplo es la lista de la formalización, la hoja 32 del 30/3. Para imprimir: F21, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
 **Qué de la teoría estás aplicando:**
 
@@ -2972,7 +3084,7 @@ El resultado es el ***Sprint Backlog***: el objetivo, los ítems y el plan. Es u
 **Formalización: el *Sprint Backlog* del *sprint* 1 y la *Definition of Done*** (hipotéticos; las tareas se detallan en §3.4 y §3.5):
 
 ```text
-Hoja 32 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
+Hoja 33 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
@@ -3024,7 +3136,7 @@ Este paso ocurre en una reunión al empezar cada ciclo, con el equipo y con quie
 3. «¿Cómo hacemos cada uno?», hasta tener tareas de un día o menos.
 4. «¿Cuándo está terminado?»: la definición de terminado.
 
-**Cómo ordenás lo que juntás.** El plan del ciclo es una hoja de la carpeta del proceso (`docs/proceso/sprints/sprint-01.md`). El ejemplo es el de la formalización, la hoja 32 del 31/3: el objetivo, los ítems con sus tareas y la definición de terminado. Para imprimir: F22, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+**Cómo ordenás lo que juntás.** El plan del ciclo es una hoja de la carpeta del proceso (`docs/proceso/sprints/sprint-01.md`). El ejemplo es el de la formalización, la hoja 33 del 31/3: el objetivo, los ítems con sus tareas y la definición de terminado. Para imprimir: F22, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
 **Qué de la teoría estás aplicando:**
 
@@ -3105,7 +3217,7 @@ Con esto ya podés revisar. Pero cambiar la prioridad no es un fracaso del anál
 
 </details>
 
-**Análisis.** El pedido de la gerente no rompe nada: es el *backlog* ajustándose. H5 sube al tope. Como su ASR obliga a decidir la cola de trabajos, el ítem técnico T1 sube con ella. Si en la revisión aparece algo que nadie había nombrado, por ejemplo «¿y si el mayorista quiere ver sus recibos?», es una necesidad nueva: el recorrido vuelve a AN1 (§1.1).
+**Análisis.** El pedido de la gerente no rompe nada: es el *backlog* ajustándose. H5 sube al tope. Como su ASR obliga a decidir la cola de trabajos, el ítem técnico T1 sube con ella. Si en la revisión aparece algo que nadie había nombrado, por ejemplo «¿y si un mayorista quiere ver sus recibos?», es una necesidad nueva: el recorrido vuelve a AN1 (§1.1).
 
 **Preguntas de juicio:**
 
@@ -3115,7 +3227,7 @@ Con esto ya podés revisar. Pero cambiar la prioridad no es un fracaso del anál
 **Formalización.** Un acta breve de cada revisión: qué se mostró, qué dijo cada interesado, qué cambió en la lista y qué necesidades nuevas aparecieron. Las necesidades nuevas vuelven al capítulo 1.
 
 ```text
-Hoja 35 · 13/4                Acta de la revisión del ciclo 1
+Hoja 36 · 13/4                Acta de la revisión del ciclo 1
 
 Vinieron:      la gerente y administración
 Se mostró:     H1, la carga de un cliente (E1 a E4, con Ana), y H4, la lista
@@ -3138,7 +3250,7 @@ Sigue:         el ciclo 2, del 14/4 al 27/4
 | Algo anda, pero no cumple la definición de terminado (no tiene pruebas) | No se muestra como terminado: vuelve a la lista, con lo que le falta | El equipo dice si está terminado; la definición no se negocia en la reunión |
 | La gerente no viene a la revisión | Se muestra a quien usa lo construido, y a ella se le manda lo mostrado con sus ejemplos. Su ausencia no aprueba nada | La gerente, cuando lo vea |
 | En la revisión se pide algo nuevo | Va a la lista, con su origen anotado. Si es una necesidad nueva, vuelve al análisis | La gerente lo ordena en la lista |
-| El cliente rechaza algo que había aprobado en el análisis | Se trata como un cambio sobre el *baseline*: se anota, se ve su impacto y se decide | La gerente, con el control de cambios |
+| El cliente rechaza algo que había aprobado en el análisis | Se trata como un cambio sobre el *baseline*: es un C en el registro de cambios del análisis, con su impacto; si se aprueba, entra a la lista de trabajo con «Sale de: C__» (§1.7, después del *baseline*) | La gerente, con el control de cambios |
 
 #### En el campo: la reunión de revisión
 
@@ -3158,7 +3270,7 @@ Este paso ocurre en una reunión al final de cada ciclo, con quien ordena la lis
 2. «¿Qué cambió en el negocio desde el ciclo anterior?».
 3. «¿Qué necesitás ver en el próximo ciclo?».
 
-**Cómo ordenás lo que juntás.** El acta de la revisión es una hoja de la carpeta del proceso (`docs/proceso/revisiones/revision-01.md`); el ejemplo es el de la formalización, la hoja 35 del 13/4. Lo que cambia en la lista hace una versión nueva de la lista, y lo nuevo va al análisis con su número. Para imprimir: F23, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+**Cómo ordenás lo que juntás.** El acta de la revisión es una hoja de la carpeta del proceso (`docs/proceso/revisiones/revision-01.md`); el ejemplo es el de la formalización, la hoja 36 del 13/4. Lo que cambia en la lista hace una versión nueva de la lista, y lo nuevo va al análisis con su número. Para imprimir: F23, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
 **Qué de la teoría estás aplicando:**
 
@@ -3664,7 +3776,7 @@ El *quality scenario* de H5, con sus seis partes, está en §1.6.
 El primero, con la plantilla de Nygard (ilustrativo):
 
 ```text
-Hoja 33 · 1/4 · docs/decisiones/0001-clean-architecture.md
+Hoja 34 · 1/4 · docs/decisiones/0001-clean-architecture.md
 
 ADR-0001 Clean Architecture para el portal
 
@@ -3702,7 +3814,7 @@ Este paso ocurre en una mesa con el equipo, con la carpeta del análisis abierta
 
 **Qué preguntás:** «¿qué requisito pide esta decisión?», «¿qué otras opciones hay y qué cuesta cada una?», «¿qué pasa si después hay que cambiarla?».
 
-**Cómo ordenás lo que juntás.** Un ADR por decisión, numerado y fechado, en `docs/decisiones/`. El ejemplo es el ADR-0001 de la formalización, la hoja 33 del 1/4. Para imprimir: F24, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+**Cómo ordenás lo que juntás.** Un ADR por decisión, numerado y fechado, en `docs/decisiones/`. El ejemplo es el ADR-0001 de la formalización, la hoja 34 del 1/4. Para imprimir: F24, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
 **Cuando terminás: a dónde va cada ADR.** Al esqueleto (§3.4), que pone en práctica el ADR-0001, y a la lista de trabajo, si la decisión pide un ítem técnico, como la cola de trabajos (T1).
 
@@ -4001,7 +4113,7 @@ Las dos *boundaries* cambian según quién llega; la *control* y la *entity* son
 **Formalización: la tabla de traslado.** Para cada historia que entra al *sprint*, antes de programar:
 
 ```text
-Hoja 37 · 28/4 (ciclo 3)        Ficha de traslado de H8
+Hoja 38 · 28/4 (ciclo 3)        Ficha de traslado de H8
 
 Historia:        H8 Emitir recibo con impuesto
 Caso de uso:     EmitirRecibo (Application) — RF6: sólo a un cliente mayorista se le emiten recibos mayoristas
@@ -4036,7 +4148,7 @@ Este paso ocurre en la mesa de diseño, con la carpeta del análisis abierta en 
 
 **Qué preguntás:** «¿de qué hoja de la carpeta sale esto?», «¿qué clase tiene la información para cumplir esta regla?», «¿cómo se prueba este criterio?».
 
-**Cómo ordenás lo que juntás.** Una ficha de traslado por historia, en la carpeta del diseño (`docs/diseno/traslado/`), antes de programar. El ejemplo es la de la formalización, la hoja 37. Para imprimir: F25, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+**Cómo ordenás lo que juntás.** Una ficha de traslado por historia, en la carpeta del diseño (`docs/diseno/traslado/`), antes de programar. El ejemplo es la de la formalización, la hoja 38. Para imprimir: F25, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
 **Cuando terminás: a dónde va cada ficha.** A las pruebas y al código (§3.6), que la siguen pieza por pieza.
 
@@ -4357,7 +4469,7 @@ Este paso ocurre en el repositorio, ciclo de prueba en ciclo de prueba, e integr
 **Cómo ordenás lo que juntás.** Un plan de pruebas por historia, en la carpeta del diseño, que dice qué prueba cumple cada criterio (hipotético):
 
 ```text
-Hoja 34 · 1/4                 Plan de pruebas de H1 (ciclo 1)
+Hoja 35 · 1/4                 Plan de pruebas de H1 (ciclo 1)
 
 E1  carga válida, Ana queda activa       → una prueba de CargarCliente
 E2  DNI repetido, se rechaza (R3)        → Dni_repetido_se_rechaza
@@ -5349,7 +5461,7 @@ Este paso ocurre en una reunión con quien mantiene el servidor (P9 se respondi�
 **Cómo ordenás lo que juntás.** Una lista de control del despliegue, con las respuestas y quién las dio, y el ADR-0004 con su estado (hipotético):
 
 ```text
-Hoja 36 · 20/4 (ciclo 2)       Lista de control del despliegue
+Hoja 37 · 20/4 (ciclo 2)       Lista de control del despliegue
 
 Con quién:       quien mantiene el servidor (un técnico externo, por horas) y la gerente
 Qué aguanta:     un servidor; dos aplicaciones andando, sí; dos bases, no
@@ -6434,9 +6546,9 @@ Este paso ocurre en el repositorio, donde se generan y se revisan las migracione
 **Cómo ordenás lo que juntás.** Una ficha por migración que se aplica en producción (hipotética):
 
 ```text
-Hoja 38 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
+Hoja 39 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
 
-Migración:       TelefonoComoTexto (§5.9, ejemplo 2)
+Migración:       AgregarTelefonoTexto, CopiaFinalTelefono y BorrarTelefonoViejo (§5.9, ejemplo 2)
 Qué cambia:      la columna Telefono de Clientes pasa de número a texto
 ¿Rompe?:         sí: las aplicaciones v1 leen un número
 Cómo:            expand/contract en dos versiones: primero se agrega TelefonoTexto y se
@@ -6470,7 +6582,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 ### Preguntas de repaso del capítulo 5
 
-1. **¿Qué relación tienen `Cliente` y `Rol`, y cómo la mapea EF Core?** Muchos a muchos, con una tabla de unión (§5.2).
+1. **¿Qué relación tienen `Usuario` y `Rol`, y cómo la mapea EF Core?** Muchos a muchos, con una tabla de unión (§5.2).
 2. **¿Cuándo conviene TPH?** Cuando los subtipos comparten casi todos los datos y la consulta más común los mezcla (§5.4).
 3. **¿El domicilio es herencia o composición?** Composición: el domicilio no existe sin el cliente (§5.5).
 4. **¿Dónde se ve el versionado de las migraciones?** En la carpeta de migraciones del proyecto y en la tabla de historial de la base (§5.9).
@@ -6625,6 +6737,14 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 118. Eric Evans, *Domain-Driven Design Reference: Definitions and Pattern Summaries*, Domain Language, 2015. https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf
 119. Steven Alter, "Work System Theory: Overview of Core Concepts, Extensions, and Challenges for the Future", *Journal of the Association for Information Systems*, 14(2), febrero de 2013, pp. 72–121. Copia del repositorio de la University of San Francisco: https://repository.usfca.edu/at/35
 
+*Referencias agregadas con la carpeta en el tiempo: versiones, encuestas y productos vivos (29/12/2026).*
+
+120. Scott Chacon y Ben Straub, *Pro Git*, 2.ª ed., Apress, 2014: "Git Basics - Tagging" (https://git-scm.com/book/en/v2/Git-Basics-Tagging), "Git Basics - Viewing the Commit History" (https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History) y "Distributed Git - Contributing to a Project" (https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project). Consultada el 2026-12-29.
+121. Ley 25.326, «Protección de los datos personales», sancionada el 4 de octubre de 2000; texto actualizado en InfoLEG. https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm · Consultada el 2026-12-29.
+122. Decreto 1558/2001, reglamentación de la Ley 25.326, 29 de noviembre de 2001, en InfoLEG. https://servicios.infoleg.gob.ar/infolegInternet/anexos/70000-74999/70368/norma.htm · Consultada el 2026-12-29.
+123. GitHub Docs, "Removing sensitive data from a repository". https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository · Consultada el 2026-12-29.
+124. IEEE Computer Society, *Guide to the Software Engineering Body of Knowledge* (SWEBOK), capítulo 6, "Software Configuration Management". Versión wiki, editada por última vez el 26/08/2015. https://swebok.wikiworks.com/Chapter_6:_Software_Configuration_Management · Consultada el 2026-12-29.
+
 ## Anexo B. Verificación de fuentes
 
 *Las secciones F0 a F3 y 1 a 8 que se nombran en este anexo son las de la versión anterior a la reestructuración (v0.13). F0 pasó a los capítulos 1 y 3; F1, al capítulo 3; F2, al 5; F3, a §3.8; y las secciones 1 a 8, al capítulo 4.*
@@ -6698,6 +6818,17 @@ El código C# no se compiló.
 
 **Verificación del 27/12/2026 (v0.18).** Las citas de Zave y Jackson [117] y de Evans [118] se contrastaron con los PDF de las URL citadas. De Zave y Jackson se leyó la versión del 16/07/1996; su versión de revista no se verificó. Las citas de Alter [119] se contrastaron con la copia del repositorio de la University of San Francisco, leída en su copia archivada; las entradas *solution* y *business process management* del BABOK [99], con la copia guardada del glosario.
 
+**Verificación del 29/12/2026 (mesa 2548).** Las citas nuevas de la carpeta en el tiempo se contrastaron ese día con el texto original:
+- del glosario de la *BABOK Guide* [99], las entradas *survey* y *questionnaire*;
+- del SWEBOK [101], capítulo 1, en su versión wiki, §7.2 (*Change Management*) y §7.4 (*Requirements Tracing*). En esa versión, §7.1 es *Iterative Nature of the Requirements Process*: la gestión de cambios es §7.2;
+- del SWEBOK, capítulo 6 [124], §2.1 (la definición de *software baseline*) y §4 (*status accounting*);
+- de Pro Git [120], los pasajes citados de *Tagging*, *Contributing to a Project* y *Viewing the Commit History*;
+- de GitHub Docs [123], los dos pasajes citados;
+- de la *Scrum Guide* [61], las frases del refinamiento y de la *Sprint Review*;
+- de la Ley 25.326 [121] y del decreto 1558/2001 [122], el título, la fecha y el objeto, en InfoLEG y en argentina.gob.ar. Se nombran sólo como ejemplo: no se citan artículos.
+
+No se citan, porque no se pudieron leer en el original: los nombres de las tareas del BABOK v3 (*Prepare for Elicitation*, *Confirm Elicitation Results*) y de su técnica *Survey or Questionnaire*, cuyas fichas en el sitio del IIBA piden iniciar sesión; y los libros de Wiegers y Beatty (2013), Lauesen (2002), Dillman, Smyth y Christian (2014), Kvale y Brinkmann (2009), Mayer (2009) y van Merriënboer y Kirschner (2018). Lo que el texto decía con ellos quedó como **Opinión**.
+
 ## Anexo C. Índice de diagramas
 
 | # | Diagrama | Sección |
@@ -6754,4 +6885,4 @@ El código C# no se compiló.
 
 ## Anexo D. Formularios y repositorio de la carpeta del análisis
 
-El Anexo D está en un archivo aparte, para poder imprimirlo solo: [Anexo D. Formularios y repositorio de la carpeta del análisis](Anexo-D-Formularios-Y-Repositorio.md). Trae el árbol del repositorio del proyecto, el plan del análisis con su diagrama de Gantt, un ejemplo de descripción de un proceso y los formularios F0 a F28, cada uno con su ejemplo lleno.
+El Anexo D está en un archivo aparte, para poder imprimirlo solo: [Anexo D. Formularios y repositorio de la carpeta del análisis](Anexo-D-Formularios-Y-Repositorio.md). Trae el árbol del repositorio del proyecto, el plan del análisis con su diagrama de Gantt, un ejemplo de descripción de un proceso y los formularios F0 a F29, cada uno con su ejemplo lleno.

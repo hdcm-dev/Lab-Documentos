@@ -9,7 +9,7 @@ Lo que el póster tiene que mostrar sale de cinco hilos que atraviesan el docume
 | Hilo | Qué es | Dónde está en el documento |
 |---|---|---|
 | **El viaje** | El lector llega a una organización con un pedido y sale con una pieza de software andando. Cinco tramos, uno por capítulo, y en cada uno cambia el sombrero: analista, organizador del trabajo, diseñador y constructor | §I.4 y la apertura de cada capítulo |
-| **Los pasos** | Dieciocho pasos agrupados en zonas: análisis (AN1 a AN7), proceso (PL1, PL2, EN1, EN2), diseño (DI1 a DI4) e implementación (IM1 a IM4) | Diagrama 1 y los mapas de cada paso |
+| **Los pasos** | Diecinueve pasos agrupados en zonas: análisis (AN1 a AN7), proceso (PL1, PL2, EN1, EN2), diseño (DI1 a DI4) e implementación (IM1 a IM4) | Diagrama 1 y los mapas de cada paso |
 | **La cadena de conceptos** | De la necesidad al código: necesidad → requisito → regla e historia → decisión (ADR) → clase y método → tabla y migración. Cada eslabón sale del anterior y lo traza | §1.2, §1.4, §1.5, §3.3, §3.5 y el capítulo 5 |
 | **La carpeta** | Cada paso deja hojas escritas, numeradas y fechadas, que el paso siguiente usa: de la carátula (2/3) a la ficha de migración (10/5). En el repositorio, `docs/` al lado de `src/` | §1.1 «En el campo», el Anexo D y los «En el campo» de cada paso |
 | **Las ideas que sostienen todo** | El sistema es el del negocio y lo informático es un medio; un usuario no es un cliente; lo que no se sabe se pregunta, no se supone; cada excepción tiene quien decide; iterar sin conversación es el método del clavo ardiente | §I.2, §1.1, §1.2 y los «casos difíciles» |

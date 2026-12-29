@@ -32,6 +32,6 @@
 <p class="pin etq" style="left:760px;top:720px">id</p>
 <p class="pin etq" style="left:380px;top:766px">201 Created</p>
 <p class="ley">Diagrama de secuencia. Fuente: §3.7, Diagrama 28, con la API; con Blazor, el componente ocupa el lugar del endpoint («Qué muestra el ejemplo»). Punteadas: las respuestas. Hipotético.</p>
-<div class="pie"><p>AR-S38 · §3.7 · Diagrama 28</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S38 · §3.7 · Diagrama 28</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>El recorrido de la carga de un cliente por las capas, desde la API: el endpoint traduce el POST en un comando y llama al caso de uso; el caso de uso crea el Cliente, que valida R1 y R2, pregunta al repositorio por el DNI para R3 y lo agrega; el repositorio habla con la base. El caso de uso devuelve el id y el endpoint responde 201 Created. Entre la API y Blazor sólo cambia el adaptador de entrada: el componente hace el mismo trabajo que el endpoint.</aside>
 </section>

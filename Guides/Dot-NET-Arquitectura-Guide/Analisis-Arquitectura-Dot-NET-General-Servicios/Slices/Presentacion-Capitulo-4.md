@@ -58,7 +58,7 @@ El paso del despliegue, el único del capítulo, sale de DI1 en la zona de dise�
 
 *AR-S46 · §4.1*
 
-El planteo cabe en una línea: desplegar es decidir cómo se reparten las aplicaciones en las máquinas, y la pregunta de fondo es qué contrato las une. En A, el contrato es el esquema de la base, más la versión de las DLL de cada host: un cambio en una tabla obliga a actualizar las dos aplicaciones a la vez. En B, el contrato es la API HTTP, más los mensajes de SignalR: cada aplicación se actualiza por su lado, pero la API hay que versionarla.
+El planteo cabe en una línea: desplegar es decidir cómo se reparten las aplicaciones en las máquinas, y la pregunta de fondo es qué contrato las une. En A, el contrato es el esquema de la base, más la versión de las DLL de cada host: un cambio en una tabla que rompe obliga a coordinar el despliegue de las dos aplicaciones. En B, el contrato es la API HTTP, más los mensajes de SignalR: cada aplicación se actualiza por su lado, pero la API hay que versionarla.
 
 ## Más a fondo: el análisis original, de §4.2 a §4.8
 
@@ -108,7 +108,7 @@ En B, un cambio del backend obliga a las vistas sólo si rompe el contrato de la
 
 *AR-S44 · §4.5.3 · Diagramas 36 a 38*
 
-En B, el hub vive en el backend, al lado de la API, y la capa de aplicación publica por una interfaz propia, por ejemplo INotificador. Una SPA o una página MVC se conectan directo al hub; un host de vistas Blazor Server puede recibir el evento como cliente .NET y reenviarlo a sus circuitos, y así quedan dos saltos SignalR hasta el usuario. En A pasa algo equivalente: el Admin y el Portal son procesos distintos y también necesitan un canal compartido, como Redis pub/sub o RabbitMQ. El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.
+En B, el hub vive en el backend, al lado de la API, y, en opinión del documento, la capa de aplicación publica por una interfaz propia, por ejemplo INotificador. Una SPA o una página MVC se conectan directo al hub; un host de vistas Blazor Server puede recibir el evento como cliente .NET y reenviarlo a sus circuitos, y así quedan dos saltos SignalR hasta el usuario. En A pasa algo equivalente: el Admin y el Portal son procesos distintos y también necesitan un canal compartido, como Redis pub/sub o RabbitMQ. El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.
 
 ### 12. ¿B o C?
 
@@ -142,4 +142,4 @@ Después de la reunión de despliegue, el proyecto suma dos archivos: la lista d
 
 *AR-R21 · capítulo 4, Qué entregás*
 
-Lo que entrega el capítulo: el ADR-0004, en estado proposed. La decisión no se cierra todavía, porque depende de las preguntas de §4.8, pero el ADR deja escrito lo que ya se sabe: el contexto, las tres opciones y las consecuencias de cada una. Va a docs/decisiones/, y de él depende el capítulo 5, que guarda los datos según cómo se despliegue.
+Lo que entrega el capítulo: el ADR-0004, en estado proposed. La decisión no se cierra todavía, porque depende de las preguntas de §4.8, pero el ADR deja escrito lo que ya se sabe: el contexto, con las respuestas del 20/4, las tres opciones y la decisión pendiente; las consecuencias de cada opción siguen en el documento. Va a docs/decisiones/, y de él depende el capítulo 5, que guarda los datos según cómo se despliegue.

@@ -36,6 +36,6 @@
 <div class="pin caja z2" style="left:608px;top:711px;width:260px;height:118px;justify-content:center;align-items:center"><h3>Usuario</h3></div>
 <div class="pin caja blanco" style="left:892px;top:711px;width:900px;height:118px;padding:8px 22px;gap:2px;justify-content:center"><h3 style="font-size:28px">Uno a uno opcional</h3><p class="t" style="font-size:24px;line-height:1.2">un cliente no es un usuario; puede tener una cuenta, si entra al sistema</p></div>
 <p class="ley">Esquemática: las cuatro asociaciones del Diagrama 42, una por fila; la herencia de los recibos sigue en §5.3. Fuente: §5.2 y Diagrama 42 del documento.</p>
-<div class="pie"><p>AR-S51 · §5.2 · Diagrama 42</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S51 · §5.2 · Diagrama 42</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>El domicilio es uno a uno: la clave foránea la lleva el domicilio y, con Cascade, se borra junto con el cliente. Los recibos son uno a muchos, con Restrict: no se puede borrar un cliente que tiene recibos. La cuenta de usuario y sus roles son muchos a muchos, con una tabla de unión que EF crea por convención. Y un cliente no es un usuario: puede tener una cuenta, si entra al sistema.</aside>
 </section>

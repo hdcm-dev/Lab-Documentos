@@ -55,7 +55,7 @@ En este tramo cambiás de sombrero: diseñás y construís. Llegás con las carp
 
 *AR-R11 · Anexo D*
 
-Al empezar el diseño, el repositorio tiene la carpeta del análisis y la del proceso: la lista de trabajo y el plan del primer ciclo. Todavía no hay código: la solución y sus proyectos se crean en este capítulo. El plan del ciclo 1 ya nombra lo que viene: crear la solución, las pruebas de E1 a E4 que fallan, la entidad Cliente con R1 y R2, el caso de uso CargarCliente con su puerto y el endpoint sólo para administración.
+Al empezar el diseño, el repositorio tiene la carpeta del análisis y la del proceso: la lista de trabajo y el plan del primer ciclo. Todavía no hay código: la solución y sus proyectos se crean en este capítulo. El plan del ciclo 1 ya nombra lo que viene: crear la solución, las pruebas de E1 a E4 que fallan, la entidad Cliente con R1 y R2, el caso de uso CargarCliente con su puerto, el endpoint sólo para administración y el componente Clientes.razor.
 
 ## Antes de los pasos: de las capas a Clean, el puerto y la regla de dependencias
 
@@ -91,7 +91,7 @@ Clean Architecture se sostiene en una sola regla: las dependencias del código a
 
 *AR-F11 · §3.3 · Diagrama 21*
 
-Primer paso del diseño: decidir la arquitectura y dejarla escrita con su porqué. Se parte de los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6; se ven las opciones con sus consecuencias, se decide, y queda un ADR por decisión. No todas se toman al principio: una decisión nueva que aparece más adelante también se registra. Cada ADR va al esqueleto, que pone en práctica el ADR-0001, y a la lista de trabajo si pide un ítem técnico.
+Primer paso del diseño: decidir la arquitectura y dejarla escrita con su porqué. Se parte de los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6; se ven las opciones con sus consecuencias, se decide, y queda un ADR por decisión. No todas se toman al principio: una decisión nueva que aparece más adelante también se registra. Cada ADR va al esqueleto, que pone en práctica el ADR-0001, y a la lista de trabajo si pide o precisa un ítem técnico.
 
 ### 9. El orden es historia → ASR → ADR
 
@@ -107,7 +107,7 @@ El ASR no es un documento que se escribe después del ADR: es un requisito que y
 
 *AR-R12 · §3.3 · Anexo D*
 
-Decidir la arquitectura deja la carpeta docs/decisiones con su primer ADR, el 0001, en la hoja 34 del 1/4. Tiene la forma de Nygard: el estado, el contexto con las fuerzas en juego, la decisión y todas sus consecuencias, no sólo las positivas. Lo pide el requisito de las dos aplicaciones que comparten clientes y reglas, y deja abierto cómo se reparten los hosts, que es el ADR-0004 del capítulo 4.
+Decidir la arquitectura deja la carpeta docs/decisiones con su primer ADR, el 0001, en la hoja 38 del 1/4. Tiene la forma de Nygard: el estado, el contexto con las fuerzas en juego, la decisión y todas sus consecuencias, no sólo las positivas. Lo pide el requisito de las dos aplicaciones que comparten clientes y reglas, y deja abierto cómo se reparten los hosts, que es el ADR-0004 del capítulo 4.
 
 ## DI2 El esqueleto: los proyectos, sus referencias y la solución vacía
 
@@ -151,7 +151,7 @@ Tercer paso, la pregunta central del documento: cómo pasa lo que escribiste en 
 
 *AR-S60 · §3.5*
 
-El mapa del traslado, de un vistazo. A la izquierda, lo que tiene la carpeta del análisis; a la derecha, dónde termina en la solución. Cada historia, o cada caso de uso si seguiste el Proceso Unificado, es una clase de caso de uso en Application. Cada regla vive una sola vez, en la entidad, salvo la que necesita ver a otros objetos, que va al caso de uso a través de un puerto. El glosario le da el nombre a la entidad, cada criterio es una prueba y el ASR obliga a una decisión de arquitectura, que queda en un ADR.
+El mapa del traslado, de un vistazo. A la izquierda, lo que tiene la carpeta del análisis; a la derecha, dónde termina en la solución. Cada historia, o cada caso de uso si seguiste el Proceso Unificado, es una clase de caso de uso en Application. Cada regla vive una sola vez, en la entidad, salvo la que necesita ver a otros objetos, que va al caso de uso a través de un puerto. La autorización, R6, va en el host (AR-S63). El glosario le da el nombre a la entidad, cada criterio es una prueba y el ASR obliga a una decisión de arquitectura, que queda en un ADR.
 
 ### 16. Cada pieza de lo que escribiste tiene un destino
 
@@ -231,7 +231,7 @@ La ficha de traslado se llena antes de programar, de arriba abajo, y cada campo 
 
 *AR-R14 · §3.5 · Anexo D*
 
-El traslado deja una ficha por historia en docs/diseno/traslado, antes de programar. La del ejemplo es la de H8, el recibo con impuesto, hoja 38 del 28/4, en el ciclo 3: por eso el repositorio ya tiene las pruebas, el despliegue y el código de los ciclos anteriores. La ficha dice el caso de uso, las entidades, qué método cumple cada regla, qué prueba cumple cada criterio, los puertos y el ADR que la afecta.
+El traslado deja una ficha por historia en docs/diseno/traslado, antes de programar. La del ejemplo es la de H8, el recibo con impuesto, hoja 42 del 28/4, en el ciclo 3: por eso el repositorio ya tiene las pruebas, el despliegue y el código de los ciclos anteriores. La ficha dice el caso de uso, las entidades, qué método cumple cada regla, qué prueba cumple cada criterio, los puertos y el ADR que la afecta.
 
 ### 26. Dónde vive cada clase
 
@@ -239,7 +239,7 @@ El traslado deja una ficha por historia en docs/diseno/traslado, antes de progra
 
 *AR-R15 · §3.4 · §3.5*
 
-Así se ve la solución cuando el traslado de H1 ubicó cada clase. En Domain, la entidad Cliente y la excepción de las reglas. En Application, un caso de uso por historia, el puerto IClienteRepositorio, el comando y el DTO. En Infrastructure, el contexto de EF Core y el repositorio que cumple el puerto. En los hosts, los endpoints y el componente Clientes.razor, con su Program.cs. Y aparte, las pruebas de la entidad y del caso de uso.
+Así se ve la solución con las clases del ABM de clientes, cada una en su proyecto; el traslado de H1 ubica las suyas, y las demás historias siguen el mismo camino. En Domain, la entidad Cliente y la excepción de las reglas. En Application, un caso de uso por historia, el puerto IClienteRepositorio, el comando y el DTO. En Infrastructure, el contexto de EF Core y el repositorio que cumple el puerto. En los hosts, los endpoints y el componente Clientes.razor, con su Program.cs. Y aparte, las pruebas de la entidad y del caso de uso.
 
 ## IM1 e IM2 Pruebas, dominio y casos de uso: del criterio a la prueba y el núcleo en el repositorio
 
@@ -265,7 +265,7 @@ Los criterios Dado, Cuando, Entonces se vuelven pruebas casi sin traducción: el
 
 *AR-R16 · §3.6 · Anexo D*
 
-Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/pruebas, con el plan de pruebas de H1 en la hoja 35, y la carpeta tests del código. El plan dice qué prueba cumple cada criterio, de E1 a E4, y en qué orden: primero fallan; después, el código mínimo que las hace pasar. La prueba de E3 prueba la entidad sola, sin base y sin host.
+Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/pruebas, con el plan de pruebas de H1 en la hoja 39, y la carpeta tests del código. El plan dice qué prueba cumple cada criterio, de E1 a E4, y en qué orden: primero fallan; después, el código mínimo que las hace pasar. La prueba de E3 prueba la entidad sola, sin base y sin host.
 
 ### 30. El proyecto después del dominio y los casos de uso
 
@@ -273,7 +273,7 @@ Primero la prueba: el 1/4, en el ciclo 1, aparecen la carpeta docs/diseno/prueba
 
 *AR-R17 · §3.6 · Anexo D*
 
-Con las pruebas que fallan, se escribe el código mínimo que las hace pasar: la entidad Cliente, que protege sus reglas, en Domain; el puerto y un caso de uso por clase en Application, cada uno con el caso de uso del análisis en un comentario; y el repositorio que implementa el puerto con EF Core en Infrastructure. Application no sabe nada de EF Core, de HTTP ni de Blazor. Lo que queda es el núcleo, funcionando y probado.
+Con las pruebas que fallan, se escribe el código mínimo que las hace pasar: la entidad Cliente, que protege sus reglas, en Domain; el puerto y un caso de uso por clase en Application, cada uno con su caso de uso o su historia del análisis en un comentario; y el repositorio que implementa el puerto con EF Core en Infrastructure. Application no sabe nada de EF Core, de HTTP ni de Blazor. Lo que queda es el núcleo, funcionando y probado.
 
 ## IM4 Las aplicaciones: dos hosts sobre el mismo núcleo
 
@@ -299,7 +299,7 @@ El recorrido de la carga de un cliente por las capas, desde la API: el endpoint 
 
 *AR-R18 · §3.7*
 
-Las aplicaciones agregan lo que el esqueleto dejó vacío en los hosts: el Program.cs de cada uno y el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.
+Las aplicaciones completan lo que el esqueleto dejó sin contenido en los hosts: los endpoints y el composition root en el Program.cs de cada uno, y agregan el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.
 
 ## Un puente: si venís del esquema entidad–DAO–servicio–controlador
 

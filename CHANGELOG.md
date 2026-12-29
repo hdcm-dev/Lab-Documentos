@@ -2,6 +2,53 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET v0.23: la segunda renumeración y la revisión de calidad)
+
+Cierra lo que dejó abierto la mesa especial de la v0.22 y aplica una revisión de calidad independiente de todo lo publicado: revisores y refutadores separados recorrieron el documento, los anexos y las cinco presentaciones, y se corrigió lo confirmado.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`**, que pasa a la v0.23:
+  - **Las hojas:** entran al índice las cuatro que no tenían número (7, objetivo y alcance v1; 14, el proceso F20; 17, objetivo y alcance v2 propuesta; 19, el mapa v3), como manda la mesa, y las demás se corren. Al 27/3 la carpeta tiene treinta y cinco hojas.
+  - **La foto del 4/3** suma el objetivo y el alcance v1 y el plan.
+  - **Coherencia del ejercicio:**
+    - el ciclo 1 incluye Web (cinco proyectos y la tarea `Clientes.razor`);
+    - los ADR que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código;
+    - P10 y P11 se intercambian para seguir el orden de nacimiento, y P5, P9, P10 y P12 quedan abiertas, también en el acta del 27/3;
+    - el acta del 13/4 suma «Análisis tocado»;
+    - el ADR-0004 recoge las respuestas del 20/4;
+    - la ficha de migración del 10/5 es sólo `AgregarTelefonoTexto`, y la columna vieja se quita cuando no queda ningún host v2;
+    - el capítulo 5 ya no dice que el núcleo vive en memoria;
+    - el código cita las historias H3 y H4 en lugar de casos de uso que no existen.
+  - **Código:** el ejemplo de versionado pasa por el caso de uso y no consulta la base desde el host; `ValidarDni` cuida el nulo; §5.6 parte la consulta con `Include`, y las migraciones llevan fechas del ejercicio.
+- **`Anexo-D-Formularios-Y-Repositorio.md`:**
+  - la cabecera, en v0.23;
+  - el índice F2 con las cuatro hojas nuevas;
+  - el plan del análisis con la encuesta, el camino crítico recalculado (la tarea 12 depende de la 11), la columna «Deja» con las hojas que nacen y el plan sin número de hoja;
+  - el Diagrama 47, con el índice y las preguntas que cambian en cada paso;
+  - los formularios con los ejemplos alineados.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-64, que precisa D-15; D-34 y D-49 corregidas.
+- **`Slices/`:**
+  - **Las cinco presentaciones y el póster:** los números de hoja nuevos y las láminas corregidas por fidelidad al documento, con pies y portadas en v0.23. El póster dibuja la vuelta del despliegue a la migración como en el Diagrama 41. Todo regenerado: capturas, Markdown, PDF, PowerPoint y el póster a 300 dpi.
+  - **Las slices AR-S00 a AR-S15,** regeneradas con la versión del documento.
+  - **`Poster-Del-Conjunto.md`** y el **`LEEME.md`,** al día.
+
+#### Decisiones avisadas al PO
+
+Las que tenían más de una lectura se avisaron con plazo para objetar hasta el 31/12. Quedan para el PO el plazo del único objetivo medible del ejercicio («desde el cierre de marzo») y el ejemplo 2 de la migración del teléfono.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «y cuando resuelva esos temas introduzca los cambios»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 3)
 
 La presentación del capítulo 3, «Del requisito al código», con el modelo del capítulo 1: el flujo de cada paso, sus ideas y cómo queda el proyecto. Suma lo que pidió el PO para Clean Architecture: cómo se ve el proyecto en cada paso, las preguntas para crear las clases y los mapas conceptuales que llevan las historias, los casos de uso, las reglas y las palabras del negocio al código.

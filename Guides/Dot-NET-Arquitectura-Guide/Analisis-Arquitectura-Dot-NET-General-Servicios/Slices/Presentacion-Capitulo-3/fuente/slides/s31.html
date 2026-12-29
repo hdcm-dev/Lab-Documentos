@@ -25,6 +25,6 @@
 <p class="pin etq" style="left:1225px;top:572px;width:120px;text-align:center">implementa</p>
 <div class="pin caja z4" style="left:128px;top:740px;width:1664px;height:90px;justify-content:center;padding:10px 28px"><p class="t" style="font-size:26px"><b>Un puerto</b> es una interfaz que pertenece al núcleo y dice lo que el núcleo necesita; los <b>adaptadores</b>, afuera, la cumplen.</p></div>
 <p class="ley">Esquemática. Fuente: §3.1 y Diagrama 18 del documento; el puerto y el adaptador, Cockburn [87]. Punteada: implementa.</p>
-<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>La idea central de §3.1 es el puerto: una interfaz con la que el núcleo dice qué necesita, sin saber quién se lo da. Del lado que maneja están el endpoint, el componente y la prueba, que llaman a los casos de uso, el puerto de entrada. Del lado manejado, ClienteRepositorio, el adaptador con EF Core, implementa IClienteRepositorio, el puerto de salida que define Application.</aside>
 </section>

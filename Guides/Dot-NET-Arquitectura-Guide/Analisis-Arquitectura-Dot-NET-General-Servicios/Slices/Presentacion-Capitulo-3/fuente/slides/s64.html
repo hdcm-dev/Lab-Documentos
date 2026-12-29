@@ -18,7 +18,7 @@
 <div class="pin cod" style="left:1208px;top:344px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center;background:#EEF4FA;border:3px solid #2D5F8B"><p class="h" style="color:#2D5F8B">Domain · la entidad se llama Cliente</p><p>public sealed class Cliente</p></div>
 <div class="pin caja amarillo" style="left:128px;top:464px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Cliente activo (la gerente y contabilidad)</p></div>
 <div class="pin caja z1" style="left:668px;top:464px;width:440px;height:92px;padding:10px 20px;justify-content:center;gap:2px"><p class="t" style="font-size:24px">Cliente que no está dado de baja</p><p class="ej">Lo confirma contabilidad (P3)</p></div>
-<div class="pin cod" style="left:1208px;top:464px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center"><p class="c">// CU-04 Listado de clientes activos</p><p>.Where(u =&gt; u.Activo)</p></div>
+<div class="pin cod" style="left:1208px;top:464px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center"><p class="h">Infrastructure · ClienteRepositorio</p><p>.Where(u =&gt; u.Activo)</p></div>
 <div class="pin caja amarillo" style="left:128px;top:584px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Comprobante con impuesto (la gerente)</p></div>
 <div class="pin caja z1" style="left:668px;top:584px;width:440px;height:92px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">Recibo</p></div>
 <div class="pin cod" style="left:1208px;top:584px;width:584px;height:92px;display:flex;flex-direction:column;justify-content:center;background:#EEF4FA;border:3px solid #2D5F8B"><p>ReciboCompra (abstracta)</p><p>ReciboMinorista, ReciboMayorista</p></div>
@@ -27,6 +27,6 @@
 <div class="caja z2" style="flex:1;padding:14px 24px;justify-content:center"><p class="t" style="font-size:24px">Evans va más lejos: propone un solo lenguaje, tomado del negocio, para todos, incluido el código.</p></div>
 </div>
 <p class="ley">Mapa conceptual. Las dos primeras columnas, de la tabla de traducción de §1.2; la tercera, del código de §3.6 y de la matriz de §1.7 («Va a ser»), en extracto. La flecha de «activo» al código es lectura propia (Opinión): el documento deja su definición abierta (P3). Hipotético.</p>
-<div class="pie"><p>AR-S64 · §1.2 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S64 · §1.2 · §3.5</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>Las palabras del negocio llegan al código por la tabla de traducción del análisis, que dice de dónde sale cada palabra del sistema y qué deja abierto. Cliente se queda con su nombre: en el código la entidad se llama Cliente. El cliente activo es el que no está dado de baja, algo que confirma contabilidad. El comprobante con impuesto es el recibo, ReciboCompra y sus subtipos. Y usuario no es cliente: es la cuenta para entrar, otra cosa. Evans propone un solo lenguaje, tomado del negocio, para todos, incluido el código.</aside>
 </section>

@@ -5,7 +5,7 @@
 <div class="cuerpo fila" style="gap:28px;align-items:stretch">
 <div class="caja z1" style="width:980px;padding:22px 30px;gap:14px">
 <h3 style="font-size:32px">Consultas sobre el modelo</h3>
-<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.Include(u =&gt; u.Domicilio)</p><p class="t" style="font-size:26px">«para indicar qué <i>related data</i> se incluyen en los resultados de la consulta»</p></div>
+<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.Include(c =&gt; c.Domicilio)</p><p class="t" style="font-size:26px">«para indicar qué <i>related data</i> se incluyen en los resultados de la consulta»</p></div>
 <div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.Recibos.Where(r =&gt; r.ClienteId == id)</p><p class="t" style="font-size:26px">cada elemento es ReciboMinorista o ReciboMayorista</p></div>
 <div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.RecibosMayoristas</p><p class="t" style="font-size:26px">«al consultar <i>derived entities</i> que usan el patrón TPH, EF Core agrega un <i>predicate</i>»<br>sobre la columna discriminadora</p></div>
 <div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.ToQueryString()</p><p class="t" style="font-size:26px">«el SQL que ejecutaría la consulta»</p></div>
@@ -18,6 +18,6 @@
 </div>
 </div>
 <p class="ley">Esquemática. Las cifras son las del benchmark de la documentación de EF Core [52]. Fuente: §5.6 y §5.7 del documento.</p>
-<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>Lo que EF hace con las consultas. Include trae los datos relacionados en la misma consulta; la de todos los recibos de un cliente trae minoristas y mayoristas mezclados; la de mayoristas agrega un filtro sobre la columna discriminadora; y ToQueryString muestra el SQL sin ejecutarlo, útil para comparar TPH, TPT y TPC. EF guarda cada consulta en caché según su forma; la consulta compilada mejora poco, y el modelo compilado, opina el documento, no hace falta con un modelo chico como este.</aside>
 </section>

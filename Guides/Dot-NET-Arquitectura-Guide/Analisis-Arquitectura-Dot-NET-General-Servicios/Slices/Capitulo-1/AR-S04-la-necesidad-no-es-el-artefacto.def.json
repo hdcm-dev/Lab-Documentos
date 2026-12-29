@@ -4,9 +4,9 @@
  "pregunta": "¿«Exportar a Excel» es la necesidad?",
  "seccion": "§1.2",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.21",
+ "version_documento": "0.23",
  "nombre_corto": "Análisis de arquitectura .NET",
- "fecha": "28/12/2026",
+ "fecha": "29/12/2026",
  "elementos": [
   {
    "tipo": "texto",
@@ -48,7 +48,7 @@
    "zona": "Z4",
    "tam_titulo": 4.4,
    "titulo": "«¿De qué se trata?»",
-   "fuente": "«¿De qué se trata?» describe el problema."
+   "fuente": "«¿De qué se trata?» trae el pedido, con la solución que el cliente imagina."
   },
   {
    "tipo": "caja",
@@ -86,7 +86,7 @@
    "zona": "Z1",
    "tam_titulo": 4.4,
    "titulo": "«¿Para qué?»",
-   "fuente": "«¿Para qué?» busca el valor y la necesidad que hay detrás de la solución pedida."
+   "fuente": "«¿Para qué?» busca la necesidad (el problema y su valor) que hay detrás de esa solución."
   },
   {
    "tipo": "caja",

@@ -81,7 +81,7 @@ Antes de escribir requisitos hay que saber quién tiene algo en juego. En el eje
 
 *AR-S03 · §1.1*
 
-Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qué, cómo se mide, quién y para cuándo: las cinco letras de Doran. El alcance separa lo que se va a hacer de lo que se nombró pero no es para ahora.
+Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qué, cómo se mide, quién y para cuándo; las cinco letras de Doran son la guía para revisarlo. El alcance separa lo que se va a hacer de lo que se nombró pero no es para ahora.
 
 ### 8. El proyecto después de escuchar
 
@@ -157,7 +157,7 @@ Las actividades son las mismas en cualquier camino; lo que cambia es cuándo y c
 
 *AR-S08 · §1.3 · Diagrama 6*
 
-Del Manifiesto Ágil salen dos cosas distintas: Scrum, que organiza el trabajo, y XP, que dice cómo se construye. Las historias vienen de la planificación de XP; Scrum tiene artefactos pero no dice cómo escribir los ítems. TDD viene de probar, y BDD llegó después, en 2006. El ADR no aparece porque es de arquitectura.
+El Manifiesto Ágil da los valores; debajo hay dos marcos distintos: Scrum, que organiza el trabajo, y XP, que dice cómo se construye. Las historias vienen de la planificación de XP; Scrum tiene artefactos pero no dice cómo escribir los ítems. TDD viene de probar, y BDD llegó después, en 2006. Opinión del documento: el ADR no aparece porque es de arquitectura.
 
 ### 17. Cuándo se plantean los requisitos
 
@@ -259,7 +259,7 @@ Un criterio de aceptación con números puede pesar en la arquitectura: es un AS
 
 *AR-R06 · Anexo D*
 
-Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md. Cada uno dice de dónde sale, su escenario medible y la decisión que provoca: la planilla del mes lleva a decidir cómo se hacen las tareas largas, y las dos aplicaciones, si son una o varias. Lo pendiente queda anotado con su pregunta abierta.
+Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md. Cada uno dice de dónde sale, su escenario medible y la decisión que provoca: la planilla del mes lleva a decidir cómo se hacen las tareas largas, y las dos aplicaciones, si son una o varias. Lo pendiente queda anotado con su pregunta abierta: cambian el índice y las preguntas abiertas de números, P5 y P9.
 
 ## AN7 Validar con el cliente
 
@@ -285,7 +285,7 @@ Dos controles distintos antes del baseline. Verificar es confirmar que el requis
 
 *AR-R07 · Anexo D*
 
-El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó y qué se aprobó, ahora también el objetivo y el alcance en su versión 2. El pedido nuevo entra como C3 al registro de cambios. El baseline es la lista de cada pieza con su hoja y su versión, y la etiqueta analisis-baseline se pone en el mismo cambio guardado que el acta.
+El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó y qué se aprobó, ahora también el objetivo y el alcance en su versión 2. El pedido nuevo entra como C3 al registro de cambios. De las preguntas abiertas, P5 y P9 dicen quién las trae, y P10 y P12 siguen abiertas: se responden antes de las historias que las necesitan. El baseline es la lista de cada pieza con su hoja y su versión, y la etiqueta analisis-baseline se pone en el mismo cambio guardado que el acta.
 
 ### 32. El análisis en el tiempo
 
@@ -293,7 +293,7 @@ El análisis cierra con el acta de validación, en 07-validacion. Dice quién vi
 
 *AR-R28 · Anexo D · F2*
 
-La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada número es una hoja del índice F2. La encuesta Q01 (hoja 10), el registro de cambios del análisis (hoja 14) y el acta con el baseline (hoja 31) son hojas nuevas; el mapa de interesados y el objetivo y el alcance cambian de versión en el mismo archivo, con su historial. El índice es la única línea de tiempo de la carpeta.
+La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada número es una hoja del índice F2. La encuesta Q01 (hoja 11), el registro de cambios del análisis (hoja 16) y el acta con el baseline (hoja 35) son hojas nuevas; el mapa de interesados y el objetivo y el alcance cambian de versión en el mismo archivo, con su historial. El índice es la única línea de tiempo de la carpeta.
 
 ## Del negocio al software: los cuatro documentos de la norma
 

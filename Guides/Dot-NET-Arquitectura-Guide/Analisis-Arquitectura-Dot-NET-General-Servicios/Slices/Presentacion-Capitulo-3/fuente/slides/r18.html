@@ -11,9 +11,9 @@
 <p>├── Distribuidora.Application/</p>
 <p>├── Distribuidora.Infrastructure/</p>
 <p>├── Distribuidora.Api/</p>
-<p class="n i1">└── Program.cs</p>
+<p class="v i1">└── Program.cs · cambia</p>
 <p>└── Distribuidora.Web/</p>
-<p class="n i1">├── Program.cs</p>
+<p class="v i1">├── Program.cs · cambia</p>
 <p class="n i1">└── Components/Pages/Clientes.razor</p>
 </div>
 <p class="nota" style="margin-top:16px;font-size:24px">El componente hace el mismo trabajo que el endpoint: arma el comando, llama al caso de uso y muestra el resultado o el mensaje de la regla.</p>
@@ -38,7 +38,7 @@
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: §3.7, el código de la API y de Blazor, en extracto (líneas sueltas); las rutas, las de sus encabezados. El Diagrama 47 no le pone fecha a IM4. En azul, lo que se agrega en este paso.</p>
-<div class="pie"><p>AR-R18 · §3.7</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Las aplicaciones agregan lo que el esqueleto dejó vacío en los hosts: el Program.cs de cada uno y el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.</aside>
+<p class="ley">Hipotético. Fuente: §3.7, el código de la API y de Blazor, en extracto (líneas sueltas); las rutas, las de sus encabezados. El Diagrama 47 no le pone fecha a IM4. En azul, lo que se agrega en este paso; en ocre, lo que cambia.</p>
+<div class="pie"><p>AR-R18 · §3.7</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<aside>Las aplicaciones completan lo que el esqueleto dejó sin contenido en los hosts: los endpoints y el composition root en el Program.cs de cada uno, y agregan el componente Clientes.razor. El endpoint y el componente hacen el mismo trabajo: arman el comando, llaman a CargarCliente y muestran el resultado o el mensaje de la regla. Ninguno tiene reglas propias: la autorización de R6 se aplica en el borde, y los errores de E2 a E4 llegan como ReglaDeNegocioException desde el núcleo.</aside>
 </section>

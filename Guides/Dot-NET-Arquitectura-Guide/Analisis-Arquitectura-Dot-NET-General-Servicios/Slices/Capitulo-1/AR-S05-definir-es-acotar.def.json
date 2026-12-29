@@ -4,9 +4,9 @@
  "pregunta": "¿Por qué un requisito necesita sus condiciones?",
  "seccion": "§1.2",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.21",
+ "version_documento": "0.23",
  "nombre_corto": "Análisis de arquitectura .NET",
- "fecha": "28/12/2026",
+ "fecha": "29/12/2026",
  "elementos": [
   {
    "tipo": "caja",

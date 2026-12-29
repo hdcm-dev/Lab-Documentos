@@ -51,7 +51,7 @@ El capítulo 5 es un solo paso, el IM3: la persistencia. Se llega con las entida
 
 *AR-F17 · capítulo 5 · Diagrama 41*
 
-El capítulo entero es un solo paso, el IM3: el núcleo ya tiene sus entidades, pero todavía vive en memoria, y este paso las guarda en una base de datos. Se decide cómo se mapea cada relación, herencia y composición; cada cambio del modelo queda en una migración versionada, y sus scripts se revisan antes de aplicarlos en producción. Al terminar, lo construido va completo a la revisión del ciclo. Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4 a coordinar el despliegue.
+El capítulo entero es un solo paso, el IM3: el núcleo ya tiene sus entidades y ya guarda en la base desde el capítulo 3; este paso afina el mapeo, las relaciones, la herencia, las consultas y las migraciones. Se decide cómo se mapea cada relación, herencia y composición; cada cambio del modelo queda en una migración versionada, y sus scripts se revisan antes de aplicarlos en producción. Al terminar, lo construido va completo a la revisión del ciclo. Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4 a coordinar el despliegue.
 
 ## El mapeo: las tres formas, las relaciones, la herencia y la composición (§5.1 a §5.5)
 
@@ -137,7 +137,7 @@ Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en 
 
 *AR-R23 · Anexo D*
 
-La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, una ficha por cada migración que se aplica en producción. La ficha del teléfono dice qué migración es, que rompe a las aplicaciones v1, cómo se hace en dos tiempos, quién hace el respaldo, en qué ventana se aplica, cómo se vuelve atrás y quién la aplicó.
+La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, una ficha por cada migración que se aplica en producción. La ficha del 10/5 es la de la primera migración del teléfono, la que agrega la columna nueva; las otras dos llevan su propia ficha cuando se aplican. Dice que el cambio rompe a las aplicaciones v1, cómo se hace en dos tiempos, quién hace el respaldo, en qué ventana se aplica, cómo se vuelve atrás y quién la aplicó.
 
 ### 15. El código después de la persistencia
 

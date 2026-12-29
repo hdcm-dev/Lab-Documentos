@@ -21,10 +21,10 @@
 <div class="col" style="gap:0;flex:1">
 <p class="rot">Cómo se ve: el ADR-0001 (F24) · hipotético</p>
 <div class="form medio denso">
-<p class="enc">Hoja 34 · 1/4 · docs/decisiones/0001-clean-architecture.md</p>
+<p class="enc">Hoja 38 · 1/4 · docs/decisiones/0001-clean-architecture.md</p>
 <p style="font-size:26px;font-weight:700;margin:0 0 4px">ADR-0001 Clean Architecture para el portal</p>
 <div class="r" style="grid-template-columns:200px 1fr"><p class="k">Status</p><p>accepted</p></div>
-<div class="r" style="grid-template-columns:200px 1fr"><p class="k">Lo pide</p><p>las dos aplicaciones que comparten clientes y reglas, hoja 28</p></div>
+<div class="r" style="grid-template-columns:200px 1fr"><p class="k">Lo pide</p><p>las dos aplicaciones que comparten clientes y reglas, hoja 32</p></div>
 <div class="r" style="grid-template-columns:200px 1fr"><p class="k">Context</p><p>El portal de compras y la herramienta de administración comparten clientes y reglas (R1 a R6, RF1 a RF6). Más adelante se suma una página pública. Las reglas tienen que probarse sin base de datos y sin interfaz.</p></div>
 <div class="r" style="grid-template-columns:200px 1fr"><p class="k">Decision</p><p>Organizar el código en Domain, Application e Infrastructure, con los hosts en el borde. Las dependencias apuntan hacia adentro (§3.2).</p></div>
 <div class="r" style="grid-template-columns:200px 1fr"><p class="k">Consequences</p><p>+ Las reglas viven en un solo lugar y se prueban solas.<br>+ Un host nuevo reutiliza el núcleo.<br>- Más proyectos y más interfaces que en el esquema en capas.<br>- Cómo se reparten los hosts queda abierto: ADR-0004.</p></div>
@@ -32,6 +32,6 @@
 </div>
 </div>
 <p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F24 («Lo pide», de su ejemplo guía). En azul, lo que se agrega en este paso.</p>
-<div class="pie"><p>AR-R12 · §3.3 · Anexo D</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Decidir la arquitectura deja la carpeta docs/decisiones con su primer ADR, el 0001, en la hoja 34 del 1/4. Tiene la forma de Nygard: el estado, el contexto con las fuerzas en juego, la decisión y todas sus consecuencias, no sólo las positivas. Lo pide el requisito de las dos aplicaciones que comparten clientes y reglas, y deja abierto cómo se reparten los hosts, que es el ADR-0004 del capítulo 4.</aside>
+<div class="pie"><p>AR-R12 · §3.3 · Anexo D</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<aside>Decidir la arquitectura deja la carpeta docs/decisiones con su primer ADR, el 0001, en la hoja 38 del 1/4. Tiene la forma de Nygard: el estado, el contexto con las fuerzas en juego, la decisión y todas sus consecuencias, no sólo las positivas. Lo pide el requisito de las dos aplicaciones que comparten clientes y reglas, y deja abierto cómo se reparten los hosts, que es el ADR-0004 del capítulo 4.</aside>
 </section>

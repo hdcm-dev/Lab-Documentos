@@ -1,40 +1,32 @@
 <section id="r27" class="proy" lang="es">
 <p class="ojo">El proyecto · si elegiste el <i>spec</i>, §2.4</p>
-<h2>El proyecto si elegís el <i>spec</i></h2>
+<h2>Spec Kit suma un spec.md por funcionalidad, sin tecnología</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
 <div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:560px">
-<p class="rot">El repositorio, con lo que agrega Spec Kit</p>
-<div class="arbol" style="width:560px">
+<div class="col" style="gap:0;width:600px">
+<p class="rot">El repositorio</p>
+<div class="arbol" style="width:600px">
 <p>portal-distribuidora/</p>
-<p class="n">├── .specify/</p>
-<p class="n i1">└── memory/constitution.md</p>
-<p class="n">├── specs/</p>
-<p class="n i1">└── 001-cargar-cliente/</p>
-<p class="n i2">├── spec.md</p>
-<p class="n i2">├── plan.md · research.md</p>
-<p class="n i2">├── data-model.md · contracts/</p>
-<p class="n i2">└── quickstart.md · tasks.md</p>
-<p>└── docs/</p>
-<p class="i1">├── analisis/ · capítulo 1</p>
-<p class="i1">└── proceso/ · capítulo 2</p>
+<p class="n">├── .specify/memory/constitution.md</p>
+<p class="n">├── specs/001-cargar-cliente/</p>
+<p class="n i1">├── spec.md <span style="font-family:'Public Sans', Arial, sans-serif;font-weight:700">← la hoja de la derecha</span></p>
+<p class="i1" style="color:#2D5F8B">└── + plan, investigación, tareas…</p>
+<p>└── docs/ · análisis y proceso</p>
 </div>
 </div>
 <div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: spec.md de H1 · ilustrativo</p>
-<div class="form denso" style="gap:6px">
+<p class="rot">spec.md de H1 · ilustrativo</p>
+<div class="form" style="gap:12px">
 <p class="enc"># Feature Specification: Cargar un cliente nuevo</p>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">User Story 1</p><p>Cargar un cliente nuevo (Priority: P1)</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Why this priority</p><p>sin clientes cargados no hay pedidos.</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Independent Test</p><p>cargar a Ana y verla activa.</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Acceptance Scenarios</p><p>2. Given ya existe un cliente con DNI 30111222, When se intenta cargar otro con ese DNI, Then se rechaza con «El DNI ya está registrado.»</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Requirements</p><p>FR-001: System MUST rechazar un DNI que no tenga 7 u 8 dígitos (R1).<br>FR-003: System MUST impedir dos clientes con el mismo DNI (R3).</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Key Entities</p><p>Cliente (DNI, nombre, teléfono, email, activo).</p></div>
-<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Success Criteria</p><p>SC-001: administración carga un cliente en menos de un minuto.</p></div>
+<div class="r" style="grid-template-columns:250px 1fr"><p class="k">User Story 1</p><p><span style="background:#F3DE7A;border-radius:4px;padding:0 4px">Como persona de administración, quiero cargar un cliente nuevo</span>…</p></div>
+<div class="r" style="grid-template-columns:250px 1fr"><p class="k">Acceptance Scenarios</p><p>2. Given ya existe un cliente con DNI 30111222, When se intenta cargar otro con ese DNI, Then se rechaza con «El DNI ya está registrado.»</p></div>
+<div class="r" style="grid-template-columns:250px 1fr"><p class="k">Requirements</p><p>FR-003: System MUST impedir dos clientes con el mismo DNI <span style="background:#F3DE7A;border-radius:4px;padding:0 4px">(R3)</span>.</p></div>
+</div>
+<p style="margin:16px 0 0;font-size:26px;line-height:1.3;font-weight:700;color:#8A5A00">En amarillo, lo escrito con lo del capítulo 1: la historia H1 y la regla R3.</p>
+<p style="margin:6px 0 0;font-size:26px;line-height:1.3;font-weight:700;color:#2D5F8B">Ninguna línea dice con qué tecnología: eso va al plan.</p>
 </div>
 </div>
-</div>
-<p class="ley">Ilustrativo. Fuente: §2.4, la formalización, y Anexo D, «Según el camino». En azul, lo que agregan los comandos de Spec Kit.</p>
-<div class="pie"><p>AR-R27 · §2.4 · Anexo D</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Si el equipo elige el camino del spec, Spec Kit agrega sus propias carpetas, que crean sus comandos: la constitution, con los principios del proyecto, y una carpeta por funcionalidad, con el spec, el plan, la investigación, el modelo de datos, los contratos y las tareas. El spec.md de H1 dice qué hace la funcionalidad y por qué, sin tecnología. Cada spec.md se escribe con las historias y las fichas de la carpeta del análisis.</aside>
+<p class="ley">Ilustrativo. Fuente: §2.4, la formalización, y Anexo D, «Según el camino». En azul, lo que agrega Spec Kit. Given / When / Then: dado / cuando / entonces; MUST: debe.</p>
+<div class="pie"><p>AR-R27 · §2.4 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Si el equipo elige el camino del spec, Spec Kit agrega sus propias carpetas, que crean sus comandos: .specify/memory/constitution.md, con los principios del proyecto, y una carpeta por funcionalidad, specs/001-cargar-cliente/, con spec.md, plan.md, research.md (la investigación), data-model.md (el modelo de datos), contracts/, quickstart.md y tasks.md (las tareas). La carpeta docs/ sigue con el análisis y el proceso. El spec.md de H1 dice qué hace la funcionalidad y por qué, sin decir con qué tecnología: eso va al plan. Cada spec.md se escribe con las historias y las fichas de la carpeta del análisis: la historia de usuario es H1 («Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»), y el requisito FR-003 es la regla R3. La hoja completa también trae Why this priority (sin clientes cargados no hay pedidos), Independent Test (cargar a Ana y verla activa), el escenario 1, FR-001 y FR-002, Key Entities (Cliente: DNI, nombre, teléfono, email, activo) y Success Criteria (SC-001: administración carga un cliente en menos de un minuto).</aside>
 </section>

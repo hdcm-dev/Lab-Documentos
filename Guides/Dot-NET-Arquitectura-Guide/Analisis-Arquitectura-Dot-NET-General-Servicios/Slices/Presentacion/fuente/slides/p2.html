@@ -1,40 +1,33 @@
 <section id="p2" class="proy" lang="es">
 <p class="ojo">El proyecto · 16/3, después de AN2</p>
-<h2>El proyecto después de separar</h2>
+<h2>Separar deja una ficha por pedido</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
 <div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:520px">
+<div class="col" style="gap:0;width:560px">
 <p class="rot">El repositorio: docs/analisis/</p>
-<div class="arbol" style="width:520px">
-<p>├── 00-caratula.md</p>
+<div class="arbol" style="width:560px">
+<p>├── … lo de AN1, sin cambios</p>
 <p class="v">├── 00-indice.md · cambia</p>
-<p>├── 00-plan.md</p>
-<p>├── interesados.md</p>
-<p>├── documentos.md</p>
-<p>├── documentos/</p>
 <p class="v">├── preguntas-abiertas.md · cambia</p>
-<p>├── cambios-del-analisis.md</p>
-<p>├── 01-escuchar/</p>
 <p class="n">└── 02-requisitos/</p>
-<p class="n i1">└── ficha-01-planilla.md</p>
-<p class="n i1" style="padding-left:72px">F9 · una ficha por pedido</p>
+<p class="n i1 foco">└── ficha-01-planilla.md</p>
 </div>
 </div>
 <div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: la ficha de requisito (F9) · hipotético</p>
-<div class="form medio denso">
+<p class="rot">Cómo se ve: la ficha de requisito n.º 1</p>
+<div class="form medio" style="gap:10px">
 <p class="enc">Hoja 21 · 16/3 · Ficha de requisito n.º 1</p>
-<div class="r"><p class="k">Pedido</p><p>[DICHO] contabilidad: «necesito la planilla de los clientes activos en Excel, como la armo ahora»</p></div>
-<div class="r"><p class="k">Necesidad</p><p>contabilidad necesita los clientes activos del mes para facturar</p></div>
-<div class="r"><p class="k">Solución pedida</p><p>una planilla de Excel</p></div>
-<div class="r"><p class="k">Requisito</p><p>el sistema genera una planilla con DNI, nombre, email y fecha de alta de los clientes activos del mes</p></div>
-<div class="r"><p class="k"><i>Conditions</i></p><p>hasta 50&#160;000 filas, en el momento; si son más, en segundo plano y con aviso</p></div>
-<div class="r"><p class="k"><i>Constraints</i></p><p>.xlsx, con la plantilla que usa hoy contabilidad (lo exige contabilidad)</p></div>
+<div class="r"><p class="k">Pedido</p><p>contabilidad: «necesito la planilla de los clientes activos en Excel, como la armo ahora»</p></div>
+<div class="r foco"><p class="k">Necesidad</p><p>contabilidad necesita los clientes activos del mes para facturar</p></div>
+<div class="r foco"><p class="k">Solución pedida</p><p>una planilla de Excel</p></div>
+<div class="r foco"><p class="k">Requisito</p><p>el sistema genera una planilla con DNI, nombre, email y fecha de alta de los clientes activos del mes</p></div>
+<div class="r"><p class="k">Condiciones</p><p>hasta 50&#160;000 filas, en el momento; si son más, en segundo plano y con aviso</p></div>
+<div class="r"><p class="k">Limitaciones</p><p>.xlsx, con la plantilla que usa hoy contabilidad (lo exige contabilidad)</p></div>
 <div class="r"><p class="k">Medida</p><p>hasta 50&#160;000 filas en menos de 10 segundos; el portal sigue respondiendo</p></div>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F9. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
-<div class="pie"><p>AR-R02 · Anexo D</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido. La ficha del Excel muestra la separación: el pedido con sus palabras, la necesidad, la solución pedida aparte, y el requisito con sus condiciones, sus limitaciones y su medida.</aside>
+<p class="ley">Hipotético. En azul, lo nuevo; en ocre, lo que cambia; resaltada, la separación. El árbol y la ficha son una propuesta del documento (Opinión). Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F9.</p>
+<div class="pie"><p>AR-R02 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido (formulario F9). La ficha del Excel muestra la separación: el pedido con sus palabras, la necesidad, la solución pedida aparte, y el requisito con sus condiciones, sus limitaciones y su medida. En la ficha completa, el pedido lleva la marca [DICHO]: lo que alguien dijo, textual y con quién lo dijo, frente a [OBSERVADO] y [INFIERO]. Condiciones y limitaciones son las conditions y las constraints de la norma ISO/IEC/IEEE 29148. En el repositorio, todo lo de AN1 sigue igual; cambian el índice y las preguntas abiertas.</aside>
 </section>

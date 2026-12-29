@@ -1,40 +1,27 @@
 <section id="r13" class="proy" lang="es">
 <p class="ojo">El proyecto · ciclo 1, después de DI2</p>
-<h2>El proyecto después del esqueleto</h2>
+<h2>El esqueleto deja cinco proyectos vacíos que ya compilan</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
-<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:580px">
-<p class="rot">El repositorio</p>
-<div class="arbol" style="width:580px">
+<div class="cuerpo fila" style="gap:40px;align-items:flex-start">
+<div class="col" style="gap:0;width:1060px">
+<p class="rot">El repositorio, con el papel de cada proyecto</p>
+<div class="arbol" style="width:1060px">
 <p>portal-distribuidora/</p>
-<p>├── README.md</p>
+<p>├── docs/ · análisis, proceso y decisiones</p>
 <p class="n">├── Distribuidora.sln</p>
-<p>├── docs/</p>
-<p class="i1">├── analisis/ · proceso/</p>
-<p class="i1">├── decisiones/</p>
-<p class="i1">└── plantillas/</p>
 <p class="n">└── src/</p>
-<p class="n i1">├── Distribuidora.Domain/</p>
-<p class="n i1">├── Distribuidora.Application/</p>
-<p class="n i1">├── Distribuidora.Infrastructure/</p>
-<p class="n i1">├── Distribuidora.Api/</p>
-<p class="n i1">└── Distribuidora.Web/</p>
+<p class="n i1">├── Distribuidora.Domain/ <span style="color:#5F6775;font-weight:400">· entidades y reglas</span></p>
+<p class="n i1">├── Distribuidora.Application/ <span style="color:#5F6775;font-weight:400">· casos de uso y puertos</span></p>
+<p class="n i1">├── Distribuidora.Infrastructure/ <span style="color:#5F6775;font-weight:400">· EF Core, repositorios</span></p>
+<p class="n i1">├── Distribuidora.Api/ <span style="color:#5F6775;font-weight:400">· host 1: API REST</span></p>
+<p class="n i1">└── Distribuidora.Web/ <span style="color:#5F6775;font-weight:400">· host 2: Blazor</span></p>
 </div>
 </div>
-<div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: la solución, vacía</p>
-<div class="form" style="gap:8px">
-<p class="enc">Distribuidora.sln</p>
-<div class="r" style="grid-template-columns:420px 1fr"><p class="k">Distribuidora.Domain</p><p>entidades y reglas de toda la empresa</p></div>
-<div class="r" style="grid-template-columns:420px 1fr"><p class="k">Distribuidora.Application</p><p>casos de uso, puertos (interfaces) y DTO</p></div>
-<div class="r" style="grid-template-columns:420px 1fr"><p class="k">Distribuidora.Infrastructure</p><p>EF Core: DbContext, migraciones, repositorios</p></div>
-<div class="r" style="grid-template-columns:420px 1fr"><p class="k">Distribuidora.Api</p><p>host 1: API REST</p></div>
-<div class="r" style="grid-template-columns:420px 1fr"><p class="k">Distribuidora.Web</p><p>host 2: Blazor Interactive Server</p></div>
-</div>
-<div class="caja z1" style="margin-top:20px;padding:16px 24px;gap:6px"><p class="t" style="font-size:24px">Lo que dejás es la solución creada en el repositorio, vacía pero con la forma correcta</p><p class="t" style="font-size:24px;font-weight:700">La solución compila vacía y las referencias apuntan hacia adentro</p></div>
+<div class="col" style="gap:0;flex:1;padding-top:40px">
+<div class="caja z1" style="padding:24px 26px;border:3px solid #2D5F8B"><p class="t" style="font-size:28px;font-weight:700">La solución compila vacía y las referencias apuntan hacia adentro</p></div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 (DI2, sin fecha) y el árbol del repositorio; la solución, §3.4. En azul, lo que se agrega en este paso.</p>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 (DI2, sin fecha) y el árbol del repositorio; el papel de cada proyecto, §3.4. En azul, lo que se agrega en este paso.</p>
 <div class="pie"><p>AR-R13 · §3.4 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>El esqueleto agrega la solución y sus cinco proyectos, al lado de las carpetas docs del análisis y del proceso. Cada proyecto tiene su papel: Domain, las entidades y las reglas de toda la empresa; Application, los casos de uso, los puertos y los DTO; Infrastructure, EF Core y los repositorios; Api y Web, los dos hosts. Todavía no hay clases: la solución compila vacía, y el paso está listo cuando las referencias apuntan hacia adentro.</aside>
+<aside>El esqueleto agrega la solución, Distribuidora.sln, y sus cinco proyectos en src/, al lado de las carpetas docs del análisis, del proceso y de las decisiones (también quedan el README.md y las plantillas). Cada proyecto tiene su papel: Domain, las entidades y las reglas de toda la empresa; Application, los casos de uso, los puertos (interfaces) y los DTO, los objetos que llevan datos de una capa a otra; Infrastructure, EF Core: el DbContext, que es la puerta de EF Core a la base, las migraciones y los repositorios; Api y Web, los dos hosts: la API REST y Blazor Interactive Server. Lo que dejás es la solución creada en el repositorio, vacía pero con la forma correcta. Todavía no hay clases: la solución compila vacía, y el paso está listo cuando las referencias apuntan hacia adentro.</aside>
 </section>

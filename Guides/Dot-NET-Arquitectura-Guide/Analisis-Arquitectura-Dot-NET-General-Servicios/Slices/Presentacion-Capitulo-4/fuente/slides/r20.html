@@ -1,39 +1,33 @@
 <section id="r20" class="proy" lang="es">
-<p class="ojo">El proyecto · 20/4, ciclo 2, después de DI4</p>
-<h2>El proyecto después del despliegue</h2>
-<p class="preg">Qué se agrega y cómo se ve</p>
-<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:600px">
+<p class="ojo">El proyecto · 20/4, ciclo 2 · la reunión con quien mantiene el servidor y la gerente</p>
+<h2>Con tres respuestas, la opción C gana terreno</h2>
+<p class="preg">¿Qué deja en el repositorio la reunión de despliegue?</p>
+<div class="cuerpo fila" style="gap:40px;align-items:flex-start">
+<div class="col" style="gap:0;width:620px">
 <p class="rot">El repositorio: docs/</p>
-<div class="arbol" style="width:600px">
-<p>├── glosario.md · analisis/ · proceso/</p>
+<div class="arbol" style="width:620px">
 <p>├── decisiones/</p>
-<p class="i1">├── 0001-clean-architecture.md</p>
-<p class="i1">├── 0002-cola-de-trabajos.md</p>
-<p class="n i1">└── 0004-como-se-despliega.md · F24</p>
-<p>├── diseno/pruebas/</p>
-<p class="n">├── despliegue.md · F27</p>
-<p>└── plantillas/</p>
+<p class="i1">├── …</p>
+<p class="n i1">└── 0004-como-se-despliega.md · nuevo</p>
+<p>├── …</p>
+<p class="n">├── despliegue.md · nuevo</p>
+<p>└── …</p>
 </div>
-<p class="nota" style="margin-top:18px;font-size:24px">Una lista de control del despliegue, con las respuestas y quién las dio, y el ADR-0004 con su estado. El 0003 queda reservado: se escribe con H8, más tarde.</p>
 </div>
 <div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: la lista de control del despliegue (F27) · hipotético</p>
-<div class="form llave denso">
-<p class="enc">Hoja 41 · 20/4 (ciclo 2) · Lista de control del despliegue</p>
-<div class="r"><p class="k">Con quién</p><p>quien mantiene el servidor (un técnico externo, por horas) y la gerente</p></div>
-<div class="r"><p class="k">Qué aguanta</p><p>un servidor; dos aplicaciones andando, sí; dos bases, no</p></div>
-<div class="r"><p class="k">Cuándo actualizar</p><p>los domingos a la mañana, con aviso</p></div>
-<div class="r"><p class="k">Respaldo</p><p>uno por noche, de la base entera</p></div>
-<div class="r"><p class="k">§4.8, 1. App móvil</p><p>no, por ahora (la gerente)</p></div>
-<div class="r"><p class="k">§4.8, 4. Instancias</p><p>una por aplicación</p></div>
-<div class="r"><p class="k">§4.8, 6. Admin aislado</p><p>no hace falta en la red interna (la gerente)</p></div>
-<div class="r"><p class="k">Lo que falta</p><p>§4.8, 2, 3 y 5</p></div>
-<div class="r"><p class="k">Estado del ADR-0004</p><p><b>proposed; con estas respuestas, la opción C gana terreno</b></p></div>
+<p class="rot">La lista de control del despliegue · hipotético</p>
+<div class="form" style="gap:10px;padding:20px 28px">
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">Qué aguanta</p><p>un servidor; dos aplicaciones andando, sí; dos bases, no</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">1. App móvil</p><p>no, por ahora (la gerente)</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">4. Instancias</p><p>una por aplicación</p></div>
+<div class="r" style="grid-template-columns:290px 1fr"><p class="k">6. Admin aislado</p><p>no hace falta en la red interna (la gerente)</p></div>
+<div class="r" style="grid-template-columns:290px 1fr;align-items:center"><p class="k">Las seis preguntas</p><div class="fila" style="gap:10px"><p style="width:44px;height:44px;border-radius:8px;background:#2D5F8B;color:#F6F4EF;font-weight:700;line-height:44px;text-align:center">1</p><p style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;border:2px dashed #4B5565;color:#4B5565;line-height:40px;text-align:center">2</p><p style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;border:2px dashed #4B5565;color:#4B5565;line-height:40px;text-align:center">3</p><p style="width:44px;height:44px;border-radius:8px;background:#2D5F8B;color:#F6F4EF;font-weight:700;line-height:44px;text-align:center">4</p><p style="width:44px;height:44px;box-sizing:border-box;border-radius:8px;border:2px dashed #4B5565;color:#4B5565;line-height:40px;text-align:center">5</p><p style="width:44px;height:44px;border-radius:8px;background:#2D5F8B;color:#F6F4EF;font-weight:700;line-height:44px;text-align:center">6</p></div></div>
+<div class="r" style="grid-template-columns:290px 1fr;margin-top:6px;padding:12px 14px;border:3px solid #2D5F8B;border-radius:10px;background:#ECE8DF"><p class="k">Estado del ADR-0004</p><p><b>proposed; con estas respuestas, la opción C gana terreno</b></p></div>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F27; el ADR-0004, «Cuando terminás», en el capítulo 4. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
-<div class="pie"><p>AR-R20 · Anexo D</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Después de la reunión de despliegue, el proyecto suma dos archivos: la lista de control del despliegue, despliegue.md, armada con el F27, y el ADR-0004, en docs/decisiones/. La lista guarda las respuestas de quien mantiene el servidor y de la gerente, y quién las dio. Faltan las preguntas 2, 3 y 5 de §4.8; el ADR-0004 sigue proposed y, con estas respuestas, la opción C gana terreno.</aside>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Una flecha va de despliegue.md, en el árbol, a la lista de control: es el mismo archivo."><defs><marker id="mr20" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs><path d="M560 497 H784" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#mr20)"/></svg>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F27; el ADR-0004 se escribe con el F24. En azul, lo nuevo. Las preguntas son las seis de AR-S49: llenas, las respondidas; punteadas, las que faltan.</p>
+<div class="pie"><p>AR-R20 · Anexo D</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>En la distribuidora, el paso ocurre en una reunión con quien mantiene el servidor, un técnico externo que la distribuidora contrata por horas, y con la gerente. Después de la reunión, el repositorio suma dos archivos: la lista de control del despliegue, docs/despliegue.md, armada con el formulario F27, y el ADR-0004, en docs/decisiones/0004-como-se-despliega.md, que se escribe con el F24. La lista es la hoja 41, del 20/4 (ciclo 2), y guarda las respuestas y quién las dio: con quién (quien mantiene el servidor y la gerente), qué aguanta el servidor (un servidor; dos aplicaciones andando, sí; dos bases, no), cuándo actualizar (los domingos a la mañana, con aviso) y el respaldo (uno por noche, de la base entera). De las seis preguntas de §4.8 se respondieron tres: no habrá app móvil por ahora, una instancia por aplicación y el Admin no hace falta aislarlo en la red interna. Faltan la 2, la 3 y la 5. El ADR-0004 sigue proposed y, con estas respuestas, la opción C gana terreno. El ADR-0003 queda reservado: se escribe con H8, más tarde.</aside>
 </section>

@@ -1,21 +1,20 @@
 <section id="s10" lang="es">
 <p class="ojo">§1.4 · AN4 Escribir</p>
-<h2>Historia, criterios y caso de uso</h2>
+<h2>Una historia se confirma con ejemplos que se pueden probar</h2>
 <p class="preg">¿Cómo escribo un requisito que se pueda probar?</p>
 <div class="cuerpo fila" style="gap:32px;align-items:stretch">
 <div class="col" style="flex:1;gap:10px">
-<div class="caja amarillo" style="padding:20px 28px;gap:8px"><h3><i>Card</i>: H1</h3><p class="t" style="font-size:31px">«Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»</p></div>
-<div class="fila" style="gap:16px;align-items:center;padding-left:40px"><p class="flecha" style="font-size:48px">↓</p><p class="nota" style="font-size:28px;font-style:italic;color:#2D5F8B;font-weight:600">Conversation</p></div>
-<div class="caja z1" style="padding:20px 28px;gap:12px;flex:1"><h3><i>Confirmation</i>: E1 a E4</h3>
+<div class="caja amarillo" style="padding:20px 28px;gap:8px"><h3>Tarjeta <span style="font-size:24px;font-weight:400;font-style:italic;color:#4B5565">(card)</span>: H1</h3><p class="t" style="font-size:31px">«Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»</p></div>
+<div class="fila" style="gap:16px;align-items:center;padding-left:40px"><p class="flecha" style="font-size:48px">↓</p><p class="nota" style="font-size:30px;color:#2D5F8B;font-weight:700">Conversación <span style="font-size:24px;font-weight:400;font-style:italic;color:#4B5565">(conversation)</span></p></div>
+<div class="caja z1" style="padding:20px 28px;gap:12px;flex:1"><h3>Confirmación <span style="font-size:24px;font-weight:400;font-style:italic;color:#4B5565">(confirmation)</span>: E2, uno de los cuatro ejemplos</h3>
 <table class="tabla" style="font-size:30px;background:#FCFBF8">
 <tr><th style="width:80px"></th><th>Dado</th><th>Cuando</th><th>Entonces</th></tr>
 <tr><td><b>E2</b></td><td>ya existe un cliente con DNI 30111222</td><td>administración intenta cargar otro con ese DNI</td><td>se rechaza con «El DNI ya está registrado.»</td></tr>
 </table>
 </div>
 </div>
-<div class="caja z3" style="width:480px;padding:26px 30px;gap:12px;border:3px dashed #4B5565;align-self:flex-start"><h3>CU-01: la bifurcación del UP</h3><p class="t">escenario principal y extensiones</p></div>
 </div>
-<p class="ley">Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: §1.4 del documento; los tres aspectos, Jeffries [33].</p>
-<div class="pie"><p>AR-S10 · §1.4</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Los tres aspectos de una historia, según Jeffries: la tarjeta, la conversación y la confirmación. La tarjeta H1 dice quién, qué y para qué; la conversación la aclara; la confirmación son los criterios E1 a E4, escritos como Dado, Cuando, Entonces. Si el camino fuera el Proceso Unificado, lo mismo se escribiría como el caso de uso CU-01.</aside>
+<p class="ley">Esquemática. Los ejemplos son del ejercicio, hipotético. En cursiva, los nombres originales. Fuente: §1.4 del documento; los tres aspectos, Jeffries [33].</p>
+<div class="pie"><p>AR-S10 · §1.4</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Los tres aspectos de una historia, según Jeffries: la tarjeta, la conversación y la confirmación. La tarjeta H1 dice quién, qué y para qué; la conversación la aclara; la confirmación son los criterios E1 a E4, escritos como Dado, Cuando, Entonces. Acá se ve E2, uno de los cuatro. Si el camino fuera el Proceso Unificado, lo mismo se escribiría como el caso de uso CU-01, con su escenario principal y sus extensiones: es la bifurcación del Proceso Unificado.</aside>
 </section>

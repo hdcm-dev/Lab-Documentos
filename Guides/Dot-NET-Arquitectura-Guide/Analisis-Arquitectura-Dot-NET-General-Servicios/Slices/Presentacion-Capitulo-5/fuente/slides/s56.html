@@ -1,30 +1,29 @@
 <section id="s56" lang="es">
-<p class="ojo">§5.3 · IM3 La persistencia</p>
-<h2>Herencia: recibos minoristas y mayoristas</h2>
+<p class="ojo">§5.3 · IM3 La persistencia · herencia</p>
+<h2>Cada tipo de recibo calcula su propio impuesto</h2>
 <p class="preg">¿Quién sabe qué impuesto corresponde?</p>
 <svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Dos subclases, ReciboMinorista y ReciboMayorista, heredan de la clase base abstracta ReciboCompra: las flechas de herencia suben de cada subtipo a la base.">
 <defs><marker id="ms56" viewBox="0 0 12 12" refX="11" refY="6" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="26" orient="auto"><path d="M1 1 L11 6 L1 11 z" fill="#F6F4EF" stroke="#2D5F8B" stroke-width="1.4"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M444 320 V282 H1220 V320"/><path d="M832 282 V244" marker-end="url(#ms56)"/></g>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M380 306 V280 H1284 V306"/><path d="M620 280 V244" marker-end="url(#ms56)"/></g>
 </svg>
-<div class="pin caja z4" style="left:128px;top:300px;width:380px;height:190px;justify-content:center;padding:20px 28px"><p class="t" style="font-size:30px;font-weight:700">Cada subtipo sabe qué impuesto le corresponde</p></div>
-<div class="pin caja z3" style="left:532px;top:300px;width:856px;height:190px;justify-content:center;padding:18px 28px;gap:10px">
+<div class="pin caja z3" style="left:128px;top:300px;width:1240px;height:190px;justify-content:center;padding:18px 28px;gap:10px">
 <h3 class="mono" style="font-size:28px">public abstract class ReciboCompra</h3>
-<p class="t" style="font-size:24px">Id · Numero · ClienteId · FechaUtc · ImporteUsd · ImpuestoUsd</p>
-<p class="t mono" style="font-size:24px">protected abstract decimal CalcularImpuesto();</p>
+<p class="t mono" style="font-size:24px;color:#4B5565">ImporteUsd · ImpuestoUsd</p>
+<p class="t mono" style="font-size:24px;font-weight:600;background:#F3DE7A;border-radius:6px;padding:4px 10px;align-self:flex-start">protected abstract decimal CalcularImpuesto();</p>
 </div>
-<div class="pin caja z4" style="left:1412px;top:300px;width:380px;height:190px;justify-content:center;padding:20px 28px"><p class="t" style="font-size:30px;font-weight:700">RF5: se calcula una vez, al emitir, y queda guardado.</p></div>
-<div class="pin caja z1" style="left:232px;top:570px;width:680px;height:260px;padding:20px 28px;gap:12px">
+<div class="pin caja z4" style="left:1392px;top:300px;width:400px;height:190px;justify-content:center;padding:20px 28px"><p class="t" style="font-size:30px;font-weight:700">Se calcula una vez, al emitir, y queda guardado</p></div>
+<div class="pin caja z1" style="left:128px;top:556px;width:760px;height:274px;justify-content:center;padding:18px 28px;gap:10px">
 <h3 class="mono" style="font-size:28px">ReciboMinorista</h3>
-<p class="t" style="font-size:26px"><b>RF1</b> · Si una compra minorista supera los USD 1.000, paga un impuesto del 50&#160;%</p>
-<p class="t mono" style="font-size:24px">TopeSinImpuestoUsd = 1000m;<br>TasaSiExcede = 0.50m;</p>
+<p class="t mono" style="font-size:24px;font-weight:600;background:#F3DE7A;border-radius:6px;padding:4px 10px;align-self:flex-start">protected override decimal CalcularImpuesto()</p>
+<p class="t" style="font-size:26px">Si una compra minorista supera los USD 1.000, paga un impuesto del 50 %</p>
+<p class="t" style="font-size:24px;color:#4B5565">50 % sobre el total, por recibo, y exactamente USD 1.000 no paga</p>
 </div>
-<div class="pin caja z1" style="left:1008px;top:570px;width:680px;height:260px;padding:20px 28px;gap:12px">
-<h3 class="mono" style="font-size:28px">ReciboMayorista</h3>
-<p class="t" style="font-size:26px"><b>RF2</b> · Toda compra mayorista paga un impuesto del 5&#160;%</p>
-<p class="t" style="font-size:26px"><b>RF3</b> · El mayorista informa un código de importación con formato IMP-000000</p>
-<p class="t mono" style="font-size:24px">Tasa = 0.05m;</p>
+<div class="pin caja z1" style="left:1032px;top:556px;width:760px;height:274px;justify-content:center;padding:18px 28px;gap:10px">
+<h3 class="mono" style="font-size:28px">ReciboMayorista <span style="font-weight:400;color:#4B5565;font-size:24px">+ CodigoImportacion</span></h3>
+<p class="t mono" style="font-size:24px;font-weight:600;background:#F3DE7A;border-radius:6px;padding:4px 10px;align-self:flex-start">protected override decimal CalcularImpuesto()</p>
+<p class="t" style="font-size:26px">Toda compra mayorista paga un impuesto del 5 %</p>
 </div>
-<p class="ley">Esquemática. Las reglas fiscales son inventadas para el ejemplo: no corresponden a ninguna normativa real. Fuente: §5.3 del documento y la lista de reglas de §1.5.</p>
-<div class="pie"><p>AR-S56 · §5.3</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>La herencia, primero en el dominio: la clase base, ReciboCompra, tiene lo común y deja el cálculo del impuesto a cada subtipo. El minorista paga el 50 % si la compra supera los USD 1.000; el mayorista paga el 5 % e informa un código de importación. El impuesto se calcula una vez, al emitir, y queda guardado. Las reglas son inventadas para el ejemplo.</aside>
+<p class="ley">Esquemática; en amarillo, el método que cada subtipo completa. Las reglas fiscales son inventadas para el ejemplo: no corresponden a ninguna normativa real. Fuente: §5.3 del documento y la lista de reglas de §1.5.</p>
+<div class="pie"><p>AR-S56 · §5.3</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>La herencia, primero en el dominio: la clase base, ReciboCompra, tiene lo común (Id, Numero, ClienteId, FechaUtc, ImporteUsd e ImpuestoUsd) y deja el cálculo del impuesto a cada subtipo: cada subtipo sabe qué impuesto le corresponde. Las reglas son las de facturación del capítulo 1 (RF, §1.5). El minorista paga el 50 % si la compra supera los USD 1.000 (RF1): sobre el total, por recibo, y exactamente USD 1.000 no paga; en el código, TopeSinImpuestoUsd = 1000m y TasaSiExcede = 0.50m. El mayorista paga el 5 % (RF2, Tasa = 0.05m) e informa un código de importación con formato IMP-000000 (RF3), el campo CodigoImportacion que vuelve en §5.4. El impuesto se calcula una vez, al emitir, y queda guardado (RF5). Las reglas son inventadas para el ejemplo.</aside>
 </section>

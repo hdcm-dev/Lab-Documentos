@@ -108,3 +108,10 @@ p.pin { margin: 0; }
 .portada-sub { font-size: 40px; line-height: 1.3; margin: 32px 0 0; color: var(--z2); width: 1500px; }
 .portada-cap { font-size: 32px; font-weight: 700; margin: 56px 0 0; color: var(--amarillo); }
 .portada-pie p { color: var(--z3); }
+
+/* Foco (29/12): las líneas de un árbol o de una hoja que llevan la idea de la lámina */
+.foco { background: #DCE8F4; box-shadow: -10px 0 0 #DCE8F4, 10px 0 0 #DCE8F4; }
+.form .r.foco { outline: 5px solid #DCE8F4; box-shadow: -8px 0 0 #DCE8F4, 8px 0 0 #DCE8F4; }
+/* Riel lejano (29/12): en las láminas de flujo, los pasos que no son el activo, más claros, para que mande el panel */
+.riel.lejos { background: var(--paper); border-color: var(--z2); }
+.riel.lejos p { font-size: 22px; color: var(--mute); }

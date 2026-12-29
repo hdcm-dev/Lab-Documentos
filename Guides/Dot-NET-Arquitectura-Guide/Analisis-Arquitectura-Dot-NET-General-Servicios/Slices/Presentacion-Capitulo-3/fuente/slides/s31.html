@@ -1,19 +1,19 @@
 <section id="s31" lang="es">
-<p class="ojo">§3.1 · Antes de los pasos · Diagrama 18</p>
-<h2>Los dos lados del hexágono en el ABM</h2>
-<p class="preg">¿Qué hay de cada lado del puerto: el que maneja y el manejado?</p>
-<div class="zona z4" style="left:128px;top:300px;width:440px;height:396px"><p>Lado que maneja (driving)</p></div>
+<p class="ojo">§3.1 · Antes de los pasos · los dos lados del puerto en el ABM</p>
+<h2>El puerto es el borde del núcleo; los adaptadores, afuera</h2>
+<p class="preg">¿Qué hay de cada lado del puerto?</p>
+<div class="zona z4" style="left:128px;top:300px;width:440px;height:396px"><p>Lo que maneja la aplicación</p></div>
 <div class="zona z1" style="left:640px;top:300px;width:580px;height:396px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Application</p></div>
-<div class="zona z2" style="left:1350px;top:300px;width:442px;height:396px"><p>Lado manejado (driven)</p></div>
+<div class="zona z2" style="left:1350px;top:300px;width:442px;height:396px"><p>Lo que la aplicación maneja</p></div>
 <svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="El endpoint, el componente Blazor y la prueba llaman a los casos de uso de Application, el puerto de entrada. Los casos de uso usan IClienteRepositorio, el puerto de salida. ClienteRepositorio, del lado manejado, lo implementa (línea punteada) y llega a la base.">
-<defs><marker id="ms31" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms31p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<defs><marker id="ms31" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms31p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M416 98 H472"/><path d="M416 206 H472"/><path d="M416 314 H472"/><path d="M472 98 V314"/>
 <path d="M472 131 H538" marker-end="url(#ms31)"/>
 <path d="M802 206 V256" marker-end="url(#ms31)"/>
 <path d="M1441 260 V144" marker-end="url(#ms31)"/>
 </g>
-<path d="M1242 315 H1068" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms31p)"/>
+<path d="M1242 315 H1068" fill="none" stroke="#4B5565" stroke-width="5" stroke-dasharray="12 7" marker-end="url(#ms31p)"/>
 </svg>
 <div class="pin nodo" style="left:152px;top:356px;width:392px;height:84px"><p>Endpoint de la API</p></div>
 <div class="pin nodo" style="left:152px;top:464px;width:392px;height:84px"><p>Componente Blazor</p></div>
@@ -21,10 +21,10 @@
 <div class="pin nodo" style="left:668px;top:356px;width:524px;height:150px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>Casos de uso</b></p><p>CargarCliente, DarDeBajaCliente…</p><p>(puerto de entrada)</p><p style="font-style:italic;color:#4B5565">lo que la aplicación ofrece</p></div>
 <div class="pin nodo" style="left:668px;top:560px;width:524px;height:110px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border-color:#2D5F8B"><p><b>IClienteRepositorio</b></p><p>(puerto de salida)</p><p style="font-style:italic;color:#4B5565">lo que la aplicación necesita</p></div>
 <div class="pin nodo" style="left:1370px;top:356px;width:398px;height:84px"><p>Base</p></div>
-<div class="pin nodo" style="left:1370px;top:560px;width:398px;height:110px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>ClienteRepositorio</b></p><p>adaptador con EF Core</p></div>
-<p class="pin etq" style="left:1225px;top:572px;width:120px;text-align:center">implementa</p>
-<div class="pin caja z4" style="left:128px;top:710px;width:1664px;height:120px;justify-content:center;padding:8px 28px;gap:4px"><p class="t" style="font-size:24px"><b>Un puerto</b> es el borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como IClienteRepositorio).</p><p class="t" style="font-size:24px">Los <b>adaptadores</b> están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (ClienteRepositorio).</p></div>
-<p class="ley">Esquemática. Fuente: §3.1 y Diagrama 18 del documento; el puerto y el adaptador, Cockburn [87]. Punteada: implementa.</p>
+<div class="pin nodo" style="left:1370px;top:560px;width:398px;height:110px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px"><p><b>ClienteRepositorio</b></p><p>el adaptador de la base</p></div>
+<p class="pin" style="left:1218px;top:574px;width:136px;text-align:center;font-size:22px;font-weight:700;color:#4B5565">implementa</p>
+<div class="pin caja z4" style="left:128px;top:722px;width:1664px;height:84px;justify-content:center;padding:8px 28px"><p class="t" style="font-size:26px">Los <b>adaptadores</b> están afuera: los de entrada lo llaman y los de salida lo cumplen. Application no sabe que existe una base.</p></div>
+<p class="ley">Esquemática. Fuente: §3.1 y Diagrama 18 del documento; el puerto y el adaptador, Cockburn [87]. Punteada: implementa (va de afuera hacia el núcleo).</p>
 <div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>La idea central de §3.1 es el puerto: el borde del núcleo, escrito en su idioma. Del lado que maneja están el endpoint, el componente y la prueba, los adaptadores de entrada, que llaman a los casos de uso: el puerto de entrada, lo que la aplicación ofrece. Del lado manejado, ClienteRepositorio, el adaptador de salida con EF Core, cumple IClienteRepositorio: el puerto de salida, lo que la aplicación necesita, que define Application.</aside>
+<aside>La idea central de §3.1 es el puerto: el borde del núcleo, escrito en su idioma. Del lado que maneja están el endpoint, el componente y la prueba, los adaptadores de entrada, que llaman a los casos de uso: el puerto de entrada, lo que la aplicación ofrece. Del lado manejado, ClienteRepositorio, el adaptador de salida con EF Core, cumple IClienteRepositorio: el puerto de salida, lo que la aplicación necesita, que define Application. Un puerto es el borde del núcleo, escrito en su idioma: el de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como IClienteRepositorio). Los adaptadores están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (ClienteRepositorio, con EF Core). En el vocabulario de Cockburn, que llamó a este patrón hexagonal, el lado que maneja es el driving y el manejado, el driven.</aside>
 </section>

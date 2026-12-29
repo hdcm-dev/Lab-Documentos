@@ -1,18 +1,31 @@
 <section id="s21" lang="es">
 <p class="ojo">§2.1 · PL1 La lista de trabajo</p>
-<h2>Un solo <i>backlog</i>, funcional y técnico</h2>
-<p class="preg">¿Hay un <i>backlog</i> funcional y otro técnico?</p>
-<div class="cuerpo col" style="gap:12px">
-<p class="nota" style="font-size:28px;color:#1C2330"><b>La intuición de fondo es correcta:</b> lo técnico existe para hacer posible lo funcional. Lo que se ajusta:</p>
-<table class="tabla" style="font-size:25px">
-<tr><th style="width:290px">Paso imaginado</th><th style="width:500px">Qué se mantiene</th><th>Qué se ajusta</th></tr>
-<tr><td><b>Historias: lo funcional</b></td><td>Son la práctica ágil para escribir requisitos y entran al <i>backlog</i> a medida que se escriben</td><td>También traen criterios de calidad, y de ahí salen los ASR (§1.6)</td></tr>
-<tr><td><b>ADR: lo técnico</b></td><td>Registran las decisiones de arquitectura</td><td>No se escriben todos al principio: los que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código, y los demás a medida que aparecen (§3.3)</td></tr>
-<tr style="background:#A8C8E8"><td><b>Dos <i>backlogs</i></b></td><td>Lo técnico sale de las historias más los ADR</td><td>Hay un solo <i>Product Backlog</i>, con ítems funcionales y técnicos, que ordena el <i>Product Owner</i>. El desglose técnico de cada ítem va en el <i>Sprint Backlog</i> (§2.2)</td></tr>
-<tr><td><b><i>Sprints</i> armados con lo técnico</b></td><td>Lo técnico hace posible lo funcional</td><td>El <i>sprint</i> se arma con un objetivo, y cada uno entrega algo usable (§2.2)</td></tr>
-</table>
+<h2>Hay un solo <i>backlog</i>, con ítems funcionales y técnicos</h2>
+<p class="preg">¿Un <i>backlog</i> funcional y otro técnico? Es lo que uno imagina al empezar.</p>
+<div class="cuerpo">
+<p class="pin" style="left:0;top:0;width:1664px;font-size:28px;line-height:1.3;color:#1C2330"><b>La intuición de fondo es correcta:</b> lo técnico existe para hacer posible lo funcional.</p>
+<div class="pin caja" style="left:0;top:80px;width:590px;height:420px;background:#ECE8DF;border:2px dashed #5F6775;padding:22px 26px;gap:18px">
+<h3 style="color:#5F6775">Lo que uno imagina al empezar</h3>
+<div class="caja" style="background:#F6F4EF;border:2px solid #C3CBD4;padding:14px 18px;gap:10px"><p class="t" style="color:#5F6775;font-weight:700"><i>Backlog</i> funcional</p>
+<div class="fila" style="gap:8px;flex-wrap:wrap"><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H1</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H4</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H6</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H8</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H5</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H2</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H3</p><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">H7</p></div></div>
+<div class="caja" style="background:#F6F4EF;border:2px solid #C3CBD4;padding:14px 18px;gap:10px"><p class="t" style="color:#5F6775;font-weight:700"><i>Backlog</i> técnico</p>
+<div class="fila" style="gap:8px"><p class="t mono" style="color:#5F6775;border:2px solid #C3CBD4;border-radius:8px;padding:2px 8px">T1</p></div></div>
 </div>
-<p class="ley">El planteo de quien escribe el documento, contrastado con la guía de Scrum [61]. En azul, la fila central. Fuente: §2.1, «Más a fondo: una sola lista, ordenada».</p>
-<div class="pie"><p>AR-S21 · §2.1</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>El flujo que uno imagina al empezar: las historias, después los ADR, un backlog funcional y otro técnico, y los sprints armados juntando lo técnico. La intuición de fondo es correcta: lo técnico existe para hacer posible lo funcional. Lo que se ajusta es la forma: hay un solo Product Backlog, con ítems funcionales y técnicos, que ordena el Product Owner, y el desglose técnico de cada ítem va en el Sprint Backlog.</aside>
+<div class="pin caja z1" style="left:700px;top:80px;width:964px;height:420px;border:3px solid #2D5F8B;padding:22px 30px;gap:16px">
+<h3 style="color:#2D5F8B">Cómo es: un solo <i>Product Backlog</i></h3>
+<p class="t" style="font-size:26px;color:#4B5565">de lo más importante a lo menos · lo ordena el <i>Product Owner</i></p>
+<div class="fila" style="gap:10px;align-items:center"><p class="t mono" style="background:#FCFBF8;border:2px solid #2D5F8B;border-radius:8px;padding:4px 12px;font-size:28px;font-weight:600">H1</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H4</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H6</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H8</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H5</p><p class="t mono" style="background:#F3DE7A;border:2px solid #8A5A00;border-radius:8px;padding:4px 12px;font-size:28px;font-weight:600">T1</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H2</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H3</p><p class="t mono" style="background:#FCFBF8;border:2px solid #C3CBD4;border-radius:8px;padding:4px 12px;font-size:28px">H7</p></div>
+</div>
+<div class="pin caja blanco" style="left:733px;top:330px;width:898px;padding:16px 24px;border:3px solid #2D5F8B;gap:4px"><p class="t" style="font-size:28px"><b><i>Sprint Backlog</i>:</b> el desglose técnico de cada ítem</p><p class="ej">Ej.: H1, partida en siete tareas</p></div>
+<p class="pin" style="left:1093px;top:266px;font-size:24px;line-height:1.2;color:#8A5A00;font-weight:600">↑ un ítem técnico, en la misma lista</p>
+<svg class="pin" style="left:0;top:0" width="1664" height="530" viewBox="0 0 1664 530" aria-label="A la izquierda, en gris y tachadas, dos listas: una funcional con las historias y otra técnica con T1. A la derecha, una sola lista con las historias y T1 en el mismo orden, que ordena el Product Owner; de H1 baja una flecha al Sprint Backlog, con el desglose técnico de cada ítem.">
+<defs><marker id="ms21" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<path d="M30 140 L560 470" fill="none" stroke="#C0574A" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+<path d="M612 290 H684" fill="none" stroke="#2D5F8B" stroke-width="4" marker-end="url(#ms21)"/>
+<path d="M764 262 V326" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#ms21)"/>
+</svg>
+</div>
+<p class="ley">Esquemática. H, una historia (lo funcional); T, un ítem técnico; en el orden de la lista del ejercicio, hipotético. Fuente: §2.1, el planteo de quien escribe el documento, contrastado con la guía de Scrum [61].</p>
+<div class="pie"><p>AR-S21 · §2.1</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>El flujo que uno imagina al empezar: las historias, después los ADR, un backlog funcional a partir de las historias y uno técnico a partir de los ADR, y los sprints armados juntando lo técnico. La intuición de fondo es correcta: lo técnico existe para hacer posible lo funcional. Lo que se ajusta es la forma: hay un solo Product Backlog, con ítems funcionales y técnicos, que ordena el Product Owner, y el desglose técnico de cada ítem va en el Sprint Backlog. Los otros ajustes del planteo: las historias también traen criterios de calidad, y de ahí salen los ASR, los requisitos que pesan en la arquitectura (§1.6); los ADR no se escriben todos al principio: los que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código, y los demás a medida que aparecen (§3.3); y el sprint se arma con un objetivo, y cada uno entrega algo usable (§2.2), que desarrollan las láminas del ciclo de trabajo, PL2. En el dibujo, H es una historia y T un ítem técnico, en el orden de la lista del ejercicio.</aside>
 </section>

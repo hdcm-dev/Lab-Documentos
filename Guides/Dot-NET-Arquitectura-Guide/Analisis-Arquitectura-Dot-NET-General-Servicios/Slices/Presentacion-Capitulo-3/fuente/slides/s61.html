@@ -1,7 +1,7 @@
 <section id="s61" lang="es">
 <p class="ojo">§3.5 · DI3 El traslado · mapa conceptual: la historia, al caso de uso</p>
-<h2>La historia H1, ¿en qué clase termina?</h2>
-<p class="preg">De la oración de la historia al código</p>
+<h2>La acción y los datos van al código; el para qué, no</h2>
+<p class="preg">La historia H1, ¿en qué clase termina?</p>
 <p class="pin rot" style="left:128px;top:300px;width:480px">H1. Cargar un cliente nuevo.</p>
 <svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="La oración de H1, partida en cuatro: «quiero cargar un cliente nuevo» va al caso de uso CargarCliente, en Application; «con su DNI, nombre, teléfono y email» va a los campos de CargarClienteComando y a las propiedades de Cliente, en Domain; «para que pueda pedir por internet» no va al código.">
 <defs><marker id="ms61" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="ms61p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
@@ -12,27 +12,27 @@
 </g>
 <path d="M480 482 H568" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#ms61p)"/>
 </svg>
-<div class="pin caja z2" style="left:128px;top:344px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">Como persona de administración,</p></div>
+<div class="pin caja z2" style="left:128px;top:336px;width:480px;height:76px;padding:6px 20px;justify-content:center;gap:0"><p class="t" style="font-size:26px">Como persona de administración,</p><p class="t" style="font-size:20px;color:#4B5565">sin destino propio en la tabla</p></div>
 <div class="pin caja amarillo" style="left:128px;top:418px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px;font-weight:700">quiero cargar un cliente nuevo</p></div>
 <div class="pin caja amarillo" style="left:128px;top:520px;width:480px;height:80px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">con su DNI, nombre, teléfono y email,</p></div>
 <div class="pin caja amarillo" style="left:128px;top:752px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">para que pueda pedir por internet</p></div>
 <div class="pin cod" style="left:700px;top:300px;width:1092px;height:196px;border:3px solid #2D5F8B;background:#FCFBF8">
 <p class="h" style="color:#2D5F8B">Application · CargarCliente · CargarClienteComando</p>
-<p>public sealed class CargarCliente(IClienteRepositorio repo)</p>
-<p class="i2">public async Task&lt;int&gt; EjecutarAsync(CargarClienteComando cmd,</p>
-<p>public sealed record CargarClienteComando(string Dni, string Nombre,</p>
-<p class="i2">string? Telefono, string? Email);</p>
+<p class="c">public sealed class <span style="background:#F3DE7A;color:#1C2330;font-weight:600">CargarCliente</span>(IClienteRepositorio repo)</p>
+<p class="c i2">public async Task&lt;int&gt; EjecutarAsync(CargarClienteComando cmd,</p>
+<p class="c">public sealed record CargarClienteComando(string <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Dni</span>, string <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Nombre</span>,</p>
+<p class="c i2">string? <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Telefono</span>, string? <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Email</span>);</p>
 </div>
 <div class="pin cod" style="left:700px;top:504px;width:1092px;height:226px;border:3px solid #2D5F8B;background:#EEF4FA">
 <p class="h" style="color:#2D5F8B">Domain · la entidad</p>
-<p>public sealed class Cliente</p>
-<p class="i2">public string Dni { get; private set; }</p>
-<p class="i2">public string Nombre { get; private set; }</p>
-<p class="i2">public string? Telefono { get; private set; }</p>
-<p class="i2">public string? Email { get; private set; }</p>
+<p class="c">public sealed class Cliente</p>
+<p class="c i2">public string <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Dni</span> { get; private set; }</p>
+<p class="c i2">public string <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Nombre</span> { get; private set; }</p>
+<p class="c i2">public string? <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Telefono</span> { get; private set; }</p>
+<p class="c i2">public string? <span style="background:#F3DE7A;color:#1C2330;font-weight:600">Email</span> { get; private set; }</p>
 </div>
 <div class="pin caja blanco" style="left:700px;top:740px;width:1092px;height:88px;padding:8px 24px;justify-content:center;gap:2px;border:2px dashed #4B5565"><p class="t" style="font-size:24px;font-weight:700">En ningún lado del código</p><p class="t" style="font-size:24px">Es el valor: justifica la historia y su lugar en el backlog</p></div>
-<p class="ley">Mapa conceptual. Las flechas siguen la tabla de traslado de H1 (§3.5); el código, de §3.6, en extracto. La tabla no le da un destino propio a «Como persona de administración». Hipotético.</p>
+<p class="ley">Mapa conceptual. Las flechas siguen la tabla de traslado de H1 (§3.5); el código, de §3.6, en extracto. Amarillo: la acción y los datos, en la historia y en el código. Hipotético.</p>
 <div class="pie"><p>AR-S61 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>La oración de la historia se parte y cada parte va a su lugar. «Quiero cargar un cliente nuevo» es el caso de uso CargarCliente, una clase de Application con su método EjecutarAsync. Los datos, el DNI, el nombre, el teléfono y el email, son los campos del comando CargarClienteComando y las propiedades de la entidad Cliente. El «para que pueda pedir por internet» no va al código: es el valor, que justifica la historia y su lugar en el backlog.</aside>
+<aside>La oración de la historia se parte y cada parte va a su lugar. «Quiero cargar un cliente nuevo» es el caso de uso CargarCliente, una clase de Application con su método EjecutarAsync. Los datos, el DNI, el nombre, el teléfono y el email, son los campos del comando CargarClienteComando y las propiedades de la entidad Cliente. El «para que pueda pedir por internet» no va al código: es el valor, que justifica la historia y su lugar en el backlog. La tabla de traslado no le da un destino propio a «Como persona de administración»: quién puede cargar lo dice la regla R6, que va al host. En el código, lo que importa son los nombres resaltados; el resto es la forma de C#: un constructor primario, un record y propiedades que sólo la entidad puede cambiar.</aside>
 </section>

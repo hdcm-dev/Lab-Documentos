@@ -1,48 +1,40 @@
 <section id="r09" class="proy" lang="es">
 <p class="ojo">El proyecto · 31/3, después de PL2</p>
-<h2>El proyecto después de planificar el ciclo</h2>
+<h2>Planificar suma sprints/: ahí vive el desglose técnico</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
 <div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:600px">
-<p class="rot">El repositorio: docs/, con el análisis resumido</p>
-<div class="arbol" style="width:600px">
-<p>├── plantillas/ · F0 a F29</p>
-<p>├── analisis/ · capítulo 1</p>
-<p class="i1">├── 00-caratula.md · 00-indice.md</p>
-<p class="i1">├── 01-escuchar/ · 02-requisitos/</p>
-<p class="i1">├── 03-camino.md · 04-historias/</p>
-<p class="i1">├── 05-reglas.md</p>
-<p class="i1">├── 06-arquitectura.md</p>
-<p class="i1">└── 07-validacion/ · acta-01.md</p>
+<div class="col" style="gap:0;width:560px">
+<p class="rot">El repositorio</p>
+<div class="arbol" style="width:560px">
+<p>docs/</p>
+<p>├── analisis/ · cap. 1, 35 hojas</p>
 <p>└── proceso/ · capítulo 2</p>
-<p class="i1">├── backlog.md · F21</p>
+<p class="i1">├── backlog.md</p>
 <p class="n i1">└── sprints/</p>
-<p class="n i2">└── sprint-01.md · F22</p>
+<p class="n i2">└── sprint-01.md</p>
 </div>
 </div>
 <div class="col" style="gap:0;flex:1">
-<p class="rot">Cómo se ve: el plan del ciclo (F22) · hipotético</p>
-<div class="form" style="gap:0;padding:10px 26px">
-<p class="enc" style="margin:0 0 4px">Hoja 37 · 31/3 · Plan del ciclo 1 (del 31/3 al 13/4)</p>
+<p class="rot">El plan del ciclo · hipotético</p>
+<div class="form" style="gap:2px;padding:14px 28px">
+<p class="enc" style="margin:0 0 6px">Plan del ciclo 1 (del 31/3 al 13/4)</p>
 <p class="l"><b>Sprint Goal:</b> administración puede cargar clientes y verlos en una lista</p>
-<p class="l h">H1 Cargar un cliente nuevo</p>
-<p class="l t2">[ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)</p>
-<p class="l t2">[ ] Pruebas de E1 a E4, que fallan (§3.6) · [ ] Entidad Cliente con R1 y R2</p>
-<p class="l t2">[ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio</p>
-<p class="l t2">[ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)</p>
-<p class="l t2">[ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)</p>
-<p class="l t2">[ ] Componente Clientes.razor: cargar y listar clientes</p>
-<p class="l h">H4 Ver la lista de clientes</p>
-<p class="l t2">[ ] Caso de uso ListarClientes y su prueba · [ ] Endpoint GET /api/v1/clientes</p>
-<p class="l h">Definition of Done</p>
+<div style="background:#F3DE7A;border-radius:8px;padding:6px 12px;margin:8px -12px 6px;display:flex;flex-direction:column;gap:2px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><p class="l h">H1 Cargar un cliente nuevo</p><p class="l" style="color:#8A5A00;font-weight:700">← el desglose técnico de la historia</p></div>
+<p class="l t2">[ ] Crear la solución con Domain, Application, Infrastructure, Api y Web</p>
+<p class="l t2">[ ] Repositorio con EF Core e índice único por DNI</p>
+<p class="l t2">[ ] Endpoint POST /api/v1/clientes, sólo para administración</p>
+<p class="l t2" style="color:#4B5565">… y cuatro tareas más</p>
+</div>
+<p class="l h">H4 Ver la lista de clientes <span style="font-weight:400;color:#4B5565">· dos tareas</span></p>
+<p class="l h" style="margin-top:8px">Definition of Done</p>
 <p class="l t2">- los criterios de la historia son pruebas automáticas y pasan</p>
-<p class="l t2">- el código está integrado en la rama principal y compila</p>
-<p class="l t2">- la migración se aplica sobre una base vacía sin errores</p>
 <p class="l t2">- el Product Owner vio la historia funcionando</p>
+<p class="l t2" style="color:#4B5565">… y dos criterios más</p>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F22. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
-<div class="pie"><p>AR-R09 · Anexo D · Diagrama 47</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, del 31/3, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint y al componente de la herramienta de administración; la definición de terminado vale para todos los ítems.</aside>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio; el plan es la hoja 37 de la carpeta, del formulario F22. En azul, lo nuevo; en amarillo, el desglose técnico de H1.</p>
+<div class="pie"><p>AR-R09 · Anexo D · Diagrama 47</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, la hoja 37 del 31/3, hecha con el formulario F22, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint y al componente de la herramienta de administración; completas: crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4); las pruebas de E1 a E4, que fallan (§3.6); la entidad Cliente con R1 y R2; el caso de uso CargarCliente con R3, y el puerto IClienteRepositorio; el repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5); el endpoint POST /api/v1/clientes, sólo para administración (R6); y el componente Clientes.razor, para cargar y listar clientes. Las de H4: el caso de uso ListarClientes y su prueba, y el endpoint GET /api/v1/clientes. La definición de terminado vale para todos los ítems: los criterios de la historia son pruebas automáticas y pasan; el código está integrado en la rama principal y compila; la migración se aplica sobre una base vacía sin errores; y el Product Owner vio la historia funcionando.</aside>
 </section>

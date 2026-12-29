@@ -1,6 +1,6 @@
 <section id="f14" lang="es">
-<p class="ojo">Diagrama 26 · §3.6 · el diseño y el código, paso a paso</p>
-<h2>IM1 e IM2 · Pruebas, dominio y casos de uso</h2>
+<p class="ojo">IM1 e IM2 Pruebas, dominio y casos de uso · Diagrama 26 · §3.6</p>
+<h2>Primero la prueba, que falla; después, el código mínimo</h2>
 <svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del diseño y el código, de DI1 a IM4, unida por una línea; IM1 e IM2 se abren en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 404 H408" stroke="#2D5F8B"/></g></svg>
 <div class="riel" style="top:270px"><p>DI1 Decidir la arquitectura</p></div>
 <div class="riel" style="top:387px"><p>DI2 El esqueleto</p></div>
@@ -8,24 +8,27 @@
 <div class="riel aca" style="top:621px"><p class="ra">IM1 e IM2 Pruebas, dominio y casos de uso</p></div>
 <div class="riel" style="top:738px"><p>IM4 Las aplicaciones</p></div>
 <div class="panel">
-<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM1 e IM2: de la ficha de traslado, cada criterio una prueba, a la prueba que falla; de ahí al código mínimo que la hace pasar, a mejorar el código con las pruebas en verde y al núcleo funcionando y probado.">
-<defs><marker id="mf14" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M392 123 H444" marker-end="url(#mf14)"/><path d="M808 123 H860" marker-end="url(#mf14)"/><path d="M1044 180 V206 H628 V232" marker-end="url(#mf14)"/><path d="M808 293 H860" marker-end="url(#mf14)"/></g>
+<div class="pin" style="left:252px;top:84px;width:730px;height:232px;border:2px dashed #2D5F8B;border-radius:14px;background:#ECE8DF"></div>
+<p class="pin" style="left:268px;top:92px;font-size:22px;font-weight:700;color:#2D5F8B">TDD (Test-Driven Development)</p>
+<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM1 e IM2: de la ficha de traslado, cada criterio una prueba, a la prueba que falla; de ahí al código mínimo que la hace pasar, a mejorar el código con las pruebas en verde y al núcleo funcionando y probado. Vuelta atrás, punteada: de la prueba a la carpeta del análisis, si el criterio es vago.">
+<defs><marker id="mf14" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="mf14v" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M212 215 H262" marker-end="url(#mf14)"/><path d="M476 215 H508" marker-end="url(#mf14)"/><path d="M722 215 H754" marker-end="url(#mf14)"/><path d="M968 215 H1018" marker-end="url(#mf14)"/></g>
+<path d="M371 300 V386" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#mf14v)"/>
 </svg>
-<p class="tit">IM1 e IM2 Pruebas, dominio y casos de uso · estás acá</p>
-<div class="nodo" style="left:32px;top:66px;width:360px;height:114px"><p>1. La ficha de traslado: cada criterio, una prueba</p></div>
-<div class="nodo" style="left:448px;top:66px;width:360px;height:114px"><p>2. La prueba, que falla</p></div>
-<div class="nodo" style="left:864px;top:66px;width:360px;height:114px"><p>3. El código mínimo que la hace pasar: entidades y casos de uso</p></div>
-<div class="nodo" style="left:448px;top:236px;width:360px;height:114px"><p>4. Mejorar el código, con las pruebas en verde</p></div>
-<div class="nodo" style="left:864px;top:236px;width:360px;height:114px;border-color:#2D5F8B"><p><b>El núcleo, funcionando y probado</b></p></div>
-<p class="vuelta">Vueltas atrás y salidas</p>
-<div class="chips">
-<p class="chip">un criterio vago: volver al análisis<span class="a"> · 2 → análisis</span></p>
-<p class="chip">A las aplicaciones (§3.7), que lo usan<span class="a"> · núcleo → IM4</span></p>
-<p class="chip">a la persistencia (capítulo 5)<span class="a"> · núcleo → IM3</span></p>
+<div class="nodo" style="left:32px;top:130px;width:180px;height:170px"><p>La ficha de traslado: cada criterio, una prueba</p></div>
+<div class="nodo" style="left:266px;top:130px;width:210px;height:170px"><p>La prueba, que falla</p></div>
+<div class="nodo" style="left:512px;top:130px;width:210px;height:170px"><p>El código mínimo que la hace pasar: entidades y casos de uso</p></div>
+<div class="nodo" style="left:758px;top:130px;width:210px;height:170px"><p>Mejorar el código, con las pruebas en verde</p></div>
+<div class="nodo" style="left:1022px;top:130px;width:196px;height:170px;border-color:#2D5F8B"><p><b>El núcleo, funcionando y probado</b></p></div>
+<div class="nodo" style="left:266px;top:390px;width:210px;height:64px;border:2px dashed #4B5565;background:#F6F4EF"><p>el análisis</p></div>
+<p class="pin" style="left:392px;top:326px;font-size:24px;color:#4B5565">vuelta atrás: un criterio vago</p>
 </div>
-</div>
-<p class="ley">Esquemática. Fuente: Diagrama 26 y «En el campo», §3.6 del documento. Punteadas: vueltas atrás.</p>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Salida: el núcleo sigue a IM4, las aplicaciones, en el menú.">
+<defs><marker id="mf14s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<path d="M1656 573 V771 H492" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#mf14s)"/>
+</svg>
+<p class="pin" style="left:1080px;top:733px;font-size:24px;font-weight:600;color:#2D5F8B">el núcleo sigue a las aplicaciones</p>
+<p class="ley">Esquemática. Línea llena hacia el menú: la salida; punteada: la vuelta atrás. Fuente: Diagrama 26 y «En el campo», §3.6 del documento.</p>
 <div class="pie"><p>AR-F14 · §3.6 · Diagrama 26</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Cuarto bloque: se construye desde la prueba. De la ficha de traslado sale una prueba por criterio, que primero falla; después, el código mínimo que la hace pasar, en las entidades y los casos de uso; y con las pruebas en verde, se mejora el código. Lo que queda es el núcleo, funcionando y probado. Si un criterio es vago y no se puede probar, se vuelve al análisis: el criterio está mal escrito.</aside>
+<aside>Cuarto bloque: se construye desde la prueba. Es TDD (Test-Driven Development): escribir una prueba para la próxima porción de funcionalidad, escribir el código hasta que pase y después mejorar la estructura. De la ficha de traslado sale una prueba por criterio, que primero falla; después, el código mínimo que la hace pasar, en las entidades y los casos de uso; y con las pruebas en verde, se mejora el código. Lo que queda es el núcleo, funcionando y probado, que pasa a las aplicaciones (§3.7, IM4), que lo usan. Si un criterio es vago y no se puede probar, se vuelve al análisis: el criterio está mal escrito (la punteada, 2 → análisis). El núcleo también sigue a la persistencia (IM3), que empieza con el repositorio de §3.6 y sigue en el capítulo 5.</aside>
 </section>

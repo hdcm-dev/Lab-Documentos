@@ -1,13 +1,13 @@
 <section id="f17" lang="es">
-<p class="ojo">Diagrama 41 · capítulo 5 · la persistencia, paso a paso</p>
-<h2>IM3 · La persistencia</h2>
-<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del Diagrama 41: del capítulo 3 al paso IM3, y de ahí a la revisión del ciclo; IM3 se abre en el panel de la derecha. Desde el capítulo 4 llega una línea punteada.">
-<g fill="none" stroke-width="3"><path d="M180 68 V358" stroke="#C3CBD4"/><path d="M360 213 H408" stroke="#2D5F8B"/><path d="M360 506 H408" stroke="#4B5565" stroke-dasharray="7 7"/></g>
+<p class="ojo">IM3 · La persistencia · Diagrama 41, paso a paso</p>
+<h2>Persistir es guardar el modelo y que la base cambie con él</h2>
+<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del Diagrama 41: del capítulo 3 al paso IM3, y de ahí a la revisión del ciclo; IM3 se abre en el panel de la derecha.">
+<g fill="none" stroke-width="3"><path d="M180 68 V358" stroke="#C3CBD4"/><path d="M360 213 H408" stroke="#2D5F8B"/></g>
 </svg>
-<div class="riel" style="top:270px;height:96px"><p>Capítulo 3: las entidades del dominio</p></div>
+<div class="riel" style="top:270px;height:96px"><p style="color:#4B5565">Capítulo 3: las entidades del dominio</p></div>
 <div class="riel aca" style="top:430px"><p class="ra">IM3 La persistencia</p></div>
-<div class="riel" style="top:560px;height:96px"><p>Lo construido, completo: a la revisión del ciclo (§2.3)</p></div>
-<div class="riel" style="top:708px;height:96px;border-style:dashed;border-color:#4B5565"><p>Capítulo 4: cómo se despliega (ADR-0004)</p></div>
+<div class="riel" style="top:560px;height:96px"><p style="color:#4B5565">Lo construido, completo: a la revisión del ciclo</p></div>
+<div class="riel" style="top:708px;height:96px;border-style:dashed;border-color:#4B5565"><p style="color:#4B5565">Capítulo 4: cómo se despliega</p></div>
 <div class="panel">
 <svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM3: del modelo al mapeo, a las migraciones, a los scripts revisados y a la base al día con el modelo.">
 <defs><marker id="mf17" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
@@ -16,15 +16,16 @@
 <p class="tit">IM3 La persistencia · estás acá</p>
 <div class="nodo" style="left:32px;top:66px;width:560px;height:114px"><p>1. El modelo: el cliente, su domicilio, sus recibos y las cuentas con sus roles</p></div>
 <div class="nodo" style="left:664px;top:66px;width:560px;height:114px"><p>2. El mapeo: relaciones, herencia y composición</p></div>
-<div class="nodo" style="left:32px;top:236px;width:368px;height:114px"><p>3. Las migraciones: cada cambio del modelo, versionado</p></div>
+<div class="nodo" style="left:32px;top:236px;width:368px;height:114px"><p>3. Las migraciones: cada cambio del modelo, en un archivo versionado</p></div>
 <div class="nodo" style="left:444px;top:236px;width:368px;height:114px"><p>4. Los scripts revisados, para aplicar en producción</p></div>
 <div class="nodo" style="left:856px;top:236px;width:368px;height:114px;border-color:#2D5F8B"><p><b>5. La base, al día con el modelo</b></p></div>
-<p class="vuelta">Vueltas atrás</p>
-<div class="chips">
-<p class="chip">un cambio que rompe obliga a coordinar el despliegue<span class="a"> · capítulo 4 → 3</span></p>
 </div>
-</div>
-<p class="ley">Esquemática: es el paso IM3 del Diagrama 1, abierto. Fuente: Diagrama 41, «La persistencia» del documento. Punteadas: vueltas atrás.</p>
-<div class="pie"><p>AR-F17 · capítulo 5 · Diagrama 41</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>El capítulo entero es un solo paso, el IM3: el núcleo ya tiene sus entidades y ya guarda en la base desde el capítulo 3; este paso afina el mapeo, las relaciones, la herencia, las consultas y las migraciones. Se decide cómo se mapea cada relación, herencia y composición; cada cambio del modelo queda en una migración versionada, y sus scripts se revisan antes de aplicarlos en producción. Al terminar, lo construido va completo a la revisión del ciclo. Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4 a coordinar el despliegue.</aside>
+<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="La vuelta atrás: una flecha punteada sale del capítulo 4 y llega al nodo 3, las migraciones.">
+<defs><marker id="mf17v" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<path d="M360 506 H627 V380" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#mf17v)"/>
+</svg>
+<p class="pin" style="left:780px;top:664px;width:980px;font-size:24px;line-height:1.25;color:#1C2330">Si un cambio rompe a una aplicación que todavía no se actualizó, hay que coordinar el despliegue</p>
+<p class="ley">Esquemática: el paso IM3 del recorrido completo (lámina 2), abierto. Fuente: Diagrama 41, «La persistencia» del documento. Punteada: la vuelta atrás.</p>
+<div class="pie"><p>AR-F17 · capítulo 5 · Diagrama 41</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>El capítulo entero es un solo paso, el IM3: el núcleo ya tiene sus entidades y ya guarda en la base desde el capítulo 3; este paso afina el mapeo, las relaciones, la herencia, las consultas y las migraciones. Persistir es guardar el modelo en la base con un mapeo explícito, y hacer que la base cambie con el modelo, en migraciones versionadas. Se decide cómo se mapea cada relación, herencia y composición; cada cambio del modelo queda en una migración versionada, y sus scripts se revisan antes de aplicarlos en producción. Al terminar, lo construido va completo a la revisión del ciclo (§2.3). Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4, el de cómo se despliega (ADR-0004), a coordinar el despliegue: la flecha punteada llega a las migraciones.</aside>
 </section>

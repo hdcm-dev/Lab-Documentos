@@ -1,15 +1,16 @@
 <section id="f6" lang="es">
 <p class="ojo">Diagrama 10 · §1.6 · el análisis, paso a paso</p>
 <h2>AN6 · Los requisitos que pesan en la arquitectura</h2>
-<svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del análisis, de AN1 a AN7, unida por una línea; AN6 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 443 H408" stroke="#2D5F8B"/></g></svg>
-<div class="riel" style="top:270px"><p>AN1 Escuchar</p></div>
-<div class="riel" style="top:348px"><p>AN2 Separar</p></div>
-<div class="riel" style="top:426px"><p>AN3 Elegir el camino</p></div>
-<div class="riel" style="top:504px"><p>AN4 Escribir</p></div>
-<div class="riel" style="top:582px"><p>AN5 Reglas del negocio</p></div>
-<div class="riel aca" style="top:660px"><p class="ra">AN6 Requisitos que pesan en la arquitectura</p></div>
-<div class="riel" style="top:738px"><p>AN7 Validar con el cliente</p></div>
-<div class="panel">
+<p class="preg">¿Cuáles obligan a tomar una decisión de arquitectura?</p>
+<svg class="pin" style="left:128px;top:270px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del análisis, de AN1 a AN7, unida por una línea; AN6 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 443 H408" stroke="#2D5F8B"/></g></svg>
+<div class="riel lejos" style="top:290px"><p>AN1 Escuchar</p></div>
+<div class="riel lejos" style="top:368px"><p>AN2 Separar</p></div>
+<div class="riel lejos" style="top:446px"><p>AN3 Elegir el camino</p></div>
+<div class="riel lejos" style="top:524px"><p>AN4 Escribir</p></div>
+<div class="riel lejos" style="top:602px"><p>AN5 Reglas del negocio</p></div>
+<div class="riel aca" style="top:680px"><p class="ra">AN6 Requisitos que pesan en la arquitectura</p></div>
+<div class="riel lejos" style="top:758px"><p>AN7 Validar con el cliente</p></div>
+<div class="panel" style="top:290px">
 <svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de AN6: buscar en lo escrito, la charla con quien mantiene el servidor, cada uno como escenario medible y la hoja con la decisión que provoca cada uno.">
 <defs><marker id="mf6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M592 123 H660" marker-end="url(#mf6)"/><path d="M944 180 V232" marker-end="url(#mf6)"/><path d="M664 293 H596" marker-end="url(#mf6)"/></g>
@@ -18,15 +19,14 @@
 <div class="nodo" style="left:32px;top:66px;width:560px;height:114px"><p>Buscar en lo escrito: condiciones con números, criterios de tiempo y volumen, reglas que cambian seguido</p></div>
 <div class="nodo" style="left:664px;top:66px;width:560px;height:114px"><p>La charla con quien mantiene el servidor</p></div>
 <div class="nodo" style="left:32px;top:236px;width:560px;height:114px;border-color:#2D5F8B"><p><b>La hoja, con la decisión que provoca cada uno</b></p></div>
-<div class="nodo" style="left:664px;top:236px;width:560px;height:114px"><p>Cada uno como escenario medible, en seis partes</p></div>
+<div class="nodo" style="left:664px;top:236px;width:560px;height:114px"><p>Cada uno como escenario medible</p></div>
 <p class="vuelta">Entradas y salidas</p>
 <div class="chips">
-<p class="chip">condiciones<span class="a"> · AN2 → buscar</span></p>
-<p class="chip">criterios con números<span class="a"> · AN4 → buscar</span></p>
-<p class="chip">las decisiones<span class="a"> · hoja → Capítulos 3 y 4</span></p>
+<p class="chip">entran: las condiciones<span class="a"> (AN2)</span> y los criterios con números<span class="a"> (AN4)</span></p>
+<p class="chip">salen: las decisiones<span class="a"> → capítulos 3 y 4</span></p>
 </div>
 </div>
-<p class="ley">Esquemática. Fuente: Diagrama 10, §1.6 del documento. Punteadas en el diagrama: entradas desde otros pasos y salidas hacia los capítulos 3 y 4.</p>
-<div class="pie"><p>AR-F06 · §1.6 · Diagrama 10</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Sexto paso: los requisitos que pesan en la arquitectura. Se buscan en lo ya escrito, las condiciones con números, los criterios de tiempo y volumen y las reglas que cambian seguido, y se completan en una charla con quien mantiene el servidor. Cada uno se escribe como escenario medible, en seis partes, y la hoja dice qué decisión provoca: esas decisiones se toman en los capítulos 3 y 4.</aside>
+<p class="ley">Esquemática. Fuente: Diagrama 10, §1.6 del documento. Recuadros punteados: entradas desde otros pasos y salidas hacia los capítulos 3 y 4.</p>
+<div class="pie"><p>AR-F06 · §1.6 · Diagrama 10</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Sexto paso: los requisitos que pesan en la arquitectura. Se buscan en lo ya escrito, las condiciones con números, los criterios de tiempo y volumen y las reglas que cambian seguido, y se completan en una charla con quien mantiene el servidor. Pesan los que obligan a decidir cómo está armado el sistema: volúmenes, tiempos de respuesta, partes que comparten datos, cosas que vienen «más adelante». Cada uno se escribe como escenario medible, en seis partes (la lámina siguiente las muestra), y la hoja dice qué decisión provoca: esas decisiones se toman en los capítulos 3 y 4.</aside>
 </section>

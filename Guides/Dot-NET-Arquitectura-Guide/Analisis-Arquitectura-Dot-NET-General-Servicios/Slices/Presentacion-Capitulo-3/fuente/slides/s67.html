@@ -1,7 +1,8 @@
 <section id="s67" lang="es">
 <p class="ojo">§3.5 · DI3 El traslado · las preguntas para crear las clases</p>
-<h2>Si una regla la puede verificar la entidad sola, ¿dónde va?</h2>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Árbol de decisión. Desde la pregunta de qué clase tiene la información para cumplir la regla salen tres ramas: la regla que la clase cumple con sus propios datos va en la clase (R1, R2, R4 y R5 en Cliente); la que necesita ver a otros objetos va en el caso de uso, a través de un puerto (R3 en CargarCliente); la autorización (R6) va en el host.">
+<h2>La regla va a la clase que tiene la información para cumplirla</h2>
+<p class="preg">Si una regla la puede verificar la entidad sola, ¿dónde va?</p>
+<svg class="pin" style="left:128px;top:360px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Árbol de decisión. Desde la pregunta de qué clase tiene la información para cumplir la regla salen tres ramas: la regla que la clase cumple con sus propios datos va en la clase (R1, R2, R4 y R5 en Cliente); la que necesita ver a otros objetos va en el caso de uso, a través de un puerto (R3 en CargarCliente); la autorización (R6) va en el host.">
 <defs><marker id="ms67" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M312 197 H342"/><path d="M342 60 V340"/>
@@ -10,21 +11,17 @@
 </g>
 <g fill="none" stroke="#4B5565" stroke-width="3"><path d="M1212 60 H1248"/><path d="M1212 202 H1248"/><path d="M1212 340 H1248"/></g>
 </svg>
-<div class="pin pregunta" style="left:128px;top:420px;width:312px;height:154px;display:flex;align-items:center;border-color:#2D5F8B"><p style="font-size:26px">«¿qué clase tiene la información para cumplir esta regla?»</p></div>
-<div class="pin nodo" style="left:500px;top:304px;width:360px;height:112px"><p>la regla que la clase puede cumplir con sus propios datos</p></div>
-<div class="pin nodo" style="left:500px;top:446px;width:360px;height:112px"><p>la que necesita ver a otros objetos</p></div>
-<div class="pin nodo" style="left:500px;top:584px;width:360px;height:112px"><p>la autorización (R6)</p></div>
-<div class="pin caja azul" style="left:920px;top:304px;width:420px;height:112px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">va en la clase (<i>Information Expert</i>)</p></div>
-<div class="pin caja z1" style="left:920px;top:446px;width:420px;height:112px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">va en quien los coordina, el caso de uso, a través de un puerto</p></div>
-<div class="pin caja z4" style="left:920px;top:584px;width:420px;height:112px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">puede ir en el host o dentro del caso de uso; acá va en el host</p></div>
-<div class="pin caja blanco" style="left:1376px;top:304px;width:416px;height:112px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">R1, R2, R4 y R5 en Cliente</p></div>
-<div class="pin caja blanco" style="left:1376px;top:446px;width:416px;height:112px;padding:8px 20px;justify-content:center;gap:2px"><p class="t" style="font-size:24px;font-weight:700">R3 en CargarCliente</p><p class="t" style="font-size:24px;line-height:1.15">y la base la refuerza con un índice único</p></div>
-<div class="pin caja blanco" style="left:1376px;top:584px;width:416px;height:112px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.15">porque así la resuelve ASP.NET Core, en cada <i>endpoint</i> o componente</p></div>
-<div class="pin fila" style="left:128px;top:716px;width:1664px;height:114px;gap:20px">
-<div class="caja z4" style="flex:1;padding:12px 22px;justify-content:center"><p class="t" style="font-size:24px"><b><i>Information Expert</i>:</b> cumple una responsabilidad la clase que tiene la información para cumplirla.</p></div>
-<div class="caja z2" style="flex:1;padding:12px 22px;justify-content:center;gap:2px"><p class="t" style="font-size:24px;font-style:italic">¿deja de ser de toda la empresa?</p><p class="t" style="font-size:24px">No. Sigue siendo del negocio. Lo que cambia es cómo se la verifica en el código</p></div>
-</div>
-<p class="ley">Árbol de decisión. Fuente: §3.5, la pregunta de juicio, «En el campo» y la regla práctica (Opinión, a partir de la tabla y de GRASP [110]); abajo a la derecha, la pregunta de juicio de §1.5 sobre R3. Hipotético.</p>
+<div class="pin pregunta" style="left:128px;top:480px;width:312px;height:154px;display:flex;align-items:center;border-color:#2D5F8B"><p style="font-size:26px">«¿qué clase tiene la información para cumplir esta regla?»</p></div>
+<div class="pin nodo" style="left:500px;top:364px;width:360px;height:112px"><p>la regla que la clase puede cumplir con sus propios datos</p></div>
+<div class="pin nodo" style="left:500px;top:506px;width:360px;height:112px"><p>la que necesita ver a otros objetos</p></div>
+<div class="pin nodo" style="left:500px;top:644px;width:360px;height:112px"><p>la autorización (R6)</p></div>
+<div class="pin caja azul" style="left:920px;top:364px;width:420px;height:112px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">va en la clase (<i>Information Expert</i>)</p></div>
+<div class="pin caja z1" style="left:920px;top:506px;width:420px;height:112px;padding:10px 20px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-size:24px">va en quien los coordina, el caso de uso, a través de un puerto</p></div>
+<div class="pin caja z4" style="left:920px;top:644px;width:420px;height:112px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px">puede ir en el host o dentro del caso de uso; acá va en el host</p></div>
+<div class="pin caja blanco" style="left:1376px;top:364px;width:416px;height:112px;padding:10px 20px;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">R1, R2, R4 y R5 en Cliente</p></div>
+<div class="pin caja blanco" style="left:1376px;top:506px;width:416px;height:112px;padding:8px 20px;justify-content:center;gap:2px"><p class="t" style="font-size:24px;font-weight:700">R3 en CargarCliente</p><p class="t" style="font-size:24px;line-height:1.15">y la base la refuerza con un índice único</p></div>
+<div class="pin caja blanco" style="left:1376px;top:644px;width:416px;height:112px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.15">porque así la resuelve ASP.NET Core, en cada <i>endpoint</i> o componente</p></div>
+<p class="ley">Árbol de decisión. Fuente: §3.5, la pregunta de juicio, «En el campo» y la regla práctica (Opinión, a partir de la tabla y de GRASP [110]). Hipotético.</p>
 <div class="pie"><p>AR-S67 · §3.5</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>La pregunta que decide dónde vive una regla es qué clase tiene la información para cumplirla. Si la clase la puede cumplir con sus propios datos, va en la clase: R1, R2, R4 y R5 en Cliente. Si necesita ver a otros objetos, va en quien los coordina, el caso de uso, a través de un puerto: R3 en CargarCliente, con un índice único en la base. La autorización puede ir en el host o en el caso de uso; acá va en el host. Que R3 se verifique en el caso de uso no la hace menos regla del negocio.</aside>
+<aside>La pregunta que decide dónde vive una regla es qué clase tiene la información para cumplirla. Si la clase la puede cumplir con sus propios datos, va en la clase: R1, R2, R4 y R5 en Cliente. Si necesita ver a otros objetos, va en quien los coordina, el caso de uso, a través de un puerto: R3 en CargarCliente, con un índice único en la base. La autorización puede ir en el host o en el caso de uso; acá va en el host. Que R3 se verifique en el caso de uso no la hace menos regla del negocio: es la pregunta de juicio de §1.5, «¿deja de ser de toda la empresa?», y la respuesta es no; sigue siendo del negocio, lo que cambia es cómo se la verifica en el código. Information Expert es el patrón de GRASP detrás de la primera rama: cumple una responsabilidad la clase que tiene la información para cumplirla.</aside>
 </section>

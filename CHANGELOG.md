@@ -2,6 +2,47 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: las presentaciones, con el criterio de comprensión)
+
+El PO fijó cómo se mide una lámina: «no se trata de recortar en 40 palabras, se trata de que se entienda el concepto - es obvio que no puede 200 palabras, hay que afinar el criterio ahi».
+
+**El método.** Un lector en frío (un agente que sólo ve la captura, sin el documento) dijo la idea de cada lámina, y un juez la comparó con la que la lámina quería dar.
+
+**El resultado:**
+- **Antes del retrabajo:** 12 de 110 láminas pasaban.
+- **Después del retrabajo:** 69 de 131 pasan y el lector llega a la idea en 129. Las dos que no se entendían (AR-S09 y AR-S81) se rehicieron y quedaron entendidas.
+- **Las 57 que el lector entendió con esfuerzo** quedan registradas, con su recomendación, como línea de base de un retoque posterior.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Revision-Comprension-Laminas.md`:** el criterio, el método y el veredicto de cada lámina, antes y después del retrabajo.
+- **Láminas partidas en dos:** AR-S06b, AR-S30b, AR-S44b, AR-S53b y AR-S57b.
+
+#### Cambiado
+
+- **Las presentaciones de los capítulos 1 a 5:**
+  - títulos que dicen la idea;
+  - siglas y términos en inglés glosados;
+  - árboles con foco en las líneas que llevan la idea;
+  - lo que explica, a las notas, sin perder contenido;
+  - relaciones dibujadas.
+- **Las propuestas del documento** (los árboles y formularios del capítulo 1, la plantilla de requisito, el modelo de objetivo y alcance) llevan la marca de Opinión.
+- **Pies en v0.24 · c6020be4344e.** Todo regenerado: capturas, Markdown, PDF y PowerPoint.
+- **Las slices AR-S08 y AR-S13** se alinean con sus láminas.
+- **`LEEME.md`:** el criterio de las presentaciones, aparte del tope de 40 palabras de las slices, y las filas de estado.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «no se trata de recortar en 40 palabras, se trata de que se entienda el concepto - es obvio que no puede 200 palabras, hay que afinar el criterio ahi»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET v0.24: el capítulo 3, del análisis a la arquitectura del código)
 
 Lo que pidió el PO para el capítulo 3, en tres partes:

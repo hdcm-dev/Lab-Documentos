@@ -1,24 +1,38 @@
 <section id="s47" lang="es">
 <p class="ojo">§4.2 · DI4 La decisión de despliegue</p>
-<h2>Términos, para no mezclarlos</h2>
+<h2>Ni A ni B son microservicios</h2>
 <p class="preg">¿A y B son microservicios?</p>
-<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<table class="tabla" style="font-size:30px;width:1060px">
-<tr><th style="width:340px;padding:12px 16px">Término</th><th style="padding:12px 16px">Qué es</th></tr>
-<tr><td><b>Clean Architecture</b></td><td>Organización del código en capas concéntricas<br>No dice cómo se despliega</td></tr>
-<tr><td><b>Monolito</b></td><td>Una sola unidad de despliegue</td></tr>
-<tr><td><b>Microservicio</b></td><td>Cada servicio es dueño de sus datos</td></tr>
-<tr><td><b>Monolito distribuido</b></td><td>Varios servicios que, de todos modos, hay que desplegar juntos</td></tr>
-<tr><td><b>Monolito modular</b></td><td>Un solo despliegue dividido en módulos con límites claros</td></tr>
-</table>
-<div class="caja z4" style="flex:1;padding:28px 32px;gap:20px;border:3px solid #2D5F8B">
-<h3 style="color:#2D5F8B">Consecuencia</h3>
-<p class="t" style="font-size:32px;font-weight:700">ninguno de los dos esquemas es de microservicios</p>
-<p class="t"><b>A</b> es varios hosts sobre un núcleo y una base compartidos</p>
-<p class="t"><b>B</b> es un backend único con varios clientes de presentación</p>
-</div>
-</div>
-<p class="ley">Fuente: §4.2 del documento, la tabla de términos, con sus fuentes; la tabla también define el BFF.</p>
-<div class="pie"><p>AR-S47 · §4.2</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Antes de comparar, los nombres. Clean Architecture organiza el código y no dice cómo se despliega. Un microservicio es dueño de sus datos; un monolito distribuido son servicios que igual hay que desplegar juntos; un monolito modular es un solo despliegue con módulos de límites claros. Por eso ninguno de los dos esquemas es de microservicios: A es varios hosts sobre un núcleo y una base compartidos, y B, un backend único con varios clientes de presentación.</aside>
+<div class="pin z1" style="left:128px;top:452px;width:800px;height:378px;border-radius:14px"></div>
+<div class="pin z3" style="left:992px;top:452px;width:800px;height:378px;border-radius:14px"></div>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Arriba, la regla: un microservicio es dueño de sus datos. De la regla bajan dos flechas. A la izquierda, A: tres hosts llegan a una sola base; no es microservicio, porque comparte la base. A la derecha, B: tres vistas llegan a un solo backend, que llega a la base; no es microservicio, porque es un solo backend.">
+<defs><marker id="ms47" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M960 392 V420 H528 V448" marker-end="url(#ms47)"/>
+<path d="M960 420 H1392 V448" marker-end="url(#ms47)"/>
+<path d="M298 600 V624 H508 V646" marker-end="url(#ms47)"/>
+<path d="M528 600 V646" marker-end="url(#ms47)"/>
+<path d="M758 600 V624 H548 V646" marker-end="url(#ms47)"/>
+<path d="M1162 600 V612 H1372 V624" marker-end="url(#ms47)"/>
+<path d="M1392 600 V624" marker-end="url(#ms47)"/>
+<path d="M1622 600 V612 H1412 V624" marker-end="url(#ms47)"/>
+<path d="M1392 674 V692" marker-end="url(#ms47)"/>
+</g>
+</svg>
+<div class="pin caja z4" style="left:440px;top:300px;width:1040px;height:92px;border:3px solid #2D5F8B;flex-direction:row;align-items:center;justify-content:center;gap:18px"><h3 style="font-size:34px;color:#2D5F8B">Microservicio</h3><p class="t" style="font-size:32px">Cada servicio es dueño de sus datos</p></div>
+<h3 class="pin" style="left:152px;top:464px;width:752px;font-size:28px;line-height:1.2;margin:0">A es varios hosts sobre un núcleo y una base compartidos</h3>
+<div class="pin caja blanco" style="left:208px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Host Portal</p></div>
+<div class="pin caja blanco" style="left:438px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Host Admin</p></div>
+<div class="pin caja blanco" style="left:668px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Host Landing</p></div>
+<div class="pin caja z4" style="left:418px;top:650px;width:220px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">Base</p></div>
+<div class="pin fila" style="left:152px;top:766px;width:752px;gap:14px;align-items:baseline"><p class="t" style="font-size:30px;font-weight:700;color:#2D5F8B">No:</p><p class="t" style="font-size:28px">A comparte la base entre varios hosts.</p></div>
+<h3 class="pin" style="left:1016px;top:464px;width:752px;font-size:28px;line-height:1.2;margin:0">B es un backend único con varios clientes de presentación</h3>
+<div class="pin caja blanco" style="left:1072px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Portal</p></div>
+<div class="pin caja blanco" style="left:1302px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Admin</p></div>
+<div class="pin caja blanco" style="left:1532px;top:552px;width:180px;height:48px;padding:4px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Landing</p></div>
+<div class="pin caja blanco" style="left:1282px;top:628px;width:220px;height:46px;padding:4px 10px;align-items:center;justify-content:center;border-color:#4B5565"><p class="t" style="font-size:24px;font-weight:700">Backend</p></div>
+<div class="pin caja z4" style="left:1282px;top:696px;width:220px;height:42px;padding:2px 10px;align-items:center;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">Base</p></div>
+<div class="pin fila" style="left:1016px;top:766px;width:752px;gap:14px;align-items:baseline"><p class="t" style="font-size:30px;font-weight:700;color:#2D5F8B">No:</p><p class="t" style="font-size:28px">B tiene un solo backend.</p></div>
+<p class="ley">Esquemática. Fuente: §4.2 del documento, la tabla de términos y su consecuencia; los dibujos resumen los Diagramas 32 y 33.</p>
+<div class="pie"><p>AR-S47 · §4.2</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>La regla que decide es la del microservicio: cada servicio es dueño de sus datos. Si varios servicios acceden a los mismos datos, cada cambio de esquema obliga a actualizarlos a todos en forma coordinada. A no la cumple, porque comparte la base entre varios hosts; B tampoco, porque tiene un solo backend. Por eso ninguno de los dos esquemas es de microservicios: conviene llamarlos por lo que son. A es varios hosts sobre un núcleo y una base compartidos, y B, un backend único con varios clientes de presentación. Los otros términos de la tabla de §4.2: Clean Architecture organiza el código en capas concéntricas y no dice cómo se despliega, así que los dos esquemas pueden usarla; un monolito es una sola unidad de despliegue; un monolito distribuido son varios servicios que, de todos modos, hay que desplegar juntos; y un monolito modular es un solo despliegue dividido en módulos con límites claros, que es la opción C de AR-S45. La tabla define también el BFF (Backend for Frontend): un backend por cada experiencia de usuario o tipo de cliente.</aside>
 </section>

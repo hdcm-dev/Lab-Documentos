@@ -1,0 +1,33 @@
+<section id="s44b" lang="es">
+<p class="ojo">§4.5.3 · Opinión · Diagramas 37 y 38</p>
+<h2>En A y en B, el tiempo real pide un canal compartido</h2>
+<p class="preg">Si el Admin cambia algo que el Portal tiene que mostrar en vivo, ¿cómo le llega?</p>
+<div class="pin z1" style="left:128px;top:300px;width:1664px;height:250px;border-radius:14px;padding:10px 20px"><p style="font-size:26px;font-weight:700;color:#4B5565;margin:0">Esquema A</p></div>
+<div class="pin z3" style="left:128px;top:580px;width:1664px;height:250px;border-radius:14px;padding:10px 20px"><p style="font-size:26px;font-weight:700;color:#3A4352;margin:0">Esquema B</p></div>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Dos filas paralelas. Esquema A: el Host Admin publica en un canal compartido, como Redis pub/sub o RabbitMQ, que entrega al Host Portal, y el Portal actualiza el navegador del usuario. Esquema B: el Host Admin llama por HTTP al backend, cuyo hub manda el evento al Host Portal, y el Portal actualiza el navegador del usuario. El canal compartido y el hub del backend ocupan el mismo lugar.">
+<defs><marker id="ms44c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M468 446 H616" marker-end="url(#ms44c)"/>
+<path d="M1040 446 H1176" marker-end="url(#ms44c)"/>
+<path d="M1500 446 H1546" marker-end="url(#ms44c)"/>
+<path d="M468 726 H616" marker-end="url(#ms44c)"/>
+<path d="M1040 726 H1176" marker-end="url(#ms44c)"/>
+<path d="M1500 726 H1546" marker-end="url(#ms44c)"/>
+</g>
+</svg>
+<div class="pin caja blanco" style="left:168px;top:386px;width:300px;height:120px;padding:10px 18px;gap:2px;justify-content:center"><p class="t" style="font-weight:700">Host Admin</p><p class="t" style="font-size:24px">Acción del admin</p></div>
+<p class="pin" style="left:494px;top:402px;font-size:24px;font-style:italic;color:#4B5565">publica</p>
+<div class="pin caja z4" style="left:620px;top:386px;width:420px;height:120px;padding:10px 18px;gap:2px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-weight:700">Canal compartido</p><p class="t" style="font-size:24px">Redis pub/sub, RabbitMQ…</p></div>
+<p class="pin" style="left:1062px;top:402px;font-size:24px;font-style:italic;color:#4B5565">entrega</p>
+<div class="pin caja blanco" style="left:1180px;top:386px;width:320px;height:120px;padding:10px 18px;gap:2px;justify-content:center"><p class="t" style="font-weight:700">Host Portal</p><p class="t" style="font-size:24px">Suscriptor → Hub del Portal</p></div>
+<div class="pin caja blanco" style="left:1550px;top:386px;width:222px;height:120px;padding:10px 16px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.2">Navegador del usuario</p></div>
+<div class="pin caja blanco" style="left:168px;top:666px;width:300px;height:120px;padding:10px 18px;gap:2px;justify-content:center"><p class="t" style="font-weight:700">Host Admin</p><p class="t" style="font-size:24px">Acción del admin</p></div>
+<p class="pin" style="left:508px;top:682px;font-size:24px;font-style:italic;color:#4B5565">HTTP</p>
+<div class="pin caja z4" style="left:620px;top:666px;width:420px;height:120px;padding:10px 18px;gap:2px;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-weight:700">Hub del backend</p></div>
+<p class="pin" style="left:1066px;top:682px;font-size:24px;font-style:italic;color:#4B5565">Evento</p>
+<div class="pin caja blanco" style="left:1180px;top:666px;width:320px;height:120px;padding:10px 18px;gap:2px;justify-content:center"><p class="t" style="font-weight:700">Host Portal</p><p class="t" style="font-size:24px">Blazor Server</p></div>
+<div class="pin caja blanco" style="left:1550px;top:666px;width:222px;height:120px;padding:10px 16px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.2">Navegador del usuario</p></div>
+<p class="ley">Esquemática. Fuente: §4.5.3, Diagramas 37 y 38; que el tiempo real pida un canal compartido en los dos esquemas es opinión del documento. Con borde azul, el canal de cada esquema.</p>
+<div class="pie"><p>AR-S44b · §4.5.3 · Diagramas 37 y 38</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>En opinión del documento, el tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas. En A, si el Admin cambia algo que el Portal tiene que mostrar en vivo, son procesos distintos y también necesitan un canal entre ellos: el Admin publica en un canal compartido, como Redis pub/sub o RabbitMQ; el canal entrega al suscriptor del Portal, y el hub del Portal actualiza el navegador del usuario. En B ese canal es el hub del backend: el Admin llama a la API por HTTP, la API avisa al hub, y el hub manda el evento al Portal, que actualiza la pantalla del usuario. Esa necesidad sólo desaparece si todo vive en un mismo proceso: es la opción C, la de la lámina siguiente.</aside>
+</section>

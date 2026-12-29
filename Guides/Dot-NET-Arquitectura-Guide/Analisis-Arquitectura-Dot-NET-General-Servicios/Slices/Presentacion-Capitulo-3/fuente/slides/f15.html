@@ -1,6 +1,6 @@
 <section id="f15" lang="es">
-<p class="ojo">Diagrama 27 · §3.7 · el diseño y el código, paso a paso</p>
-<h2>IM4 · Las aplicaciones: API y administración</h2>
+<p class="ojo">IM4 Las aplicaciones · Diagrama 27 · §3.7</p>
+<h2>El mismo núcleo sirve a otros programas y a las personas</h2>
 <svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del diseño y el código, de DI1 a IM4, unida por una línea; IM4 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 521 H408" stroke="#2D5F8B"/></g></svg>
 <div class="riel" style="top:270px"><p>DI1 Decidir la arquitectura</p></div>
 <div class="riel" style="top:387px"><p>DI2 El esqueleto</p></div>
@@ -8,25 +8,23 @@
 <div class="riel" style="top:621px"><p>IM1 e IM2 Pruebas, dominio y casos de uso</p></div>
 <div class="riel aca" style="top:738px"><p class="ra">IM4 Las aplicaciones</p></div>
 <div class="panel">
-<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM4: el núcleo, probado, se abre en dos aplicaciones, la API REST para otros programas y la herramienta de administración en Blazor para las personas; las dos llevan a lo construido, usable de punta a punta.">
-<defs><marker id="mf15" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de IM4: el núcleo, probado, se abre en dos aplicaciones, una API para otros programas y la herramienta de administración para las personas; las dos llevan a lo construido, usable de punta a punta. De ahí, punteada, a la revisión del ciclo, y al capítulo 4, que decide cómo se despliegan.">
+<defs><marker id="mf15" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="mf15v" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M332 208 H390"/><path d="M390 123 V293"/><path d="M390 123 H444" marker-end="url(#mf15)"/><path d="M390 293 H444" marker-end="url(#mf15)"/>
-<path d="M848 123 H886"/><path d="M848 293 H886"/><path d="M886 123 V293"/><path d="M886 208 H920" marker-end="url(#mf15)"/>
+<path d="M272 200 H312"/><path d="M312 110 V285"/><path d="M312 110 H348" marker-end="url(#mf15)"/><path d="M312 285 H348" marker-end="url(#mf15)"/>
+<path d="M772 110 H812"/><path d="M772 285 H812"/><path d="M812 110 V285"/><path d="M812 200 H848" marker-end="url(#mf15)"/>
+<path d="M1124 260 V396" marker-end="url(#mf15)"/>
 </g>
+<path d="M915 260 V396" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#mf15v)"/>
 </svg>
-<p class="tit">IM4 Las aplicaciones: API y administración · estás acá</p>
-<div class="nodo" style="left:32px;top:151px;width:300px;height:114px"><p>El núcleo, probado</p></div>
-<div class="nodo" style="left:448px;top:66px;width:400px;height:114px"><p>La API REST: para otros programas</p></div>
-<div class="nodo" style="left:448px;top:236px;width:400px;height:114px"><p>La herramienta de administración (Blazor): para las personas</p></div>
-<div class="nodo" style="left:924px;top:151px;width:300px;height:114px;border-color:#2D5F8B"><p><b>Lo construido, usable de punta a punta</b></p></div>
-<p class="vuelta">Vueltas atrás y salidas</p>
-<div class="chips">
-<p class="chip">se muestra en la revisión (§2.3)<span class="a"> · lo construido → EN1 y EN2</span></p>
-<p class="chip">al capítulo 4, que decide cómo se despliegan las dos aplicaciones<span class="a"> · → DI4</span></p>
+<div class="nodo" style="left:32px;top:140px;width:240px;height:120px"><p>El núcleo, probado</p></div>
+<div class="nodo" style="left:352px;top:50px;width:420px;height:120px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><p>Una API, para otros programas</p><p style="font-size:22px;color:#4B5565">API REST</p></div>
+<div class="nodo" style="left:352px;top:220px;width:420px;height:130px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px"><p>La herramienta de administración, para las personas</p><p style="font-size:22px;color:#4B5565">web, con Blazor</p></div>
+<div class="nodo" style="left:852px;top:140px;width:300px;height:120px;border-color:#2D5F8B"><p><b>Lo construido, usable de punta a punta</b></p></div>
+<div class="nodo" style="left:820px;top:400px;width:190px;height:110px;border:2px dashed #4B5565;background:#F6F4EF"><p style="font-size:22px">se muestra en la revisión del ciclo</p></div>
+<div class="nodo" style="left:1030px;top:400px;width:188px;height:110px;border:2px dashed #4B5565;background:#F6F4EF"><p style="font-size:22px">el capítulo 4 decide cómo se despliegan</p></div>
 </div>
-</div>
-<p class="ley">Esquemática. Fuente: Diagrama 27 y «En el campo», §3.7 del documento. Punteadas: vueltas atrás.</p>
+<p class="ley">Esquemática. Bordes punteados: fuera de este paso. La línea punteada lleva lo construido a la revisión del ciclo (§2.3). Fuente: Diagrama 27 y «En el campo», §3.7 del documento.</p>
 <div class="pie"><p>AR-F15 · §3.7 · Diagrama 27</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Último paso del capítulo: el núcleo funciona, pero nadie lo usa todavía. Este paso construye las aplicaciones que lo usan: una API, para otros programas, y la herramienta de administración en Blazor, para las personas. Las dos comparten el mismo núcleo; sólo cambia el adaptador de entrada. Lo construido, usable de punta a punta, se muestra en la revisión del ciclo, y el capítulo 4 decide cómo se despliegan las dos aplicaciones.</aside>
+<aside>Último paso del capítulo: el núcleo funciona, pero nadie lo usa todavía. Este paso construye las aplicaciones que lo usan: una API, para otros programas, y la herramienta de administración, para las personas. La API es REST: el host traduce HTTP a comandos y resultados a respuestas HTTP. La herramienta de administración es una web hecha con Blazor (Blazor Interactive Server). Las dos comparten el mismo núcleo; sólo cambia el adaptador de entrada. Lo construido, usable de punta a punta, se muestra en la revisión del ciclo (§2.3; en el mapa, EN1 y EN2), y el capítulo 4 decide cómo se despliegan las dos aplicaciones (DI4).</aside>
 </section>

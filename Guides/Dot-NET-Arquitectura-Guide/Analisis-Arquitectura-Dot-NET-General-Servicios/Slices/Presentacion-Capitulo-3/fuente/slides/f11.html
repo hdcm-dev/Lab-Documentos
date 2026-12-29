@@ -1,6 +1,6 @@
 <section id="f11" lang="es">
-<p class="ojo">Diagrama 21 · §3.3 · el diseño y el código, paso a paso</p>
-<h2>DI1 · Decidir la arquitectura (ADR)</h2>
+<p class="ojo">DI1 Decidir la arquitectura · Diagrama 21 · §3.3</p>
+<h2>Cada decisión sale de un requisito y queda escrita en un ADR</h2>
 <svg class="pin" style="left:128px;top:250px" width="420" height="600" viewBox="0 0 420 600" aria-label="La cadena del diseño y el código, de DI1 a IM4, unida por una línea; DI1 se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M180 53 V521" stroke="#C3CBD4"/><path d="M360 53 H408" stroke="#2D5F8B"/></g></svg>
 <div class="riel aca" style="top:270px"><p class="ra">DI1 Decidir la arquitectura</p></div>
 <div class="riel" style="top:387px"><p>DI2 El esqueleto</p></div>
@@ -10,21 +10,21 @@
 <div class="panel">
 <svg class="pin" style="left:0;top:0" width="1250" height="528" viewBox="0 0 1250 528" aria-label="Dentro de DI1: de los requisitos que pesan en la arquitectura a las opciones con sus consecuencias, de ahí a la decisión y al ADR, uno por decisión.">
 <defs><marker id="mf11" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M592 123 H660" marker-end="url(#mf11)"/><path d="M944 180 V206 H312 V232" marker-end="url(#mf11)"/><path d="M592 293 H660" marker-end="url(#mf11)"/></g>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M282 180 H328" marker-end="url(#mf11)"/><path d="M582 180 H628" marker-end="url(#mf11)"/><path d="M798 180 H844" marker-end="url(#mf11)"/></g>
 </svg>
-<p class="tit">DI1 Decidir la arquitectura (ADR) · estás acá</p>
-<div class="nodo" style="left:32px;top:66px;width:560px;height:114px"><p>1. Los requisitos que pesan en la arquitectura (paso 6 del análisis)</p></div>
-<div class="nodo" style="left:664px;top:66px;width:560px;height:114px"><p>2. Las opciones, con sus consecuencias</p></div>
-<div class="nodo" style="left:32px;top:236px;width:560px;height:114px"><p>3. La decisión</p></div>
-<div class="nodo" style="left:664px;top:236px;width:560px;height:114px;border-color:#2D5F8B"><p><b>Un ADR por decisión: contexto, decisión, consecuencias</b></p></div>
-<p class="vuelta">Vueltas atrás y salidas</p>
-<div class="chips">
-<p class="chip">una decisión nueva<span class="a"> · IM1 e IM2 → 2</span></p>
-<p class="chip">Al esqueleto (§3.4)<span class="a"> · ADR → DI2</span></p>
-<p class="chip">a la lista de trabajo, si la decisión pide o precisa un ítem técnico<span class="a"> · ADR → PL1</span></p>
+<div class="nodo" style="left:32px;top:100px;width:250px;height:160px"><p>Los requisitos que pesan en la arquitectura, que el análisis separó</p></div>
+<div class="nodo" style="left:332px;top:100px;width:250px;height:160px"><p>Las opciones, con sus consecuencias</p></div>
+<div class="nodo" style="left:632px;top:100px;width:166px;height:160px"><p>La decisión</p></div>
+<div class="nodo" style="left:848px;top:100px;width:370px;height:160px;border-color:#2D5F8B;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px"><p><b>Un ADR por decisión: contexto, decisión, consecuencias</b></p><p style="font-size:22px;color:#4B5565">ADR: registro de una decisión de arquitectura</p></div>
 </div>
-</div>
-<p class="ley">Esquemática: es la zona de diseño y código del Diagrama 1, abierta. Fuente: Diagrama 21 y «En el campo», §3.3 del documento. Punteadas: vueltas atrás.</p>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Salida: cada ADR va al esqueleto, DI2 en el menú. Vuelta atrás, punteada: desde IM1 e IM2, una decisión nueva que aparece más adelante vuelve a las opciones.">
+<defs><marker id="mf11s" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="mf11v" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
+<path d="M1572 373 V335 H512 V420 H492" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#mf11s)"/>
+<path d="M490 654 H996 V539" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#mf11v)"/>
+</svg>
+<p class="pin" style="left:580px;top:293px;font-size:24px;font-weight:600;color:#2D5F8B">cada ADR va al esqueleto</p>
+<p class="pin" style="left:560px;top:666px;font-size:24px;color:#4B5565">vuelta atrás: una decisión nueva que aparece más adelante</p>
+<p class="ley">Esquemática: la zona de diseño y código del Diagrama 1, abierta. Los requisitos que pesan los separó el paso 6 del análisis. Línea llena hacia el menú: la salida; punteada: la vuelta atrás. Fuente: Diagrama 21 y «En el campo», §3.3.</p>
 <div class="pie"><p>AR-F11 · §3.3 · Diagrama 21</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Primer paso del diseño: decidir la arquitectura y dejarla escrita con su porqué. Se parte de los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6; se ven las opciones con sus consecuencias, se decide, y queda un ADR por decisión. No todas se toman al principio: una decisión nueva que aparece más adelante también se registra. Cada ADR va al esqueleto, que pone en práctica el ADR-0001, y a la lista de trabajo si pide o precisa un ítem técnico.</aside>
+<aside>Primer paso del diseño: decidir la arquitectura y dejarla escrita con su porqué. Se parte de los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6; se ven las opciones con sus consecuencias, se decide, y queda un ADR por decisión: el registro de una decisión de arquitectura, con su contexto, la decisión y sus consecuencias. No todas se toman al principio: una decisión nueva que aparece más adelante, en IM1 e IM2, también se registra (la punteada vuelve a las opciones). Cada ADR va al esqueleto (DI2, §3.4), que pone en práctica el ADR-0001, y a la lista de trabajo (PL1) si la decisión pide o precisa un ítem técnico.</aside>
 </section>

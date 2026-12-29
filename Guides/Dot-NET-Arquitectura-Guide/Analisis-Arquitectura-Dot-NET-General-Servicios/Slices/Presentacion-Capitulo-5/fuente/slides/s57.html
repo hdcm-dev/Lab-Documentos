@@ -1,23 +1,27 @@
 <section id="s57" lang="es">
-<p class="ojo">§5.6 y §5.7 · IM3 La persistencia</p>
-<h2>Compilación: del modelo al SQL</h2>
-<p class="preg">¿Qué SQL corre, y cuánto cuesta prepararlo?</p>
-<div class="cuerpo fila" style="gap:28px;align-items:stretch">
-<div class="caja z1" style="width:980px;padding:22px 30px;gap:14px">
-<h3 style="font-size:32px">Consultas sobre el modelo</h3>
-<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.Include(c =&gt; c.Domicilio)</p><p class="t" style="font-size:26px">«para indicar qué <i>related data</i> se incluyen en los resultados de la consulta»</p></div>
-<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.Recibos.Where(r =&gt; r.ClienteId == id)</p><p class="t" style="font-size:26px">cada elemento es ReciboMinorista o ReciboMayorista</p></div>
-<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">db.RecibosMayoristas</p><p class="t" style="font-size:26px">«al consultar <i>derived entities</i> que usan el patrón TPH, EF Core agrega un <i>predicate</i>»<br>sobre la columna discriminadora</p></div>
-<div class="col" style="gap:2px"><p class="t mono" style="font-size:24px;font-weight:600">.ToQueryString()</p><p class="t" style="font-size:26px">«el SQL que ejecutaría la consulta»</p></div>
+<p class="ojo">§5.6 · IM3 La persistencia · consultas</p>
+<h2>EF Core traduce cada consulta a SQL</h2>
+<p class="preg">¿Qué SQL corre?</p>
+<div class="cuerpo col" style="gap:16px">
+<div class="fila" style="gap:20px"><p class="rot" style="width:780px;margin:0">La consulta, en C#</p><p class="rot" style="width:44px;margin:0"></p><p class="rot" style="flex:1;margin:0">Lo que arma EF en el SQL · ilustrativo</p></div>
+<div class="fila" style="gap:20px;align-items:stretch;height:112px">
+<div class="codigo" style="width:780px;display:flex;align-items:center"><p>.Include(c =&gt; c.Domicilio)</p></div>
+<p class="flecha" style="width:44px">→</p>
+<div class="caja blanco" style="flex:1;padding:10px 22px;gap:4px;justify-content:center"><p class="t mono" style="font-size:24px;font-weight:600">… LEFT JOIN Domicilios …</p><p class="t" style="font-size:24px;color:#4B5565">el domicilio, en la misma consulta</p></div>
 </div>
-<div class="caja z2" style="flex:1;padding:22px 30px;gap:14px">
-<h3 style="font-size:32px">Compilación</h3>
-<p class="t" style="font-size:26px">«EF guarda las consultas en caché según la forma del <i>query tree</i>»</p>
-<div class="col" style="gap:4px;margin-top:6px"><p class="rot" style="margin:0">La consulta compilada</p><p class="t" style="font-size:32px;font-weight:700">564,2 µs contra 671,6 µs</p><p class="t" style="font-size:26px">«hacé un <i>benchmark</i> en tu plataforma antes de tomar cualquier decisión»</p></div>
-<div class="col" style="gap:4px;margin-top:6px"><p class="rot" style="margin:0">El modelo compilado (Opinión)</p><p class="t" style="font-size:28px;font-weight:700">con un modelo chico como este no hace falta</p><p class="t" style="font-size:26px">Conviene medir el arranque antes de agregarlo.</p></div>
+<div class="fila" style="gap:20px;align-items:stretch;height:112px">
+<div class="codigo" style="width:780px;display:flex;align-items:center"><p>db.Recibos.Where(r =&gt; r.ClienteId == id)</p></div>
+<p class="flecha" style="width:44px">→</p>
+<div class="caja blanco" style="flex:1;padding:10px 22px;gap:4px;justify-content:center"><p class="t mono" style="font-size:24px;font-weight:600">… FROM Recibos WHERE ClienteId = @id</p><p class="t" style="font-size:24px;color:#4B5565">minoristas y mayoristas, mezclados</p></div>
 </div>
+<div class="fila" style="gap:20px;align-items:stretch;height:112px">
+<div class="codigo" style="width:780px;display:flex;align-items:center"><p>db.RecibosMayoristas</p></div>
+<p class="flecha" style="width:44px">→</p>
+<div class="caja blanco" style="flex:1;padding:10px 22px;gap:4px;justify-content:center"><p class="t mono" style="font-size:24px;font-weight:600">… WHERE Tipo = 'Mayorista'</p><p class="t" style="font-size:24px;color:#4B5565">un filtro sobre la columna discriminadora</p></div>
 </div>
-<p class="ley">Esquemática. Las cifras son las del benchmark de la documentación de EF Core [52]. Fuente: §5.6 y §5.7 del documento.</p>
-<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Lo que EF hace con las consultas. Include trae los datos relacionados en la misma consulta; la de todos los recibos de un cliente trae minoristas y mayoristas mezclados; la de mayoristas agrega un filtro sobre la columna discriminadora; y ToQueryString muestra el SQL sin ejecutarlo, útil para comparar TPH, TPT y TPC. EF guarda cada consulta en caché según su forma; la consulta compilada mejora poco, y el modelo compilado, opina el documento, no hace falta con un modelo chico como este.</aside>
+<div class="caja z4" style="flex-direction:row;align-items:center;gap:18px;padding:14px 24px;margin-top:4px"><p class="t mono" style="font-size:24px;font-weight:600;white-space:nowrap">.ToQueryString()</p><p class="t" style="font-size:26px">muestra el SQL de una consulta sin ejecutarla</p></div>
+</div>
+<p class="ley">Ilustrativo: el SQL resume lo que describe el documento y no se generó corriendo EF. Fuente: §5.6 del documento.</p>
+<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Lo que EF hace con las consultas: cada consulta LINQ se traduce a SQL. Include sirve «para indicar qué related data se incluyen en los resultados de la consulta»: el cliente con su domicilio, en una sola consulta (carga anticipada). La consulta de todos los recibos de un cliente trae minoristas y mayoristas mezclados: cada elemento es ReciboMinorista o ReciboMayorista. En la de mayoristas, «al consultar derived entities que usan el patrón TPH, EF Core agrega un predicate» sobre la columna discriminadora, Tipo. ToQueryString devuelve «el SQL que ejecutaría la consulta», sin ejecutarla; sirve para comparar el SQL de TPH, TPT y TPC con la misma consulta. El SQL de la lámina es ilustrativo: resume ese comportamiento y no se generó corriendo EF.</aside>
 </section>

@@ -1,15 +1,22 @@
 <section id="s58" lang="es">
-<p class="ojo">§5.8 · IM3 La persistencia</p>
-<h2>Generación de scripts</h2>
+<p class="ojo">§5.8 · IM3 La persistencia · generación de scripts</p>
+<h2>Antes de aplicar una migración, EF da su SQL para revisarlo</h2>
 <p class="preg">¿Qué SQL se revisa y se entrega?</p>
-<div class="cuerpo col" style="gap:12px">
-<div class="fila" style="gap:24px;align-items:stretch;height:72px"><p class="t" style="width:40px;font-size:36px;font-weight:700;color:#2D5F8B;align-self:center">1</p><div class="codigo" style="width:1040px;display:flex;align-items:center"><p>dotnet ef migrations add RolesDomicilioYRecibos</p></div><p class="t" style="flex:1;font-size:26px;align-self:center">Generar la migración con roles, domicilio y recibos</p></div>
-<div class="fila" style="gap:24px;align-items:stretch;height:72px"><p class="t" style="width:40px;font-size:36px;font-weight:700;color:#2D5F8B;align-self:center">2</p><div class="codigo" style="width:1040px;display:flex;align-items:center"><p>dotnet ef migrations script &lt;última aplicada&gt; RolesDomicilioYRecibos</p></div><p class="t" style="flex:1;font-size:26px;align-self:center">SQL de esa migración, para revisar o entregar a un DBA</p></div>
-<div class="fila" style="gap:24px;align-items:stretch;height:72px"><p class="t" style="width:40px;font-size:36px;font-weight:700;color:#2D5F8B;align-self:center">3</p><div class="codigo" style="width:1040px;display:flex;align-items:center"><p>dotnet ef migrations script --idempotent</p></div><p class="t" style="flex:1;font-size:26px;align-self:center">SQL idempotente: sirve para una base en cualquier punto del historial</p></div>
-<div class="fila" style="gap:24px;align-items:stretch;height:72px"><p class="t" style="width:40px;font-size:36px;font-weight:700;color:#2D5F8B;align-self:center">4</p><div class="codigo" style="width:1040px;display:flex;align-items:center"><p>dotnet ef dbcontext script</p></div><p class="t" style="flex:1;font-size:26px;align-self:center">SQL del modelo completo, sin pasar por las migraciones</p></div>
-<div class="caja z4" style="margin-top:8px;padding:20px 32px;gap:8px"><p class="t" style="font-size:28px"><b>Opinión, como ejercicio:</b> cambiar la estrategia de la jerarquía (TPH, TPT, TPC), correr <span class="mono">dotnet ef dbcontext script</span> con cada una y comparar el SQL.</p><p class="t" style="font-size:26px;color:#3A4352">Es la forma más directa de ver qué hace cada estrategia.</p></div>
+<div class="cuerpo" style="display:grid;grid-template-columns:250px 640px 1fr;grid-template-rows:40px 100px 100px 100px 100px;column-gap:24px;row-gap:14px">
+<p class="rot mono" style="grid-column:2;grid-row:1;margin:0;align-self:end">dotnet ef …</p>
+<div class="caja z2" style="grid-column:1;grid-row:2;justify-content:center;padding:10px 18px"><p class="t" style="font-size:26px;font-weight:700">Genera la migración</p></div>
+<div class="codigo" style="grid-column:2;grid-row:2;display:flex;align-items:center"><p>migrations add &lt;Nombre&gt;</p></div>
+<p class="t" style="grid-column:3;grid-row:2;font-size:26px;align-self:center">la migración nueva, con roles, domicilio y recibos</p>
+<div class="caja azul" style="grid-column:1;grid-row:3 / span 2;justify-content:center;padding:10px 18px"><p class="t" style="font-size:26px;font-weight:700">SQL para aplicar</p></div>
+<div class="codigo" style="grid-column:2;grid-row:3;display:flex;align-items:center"><p>migrations script &lt;desde&gt; &lt;hasta&gt;</p></div>
+<p class="t" style="grid-column:3;grid-row:3;font-size:26px;align-self:center">el SQL de esa migración, para revisarlo o pasárselo a quien administra la base</p>
+<div class="codigo" style="grid-column:2;grid-row:4;display:flex;align-items:center"><p>migrations script --idempotent</p></div>
+<p class="t" style="grid-column:3;grid-row:4;font-size:26px;align-self:center">un SQL que se puede correr en cualquier base, esté al día o atrasada</p>
+<div class="caja z4" style="grid-column:1;grid-row:5;justify-content:center;padding:10px 18px"><p class="t" style="font-size:26px;font-weight:700">SQL sólo para mirar</p></div>
+<div class="codigo" style="grid-column:2;grid-row:5;display:flex;align-items:center"><p>dbcontext script</p></div>
+<p class="t" style="grid-column:3;grid-row:5;font-size:26px;align-self:center">el esquema completo: sirve para mirar, no para actualizar una base existente</p>
 </div>
-<p class="ley">Esquemática. Los comandos llevan los mismos --project y --startup-project de §5.9; el 4 no sirve para actualizar una base existente. Fuente: §5.8 del documento.</p>
-<div class="pie"><p>AR-S58 · §5.8</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Del modelo al SQL que se revisa y se entrega: primero se genera la migración y después su SQL, para revisarlo o entregarlo a un DBA. El script idempotente sirve para una base en cualquier punto del historial. El script del DbContext da el esquema completo sin pasar por las migraciones: no sirve para actualizar una base existente, pero sí para mirarlo. Como ejercicio, el documento propone generarlo con TPH, TPT y TPC y comparar el SQL.</aside>
+<p class="ley">Esquemática. Los comandos llevan los mismos --project y --startup-project de §5.9. Fuente: §5.8 del documento.</p>
+<div class="pie"><p>AR-S58 · §5.8</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Del modelo al SQL que se revisa y se entrega. Los comandos completos del documento son: dotnet ef migrations add RolesDomicilioYRecibos, para generar la migración con roles, domicilio y recibos; dotnet ef migrations script &lt;última aplicada&gt; RolesDomicilioYRecibos, el SQL de esa migración, para revisarlo o entregarlo a un DBA, quien administra la base; dotnet ef migrations script --idempotent, el SQL idempotente, que sirve para una base en cualquier punto del historial porque consulta el historial y aplica sólo lo que falta; y dotnet ef dbcontext script, que da el esquema completo sin pasar por las migraciones: no sirve para actualizar una base existente, pero sí para mirarlo. Como ejercicio, el documento propone cambiar la estrategia de la jerarquía (TPH, TPT, TPC), correr dotnet ef dbcontext script con cada una y comparar el SQL: es la forma más directa de ver qué hace cada estrategia.</aside>
 </section>

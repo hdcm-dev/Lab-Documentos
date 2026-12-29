@@ -1,40 +1,28 @@
 <section id="s44" lang="es">
-<p class="ojo">§4.5.3 · Diagramas 36 a 38</p>
-<h2>Dónde encaja SignalR</h2>
-<p class="preg">¿Cómo llega un evento a la pantalla?</p>
-<div class="pin z3" style="left:128px;top:300px;width:1664px;height:318px;border-radius:14px;padding:8px 17px"><p style="font-size:24px;font-weight:700;color:#3A4352">Esquema B · El hub en el backend y sus tres tipos de cliente</p></div>
-<div class="pin z1" style="left:128px;top:636px;width:1664px;height:150px;border-radius:14px;padding:8px 17px"><p style="font-size:24px;font-weight:700;color:#4B5565">Tiempo real entre hosts en el esquema A</p></div>
-<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Esquema B: en el backend, el servicio de aplicación publica por INotificador al hub; el hub se conecta por WebSocket directo con un navegador SPA o WASM y con uno MVC con JS, y con el cliente .NET de SignalR de un host Blazor Server, que pasa el evento a sus circuitos y de ahí al navegador. Esquema A: la acción del admin publica en un canal compartido, que entrega al suscriptor del Host Portal, y su hub actualiza el navegador del usuario.">
+<p class="ojo">§4.5.3 · Esquema B · Diagramas 36 y 37</p>
+<h2>En B, el hub vive en el backend, al lado de la API</h2>
+<p class="preg">¿Cómo llega el evento a la pantalla, según el tipo de vista?</p>
+<div class="pin caja blanco" style="left:128px;top:340px;width:412px;height:440px;padding:16px 20px"><p class="t" style="font-size:28px;font-weight:700">Backend</p></div>
+<div class="pin caja z2" style="left:150px;top:412px;width:368px;height:64px;padding:8px 16px;align-items:center;justify-content:center"><p class="t">API HTTP /v1</p></div>
+<div class="pin caja z2" style="left:150px;top:560px;width:368px;height:112px;padding:8px 16px;align-items:center;justify-content:center;border:3px solid #2D5F8B"><p class="t" style="font-weight:700">Hub SignalR</p></div>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="El backend tiene la API y el hub de SignalR. Arriba, el navegador de una SPA, una app WebAssembly o una página MVC con JS se conecta directo al hub por WebSocket. Abajo, con vistas Blazor Server hay dos saltos: 1, del hub al host de vistas, que se conecta como cliente .NET de SignalR; 2, del host de vistas al navegador, por su circuito SignalR.">
 <defs><marker id="ms44" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M478 258 H520"/>
-<path d="M520 130 V311 H590" marker-end="url(#ms44)"/>
-<path d="M528 130 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
-<path d="M528 206 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
-<path d="M1312 311 H1388" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
-<path d="M350 477 H468" marker-end="url(#ms44)"/>
-<path d="M872 477 H988" marker-end="url(#ms44)"/>
-<path d="M1392 477 H1448" marker-end="url(#ms44)"/>
+<path d="M522 592 H600 V420 H1416" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
+<path d="M518 640 H600 V700 H876" marker-end="url(#ms44)"/>
+<path d="M1260 700 H1496" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
 </g>
 </svg>
-<div class="pin caja blanco" style="left:148px;top:350px;width:458px;height:248px;padding:10px 16px;gap:6px"><p class="t" style="font-size:24px;font-weight:700">Backend</p><div class="caja z2" style="padding:6px 12px;align-items:center"><p class="t" style="font-size:24px">Servicio de aplicación</p></div><div class="fila" style="gap:10px;align-items:center;justify-content:center"><p class="flecha" style="font-size:28px;line-height:1">↓</p><p class="t" style="font-size:24px;font-style:italic">INotificador</p></div><div class="caja z2" style="padding:6px 12px;align-items:center;border:2px solid #2D5F8B"><p class="t" style="font-size:24px;font-weight:700">Hub (IHubContext)</p></div></div>
-<div class="pin caja blanco" style="left:720px;top:350px;width:360px;height:60px;padding:4px 14px;justify-content:center"><p class="t" style="font-size:24px">Navegador SPA / WASM</p></div>
-<div class="pin caja blanco" style="left:720px;top:426px;width:360px;height:60px;padding:4px 14px;justify-content:center"><p class="t" style="font-size:24px">Navegador MVC + JS</p></div>
-<p class="pin" style="left:1100px;top:364px;font-size:24px;font-style:italic;color:#4B5565;white-space:nowrap">WebSocket directo</p>
-<p class="pin" style="left:1100px;top:440px;font-size:24px;font-style:italic;color:#4B5565;white-space:nowrap">WebSocket directo</p>
-<div class="pin caja blanco" style="left:720px;top:496px;width:720px;height:108px;padding:6px 14px;gap:6px"><p class="t" style="font-size:24px;font-weight:700">Host de vistas Blazor Server</p><div class="fila" style="gap:44px"><div class="caja z2" style="width:330px;padding:4px 12px;align-items:center"><p class="t" style="font-size:24px">Cliente .NET de SignalR</p></div><div class="caja z2" style="flex:1;padding:4px 12px;align-items:center"><p class="t" style="font-size:24px">Circuitos</p></div></div></div>
-<svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-hidden="true"><defs><marker id="ms44b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs><path d="M938 311 H978" fill="none" stroke="#2D5F8B" stroke-width="3" marker-end="url(#ms44b)"/></svg>
-<div class="pin caja blanco" style="left:1520px;top:533px;width:252px;height:56px;padding:4px 14px;align-items:center;justify-content:center"><p class="t" style="font-size:24px">Navegador</p></div>
-<p class="pin" style="left:1456px;top:490px;font-size:24px;font-style:italic;color:#4B5565;white-space:nowrap">circuito SignalR</p>
-<p class="pin" style="left:1420px;top:350px;width:352px;font-size:24px;line-height:1.2;font-weight:600;color:#1C2330">con Blazor Interactive Server en las vistas quedan dos saltos SignalR hasta el usuario</p>
-<div class="pin caja blanco" style="left:148px;top:684px;width:330px;height:86px;padding:6px 14px;gap:0;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">Host Admin</p><p class="t" style="font-size:24px">Acción del admin</p></div>
-<p class="pin" style="left:494px;top:690px;font-size:24px;font-style:italic;color:#4B5565">publica</p>
-<div class="pin caja z4" style="left:600px;top:684px;width:400px;height:86px;padding:6px 14px;gap:0;justify-content:center;border:2px solid #2D5F8B"><p class="t" style="font-size:24px;font-weight:700">Canal compartido</p><p class="t" style="font-size:24px">Redis pub/sub, RabbitMQ…</p></div>
-<p class="pin" style="left:1014px;top:690px;font-size:24px;font-style:italic;color:#4B5565">entrega</p>
-<div class="pin caja blanco" style="left:1120px;top:684px;width:400px;height:86px;padding:6px 14px;gap:0;justify-content:center"><p class="t" style="font-size:24px;font-weight:700">Host Portal</p><p class="t" style="font-size:24px">Suscriptor → Hub del Portal</p></div>
-<div class="pin caja blanco" style="left:1580px;top:684px;width:192px;height:86px;padding:6px 14px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.15">Navegador del usuario</p></div>
-<p class="pin" style="left:128px;top:798px;width:1664px;font-size:28px;font-weight:700;color:#1C2330">El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</p>
-<p class="ley">Esquemática. Fuente: §4.5.3, Diagramas 36 a 38. El INotificador, los dos saltos SignalR (Diagrama 37) y el canal compartido son opinión del documento.</p>
-<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 a 38</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>En B, el hub vive en el backend, al lado de la API, y, en opinión del documento, la capa de aplicación publica por una interfaz propia, por ejemplo INotificador. Una SPA o una página MVC se conectan directo al hub; un host de vistas Blazor Server puede recibir el evento como cliente .NET y reenviarlo a sus circuitos, y así quedan dos saltos SignalR hasta el usuario. En A pasa algo equivalente: el Admin y el Portal son procesos distintos y también necesitan un canal compartido, como Redis pub/sub o RabbitMQ. El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</aside>
+<p class="pin" style="left:880px;top:376px;font-size:26px;font-style:italic;color:#4B5565;white-space:nowrap">WebSocket directo</p>
+<div class="pin caja blanco" style="left:1420px;top:340px;width:372px;height:160px;padding:12px 22px;gap:4px;justify-content:center"><p class="t" style="font-weight:700">Navegador</p><p class="t" style="font-size:24px">SPA / WASM</p><p class="t" style="font-size:24px">MVC + JS</p></div>
+<p class="pin" style="left:690px;top:682px;width:36px;height:36px;border-radius:18px;background:#2D5F8B;color:#F6F4EF;font-size:24px;font-weight:700;line-height:36px;text-align:center">1</p>
+<p class="pin" style="left:612px;top:722px;width:270px;font-size:24px;font-style:italic;line-height:1.2;color:#4B5565">cliente .NET de SignalR</p>
+<div class="pin caja z2" style="left:880px;top:640px;width:380px;height:120px;padding:12px 22px;justify-content:center"><p class="t" style="font-weight:700">Host de vistas Blazor Server</p></div>
+<p class="pin" style="left:1360px;top:682px;width:36px;height:36px;border-radius:18px;background:#2D5F8B;color:#F6F4EF;font-size:24px;font-weight:700;line-height:36px;text-align:center">2</p>
+<p class="pin" style="left:1290px;top:722px;width:200px;font-size:24px;font-style:italic;line-height:1.2;color:#4B5565">circuito SignalR</p>
+<div class="pin caja blanco" style="left:1500px;top:660px;width:292px;height:80px;padding:8px 22px;align-items:center;justify-content:center"><p class="t" style="font-weight:700">Navegador</p></div>
+<p class="pin" style="left:880px;top:784px;font-size:28px;font-weight:700;color:#1C2330;white-space:nowrap">dos saltos SignalR hasta el usuario</p>
+<p class="ley">Esquemática. Fuente: §4.5.3, Diagramas 36 y 37. Los dos saltos son opinión del documento. Flechas dobles: la conexión va en los dos sentidos.</p>
+<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 y 37</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>En B, el hub vive en el backend, al lado de la API. Cómo llega un evento a la pantalla depende del tipo de vista. Una SPA, una app Blazor WebAssembly o una página MVC o Razor Pages con JS se conectan directo al hub del backend, por WebSocket. Con Blazor Interactive Server, el navegador ya está conectado por SignalR a su propio host de vistas: esa conexión es el circuito. Para que un evento del backend llegue, el host de vistas se conecta como cliente .NET al hub del backend y reenvía a sus circuitos; o los dos se suscriben a un bus común, como Redis pub/sub o RabbitMQ. En opinión del documento, así quedan dos saltos SignalR hasta el usuario: backend → host de vistas y host de vistas → navegador. Funciona, pero es el caso en que B más cuesta. Adentro del backend, también en opinión del documento, el servicio de aplicación publica por una interfaz propia, por ejemplo INotificador, que la capa web o de infraestructura implementa con IHubContext: así se respeta la regla de dependencias.</aside>
 </section>

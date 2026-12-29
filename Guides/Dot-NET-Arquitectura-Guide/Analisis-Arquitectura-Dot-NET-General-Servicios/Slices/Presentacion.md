@@ -1,6 +1,6 @@
 # Presentación del capítulo 1: de la necesidad al requisito
 
-Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 33 y cuentan dos cosas a la vez:
+Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 34 y cuentan dos cosas a la vez:
 
 - **El tema.** Cada paso del análisis, de AN1 a AN7, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento, con la cadena completa a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (los slices AR-S02 a AR-S15).
 - **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio, con lo nuevo en azul y lo que cambia en ocre, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer, y la última del análisis, la carpeta en el tiempo, hoja por hoja.
@@ -15,13 +15,13 @@ Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquit
 |---|---|
 | Apertura | 1 a 4: la portada, el recorrido completo, el mapa del capítulo y el proyecto al nacer |
 | AN1 Escuchar | 5 a 8 |
-| AN2 Separar necesidad, solución y requisito | 9 a 13 |
-| AN3 Elegir el camino | 14 a 18 |
-| AN4 Escribir | 19 a 22 |
-| AN5 Reglas del negocio | 23 a 25 |
-| AN6 Requisitos que pesan en la arquitectura | 26 a 28 |
-| AN7 Validar con el cliente | 29 a 32 |
-| Del negocio al software | 33 |
+| AN2 Separar necesidad, solución y requisito | 9 a 14 |
+| AN3 Elegir el camino | 15 a 19 |
+| AN4 Escribir | 20 a 23 |
+| AN5 Reglas del negocio | 24 a 26 |
+| AN6 Requisitos que pesan en la arquitectura | 27 a 29 |
+| AN7 Validar con el cliente | 30 a 33 |
+| Del negocio al software | 34 |
 
 ## El recorrido completo, el mapa del capítulo 1 y el proyecto al nacer
 
@@ -49,13 +49,13 @@ El mapa de todo el recorrido, en tres zonas: análisis, proceso, y diseño y có
 
 El capítulo 1 en siete pasos, de escuchar a validar. Se llega con el encargo de la gerente y se sale con historias, reglas y requisitos validados, listos para el capítulo 2. Cada paso tiene después su lámina de flujo, sus ideas y lo que deja en el proyecto.
 
-### 4. El proyecto al nacer
+### 4. El proyecto nace con el pedido, antes de la primera reunión
 
 ![AR-R00 · Anexo D](Presentacion/04-p0.png)
 
 *AR-R00 · Anexo D*
 
-El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), la carátula y el índice (F2), el plan (F19) y la preparación de la reunión (F1 y F3). Las plantillas de F0 a F29 se copian al empezar. La carátula guarda el pedido con las palabras de la gerente.
+El proyecto nace con el pedido, antes de la primera reunión: la portada (README.md, F0), la carátula y el índice (F2), el plan (F19) y la preparación de la reunión (preparar.md, F1 y F3). Las plantillas de F0 a F29, los 30 formularios del Anexo D, se copian a docs/plantillas/ al empezar, en Markdown. La carátula guarda el pedido con las palabras de la gerente. El script de andamiaje crea además los archivos vacíos de los pasos siguientes; la lámina muestra los que ya tienen contenido. El ejemplo es el portal de una distribuidora, hipotético, como todo el ejercicio.
 
 ## AN1 Escuchar: el flujo del paso, sus ideas y lo que deja en el proyecto
 
@@ -65,7 +65,7 @@ El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), l
 
 *AR-F01 · §1.1 · Diagrama 2*
 
-Primer paso: escuchar. Adentro nacen cuatro productos, en orden: las hojas de entrevista, empezando por quien pidió; el mapa de interesados, que dice a quién escuchar después; cómo trabaja hoy la organización; y el objetivo y alcance preliminar. Si en un paso posterior falta un dato, se vuelve acá a repreguntar.
+Primer paso: escuchar. Adentro nacen cuatro productos, en orden: las hojas de entrevista, empezando por quien pidió; el mapa de interesados, que dice a quién escuchar después; cómo trabaja hoy la organización; y el objetivo y alcance preliminar. La flecha punteada entre 1 y 2: el mapa dice a quién escuchar después, y cada entrevista nueva lo hace crecer. Si en un paso posterior falta un dato, se vuelve acá a repreguntar: en el Diagrama 2, la vuelta de AN2 a las entrevistas. Y si la validación (AN7) cambia algo, un cambio vuelve al paso que corresponde: al objetivo y alcance.
 
 ### 6. Los jugadores en la cancha
 
@@ -73,33 +73,33 @@ Primer paso: escuchar. Adentro nacen cuatro productos, en orden: las hojas de en
 
 *AR-S02 · §1.1*
 
-Antes de escribir requisitos hay que saber quién tiene algo en juego. En el ejercicio: la gerente que contrató, administración y contabilidad, los clientes que van a pedir, quien mantiene el servidor y el equipo. El operador es el caso dudoso: no estuvo en la reunión.
+Antes de escribir requisitos hay que saber quién tiene algo en juego. En el ejercicio: la gerente que contrató, administración y contabilidad, los clientes que van a pedir, quien mantiene el servidor y el equipo. Los nombres de la norma: el acquirer (adquirente), que contrata y paga; el customer (cliente), que recibe el producto; el operator (operador), que opera el sistema; el developer (desarrollador), que lo construye. El operador es el caso dudoso: no estuvo en la reunión, pero tiene un interés en el sistema, que el servidor no se caiga.
 
-### 7. Meta, objetivo y alcance
+### 7. Meta, objetivo y alcance: tres niveles que no se mezclan
 
 ![AR-S03 · §1.1](Presentacion/07-s03.png)
 
 *AR-S03 · §1.1*
 
-Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qué, cómo se mide, quién y para cuándo; las cinco letras de Doran son la guía para revisarlo. El alcance separa lo que se va a hacer de lo que se nombró pero no es para ahora.
+Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qué, cómo se mide, quién y para cuándo; las cinco letras de Doran [106] son la guía para revisarlo: Specific (específico), Measurable (medible), Assignable (asignable: quién lo va a hacer), Realistic (realista) y Time-related (con plazo). Doran aclara que no todo objetivo tiene que cumplir las cinco: es una guía. El alcance separa lo que se va a hacer de lo que se nombró pero no es para ahora.
 
-### 8. El proyecto después de escuchar
+### 8. Escuchar deja una hoja por entrevista, con sus palabras
 
 ![AR-R01 · Anexo D](Presentacion/08-p1.png)
 
 *AR-R01 · Anexo D*
 
-Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4), el mapa de interesados, el inventario de documentos, las preguntas abiertas, cómo trabaja la organización, el objetivo y el alcance con sus cambios, y la hoja de cierre. La encuesta a los clientes (Q01, F29) va después de las entrevistas. El mapa llega a su versión 3 y el objetivo y el alcance a la 2, en el mismo archivo y con su historial, y el registro de cambios del análisis queda en la raíz de la carpeta. La hoja de la gerente guarda sus palabras textuales y las preguntas que quedaron abiertas.
+Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4: E01, E02, E03 y O01), el mapa de interesados (interesados.md, F5, versión 3), el inventario de documentos (documentos.md y documentos/, F6 y F15), las preguntas abiertas (F7), el registro de cambios del análisis (F18), la encuesta a los clientes (Q01, F29), la guía de la entrevista con contabilidad (F17), cómo trabaja la organización (proceso-cierre-de-mes.md, F20), el objetivo y el alcance (F16, versión 2) y la hoja de cierre (F8). La encuesta va después de las entrevistas. El mapa llega a su versión 3 y el objetivo y el alcance a la 2, en el mismo archivo y con su historial, y el registro de cambios del análisis queda en la raíz de la carpeta. La hoja de la gerente guarda sus palabras textuales, que son lo que importa, y las preguntas que quedaron abiertas. En la hoja completa, cada fila lleva el número de su parte del formulario (2. Qué pide, 3. Para qué, 10. Preguntas abiertas); también dice qué es la gerente para el proyecto, acquirer (la que contrata y paga), y las palabras del negocio: cliente, comercio chico, mayorista, pedido, planilla, comprobante, activo.
 
 ## AN2 Separar necesidad, solución y requisito
 
-### 9. AN2 · Necesidad, solución y requisito
+### 9. AN2 · Cada pedido se separa en necesidad y solución
 
 ![AR-F02 · §1.2 · Diagrama 3](Presentacion/09-f2.png)
 
 *AR-F02 · §1.2 · Diagrama 3*
 
-Segundo paso: separar. Cada pedido se abre en dos: la necesidad, el para qué, y la solución que imaginó el cliente, que se anota aparte. La necesidad se traduce a las palabras del sistema y termina en un requisito con sus condiciones. El producto es una ficha por pedido; si falta el para qué o un número, se vuelve a escuchar.
+Segundo paso: separar. Cada pedido se abre en dos: la necesidad, el para qué, y la solución que imaginó el cliente, que se anota aparte. La necesidad se traduce a las palabras del sistema y termina en un requisito con sus condiciones. El producto es una ficha por pedido; si falta el para qué o un número, se vuelve a escuchar. En el Diagrama 3: cada pedido, con sus palabras textuales; las palabras del negocio, traducidas a las del sistema; y el requisito, con sus condiciones y sus limitaciones, y la pregunta «¿y si no?», que pide escribir qué pasa fuera de la condición. Las condiciones con números son un atajo hacia AN6, los requisitos que pesan en la arquitectura.
 
 ### 10. La necesidad no es el artefacto
 
@@ -115,7 +115,7 @@ El caso del Excel en tres preguntas. «¿De qué se trata?» trae el pedido con 
 
 *AR-S05 · §1.2*
 
-Una analogía con la matemática: una división vale si el divisor no es cero. Un requisito vale dentro de su condición: la planilla en segundo plano vale si son más de 50 000 filas. Fuera de la condición el sistema igual hace algo, y si nadie lo escribió, queda librado al azar.
+Una analogía con la matemática: una división vale si el divisor no es cero. Un requisito vale dentro de su condición: la planilla en segundo plano vale si son más de 50 000 filas. La norma define la condition como «una circunstancia o un evento en el que el requisito se aplica». Fuera de la condición el sistema igual hace algo, y si nadie lo escribió, queda librado al azar: es opinión del documento. Por eso cada condición trae la pregunta «¿y si no?».
 
 ### 12. Un deseo no es un requisito
 
@@ -123,184 +123,192 @@ Una analogía con la matemática: una división vale si el divisor no es cero. U
 
 *AR-S06 · §1.2*
 
-«Que no sea lento» es un deseo: le falta la cifra. El requisito dice hasta cuántas filas, en cuánto tiempo y qué pasa si son más. Lo que no se puede validar es sólo un deseo. Abajo, la plantilla con la que se escribe cada requisito: necesidad, requisito, condiciones, limitaciones y medida.
+«Que no sea lento» es un deseo: le falta la cifra. El requisito dice hasta cuántas filas, en cuánto tiempo y qué pasa si son más. Lo que no se puede validar es sólo un deseo, como advierte el SWEBOK [101]. La lámina siguiente muestra la plantilla con la que se escribe cada requisito: necesidad (quién necesita qué, y para qué), requisito (qué tiene que cumplir el sistema), condiciones (en qué circunstancias se aplica), limitaciones (qué viene impuesto desde afuera) y medida (cómo se verifica que se cumple).
 
-### 13. El proyecto después de separar
+### 13. Un requisito se escribe en cinco partes
 
-![AR-R02 · Anexo D](Presentacion/13-p2.png)
+![AR-S06b · §1.2](Presentacion/13-s06b.png)
+
+*AR-S06b · §1.2*
+
+La plantilla con la que se escribe cada requisito: la necesidad, el requisito, sus condiciones, sus limitaciones y su medida. Es una propuesta del documento, armada con las partes de la definición de la norma: el requisito expresa la necesidad junto con sus constraints (limitaciones impuestas desde afuera) y sus conditions (cuándo se aplica). La medida es lo que lo separa de un deseo. La lámina siguiente la muestra llena, con el ejemplo del Excel, en la ficha de requisito del proyecto.
+
+### 14. Separar deja una ficha por pedido
+
+![AR-R02 · Anexo D](Presentacion/14-p2.png)
 
 *AR-R02 · Anexo D*
 
-Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido. La ficha del Excel muestra la separación: el pedido con sus palabras, la necesidad, la solución pedida aparte, y el requisito con sus condiciones, sus limitaciones y su medida.
+Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido (formulario F9). La ficha del Excel muestra la separación: el pedido con sus palabras, la necesidad, la solución pedida aparte, y el requisito con sus condiciones, sus limitaciones y su medida. En la ficha completa, el pedido lleva la marca [DICHO]: lo que alguien dijo, textual y con quién lo dijo, frente a [OBSERVADO] y [INFIERO]. Condiciones y limitaciones son las conditions y las constraints de la norma ISO/IEC/IEEE 29148. En el repositorio, todo lo de AN1 sigue igual; cambian el índice y las preguntas abiertas.
 
 ## AN3 Elegir el camino
 
-### 14. AN3 · Elegir el camino
+### 15. AN3 · Elegir el camino
 
-![AR-F03 · §1.3 · Diagrama 4](Presentacion/14-f3.png)
+![AR-F03 · §1.3 · Diagrama 4](Presentacion/15-f3.png)
 
 *AR-F03 · §1.3 · Diagrama 4*
 
-Tercer paso: elegir el camino. Se parte de tres datos: cada cuánto revisa el cliente, qué tan cerrado está el acuerdo y qué sabe hacer el equipo. Con ellos se elige entre los caminos posibles y se deja una hoja de decisión con su porqué y con lo que la haría cambiar. Si cambia lo que la sostenía, se vuelve a decidir.
+Tercer paso: elegir el camino. Se parte de tres datos: cada cuánto revisa el cliente, qué tan cerrado está el acuerdo y qué sabe hacer el equipo. Con ellos se elige entre los caminos posibles y se deja una hoja de decisión con su porqué y con lo que la haría cambiar. Si cambia lo que la sostenía, se vuelve a decidir: en el Diagrama 4, la flecha punteada va del camino elegido a los tres datos. Ágil es la corriente de Scrum y XP; el Proceso Unificado, la cascada y la especificación con un asistente de IA se explican en las láminas que siguen y en §1.3.
 
-### 15. Dónde estás: actividades y caminos
+### 16. Sigas el camino que sigas, estás en el análisis
 
-![AR-S07 · §1.3](Presentacion/15-s07.png)
+![AR-S07 · §1.3](Presentacion/16-s07.png)
 
 *AR-S07 · §1.3*
 
-Las actividades son las mismas en cualquier camino; lo que cambia es cuándo y cómo se hacen. En la cascada los requisitos van todos al principio; en el Proceso Unificado pesan en las primeras fases; en Scrum + XP son historias con criterios. La tabla se lee por filas: estás en el análisis, sigas el camino que sigas.
+Las actividades son las mismas en cualquier camino; lo que cambia es cuándo y cómo se hacen. En la cascada los requisitos van todos al principio; en el Proceso Unificado pesan en las dos primeras fases, inception y elaboration; en Scrum + XP son historias con criterios. La tabla se lee por filas: estás en el análisis, sigas el camino que sigas. Las demás actividades tienen sus capítulos: la planificación y la entrega, el 2; el diseño, el 3 y el 4; la implementación, el 3 y el 5; la prueba, el 3. Ahí se completa cada fila para los tres caminos.
 
-### 16. Cómo se estructura lo ágil
+### 17. Scrum organiza el trabajo; XP dice cómo construir
 
-![AR-S08 · §1.3 · Diagrama 6](Presentacion/16-s08.png)
+![AR-S08 · §1.3 · Diagrama 6](Presentacion/17-s08.png)
 
 *AR-S08 · §1.3 · Diagrama 6*
 
-El Manifiesto Ágil da los valores; debajo hay dos marcos distintos: Scrum, que organiza el trabajo, y XP, que dice cómo se construye. Las historias vienen de la planificación de XP; Scrum tiene artefactos pero no dice cómo escribir los ítems. TDD viene de probar, y BDD llegó después, en 2006. Opinión del documento: el ADR no aparece porque es de arquitectura.
+El Manifiesto Ágil da los valores; debajo hay dos marcos distintos: Scrum, que organiza el trabajo, y XP, que dice cómo se construye. Las historias vienen de la planificación de XP; Scrum tiene artefactos pero no dice cómo escribir los ítems. TDD viene de probar: escribir la prueba antes que el código. En el Diagrama 6 hay dos cosas más, que no hacen a la idea: BDD, de 2006, que surgió de prácticas ágiles establecidas y escribe los criterios como Dado / Cuando / Entonces; y, en opinión del documento, el ADR no está en el árbol porque no es una práctica ágil, sino de arquitectura (§3.3).
 
-### 17. Cuándo se plantean los requisitos
+### 18. El camino decide cuándo se detalla cada requisito
 
-![AR-S09 · §1.3 · Diagrama 7](Presentacion/17-s09.png)
+![AR-S09 · §1.3 · Diagrama 7](Presentacion/18-s09.png)
 
 *AR-S09 · §1.3 · Diagrama 7*
 
-El mismo requisito vive distinto en cada camino. En la cascada se escribe entero al principio y se confirma al final. En el Proceso Unificado la unidad es el caso de uso, que se detalla de fase en fase. En lo ágil la unidad es la historia: está en el backlog desde el principio, se refina justo antes de construirla y se aclara conversando. Si los requisitos cambian, cada camino vuelve atrás a su manera.
+Un mismo eje de tiempo, del inicio al fin del proyecto, y en cada carril sólo el momento en que se detallan los requisitos, en azul. En la cascada, todos al principio: Royce pone dos niveles de requisitos, del sistema y del software, antes del análisis, el diseño, el código y la prueba; se detallan antes del diseño, todos juntos, y la confirmación se fija en la prueba, al final. En el Proceso Unificado, sobre todo al principio y refinados en cada iteración: los casos de uso críticos en inception (inicio); la mayoría, en detalle, en elaboration (elaboración); el resto en construction (construcción), donde cada iteración detalla los casos de uso que le tocan y los verifica en el test model; en transition (transición) ya no se detallan. Los bloques bajos de construction siguen la figura 4 del artículo del Proceso Unificado, donde la curva de requirements es alta en inception y elaboration y baja en construction y transition; el artículo aclara que esas curvas son aproximadas. En lo ágil, todo el tiempo, y el detalle justo antes de construir: la historia está en el Product Backlog desde el principio, se detalla en el refinamiento y en la Sprint Planning, justo antes de construirla, y durante el sprint se aclara conversando; la confirmación se fija al empezar la iteración. La unidad también cambia: la especificación de requisitos en la cascada, el caso de uso en el Proceso Unificado, la historia en lo ágil. Si los requisitos cambian, cada camino vuelve atrás a su manera: la cascada vuelve al origen; el Proceso Unificado los refina en la iteración siguiente; lo ágil reordena o ajusta el backlog. El camino decide cómo escribís los requisitos y cuándo los detallás. Los eventos de Scrum, en el original: Product Backlog, refinamiento, Sprint Planning, Sprint y Sprint Review. Ejemplo en el ABM (ilustrativo): en la cascada, los cuatro casos de uso y las reglas R1 a R6 se escriben enteros antes de diseñar nada. En el Proceso Unificado, el caso de uso de la carga, CU-01, aparece en inception entre los críticos; en elaboration se escribe con sus extensiones 2a y 3a, y en la iteración que lo construye se especifica en detalle y se prueba. En lo ágil, la historia de la carga, H1, está en el backlog; en el refinamiento se le agregan sus criterios, E1 a E4; en la Sprint Planning se la elige, y durante el sprint la conversación puede descubrir una regla nueva, que vuelve al backlog o se aclara con el Product Owner.
 
-### 18. El proyecto después de elegir el camino
+### 19. Una sola hoja decide cómo se escribe todo lo que sigue
 
-![AR-R03 · Anexo D](Presentacion/18-p3.png)
+![AR-R03 · Anexo D](Presentacion/19-p3.png)
 
 *AR-R03 · Anexo D*
 
-Elegir el camino deja una sola hoja, 03-camino.md, pero decide cómo se escribe todo lo que sigue. La decisión del ejercicio es Scrum + XP, con su porqué, sus consecuencias y lo que la haría cambiar.
+Elegir el camino deja una sola hoja, 03-camino.md (formulario F10), pero decide cómo se escribe todo lo que sigue: las consecuencias dicen qué forma toman los requisitos y cuándo se detallan. La decisión del ejercicio es Scrum + XP, con su porqué, sus consecuencias y lo que la haría cambiar. En el repositorio, todo lo de AN1 y AN2 sigue igual; cambia el índice.
 
 ## AN4 Escribir historias con criterios
 
-### 19. AN4 · Escribir los requisitos
+### 20. AN4 · Una sesión de ejemplos, una hoja por historia
 
-![AR-F04 · §1.4 · Diagrama 8](Presentacion/19-f4.png)
+![AR-F04 · §1.4 · Diagrama 8](Presentacion/20-f4.png)
 
 *AR-F04 · §1.4 · Diagrama 8*
 
-Cuarto paso: escribir. Con las fichas y el camino elegido se arma una sesión de ejemplos con quien sabe del tema. De ahí salen las historias y sus criterios de aceptación, ejemplos con números, que se juntan en una hoja por historia. La sesión también alimenta otros pasos: las frases que valen siempre van a las reglas, los tiempos y volúmenes a la arquitectura, y las tarjetas rojas a las preguntas abiertas.
+Cuarto paso: escribir. Con las fichas y el camino elegido se arma una sesión de ejemplos con quien sabe del tema. De ahí salen las historias y sus criterios de aceptación, ejemplos con números, que se juntan en una hoja por historia. La sesión también alimenta otros pasos: las frases que valen siempre van a las reglas, los tiempos y volúmenes a la arquitectura, y las tarjetas rojas, las preguntas que nadie pudo responder, a las preguntas abiertas. Las tarjetas rojas se ven en la lámina de Example Mapping.
 
-### 20. Historia, criterios y caso de uso
+### 21. Una historia se confirma con ejemplos que se pueden probar
 
-![AR-S10 · §1.4](Presentacion/20-s10.png)
+![AR-S10 · §1.4](Presentacion/21-s10.png)
 
 *AR-S10 · §1.4*
 
-Los tres aspectos de una historia, según Jeffries: la tarjeta, la conversación y la confirmación. La tarjeta H1 dice quién, qué y para qué; la conversación la aclara; la confirmación son los criterios E1 a E4, escritos como Dado, Cuando, Entonces. Si el camino fuera el Proceso Unificado, lo mismo se escribiría como el caso de uso CU-01.
+Los tres aspectos de una historia, según Jeffries: la tarjeta, la conversación y la confirmación. La tarjeta H1 dice quién, qué y para qué; la conversación la aclara; la confirmación son los criterios E1 a E4, escritos como Dado, Cuando, Entonces. Acá se ve E2, uno de los cuatro. Si el camino fuera el Proceso Unificado, lo mismo se escribiría como el caso de uso CU-01, con su escenario principal y sus extensiones: es la bifurcación del Proceso Unificado.
 
-### 21. Example Mapping: el caso del Excel
+### 22. Example Mapping: el caso del Excel
 
-![AR-S11 · §1.4](Presentacion/21-s11.png)
+![AR-S11 · §1.4](Presentacion/22-s11.png)
 
 *AR-S11 · §1.4*
 
 Example Mapping, la técnica de Wynne, sobre la historia de la planilla. Cada color es un tipo de tarjeta: la historia en amarillo, la regla en azul, los ejemplos en verde y las preguntas en rojo. La mesa misma informa: muchas rojas dicen que falta aprender; muchas azules, que la historia es grande.
 
-### 22. El proyecto después de escribir
+### 23. Cada historia apunta a de dónde sale y a sus reglas
 
-![AR-R04 · Anexo D](Presentacion/22-p4.png)
+![AR-R04 · Anexo D](Presentacion/23-p4.png)
 
 *AR-R04 · Anexo D*
 
-Escribir deja la carpeta 04-historias, con una hoja por historia. La hoja de H1 tiene la forma quién, qué y para qué, dice de qué ficha y de qué entrevista sale, y apunta a sus criterios y a sus reglas por número.
+Escribir deja la carpeta 04-historias, con una hoja por historia (formulario F11). La hoja de H1 tiene la forma quién, qué y para qué, dice de qué ficha y de qué entrevista sale, y apunta a sus criterios y a sus reglas por número: eso es la trazabilidad. En la hoja completa: «Sale de: ficha de requisito n.º 2 (hoja 22); hoja 8 (entrevista 2, administración)» y «Reglas: R1, R2, R3 y R6 (§1.5)»; las reglas se escriben en el paso siguiente, AN5. En el repositorio, todo lo de AN1 a AN3 sigue igual; cambian el índice, con el estado de las fichas, y las preguntas abiertas.
 
 ## AN5 Reglas del negocio
 
-### 23. AN5 · Reglas de negocio
+### 24. AN5 · Reglas de negocio
 
-![AR-F05 · §1.5 · Diagrama 9](Presentacion/23-f5.png)
+![AR-F05 · §1.5 · Diagrama 9](Presentacion/24-f5.png)
 
 *AR-F05 · §1.5 · Diagrama 9*
 
-Quinto paso: las reglas. Se juntan las frases que valen siempre, salidas de los criterios y de las entrevistas, y cada una se escribe como enunciado, no como instrucción. Para cada regla se anota de dónde sale, quién la fija, para quién vale y cada cuánto cambia. El producto es una lista numerada: las historias la nombran por número y el capítulo 3 decide dónde vive cada regla.
+Quinto paso: las reglas. Se juntan las frases que valen siempre, salidas de los criterios y de las entrevistas, y cada una se escribe como enunciado, no como instrucción: «el DNI tiene 7 u 8 dígitos», y no «si tiene menos de 7, mostrar un error»; la lámina de la regla con enunciado propio lo muestra. Para cada regla se anota de dónde sale, quién la fija, para quién vale y cada cuánto cambia. El producto es una lista numerada: las historias la nombran por número y el capítulo 3 decide dónde vive cada regla.
 
-### 24. La regla tiene enunciado propio
+### 25. La regla tiene enunciado propio
 
-![AR-S12 · §1.5](Presentacion/24-s12.png)
+![AR-S12 · §1.5](Presentacion/25-s12.png)
 
 *AR-S12 · §1.5*
 
 Una regla es algo que el negocio sostiene siempre, y conviene escribirla como enunciado y no como instrucción: «el DNI tiene 7 u 8 dígitos» en lugar de «si tiene menos de 7, mostrar un error». Escrita aparte, R2 vale para la carga y para la modificación; si viviera dentro del procedimiento de carga, la modificación podría saltearla.
 
-### 25. El proyecto después de las reglas
+### 26. Cada regla dice de dónde sale, quién la fija y cuándo cambia
 
-![AR-R05 · Anexo D](Presentacion/25-p5.png)
+![AR-R05 · Anexo D](Presentacion/26-p5.png)
 
 *AR-R05 · Anexo D*
 
-Las reglas viven en una sola hoja, 05-reglas.md, cada una con su número. RF2 muestra lo que se anota de cada regla: de dónde sale, quién la fija, para quién vale, en qué historia aparece y cada cuánto cambia.
+Las reglas viven en una sola hoja, 05-reglas.md (formulario F12), cada una con su número. RF2 muestra lo que se anota de cada regla: de dónde sale, quién la fija, para quién vale, en qué historia aparece y cada cuánto cambia. RF es la serie de las reglas de los recibos, RF1 a RF6; R1 a R6 son las de los clientes. En la hoja completa, con sus códigos: «Sale de: hoja 3 (entrevista 1, la gerente), parte 5; recibo mayorista D3»; «La fija: la norma del impuesto (D4)»; «Aparece en: el recibo (H8)». En el repositorio, todo lo de AN1 a AN4 sigue igual; cambian el índice y las preguntas abiertas.
 
 ## AN6 Requisitos que pesan en la arquitectura
 
-### 26. AN6 · Los requisitos que pesan en la arquitectura
+### 27. AN6 · Los requisitos que pesan en la arquitectura
 
-![AR-F06 · §1.6 · Diagrama 10](Presentacion/26-f6.png)
+![AR-F06 · §1.6 · Diagrama 10](Presentacion/27-f6.png)
 
 *AR-F06 · §1.6 · Diagrama 10*
 
-Sexto paso: los requisitos que pesan en la arquitectura. Se buscan en lo ya escrito, las condiciones con números, los criterios de tiempo y volumen y las reglas que cambian seguido, y se completan en una charla con quien mantiene el servidor. Cada uno se escribe como escenario medible, en seis partes, y la hoja dice qué decisión provoca: esas decisiones se toman en los capítulos 3 y 4.
+Sexto paso: los requisitos que pesan en la arquitectura. Se buscan en lo ya escrito, las condiciones con números, los criterios de tiempo y volumen y las reglas que cambian seguido, y se completan en una charla con quien mantiene el servidor. Pesan los que obligan a decidir cómo está armado el sistema: volúmenes, tiempos de respuesta, partes que comparten datos, cosas que vienen «más adelante». Cada uno se escribe como escenario medible, en seis partes (la lámina siguiente las muestra), y la hoja dice qué decisión provoca: esas decisiones se toman en los capítulos 3 y 4.
 
-### 27. Del criterio al quality scenario
+### 28. El criterio que pesa se escribe como escenario de calidad
 
-![AR-S13 · §1.6](Presentacion/27-s13.png)
+![AR-S13 · §1.6](Presentacion/28-s13.png)
 
 *AR-S13 · §1.6*
 
-Un criterio de aceptación con números puede pesar en la arquitectura: es un ASR. El de la planilla se reescribe como escenario de calidad en seis partes: quién lo dispara, qué pide, en qué situación, sobre qué parte, qué responde el sistema y cómo se mide. La decisión que provoca, cómo se hacen las tareas largas, queda en el ADR-0002 del capítulo 3.
+Un criterio de aceptación con números puede pesar en la arquitectura: es un ASR, un requisito arquitectónicamente significativo (Architecturally Significant Requirement), con un efecto medible sobre la arquitectura y la calidad del sistema. El de la planilla se reescribe como escenario de calidad (quality scenario) en seis partes: quién lo dispara, qué pasa, en qué contexto, qué parte del sistema se ve afectada, qué hace el sistema y cómo se mide. El millón de filas es el caso «si son más» del criterio: más de 50 000. La decisión que provoca, cómo se hacen las tareas largas, queda en el ADR-0002 del capítulo 3 (§3.3).
 
-### 28. El proyecto después de los requisitos que pesan
+### 29. Cada requisito que pesa dice qué decisión provoca
 
-![AR-R06 · Anexo D](Presentacion/28-p6.png)
+![AR-R06 · Anexo D](Presentacion/29-p6.png)
 
 *AR-R06 · Anexo D*
 
-Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md. Cada uno dice de dónde sale, su escenario medible y la decisión que provoca: la planilla del mes lleva a decidir cómo se hacen las tareas largas, y las dos aplicaciones, si son una o varias. Lo pendiente queda anotado con su pregunta abierta: cambian el índice y las preguntas abiertas de números, P5 y P9.
+Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md (formulario F13). Cada uno dice de dónde sale, su escenario medible y la decisión que provoca: la planilla del mes lleva a decidir cómo se hacen las tareas largas, y las dos aplicaciones, si el portal de los clientes y la herramienta de administración son una aplicación o varias. En la hoja completa, la planilla «Sale de: ficha de requisito n.º 1 (hoja 21); historia H5»; su escenario sigue: con el portal en uso, el portal sigue respondiendo; la decisión se toma después, en un ADR (§3.3), y lo pendiente es la pregunta abierta P5, cuántos clientes hay. Lo pendiente queda anotado con su pregunta abierta: cambian el índice y las preguntas abiertas de números, P5 y P9. Todo lo de AN1 a AN5 sigue igual.
 
 ## AN7 Validar con el cliente
 
-### 29. AN7 · Validar con el cliente
+### 30. AN7 · Validar con el cliente
 
-![AR-F07 · §1.7 · Diagrama 11](Presentacion/29-f7.png)
+![AR-F07 · §1.7 · Diagrama 11](Presentacion/30-f7.png)
 
 *AR-F07 · §1.7 · Diagrama 11*
 
 Séptimo y último paso del análisis: validar. Primero se verifica que cada requisito esté bien formado; después, una reunión con quien usa cada cosa, con ejemplos y no leyendo el documento. Lo aprobado queda en un acta fechada: el baseline. Lo que aparece en la reunión vuelve al paso que corresponde: un pedido nuevo a separar, un ejemplo que no coincide a escribir, una regla discutida a las reglas.
 
-### 30. Verificar, validar, baseline
+### 31. Verificar, validar, baseline
 
-![AR-S14 · §1.7 · Diagrama 12](Presentacion/30-s14.png)
+![AR-S14 · §1.7 · Diagrama 12](Presentacion/31-s14.png)
 
 *AR-S14 · §1.7 · Diagrama 12*
 
 Dos controles distintos antes del baseline. Verificar es confirmar que el requisito está bien escrito; validar es confirmar con quien lo va a usar que es lo que necesita. Si falta algo, se vuelve a la conversación. Lo aprobado y fechado es el baseline.
 
-### 31. El proyecto al terminar el análisis
+### 32. El análisis cierra con lo aprobado, fechado y marcado
 
-![AR-R07 · Anexo D](Presentacion/31-p7.png)
+![AR-R07 · Anexo D](Presentacion/32-p7.png)
 
 *AR-R07 · Anexo D*
 
-El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó y qué se aprobó, ahora también el objetivo y el alcance en su versión 2. El pedido nuevo entra como C3 al registro de cambios. De las preguntas abiertas, P5 y P9 dicen quién las trae, y P10 y P12 siguen abiertas: se responden antes de las historias que las necesitan. El baseline es la lista de cada pieza con su hoja y su versión, y la etiqueta analisis-baseline se pone en el mismo cambio guardado que el acta.
+El análisis cierra con el acta de validación, en 07-validacion (formulario F14). Dice quién vino, qué se revisó y qué se aprobó. Lo que se revisó: el objetivo y el alcance, versión 2 (hoja 18); H1 a H8 con sus ejemplos; la lista de reglas (hoja 30); los requisitos que pesan en la arquitectura (hoja 32). Lo aprobado: el objetivo y el alcance, versión 2; H1, H5 y H8, con sus ejemplos; H2 a H4, H6 y H7 como enunciado (sus criterios se escriben en el refinamiento); reglas R1 a R6 y RF1 a RF6. El baseline, la línea base, es lo aprobado al 27/3: la lista de cada pieza con su hoja, su versión y su nivel. La etiqueta (en git, un tag) analisis-baseline se pone en el mismo cambio guardado que el acta, para volver a él. El pedido nuevo entra como C3 al registro de cambios (hoja 16), no a la línea base; si se aprueba, va al paso 2 como ficha nueva. De las preguntas abiertas, P5 y P9 dicen quién las trae, y P10 y P12 siguen abiertas: se responden antes de las historias que las necesitan. Todo lo de AN1 a AN6 sigue igual; cambian el índice, con el estado de cada pieza, las preguntas abiertas y el registro de cambios.
 
-### 32. El análisis en el tiempo
+### 33. El índice es la única línea de tiempo del análisis
 
-![AR-R28 · Anexo D · F2](Presentacion/32-p8.png)
+![AR-R28 · Anexo D · F2](Presentacion/33-p8.png)
 
 *AR-R28 · Anexo D · F2*
 
-La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada número es una hoja del índice F2. La encuesta Q01 (hoja 11), el registro de cambios del análisis (hoja 16) y el acta con el baseline (hoja 35) son hojas nuevas; el mapa de interesados y el objetivo y el alcance cambian de versión en el mismo archivo, con su historial. El índice es la única línea de tiempo de la carpeta.
+La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada número es una hoja del índice F2. La encuesta Q01 (hoja 11), el registro de cambios del análisis (hoja 16) y el acta con el baseline (hoja 35) son hojas nuevas; el mapa de interesados y el objetivo y el alcance cambian de versión en el mismo archivo, con su historial. El índice es la única línea de tiempo de la carpeta: cada fila dice qué nació ese día. La barra gruesa del eje es la encuesta, abierta del 6/3 al 9/3. Las cajas de los pasos muestran cuánto duró cada uno: AN1, escuchar, es el más largo, del 2/3 al 13/3.
 
 ## Del negocio al software: los cuatro documentos de la norma
 
-### 33. Del negocio al software
+### 34. El mismo pedido, en cuatro niveles: del negocio al software
 
-![AR-S15 · §1.8 · Diagrama 14](Presentacion/33-s15.png)
+![AR-S15 · §1.8 · Diagrama 14](Presentacion/34-s15.png)
 
 *AR-S15 · §1.8 · Diagrama 14*
 
-Cierre del capítulo: el vocabulario de la norma ISO/IEC/IEEE 29148. Cuatro documentos, del negocio al software, y el mismo pedido del ejercicio en cada nivel: facturar a tiempo, la planilla de clientes activos, la exportación con su cola y su aviso, y los campos y cifras que se programan. Cada nivel traza hacia arriba, hasta el problema del negocio.
+Cierre del capítulo: el vocabulario de la norma ISO/IEC/IEEE 29148. Cuatro documentos, del negocio al software, y el mismo pedido del ejercicio en cada nivel: facturar a tiempo, la planilla de clientes activos, la exportación con su cola y su aviso, y los campos y cifras que se programan. Cada nivel traza hacia arriba, hasta el problema del negocio: cada requisito apunta al del nivel de arriba que lo justifica. Los cuatro documentos de la norma son Business, Stakeholder, System y Software requirements specification.

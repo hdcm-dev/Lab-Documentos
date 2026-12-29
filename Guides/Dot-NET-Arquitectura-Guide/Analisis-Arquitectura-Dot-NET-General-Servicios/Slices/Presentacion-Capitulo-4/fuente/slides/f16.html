@@ -1,34 +1,31 @@
 <section id="f16" lang="es">
 <p class="ojo">Diagrama 31 · capítulo 4 · el despliegue, paso a paso</p>
-<h2>DI4 · La decisión de despliegue</h2>
+<h2>DI4: de lo que comparten las aplicaciones al ADR-0004</h2>
 <svg class="pin" style="left:128px;top:250px" width="440" height="600" viewBox="0 0 440 600" aria-label="La zona de diseño y código del Diagrama 1: una línea une DI1 con DI2, DI3, IM1, IM2, IM3 e IM4; otra va de DI1 a DI4, que se abre en el panel de la derecha."><g fill="none" stroke-width="3"><path d="M204 51 V471" stroke="#C3CBD4"/><path d="M24 51 H8 V541 H24" stroke="#C3CBD4"/><path d="M384 541 H432" stroke="#2D5F8B"/></g></svg>
 <div class="riel" style="left:152px;top:270px;height:62px;padding:3px 12px"><p style="line-height:1.05">DI1 Decidir la arquitectura (ADR)</p></div>
-<div class="riel" style="left:152px;top:340px;height:62px;padding:3px 12px"><p style="line-height:1.05">DI2 Esqueleto del proyecto</p></div>
-<div class="riel" style="left:152px;top:410px;height:62px;padding:3px 12px"><p style="line-height:1.05">DI3 Traslado a clases y métodos</p></div>
-<div class="riel" style="left:152px;top:480px;height:62px;padding:3px 12px"><p style="line-height:1.05">IM1 Pruebas desde los criterios</p></div>
-<div class="riel" style="left:152px;top:550px;height:62px;padding:3px 12px"><p style="line-height:1.05">IM2 Dominio y casos de uso</p></div>
-<div class="riel" style="left:152px;top:620px;height:62px;padding:3px 12px"><p style="line-height:1.05">IM3 Persistencia · cap. 5</p></div>
-<div class="riel" style="left:152px;top:690px;height:62px;padding:3px 12px"><p style="line-height:1.05">IM4 Las aplicaciones: API y Blazor</p></div>
+<div class="riel" style="left:152px;top:340px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">DI2</p></div>
+<div class="riel" style="left:152px;top:410px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">DI3</p></div>
+<div class="riel" style="left:152px;top:480px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">IM1</p></div>
+<div class="riel" style="left:152px;top:550px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">IM2</p></div>
+<div class="riel" style="left:152px;top:620px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">IM3</p></div>
+<div class="riel" style="left:152px;top:690px;height:62px;padding:3px 12px;border-color:#D5DAE1;background:#F6F4EF"><p style="line-height:1.05;color:#5F6775">IM4</p></div>
 <div class="riel aca" style="left:152px;top:760px;height:62px;padding:3px 12px"><p class="ra" style="line-height:1.05">DI4 Despliegue · cap. 4</p></div>
 <div class="panel" style="left:560px;width:1232px;height:552px">
-<svg class="pin" style="left:0;top:0" width="1226" height="546" viewBox="0 0 1226 546" aria-label="Dentro de DI4: de lo que comparten las aplicaciones a las tres opciones, de las opciones al contrato que une a las piezas y del contrato al ADR-0004. Una flecha punteada vuelve del ADR-0004 a lo que comparten las aplicaciones.">
+<svg class="pin" style="left:0;top:0" width="1226" height="546" viewBox="0 0 1226 546" aria-label="Dentro de DI4: el capítulo 3 entra a lo que comparten las aplicaciones; de ahí a las tres opciones, de las opciones al contrato que une a las piezas y del contrato al ADR-0004, que sale al capítulo 5. Una flecha punteada vuelve del ADR-0004 a lo que comparten las aplicaciones: las preguntas abiertas, al negocio y a quien mantiene el servidor.">
 <defs><marker id="mf16" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="mf16p" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
-<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M572 123 H652" marker-end="url(#mf16)"/><path d="M926 180 V232" marker-end="url(#mf16)"/><path d="M656 293 H576" marker-end="url(#mf16)"/></g>
-<path d="M302 236 V184" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#mf16p)"/>
+<g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M150 104 V132" marker-end="url(#mf16)"/><path d="M572 192 H652" marker-end="url(#mf16)"/><path d="M926 248 V340" marker-end="url(#mf16)"/><path d="M656 394 H576" marker-end="url(#mf16)"/><path d="M150 444 V476" marker-end="url(#mf16)"/></g>
+<path d="M100 344 V252" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#mf16p)"/>
 </svg>
-<p class="tit">DI4 La decisión de despliegue · estás acá</p>
-<div class="nodo" style="left:32px;top:66px;width:540px;height:114px"><p>1. Lo que comparten las aplicaciones: clientes y reglas (paso 6 del análisis)</p></div>
-<div class="nodo" style="left:656px;top:66px;width:540px;height:114px"><p>2. Tres opciones: A, el núcleo en cada aplicación; B, un servidor con API; C, una sola aplicación</p></div>
-<div class="nodo" style="left:656px;top:236px;width:540px;height:114px"><p>3. El contrato que une a las piezas y cómo se cambia sin romper</p></div>
-<div class="nodo" style="left:32px;top:236px;width:540px;height:114px;border-color:#2D5F8B"><p><b>4. El ADR-0004: la decisión o sus preguntas abiertas</b></p></div>
-<p class="vuelta">Vuelta atrás, entrada y salida</p>
-<div class="chips">
-<p class="chip">preguntas abiertas: al negocio y a quien mantiene el servidor<span class="a"> · 4 → 1</span></p>
-<p class="chip" style="border-style:solid">Capítulo 3: el núcleo y dos aplicaciones (ADR-0001)<span class="a"> · → 1</span></p>
-<p class="chip" style="border-style:solid">Capítulo 5: la persistencia<span class="a"> · 4 →</span></p>
+<p class="tit">estás acá</p>
+<p class="chip pin" style="left:32px;top:56px;border-style:solid">Capítulo 3: el núcleo y dos aplicaciones</p>
+<div class="nodo" style="left:32px;top:136px;width:540px;height:112px"><p>1. Lo que comparten las aplicaciones: clientes y reglas</p></div>
+<div class="nodo" style="left:656px;top:136px;width:540px;height:112px"><p>2. Tres opciones: A, el núcleo en cada aplicación; B, un servidor con API; C, una sola aplicación</p></div>
+<p class="pin" style="left:124px;top:262px;width:440px;font-size:24px;line-height:1.2;font-style:italic;color:#4B5565">preguntas abiertas: al negocio y a quien mantiene el servidor</p>
+<div class="nodo" style="left:656px;top:344px;width:540px;height:100px"><p>3. El contrato que une a las piezas y cómo se cambia sin romper</p></div>
+<div class="nodo" style="left:32px;top:344px;width:540px;height:100px;border-color:#2D5F8B"><p><b>4. El ADR-0004: la decisión o sus preguntas abiertas</b></p></div>
+<p class="chip pin" style="left:32px;top:480px;border-style:solid">Capítulo 5: la persistencia</p>
 </div>
-</div>
-<p class="ley">Esquemática: el riel es la zona de diseño y código del Diagrama 1, donde DI4 sale de DI1. Fuente: Diagrama 31, capítulo 4. Punteada: la vuelta atrás; con borde lleno, la entrada y la salida.</p>
-<div class="pie"><p>AR-F16 · capítulo 4 · Diagrama 31</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>El paso del despliegue, el único del capítulo, sale de DI1 en la zona de diseño y código. Se parte de lo que comparten las aplicaciones, los clientes y las reglas; se pasa a las tres opciones, A, B y C, y al contrato que une a las piezas y cómo se cambia sin romper. El producto es el ADR-0004, con la decisión o sus preguntas abiertas, que se responden con el negocio y con quien mantiene el servidor. Después sigue el capítulo 5, la persistencia.</aside>
+<p class="ley">Esquemática: el riel es la zona de diseño y código del Diagrama 1, donde DI4 sale de DI1. Fuente: Diagrama 31, capítulo 4. Punteada: la vuelta atrás.</p>
+<div class="pie"><p>AR-F16 · capítulo 4 · Diagrama 31</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>El paso del despliegue, el único del capítulo, sale de DI1 en la zona de diseño y código; los demás pasos del riel ya los nombra AR-S00. Entra el capítulo 3, con el núcleo y dos aplicaciones (el ADR-0001). Se parte de lo que comparten las aplicaciones, los clientes y las reglas, que viene del paso 6 del análisis; se pasa a las tres opciones, A, B y C, y al contrato que une a las piezas y cómo se cambia sin romper. El producto es el ADR-0004, con la decisión o sus preguntas abiertas; la flecha punteada es la vuelta: las preguntas abiertas se responden con el negocio y con quien mantiene el servidor. Las fichas con borde lleno son la entrada y la salida. Después sigue el capítulo 5, la persistencia.</aside>
 </section>

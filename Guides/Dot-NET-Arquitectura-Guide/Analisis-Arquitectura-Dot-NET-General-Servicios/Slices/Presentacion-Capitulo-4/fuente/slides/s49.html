@@ -1,19 +1,39 @@
 <section id="s49" lang="es">
 <p class="ojo">§4.8 · DI4 La decisión de despliegue</p>
-<h2>Preguntas abiertas</h2>
-<p class="preg">¿Qué falta saber para cerrar la decisión?</p>
-<div class="cuerpo col" style="gap:22px">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 28px">
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">1</p><p class="t" style="font-size:28px">¿Va a haber una app móvil u otro cliente fuera de la web propia? ¿Para cuándo?</p></div>
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">2</p><p class="t" style="font-size:28px">¿Todas las vistas van a ser Blazor Interactive Server?</p></div>
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">3</p><p class="t" style="font-size:28px">¿Qué eventos en tiempo real hacen falta, y entre quiénes?</p></div>
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">4</p><p class="t" style="font-size:28px">¿Cuántas instancias va a tener cada pieza?</p></div>
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">5</p><p class="t" style="font-size:28px">¿Uno o varios equipos?</p></div>
-<div class="caja z1" style="flex-direction:row;align-items:center;gap:22px;padding:12px 24px;height:104px"><p class="t" style="font-size:44px;font-weight:700;color:#2D5F8B">6</p><p class="t" style="font-size:28px">¿El Admin tiene que quedar aislado en la red, separado de lo público?</p></div>
-</div>
-<div class="caja z4" style="padding:18px 28px;gap:6px;border:3px solid #2D5F8B"><h3 style="color:#2D5F8B">¿Por qué ADR-0004 queda <i>proposed</i>?</h3><p class="t" style="font-size:28px">Porque la decisión depende de datos que todavía no se tienen (§4.8). Un ADR también registra lo que falta saber.</p></div>
-</div>
-<p class="ley">Fuente: §4.8 del documento y la pregunta de repaso 5 del capítulo 4.</p>
-<div class="pie"><p>AR-S49 · §4.8</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
-<aside>Lo que falta saber para cerrar la decisión: si habrá una app móvil u otro cliente, si todas las vistas van a ser Blazor Interactive Server, qué eventos en tiempo real hacen falta, cuántas instancias tendrá cada pieza, si hay uno o varios equipos y si el Admin tiene que quedar aislado en la red. Las preguntas abiertas se responden con el negocio y con quien mantiene el servidor. Mientras falten datos, el ADR-0004 queda proposed: un ADR también registra lo que falta saber.</aside>
+<h2>Faltan seis datos: el ADR-0004 queda proposed (propuesto)</h2>
+<p class="preg">¿Qué falta saber para cerrar la decisión, y qué cambia cada respuesta?</p>
+<p class="pin rot" style="left:1220px;top:296px">Qué cambia la respuesta</p>
+<svg class="pin" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-label="Seis preguntas, cada una con una flecha a lo que cambia su respuesta: la 1, si es B o C; la 2, el costo de SignalR en B; la 3, el canal compartido; la 4, sticky sessions y backplane; la 5, cuántas unidades de despliegue; la 6, un requisito de seguridad.">
+<defs><marker id="ms49" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M1132 370 H1212" marker-end="url(#ms49)"/>
+<path d="M1132 442 H1212" marker-end="url(#ms49)"/>
+<path d="M1132 514 H1212" marker-end="url(#ms49)"/>
+<path d="M1132 586 H1212" marker-end="url(#ms49)"/>
+<path d="M1132 658 H1212" marker-end="url(#ms49)"/>
+<path d="M1132 730 H1212" marker-end="url(#ms49)"/>
+</g>
+</svg>
+<p class="pin" style="left:128px;top:340px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">1</p>
+<div class="pin caja z1" style="left:188px;top:338px;width:944px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">¿Habrá una app móvil u otro cliente fuera de la web propia?</p></div>
+<div class="pin caja blanco" style="left:1216px;top:338px;width:576px;height:64px;padding:4px 20px;justify-content:center;border-color:#2D5F8B"><p class="t" style="font-size:26px;font-weight:700;color:#2D5F8B">¿B o C?</p></div>
+<p class="pin" style="left:128px;top:412px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">2</p>
+<div class="pin caja z1" style="left:188px;top:410px;width:944px;height:64px;padding:2px 20px;gap:0;justify-content:center"><p class="t" style="font-size:26px;line-height:1.15">¿Todas las vistas van a ser Blazor Interactive Server?</p><p class="t" style="font-size:22px;line-height:1.15;color:#4B5565">vistas renderizadas en el servidor</p></div>
+<div class="pin caja blanco" style="left:1216px;top:410px;width:576px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">el costo de SignalR en B</p></div>
+<p class="pin" style="left:128px;top:484px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">3</p>
+<div class="pin caja z1" style="left:188px;top:482px;width:944px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">¿Qué eventos en tiempo real hacen falta, y entre quiénes?</p></div>
+<div class="pin caja blanco" style="left:1216px;top:482px;width:576px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">el canal compartido</p></div>
+<p class="pin" style="left:128px;top:556px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">4</p>
+<div class="pin caja z1" style="left:188px;top:554px;width:944px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">¿Cuántas instancias va a tener cada pieza?</p></div>
+<div class="pin caja blanco" style="left:1216px;top:554px;width:576px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">sticky sessions y backplane</p></div>
+<p class="pin" style="left:128px;top:628px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">5</p>
+<div class="pin caja z1" style="left:188px;top:626px;width:944px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">¿Uno o varios equipos?</p></div>
+<div class="pin caja blanco" style="left:1216px;top:626px;width:576px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">cuántas unidades de despliegue</p></div>
+<p class="pin" style="left:128px;top:700px;width:48px;font-size:40px;font-weight:700;line-height:60px;color:#2D5F8B;text-align:center">6</p>
+<div class="pin caja z1" style="left:188px;top:698px;width:944px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">¿El Admin tiene que quedar aislado en la red?</p></div>
+<div class="pin caja blanco" style="left:1216px;top:698px;width:576px;height:64px;padding:4px 20px;justify-content:center"><p class="t" style="font-size:26px">un requisito de seguridad</p></div>
+<div class="pin caja z4" style="left:128px;top:780px;width:1664px;height:52px;padding:4px 24px;flex-direction:row;align-items:center;gap:14px;border:3px solid #2D5F8B"><p class="t" style="font-size:26px">Un ADR también registra lo que falta saber.</p></div>
+<p class="ley">Fuente: §4.8 del documento y la pregunta de repaso 5 del capítulo 4. Lo que cambia cada respuesta: §4.7, §4.8, §4.5.3, §4.5.5 y «Los casos difíciles».</p>
+<div class="pie"><p>AR-S49 · §4.8</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Para cerrar la decisión faltan seis datos, y mientras falten el ADR-0004 queda proposed, propuesto: los interesados todavía no lo acordaron. Un ADR también registra lo que falta saber. Cada pregunta cambia algo distinto. La 1, si habrá una app móvil u otro cliente fuera de la web propia, y para cuándo, elige entre B y C: es la primera condición de §4.7. La 2, si todas las vistas van a ser Blazor Interactive Server, es decir, renderizadas en el servidor, cambia el costo de SignalR en B: los dos saltos del Diagrama 37. La 3, qué eventos en tiempo real hacen falta y entre quiénes, por ejemplo Admin → Portal o backend → usuario, dice si hace falta un canal compartido (§4.5.3). La 4, cuántas instancias tendrá cada pieza: con más de una hacen falta sticky sessions y backplane. La 5, uno o varios equipos: con un equipo chico, en opinión del documento, partir el sistema en muchas unidades de despliegue suele costar más de lo que aporta (§4.5.5). La 6, si el Admin tiene que quedar aislado en la red, separado de lo público, se trata como un requisito de seguridad y va a la hoja de los requisitos que pesan en la arquitectura; no obliga a B, porque en C el mismo artefacto se puede desplegar dos veces con distinta configuración (§4.7, punto 4). Las preguntas se responden con el negocio y con quien mantiene el servidor.</aside>
 </section>

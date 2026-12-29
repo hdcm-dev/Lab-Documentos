@@ -29,6 +29,6 @@
 <p class="t" style="font-size:26px">Cockburn le encuentra una sola causa: <span style="font-style:italic">«el entrelazado entre la lógica del negocio y la interacción con entidades externas»</span>.</p>
 </div>
 <p class="ley">Código ilustrativo, no se compiló: el caso de uso de §3.6 escrito sin puerto. Fuente: §3.1, «La necesidad»; la cita, Cockburn [87]. En rojo, las dos líneas que atan la regla a la base.</p>
-<div class="pie"><p>AR-S76 · §3.1 · la necesidad del puerto</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S76 · §3.1 · la necesidad del puerto</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Antes del nombre, la necesidad. Si CargarCliente recibe el AppDbContext y verifica R3 con una consulta de EF Core, funciona, pero se rompen tres cosas. Application tiene que referenciar a Infrastructure, y la flecha sale hacia afuera, contra la regla de dependencias. Para probar R3 hace falta una base: la prueba de E2 ya no puede usar un repositorio en memoria. Y si mañana cambia la base, o los clientes los da otro sistema, hay que reescribir el caso de uso, que es donde vive la regla. Cockburn ve el mismo problema en la pantalla y en la base, y le encuentra una sola causa: el entrelazado entre la lógica del negocio y la interacción con lo de afuera.</aside>
 </section>

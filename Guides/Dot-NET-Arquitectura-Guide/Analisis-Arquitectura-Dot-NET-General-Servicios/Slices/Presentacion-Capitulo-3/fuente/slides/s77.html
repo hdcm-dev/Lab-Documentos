@@ -31,6 +31,6 @@
 <p class="t" style="font-size:25px">En el idioma de la aplicación: <span class="mono">ExisteDniAsync(dni, ct)</span>, no <span class="mono">EjecutarEscalarAsync(sql, parametros)</span></p>
 </div>
 <p class="ley">Esquemática. Fuente: §3.1, «Qué es» y «En el idioma de la aplicación»; las citas, Cockburn [87]. Punteadas: implementa. El tercer adaptador es hipotético.</p>
-<div class="pie"><p>AR-S77 · §3.1 · qué es un puerto</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S77 · §3.1 · qué es un puerto</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>El nombre viene de los puertos de una computadora: cualquier dispositivo que respete el protocolo se puede enchufar. Un puerto es el borde del núcleo, en el idioma de la aplicación; el de salida es una conversación con un propósito, escrita como interfaz: IClienteRepositorio es la conversación consultar y guardar clientes, y sus métodos salen de lo que necesita el caso de uso, no de lo que sabe hacer la base. Del otro lado se enchufan los adaptadores: ClienteRepositorio, con EF Core; RepositorioEnMemoria, en las pruebas; y mañana otro, si cambia la base. CargarCliente no sabe cuál le tocó.</aside>
 </section>

@@ -23,6 +23,6 @@
 <p class="t" style="font-size:25px">Palermo, de su propia propuesta: <span style="font-style:italic">«esta arquitectura no es apropiada para sitios web chicos.»</span></p>
 </div>
 <p class="ley">Opinión del documento: el criterio de §3.1 («Cuándo no hace falta un puerto» y «Los errores típicos») y de §3.8. La cita, Palermo [88].</p>
-<div class="pie"><p>AR-S79 · §3.1 · cuándo hace falta un puerto</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S79 · §3.1 · cuándo hace falta un puerto</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Cada puerto es una pieza más, así que no se pone en todos lados. Hace falta donde hay algo afuera que cambia o que querés reemplazar en una prueba: la base, un servidor de correo, otro sistema. Para lo de adentro no hace falta: CargarCliente crea el Cliente con new, sin interfaz. Y si las reglas son pocas y cada una vive en un solo lugar, alcanza el esquema en capas, como dice §3.8. Lo que sobra es la interfaz por las dudas, como un ICliente para la entidad, que nadie más va a cumplir. El mismo Palermo dice que su propuesta no es apropiada para sitios web chicos.</aside>
 </section>

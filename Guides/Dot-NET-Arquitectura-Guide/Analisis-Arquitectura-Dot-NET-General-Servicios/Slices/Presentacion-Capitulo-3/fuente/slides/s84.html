@@ -23,6 +23,6 @@
 <div class="caja z4" style="padding:12px 22px;gap:2px"><p class="t" style="font-size:24px"><b>R6, quién puede</b></p><p class="t" style="font-size:24px">el host</p></div>
 </div>
 <p class="ley">Esquemática; hipotético. Fuente: §3.9, las dos tensiones (Opinión); dónde va cada regla, §3.5. Punteado: ModificarCliente se suma cuando entre H2. Tachada: una rebanada no llama a otra.</p>
-<div class="pie"><p>AR-S84 · §3.9 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S84 · §3.9 · §3.5</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La primera tensión de combinar Clean con rebanadas: ¿dónde va una regla que comparten varias rebanadas? No se copia en cada una, y una rebanada no llama a otra: va adonde están sus datos, como en §3.5. R2, el nombre obligatorio, vale en la carga, H1, y en la modificación, H2, y Cliente la cumple con sus datos: vive una sola vez, en la entidad. R3, el DNI único, también vale en las dos, pero tiene que mirar a los demás clientes: va al caso de uso, por el puerto. R6, quién puede, vale de H1 a H4 y va al host. Steve Smith lo dice así en su plantilla de un solo proyecto: las rebanadas no dependen unas de otras, y lo que comparten pertenece al dominio. Lo que comparten en el ejercicio: Cliente y sus reglas, en Domain; el puerto, en la carpeta Clientes; ClienteRepositorio, en Infrastructure. Si R2 aparece en dos rebanadas, volviste al servicio gordo de §3.8, partido en carpetas.</aside>
 </section>

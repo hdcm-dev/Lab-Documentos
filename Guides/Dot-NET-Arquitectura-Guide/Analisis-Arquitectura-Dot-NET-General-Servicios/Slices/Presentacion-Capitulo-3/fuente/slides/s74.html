@@ -65,6 +65,6 @@
 </div>
 </div>
 <p class="ley">Ilustrativo: ningún autor prescribe carpetas; la misma solución de §3.1, sin el prefijo Distribuidora. Recuadro azul: adentro. Amarillo: la interfaz del repositorio.</p>
-<div class="pie"><p>AR-S74 · §3.1 · los tres árboles</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S74 · §3.1 · los tres árboles</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La misma solución del ejercicio, ordenada bajo cada arquitectura; cambia dónde cae cada pieza y cómo se llama lo que la contiene. En la hexagonal hay un solo adentro, la aplicación, con sus puertos de los dos lados: el de entrada, ICargarCliente, y el de salida, IClienteRepositorio; afuera, los adaptadores primarios (la API, la web y la prueba), que la manejan, y los secundarios (el repositorio con EF Core y el falso en memoria), que ella maneja. En Onion, el application core tiene capas concéntricas: el Domain Model en el centro y, en la primera capa alrededor, las repository interfaces; Infrastructure, la UI y las pruebas quedan afuera. En Clean, los círculos tienen nombre: las entidades en Domain, los casos de uso y sus puertos en Application, los adaptadores en Infrastructure y en los hosts. En las tres, IClienteRepositorio está siempre adentro, y ClienteRepositorio, siempre afuera. Ninguno de los autores prescribe carpetas: los árboles son ilustrativos.</aside>
 </section>

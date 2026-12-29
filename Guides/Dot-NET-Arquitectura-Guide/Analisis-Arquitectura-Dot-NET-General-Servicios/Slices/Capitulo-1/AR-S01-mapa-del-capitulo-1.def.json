@@ -4,7 +4,7 @@
  "pregunta": "¿Qué pasos tiene el análisis?",
  "seccion": "cap. 1",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.23",
+ "version_documento": "0.24",
  "nombre_corto": "Análisis de arquitectura .NET",
  "fecha": "29/12/2026",
  "leyenda": "Esquemática: la zona de análisis de AR-S00, ampliada. Fuente: la apertura del capítulo 1 y §I.3 del documento.",

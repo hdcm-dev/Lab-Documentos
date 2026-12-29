@@ -25,6 +25,6 @@
 <p class="pin etq" style="left:1225px;top:572px;width:120px;text-align:center">implementa</p>
 <div class="pin caja z4" style="left:128px;top:710px;width:1664px;height:120px;justify-content:center;padding:8px 28px;gap:4px"><p class="t" style="font-size:24px"><b>Un puerto</b> es el borde del núcleo, escrito en su idioma. El de entrada es lo que la aplicación ofrece (en §3.6, la clase del caso de uso); el de salida, lo que necesita de afuera (una interfaz, como IClienteRepositorio).</p><p class="t" style="font-size:24px">Los <b>adaptadores</b> están afuera: los de entrada lo llaman (Api, Web, la prueba) y los de salida lo cumplen (ClienteRepositorio).</p></div>
 <p class="ley">Esquemática. Fuente: §3.1 y Diagrama 18 del documento; el puerto y el adaptador, Cockburn [87]. Punteada: implementa.</p>
-<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<div class="pie"><p>AR-S31 · §3.1 · Diagrama 18</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>La idea central de §3.1 es el puerto: el borde del núcleo, escrito en su idioma. Del lado que maneja están el endpoint, el componente y la prueba, los adaptadores de entrada, que llaman a los casos de uso: el puerto de entrada, lo que la aplicación ofrece. Del lado manejado, ClienteRepositorio, el adaptador de salida con EF Core, cumple IClienteRepositorio: el puerto de salida, lo que la aplicación necesita, que define Application.</aside>
 </section>

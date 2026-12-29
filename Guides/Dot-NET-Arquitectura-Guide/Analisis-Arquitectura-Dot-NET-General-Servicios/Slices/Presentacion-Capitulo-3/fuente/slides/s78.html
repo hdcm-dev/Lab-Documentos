@@ -38,6 +38,6 @@
 <p class="t" style="font-size:26px"><b>5 · Si mañana la base es otra, cambia un adaptador.</b> Las reglas y sus pruebas no se tocan.</p>
 </div>
 <p class="ley">Fuente: §3.1, «Cómo se aplica, paso a paso»; el código, de §3.6 y §3.7 (la prueba, de E2). Los fragmentos de código están recortados. Amarillo: el puerto.</p>
-<div class="pie"><p>AR-S78 · §3.1 · cómo se aplica</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S78 · §3.1 · cómo se aplica</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>El puerto se aplica en cuatro pasos, y el quinto es la ganancia. Primero lo define quien lo necesita, Application, con los métodos que pide el caso de uso. Después lo implementa un adaptador de afuera, ClienteRepositorio en Infrastructure, que para eso referencia a Application. Tercero, se conecta en un solo lugar: el Program.cs de cada host llama a AddInfraestructura, que vive en Infrastructure y registra la implementación con AddScoped; es el composition root, y CargarCliente recibe el puerto por el constructor sin saber cuál le tocó. Cuarto, la prueba de E2 le pasa otro adaptador, un falso en memoria, y prueba la regla sin base. Si mañana cambia la base, se escribe otro adaptador y se cambia una línea del registro: las reglas y sus pruebas no se tocan. Es el mismo camino del ejemplo de Cockburn.</aside>
 </section>

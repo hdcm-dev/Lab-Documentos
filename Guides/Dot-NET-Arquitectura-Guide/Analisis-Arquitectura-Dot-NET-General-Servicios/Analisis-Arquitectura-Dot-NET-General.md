@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.23 · 29/12/2026 · las cuatro hojas que faltaban en el índice, la encuesta en el plan del análisis y las correcciones de una revisión de calidad independiente (D-64)
+> Borrador v0.24 · 29/12/2026 · el capítulo 3: del análisis a la arquitectura del código, las tres arquitecturas con el puerto y Clean con rebanadas verticales (D-65)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice

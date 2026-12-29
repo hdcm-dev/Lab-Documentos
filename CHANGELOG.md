@@ -2,6 +2,32 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 1)
+
+La carpeta `Slices/` del análisis suma la presentación del capítulo 1. Son 32 láminas que cuentan el tema y, a la vez, cómo evoluciona el proyecto: cada paso del análisis abre con su flujo, sigue con sus ideas y cierra con el repositorio y el formulario que deja.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Añadido
+
+- **`Presentacion.md`:** las 32 láminas, en el orden del capítulo, cada una con un comentario breve.
+- **`Presentacion/`:** las capturas, de 1920 × 1080, y en `fuente/` la presentación misma: el índice, el estilo, una página HTML por lámina y el encabezado de `Presentacion.md`.
+- **`Presentacion-Capitulo-1.pdf` y `Presentacion-Capitulo-1.pptx`:** la presentación para descargar.
+- **Piezas nuevas:** AR-S16 a AR-S22, el flujo de cada paso, de AN1 a AN7, tomado de los diagramas Mermaid «paso a paso» del documento. AR-S23 a AR-S30, el proyecto al nacer y después de cada paso, con el árbol del repositorio y un extracto del formulario lleno del Anexo D. Los slices AR-S00 a AR-S15 se rediseñaron con los mismos textos de sus definiciones.
+- **`Generadores/`:** `capturar_presentacion.py`, `exportar_presentacion.py`, `armar_presentacion_md.py` y `verificar_presentacion.py`. El verificador da 0 fallas: toda cita entre «» está textual en el documento o en el Anexo D. Avisa sólo de los ocho títulos de las láminas de proyecto.
+
+#### Cambiado
+
+- **`LEEME.md`:** la presentación, los códigos AR-S16 a AR-S30, los apartamientos A7 (la tipografía) y A8 (el azul de acento), cómo se regenera y su fila en el estado.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):** «vos tenes una herramienta para hacer slices propia de claude porque no la usas para diseñarlas - y luego las cpaturas incluilas en un markdown , podes agregarle breves comentarios a cada una y entonces me quedaria la presentación lista»; «inclui alguna slice de los wokrflow que hiciste con mermaida en el documento»; «estaria bueno que fase a fase del analisis, intercales como quedaria el proyecto»; «cuando termines, tambien genera el pdf y el powerpoint y dejalo en slices»; «cuando termines con todo hace el PR automatico».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (se borra Concepts/)
 
 El PO pidió borrar `Concepts/`. Desde el 28/12 sólo tenía la portada del Framework Concept, que ya vive en [UICascaron-Framework/UICascaron](https://github.com/UICascaron-Framework/UICascaron). La última versión de la carpeta completa sigue en el commit `00eb564` y la entrada del 28/12 cuenta la mudanza.

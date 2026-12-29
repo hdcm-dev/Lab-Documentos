@@ -1,0 +1,22 @@
+# Presentación del capítulo 1: de la necesidad al requisito
+
+Las láminas del capítulo 1 del [análisis de arquitecturas](../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 32 y cuentan dos cosas a la vez:
+
+- **El tema.** Cada paso del análisis, de AN1 a AN7, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento, con la cadena completa a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (los slices AR-S02 a AR-S15).
+- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../Anexo-D-Formularios-Y-Repositorio.md). La primera muestra el proyecto al nacer.
+
+**Descargas:** [PDF](Presentacion-Capitulo-1.pdf) · [PowerPoint](Presentacion-Capitulo-1.pptx).
+
+**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude. Su fuente, una página HTML por lámina, está en [`Presentacion/fuente/`](Presentacion/fuente/). [`Generadores/capturar_presentacion.py`](Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento. El estado y las reglas de las piezas están en el [LEEME](LEEME.md).
+
+| Bloque | Láminas |
+|---|---|
+| Apertura | 1 a 4: la portada, el recorrido completo, el mapa del capítulo y el proyecto al nacer |
+| AN1 Escuchar | 5 a 8 |
+| AN2 Separar necesidad, solución y requisito | 9 a 13 |
+| AN3 Elegir el camino | 14 a 18 |
+| AN4 Escribir | 19 a 22 |
+| AN5 Reglas del negocio | 23 a 25 |
+| AN6 Requisitos que pesan en la arquitectura | 26 a 28 |
+| AN7 Validar con el cliente | 29 a 31 |
+| Del negocio al software | 32 |

@@ -49,9 +49,9 @@ El capítulo 1 en siete pasos, de escuchar a validar. Se llega con el encargo de
 
 ### 4. El proyecto al nacer
 
-![AR-S23 · Anexo D](Presentacion/04-p0.png)
+![AR-R00 · Anexo D](Presentacion/04-p0.png)
 
-*AR-S23 · Anexo D*
+*AR-R00 · Anexo D*
 
 El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), la carátula y el índice (F2), el plan (F19) y la preparación de la reunión (F1 y F3). Las plantillas de F0 a F28 se copian al empezar. La carátula guarda el pedido con las palabras de la gerente.
 
@@ -59,9 +59,9 @@ El proyecto nace con el pedido, antes de la primera reunión: la portada (F0), l
 
 ### 5. AN1 · Escuchar: ¿quién más tiene algo que decir?
 
-![AR-S16 · §1.1 · Diagrama 2](Presentacion/05-f1.png)
+![AR-F01 · §1.1 · Diagrama 2](Presentacion/05-f1.png)
 
-*AR-S16 · §1.1 · Diagrama 2*
+*AR-F01 · §1.1 · Diagrama 2*
 
 Primer paso: escuchar. Adentro nacen cuatro productos, en orden: las hojas de entrevista, empezando por quien pidió; el mapa de interesados, que dice a quién escuchar después; cómo trabaja hoy la organización; y el objetivo y alcance preliminar. Si en un paso posterior falta un dato, se vuelve acá a repreguntar.
 
@@ -83,9 +83,9 @@ Tres niveles que no hay que mezclar. La meta es cualitativa. El objetivo dice qu
 
 ### 8. El proyecto después de escuchar
 
-![AR-S24 · Anexo D](Presentacion/08-p1.png)
+![AR-R01 · Anexo D](Presentacion/08-p1.png)
 
-*AR-S24 · Anexo D*
+*AR-R01 · Anexo D*
 
 Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4), el mapa de interesados, el inventario de documentos, las preguntas abiertas, cómo trabaja la organización, el objetivo y el alcance con sus cambios, y la hoja de cierre. La hoja de la gerente guarda sus palabras textuales y las preguntas que quedaron abiertas.
 
@@ -93,9 +93,9 @@ Escuchar es el paso que más hojas deja. Una por entrevista u observación (F4),
 
 ### 9. AN2 · Necesidad, solución y requisito
 
-![AR-S17 · §1.2 · Diagrama 3](Presentacion/09-f2.png)
+![AR-F02 · §1.2 · Diagrama 3](Presentacion/09-f2.png)
 
-*AR-S17 · §1.2 · Diagrama 3*
+*AR-F02 · §1.2 · Diagrama 3*
 
 Segundo paso: separar. Cada pedido se abre en dos: la necesidad, el para qué, y la solución que imaginó el cliente, que se anota aparte. La necesidad se traduce a las palabras del sistema y termina en un requisito con sus condiciones. El producto es una ficha por pedido; si falta el para qué o un número, se vuelve a escuchar.
 
@@ -125,9 +125,9 @@ Una analogía con la matemática: una división vale si el divisor no es cero. U
 
 ### 13. El proyecto después de separar
 
-![AR-S25 · Anexo D](Presentacion/13-p2.png)
+![AR-R02 · Anexo D](Presentacion/13-p2.png)
 
-*AR-S25 · Anexo D*
+*AR-R02 · Anexo D*
 
 Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido. La ficha del Excel muestra la separación: el pedido con sus palabras, la necesidad, la solución pedida aparte, y el requisito con sus condiciones, sus limitaciones y su medida.
 
@@ -135,9 +135,9 @@ Separar deja una carpeta nueva, 02-requisitos, con una ficha por pedido. La fich
 
 ### 14. AN3 · Elegir el camino
 
-![AR-S18 · §1.3 · Diagrama 4](Presentacion/14-f3.png)
+![AR-F03 · §1.3 · Diagrama 4](Presentacion/14-f3.png)
 
-*AR-S18 · §1.3 · Diagrama 4*
+*AR-F03 · §1.3 · Diagrama 4*
 
 Tercer paso: elegir el camino. Se parte de tres datos: cada cuánto revisa el cliente, qué tan cerrado está el acuerdo y qué sabe hacer el equipo. Con ellos se elige entre los caminos posibles y se deja una hoja de decisión con su porqué y con lo que la haría cambiar. Si cambia lo que la sostenía, se vuelve a decidir.
 
@@ -167,9 +167,9 @@ El mismo requisito vive distinto en cada camino. En la cascada se escribe entero
 
 ### 18. El proyecto después de elegir el camino
 
-![AR-S26 · Anexo D](Presentacion/18-p3.png)
+![AR-R03 · Anexo D](Presentacion/18-p3.png)
 
-*AR-S26 · Anexo D*
+*AR-R03 · Anexo D*
 
 Elegir el camino deja una sola hoja, 03-camino.md, pero decide cómo se escribe todo lo que sigue. La decisión del ejercicio es Scrum + XP, con su porqué, sus consecuencias y lo que la haría cambiar.
 
@@ -177,9 +177,9 @@ Elegir el camino deja una sola hoja, 03-camino.md, pero decide cómo se escribe 
 
 ### 19. AN4 · Escribir los requisitos
 
-![AR-S19 · §1.4 · Diagrama 8](Presentacion/19-f4.png)
+![AR-F04 · §1.4 · Diagrama 8](Presentacion/19-f4.png)
 
-*AR-S19 · §1.4 · Diagrama 8*
+*AR-F04 · §1.4 · Diagrama 8*
 
 Cuarto paso: escribir. Con las fichas y el camino elegido se arma una sesión de ejemplos con quien sabe del tema. De ahí salen las historias y sus criterios de aceptación, ejemplos con números, que se juntan en una hoja por historia. La sesión también alimenta otros pasos: las frases que valen siempre van a las reglas, los tiempos y volúmenes a la arquitectura, y las tarjetas rojas a las preguntas abiertas.
 
@@ -201,9 +201,9 @@ Example Mapping, la técnica de Wynne, sobre la historia de la planilla. Cada co
 
 ### 22. El proyecto después de escribir
 
-![AR-S27 · Anexo D](Presentacion/22-p4.png)
+![AR-R04 · Anexo D](Presentacion/22-p4.png)
 
-*AR-S27 · Anexo D*
+*AR-R04 · Anexo D*
 
 Escribir deja la carpeta 04-historias, con una hoja por historia. La hoja de H1 tiene la forma quién, qué y para qué, dice de qué ficha y de qué entrevista sale, y apunta a sus criterios y a sus reglas por número.
 
@@ -211,9 +211,9 @@ Escribir deja la carpeta 04-historias, con una hoja por historia. La hoja de H1 
 
 ### 23. AN5 · Reglas de negocio
 
-![AR-S20 · §1.5 · Diagrama 9](Presentacion/23-f5.png)
+![AR-F05 · §1.5 · Diagrama 9](Presentacion/23-f5.png)
 
-*AR-S20 · §1.5 · Diagrama 9*
+*AR-F05 · §1.5 · Diagrama 9*
 
 Quinto paso: las reglas. Se juntan las frases que valen siempre, salidas de los criterios y de las entrevistas, y cada una se escribe como enunciado, no como instrucción. Para cada regla se anota de dónde sale, quién la fija, para quién vale y cada cuánto cambia. El producto es una lista numerada: las historias la nombran por número y el capítulo 3 decide dónde vive cada regla.
 
@@ -227,9 +227,9 @@ Una regla es algo que el negocio sostiene siempre, y conviene escribirla como en
 
 ### 25. El proyecto después de las reglas
 
-![AR-S28 · Anexo D](Presentacion/25-p5.png)
+![AR-R05 · Anexo D](Presentacion/25-p5.png)
 
-*AR-S28 · Anexo D*
+*AR-R05 · Anexo D*
 
 Las reglas viven en una sola hoja, 05-reglas.md, cada una con su número. RF2 muestra lo que se anota de cada regla: de dónde sale, quién la fija, para quién vale, en qué historia aparece y cada cuánto cambia.
 
@@ -237,9 +237,9 @@ Las reglas viven en una sola hoja, 05-reglas.md, cada una con su número. RF2 mu
 
 ### 26. AN6 · Los requisitos que pesan en la arquitectura
 
-![AR-S21 · §1.6 · Diagrama 10](Presentacion/26-f6.png)
+![AR-F06 · §1.6 · Diagrama 10](Presentacion/26-f6.png)
 
-*AR-S21 · §1.6 · Diagrama 10*
+*AR-F06 · §1.6 · Diagrama 10*
 
 Sexto paso: los requisitos que pesan en la arquitectura. Se buscan en lo ya escrito, las condiciones con números, los criterios de tiempo y volumen y las reglas que cambian seguido, y se completan en una charla con quien mantiene el servidor. Cada uno se escribe como escenario medible, en seis partes, y la hoja dice qué decisión provoca: esas decisiones se toman en los capítulos 3 y 4.
 
@@ -253,9 +253,9 @@ Un criterio de aceptación con números puede pesar en la arquitectura: es un AS
 
 ### 28. El proyecto después de los requisitos que pesan
 
-![AR-S29 · Anexo D](Presentacion/28-p6.png)
+![AR-R06 · Anexo D](Presentacion/28-p6.png)
 
-*AR-S29 · Anexo D*
+*AR-R06 · Anexo D*
 
 Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md. Cada uno dice de dónde sale, su escenario medible y la decisión que provoca: la planilla del mes lleva a decidir cómo se hacen las tareas largas, y las dos aplicaciones, si son una o varias. Lo pendiente queda anotado con su pregunta abierta.
 
@@ -263,9 +263,9 @@ Los requisitos que pesan en la arquitectura quedan en 06-arquitectura.md. Cada u
 
 ### 29. AN7 · Validar con el cliente
 
-![AR-S22 · §1.7 · Diagrama 11](Presentacion/29-f7.png)
+![AR-F07 · §1.7 · Diagrama 11](Presentacion/29-f7.png)
 
-*AR-S22 · §1.7 · Diagrama 11*
+*AR-F07 · §1.7 · Diagrama 11*
 
 Séptimo y último paso del análisis: validar. Primero se verifica que cada requisito esté bien formado; después, una reunión con quien usa cada cosa, con ejemplos y no leyendo el documento. Lo aprobado queda en un acta fechada: el baseline. Lo que aparece en la reunión vuelve al paso que corresponde: un pedido nuevo a separar, un ejemplo que no coincide a escribir, una regla discutida a las reglas.
 
@@ -279,9 +279,9 @@ Dos controles distintos antes del baseline. Verificar es confirmar que el requis
 
 ### 31. El proyecto al terminar el análisis
 
-![AR-S30 · Anexo D](Presentacion/31-p7.png)
+![AR-R07 · Anexo D](Presentacion/31-p7.png)
 
-*AR-S30 · Anexo D*
+*AR-R07 · Anexo D*
 
 El análisis cierra con el acta de validación, en 07-validacion. Dice quién vino, qué se revisó, qué se aprobó, qué pedido nuevo apareció y qué quedó abierto. Lo aprobado, fechado el 27/3, es el baseline con el que empieza el capítulo 2.
 

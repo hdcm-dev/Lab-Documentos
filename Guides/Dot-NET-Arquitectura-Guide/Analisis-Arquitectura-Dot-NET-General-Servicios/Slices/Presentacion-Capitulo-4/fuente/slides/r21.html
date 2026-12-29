@@ -3,27 +3,27 @@
 <h2>Qué entregás</h2>
 <p class="preg">El ADR-0004, en estado proposed</p>
 <div class="cuerpo fila" style="gap:36px;align-items:flex-start">
-<div class="col" style="gap:0;width:520px">
+<div class="col" style="gap:0;width:590px">
 <p class="rot">El repositorio: docs/decisiones/</p>
-<div class="arbol" style="width:520px">
+<div class="arbol" style="width:590px">
 <p>├── 0001-clean-architecture.md</p>
 <p>├── 0002-cola-de-trabajos.md</p>
-<p class="n">└── ADR-0004 · F24</p>
+<p class="n">└── 0004-como-se-despliega.md · F24</p>
 </div>
-<p class="nota" style="margin-top:18px">Al ADR-0004, en docs/decisiones/, y al capítulo 5, que guarda los datos según cómo se despliegue.</p>
+<p class="nota" style="margin-top:18px">Al ADR-0004, en docs/decisiones/0004-como-se-despliega.md, y al capítulo 5, que guarda los datos según cómo se despliegue.</p>
+<p class="nota" style="margin-top:10px;font-size:24px">El número queda reservado aunque el ADR se escriba después: el 0004 se escribe el 20/4 (capítulo 4), y el 0003, con H8, más tarde.</p>
 </div>
 <div class="col" style="gap:0;flex:1">
 <p class="rot">Cómo se ve: el ADR-0004 (F24) · ilustrativo</p>
 <div class="form denso">
 <p class="enc">ADR-0004 Cómo se despliegan el portal de los clientes, la herramienta de administración y la página de novedades</p>
 <div class="r"><p class="k">Status</p><p><b>proposed</b></p></div>
-<div class="r"><p class="k">Context</p><p>Tres aplicaciones comparten clientes y reglas (ASR de §1.6).<br>Opciones: A, varios hosts sobre el núcleo compartido; B, un backend con API que consumen las vistas; C, un solo host (§4.3, §4.7).</p></div>
-<div class="r"><p class="k">Decision</p><p>Pendiente. Se decide al responder las preguntas de §4.8: si habrá un cliente fuera de la web propia y si los equipos van a desplegar por separado.</p></div>
-<div class="r"><p class="k">Consequences</p><p>A: un cambio de esquema que rompe obliga a coordinar despliegues (§4.5.1).<br>B: hay un contrato que versionar y una autenticación entre vista y API (§4.5.2, §4.5.4).<br>C: lo más simple, mientras no aparezca un cliente externo.</p></div>
+<div class="r"><p class="k">Context</p><p>Dos aplicaciones comparten clientes y reglas, y más adelante se suma una página pública de novedades (ASR de §1.6).<br>Las respuestas del 20/4 (hoja 41): el servidor aguanta dos aplicaciones andando, no dos bases; no habrá app móvil por ahora (§4.8, 1); una instancia por aplicación (§4.8, 4); el Admin no hace falta aislarlo en la red interna (§4.8, 6).<br>Opciones: A, varios hosts sobre el núcleo compartido; B, un backend con API que consumen las vistas; C, un solo host (§4.3, §4.7).</p></div>
+<div class="r"><p class="k">Decision</p><p>Pendiente. Se decide al responder las preguntas 2, 3 y 5 de §4.8. La 1 ya tiene respuesta (no habrá app móvil por ahora): C gana terreno, y pasa a B si aparece un cliente externo.</p></div>
 </div>
 </div>
 </div>
-<p class="ley">Ilustrativo. Fuente: «Qué entregás» del capítulo 4 y el formulario F24 del Anexo D. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
-<div class="pie"><p>AR-R21 · capítulo 4, Qué entregás</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Lo que entrega el capítulo: el ADR-0004, en estado proposed. La decisión no se cierra todavía, porque depende de las preguntas de §4.8, pero el ADR deja escrito lo que ya se sabe: el contexto, las tres opciones y las consecuencias de cada una. Va a docs/decisiones/, y de él depende el capítulo 5, que guarda los datos según cómo se despliegue.</aside>
+<p class="ley">Ilustrativo, en extracto: las consecuencias de cada opción siguen en el documento. Fuente: «Qué entregás» del capítulo 4 y el formulario F24 del Anexo D. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
+<div class="pie"><p>AR-R21 · capítulo 4, Qué entregás</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<aside>Lo que entrega el capítulo: el ADR-0004, en estado proposed. La decisión no se cierra todavía, porque depende de las preguntas de §4.8, pero el ADR deja escrito lo que ya se sabe: el contexto, con las respuestas del 20/4, las tres opciones y la decisión pendiente; las consecuencias de cada opción siguen en el documento. Va a docs/decisiones/, y de él depende el capítulo 5, que guarda los datos según cómo se despliegue.</aside>
 </section>

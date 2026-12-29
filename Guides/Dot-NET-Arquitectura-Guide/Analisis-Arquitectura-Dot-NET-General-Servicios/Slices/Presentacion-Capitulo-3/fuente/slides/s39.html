@@ -34,6 +34,6 @@
 <p class="pin etq" style="left:560px;top:622px">orquestación y R3</p>
 <div class="pin caja z2" style="left:128px;top:772px;width:1664px;height:58px;padding:6px 24px;justify-content:center"><p class="t" style="font-size:24px">En el esquema en capas, todo termina apuntando a la base. En Clean, todo apunta a Domain, y la base queda en el borde, detrás de Infrastructure.</p></div>
 <p class="ley">Mapa conceptual. Fuente: §3.8, Diagrama 30 (las flechas y sus palabras) y, abajo, la conclusión del Diagrama 29. Hipotético.</p>
-<div class="pie"><p>AR-S39 · §3.8 · Diagramas 29 y 30</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S39 · §3.8 · Diagramas 29 y 30</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
 <aside>Un puente para quien programa con el esquema clásico. Las piezas son casi las mismas; cambia hacia dónde apuntan las dependencias. La entidad deja de ser una fila: sus datos y sus reglas van a Domain, y las anotaciones del ORM, al mapeo en Infrastructure. El DAO se parte en dos: la interfaz, el puerto en Application, y la implementación, en Infrastructure. El servicio deja sus reglas de una sola entidad en Domain y queda como caso de uso, que orquesta y verifica R3. El controlador pasa a ser el endpoint del host, que recibe un comando.</aside>
 </section>

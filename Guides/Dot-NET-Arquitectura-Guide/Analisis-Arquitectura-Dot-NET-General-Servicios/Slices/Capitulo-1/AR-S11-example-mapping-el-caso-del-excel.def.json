@@ -4,9 +4,9 @@
   "pregunta": "¿Cómo se enriquece la conversación?",
   "seccion": "§1.4",
   "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.21",
+  "version_documento": "0.24",
   "nombre_corto": "Análisis de arquitectura .NET",
-  "fecha": "28/12/2026",
+  "fecha": "29/12/2026",
   "leyenda": "Amarilla, la historia; azul, una regla; verdes, sus ejemplos; roja, una pregunta (Wynne [102]). Ejemplos hipotéticos. Fuente: §1.4.",
   "elementos": [
     {"tipo": "bloque", "x": 10, "y": 34, "w": 300, "h": 90, "zona": "Z4"},

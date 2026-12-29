@@ -2,6 +2,110 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-29 (análisis de arquitectura .NET v0.24: el capítulo 3, del análisis a la arquitectura del código)
+
+Lo que pidió el PO para el capítulo 3, en tres partes:
+- dónde se ve cómo se traslada todo lo que definió el análisis a la arquitectura del código, por historias o por casos de uso;
+- las tres arquitecturas con el puerto, para reconocerlas en un proyecto;
+- una sección especial de rebanadas verticales, porque sus estudiantes trabajan con Clean y rebanadas.
+
+Las tres partes se escribieron en paralelo y una verificación independiente las hizo coherentes entre sí y con el resto del documento.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **«El recorrido del código: adónde va cada requisito, qué hacés una vez y qué repetís»**, antes de §3.1:
+  - por qué el software empieza recién acá;
+  - el mapa de lo que definiste a su lugar en la solución, por los dos caminos (historias y casos de uso), y lo que no va al código;
+  - la ficha de traslado (F25) como la hoja donde se decide;
+  - qué se hace una vez, qué se repite por ciclo y por historia, y cuándo toca decidir otra cosa;
+  - cómo arranca el ciclo 1 con H1, en ocho pasos;
+  - el ciclo siguiente y la vuelta del código a la hoja.
+- **§3.9 Clean con rebanadas verticales:**
+  - qué es una rebanada y por qué existe (Bogard);
+  - cómo se combina con Clean (Clean fija los proyectos; las rebanadas ordenan sus carpetas, como en las plantillas de Jason Taylor y de Steve Smith);
+  - el ejercicio organizado por rebanadas;
+  - de la historia a la rebanada;
+  - la regla compartida;
+  - las pruebas;
+  - cuándo conviene.
+- **Las referencias 125 a 128** (Bogard, Microsoft, Taylor, Smith), leídas en el original, y su verificación en el Anexo B, junto con la de las citas nuevas de §3.1.
+
+#### Cambiado
+
+- **§3.1, ahora «Hexagonal, Onion y Clean, y qué es un puerto»:**
+  - la misma solución del ejercicio en tres árboles;
+  - cómo reconocer cada arquitectura en un proyecto (lo que decide son las referencias, no los nombres);
+  - el puerto a fondo: la necesidad, qué es (de entrada y de salida, con sus adaptadores), cómo se aplica en cinco pasos con el repositorio en memoria de las pruebas, y cuándo no hace falta.
+- **La tabla de pasos del capítulo 3,** el índice, el repaso y las remisiones desde §3.5 y §3.8.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-65, con los literales del PO.
+- **`Slices/`:**
+  - la presentación del capítulo 3 pasa a 52 láminas: AR-S70 a AR-S73 (el recorrido), AR-S74 a AR-S79 (las arquitecturas y el puerto), AR-S80 a AR-S85 (las rebanadas) y AR-S30 y AR-S81 rehechas;
+  - las láminas nuevas pasaron la prueba del lector en frío y se afinaron con el criterio de comprensión;
+  - `Capitulos-2-a-5.md` registra los códigos nuevos;
+  - la presentación y las slices AR-S00 a AR-S15, regeneradas.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «en ese tenes mucho trabajo, porque tenes que dar la idea clara de como trasladar toda esa etapa de definición de requisitos en la arquitectura de codigo»;
+  - «y dependiendo que camino metodlogico seguiste, si historias o casos de usos»;
+  - «me gustaria que en el captitulo 3 hagas seccion introductoria de estas tres arquitecturas, quiero muestre tres arboles de proyecto de como quedaria bajo cada una - y luego la traslades alas slice»;
+  - «la arquitectura de rebanadas verticlaes, hacele un sección especial dentro dle captitulo 3 a esa , porque los estudiantes mios van a atrabajar con clean y rebandasa verticales»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
+## 2026-12-29 (análisis de arquitectura .NET v0.23: la segunda renumeración y la revisión de calidad)
+
+Cierra lo que dejó abierto la mesa especial de la v0.22 y aplica una revisión de calidad independiente de todo lo publicado: revisores y refutadores separados recorrieron el documento, los anexos y las cinco presentaciones, y se corrigió lo confirmado.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **`Analisis-Arquitectura-Dot-NET-General.md`**, que pasa a la v0.23:
+  - **Las hojas:** entran al índice las cuatro que no tenían número (7, objetivo y alcance v1; 14, el proceso F20; 17, objetivo y alcance v2 propuesta; 19, el mapa v3), como manda la mesa, y las demás se corren. Al 27/3 la carpeta tiene treinta y cinco hojas.
+  - **La foto del 4/3** suma el objetivo y el alcance v1 y el plan.
+  - **Coherencia del ejercicio:**
+    - el ciclo 1 incluye Web (cinco proyectos y la tarea `Clientes.razor`);
+    - los ADR que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código;
+    - P10 y P11 se intercambian para seguir el orden de nacimiento, y P5, P9, P10 y P12 quedan abiertas, también en el acta del 27/3;
+    - el acta del 13/4 suma «Análisis tocado»;
+    - el ADR-0004 recoge las respuestas del 20/4;
+    - la ficha de migración del 10/5 es sólo `AgregarTelefonoTexto`, y la columna vieja se quita cuando no queda ningún host v2;
+    - el capítulo 5 ya no dice que el núcleo vive en memoria;
+    - el código cita las historias H3 y H4 en lugar de casos de uso que no existen.
+  - **Código:** el ejemplo de versionado pasa por el caso de uso y no consulta la base desde el host; `ValidarDni` cuida el nulo; §5.6 parte la consulta con `Include`, y las migraciones llevan fechas del ejercicio.
+- **`Anexo-D-Formularios-Y-Repositorio.md`:**
+  - la cabecera, en v0.23;
+  - el índice F2 con las cuatro hojas nuevas;
+  - el plan del análisis con la encuesta, el camino crítico recalculado (la tarea 12 depende de la 11), la columna «Deja» con las hojas que nacen y el plan sin número de hoja;
+  - el Diagrama 47, con el índice y las preguntas que cambian en cada paso;
+  - los formularios con los ejemplos alineados.
+- **`Perfil-Y-Propuesta-De-Trabajo.md`:** la decisión D-64, que precisa D-15; D-34 y D-49 corregidas.
+- **`Slices/`:**
+  - **Las cinco presentaciones y el póster:** los números de hoja nuevos y las láminas corregidas por fidelidad al documento, con pies y portadas en v0.23. El póster dibuja la vuelta del despliegue a la migración como en el Diagrama 41. Todo regenerado: capturas, Markdown, PDF, PowerPoint y el póster a 300 dpi.
+  - **Las slices AR-S00 a AR-S15,** regeneradas con la versión del documento.
+  - **`Poster-Del-Conjunto.md`** y el **`LEEME.md`,** al día.
+
+#### Decisiones avisadas al PO
+
+Las que tenían más de una lectura se avisaron con plazo para objetar hasta el 31/12. Quedan para el PO el plazo del único objetivo medible del ejercicio («desde el cierre de marzo») y el ejemplo 2 de la migración del teléfono.
+
+#### Delegación del merge (Conformacion-Pull-Request-Automatico)
+
+- **Fecha:** 2026-12-29. **Decidió:** el responsable del producto (PO). **Responsable de ejecutarla:** el agente que conduce la unidad.
+- **Testimonio del PO (regla general, literal):** «siempre para conformar los pr sigue `IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`». **Sobre el trabajo (29/12, literales):**
+  - «y cuando resuelva esos temas introduzca los cambios»;
+  - «ok, segui trabajando y coordinando la incorporación de cambios entre agentes y mesas».
+- **Alcance:** este PR.
+- **Guarda:** G1–G4 (estado `clean` y todos los controles de la cabeza en éxito), techo de espera 120 minutos e intervalo de relectura 30 segundos. **Método:** commit de merge atado al SHA de la cabeza, nunca `squash`.
+- **Excepción:** un cuestionamiento particular del PO sobre la unidad la vuelve manual.
+
 ## 2026-12-29 (análisis de arquitectura .NET: la presentación del capítulo 3)
 
 La presentación del capítulo 3, «Del requisito al código», con el modelo del capítulo 1: el flujo de cada paso, sus ideas y cómo queda el proyecto. Suma lo que pidió el PO para Clean Architecture: cómo se ve el proyecto en cada paso, las preguntas para crear las clases y los mapas conceptuales que llevan las historias, los casos de uso, las reglas y las palabras del negocio al código.

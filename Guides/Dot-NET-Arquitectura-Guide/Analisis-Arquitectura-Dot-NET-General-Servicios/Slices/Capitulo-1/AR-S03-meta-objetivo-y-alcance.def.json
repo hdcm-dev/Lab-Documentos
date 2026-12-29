@@ -4,9 +4,9 @@
  "pregunta": "¿Cómo sé que salió bien y qué queda afuera?",
  "seccion": "§1.1",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.21",
+ "version_documento": "0.24",
  "nombre_corto": "Análisis de arquitectura .NET",
- "fecha": "28/12/2026",
+ "fecha": "29/12/2026",
  "leyenda": "Esquemática. Los ejemplos (Ej.) son del ejercicio, hipotético. Fuente: §1.1, «El objetivo y el alcance»; las cinco letras, Doran [106].",
  "elementos": [
   {

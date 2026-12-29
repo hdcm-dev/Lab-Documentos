@@ -1,0 +1,43 @@
+<section id="s82" lang="es">
+<p class="ojo">§3.9 · Clean con rebanadas verticales · el árbol</p>
+<h2>Por rebanadas, H1 vive en tres carpetas con el mismo nombre</h2>
+<p class="preg">La misma solución de §3.4 a §3.7, con una carpeta por caso de uso</p>
+<div class="pin arbol denso" style="left:128px;top:300px;width:800px;height:530px;padding:16px 24px">
+<p style="padding-left:0px">src/</p>
+<p style="padding-left:0px">├─ Distribuidora.Domain/</p>
+<p style="padding-left:32px">├─ Cliente.cs</p>
+<p style="padding-left:32px">└─ ReglaDeNegocioException.cs</p>
+<p style="padding-left:0px">├─ Distribuidora.Application/</p>
+<p style="padding-left:32px">├─ Clientes/</p>
+<p style="padding-left:64px">├─ IClienteRepositorio.cs <span class="etq" style="font-family:'Public Sans',Arial,sans-serif;color:#4B5565;font-weight:400">lo usan las tres</span></p>
+<p class="n" style="padding-left:64px;color:#1C2330"><span style="background:#A8C8E8;border-radius:4px;padding:0 6px">├─ CargarCliente/ <span class="etq" style="font-family:'Public Sans',Arial,sans-serif;color:#4B5565;font-weight:400">H1</span></span></p>
+<p class="n" style="padding-left:96px;color:#1C2330"><span style="background:#A8C8E8;border-radius:4px;padding:0 6px">├─ CargarClienteComando.cs</span></p>
+<p class="n" style="padding-left:96px;color:#1C2330"><span style="background:#A8C8E8;border-radius:4px;padding:0 6px">└─ CargarCliente.cs</span></p>
+<p style="padding-left:64px">├─ ListarClientes/</p>
+<p style="padding-left:96px">├─ ClienteDto.cs</p>
+<p style="padding-left:96px">└─ ListarClientes.cs</p>
+<p style="padding-left:64px">└─ DarDeBajaCliente/</p>
+<p style="padding-left:96px">└─ DarDeBajaCliente.cs</p>
+<p style="padding-left:32px">└─ RegistroAplicacion.cs</p>
+</div>
+<div class="pin arbol denso" style="left:952px;top:300px;width:840px;height:530px;padding:16px 24px">
+<p style="padding-left:0px">├─ Distribuidora.Infrastructure/</p>
+<p style="padding-left:32px">├─ AppDbContext.cs</p>
+<p style="padding-left:32px">└─ ClienteRepositorio.cs</p>
+<p style="padding-left:0px">├─ Distribuidora.Api/</p>
+<p style="padding-left:32px">├─ Program.cs <span class="etq" style="font-family:'Public Sans',Arial,sans-serif;color:#4B5565;font-weight:400">el grupo y el permiso (R6)</span></p>
+<p style="padding-left:32px">└─ Clientes/</p>
+<p class="n" style="padding-left:64px;color:#1C2330"><span style="background:#A8C8E8;border-radius:4px;padding:0 6px">├─ CargarClienteEndpoint.cs</span></p>
+<p style="padding-left:64px">├─ ListarClientesEndpoint.cs</p>
+<p style="padding-left:64px">└─ DarDeBajaClienteEndpoint.cs</p>
+<p style="padding-left:0px">└─ Distribuidora.Web/</p>
+<p style="padding-left:32px">└─ Components/Pages/Clientes.razor</p>
+<p style="padding-left:0px">tests/</p>
+<p style="padding-left:0px">├─ Domain/ClienteTests.cs</p>
+<p class="n" style="padding-left:0px;color:#1C2330"><span style="background:#A8C8E8;border-radius:4px;padding:0 6px">├─ Clientes/CargarCliente/CargarClienteTests.cs</span></p>
+<p style="padding-left:0px">└─ Clientes/RepositorioEnMemoria.cs</p>
+</div>
+<p class="ley">Ilustrativo: el árbol de la derecha de §3.9, partido en dos columnas. En azul, la rebanada de H1: su carpeta en Application, su endpoint en Api y su prueba en tests/. Domain, Infrastructure y Web quedan donde estaban.</p>
+<div class="pie"><p>AR-S82 · §3.9</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>Así queda el ejercicio con Clean y rebanadas. Los proyectos son los mismos de §3.4, con las mismas referencias. Lo que cambia es adentro: Application tiene la carpeta de la funcionalidad, Clientes, con el puerto que usan las tres rebanadas, y una carpeta por caso de uso: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. En Api, cada rebanada tiene su endpoint, y Program.cs se queda con el grupo y el permiso, la regla R6. Las pruebas siguen la misma forma, con el repositorio en memoria en la carpeta de la funcionalidad. H1 vive en tres carpetas con el mismo nombre: así se la encuentra en cada proyecto. Si otra funcionalidad usa el puerto, como EmitirRecibo en el capítulo 5, el puerto pasa a una carpeta compartida de Application.</aside>
+</section>

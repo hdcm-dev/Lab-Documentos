@@ -4,9 +4,9 @@
   "pregunta": "¿La regla es un paso o una ley?",
   "seccion": "§1.5",
   "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.21",
+  "version_documento": "0.24",
   "nombre_corto": "Análisis de arquitectura .NET",
-  "fecha": "28/12/2026",
+  "fecha": "29/12/2026",
   "elementos": [
     {"tipo": "texto", "x": 10, "y": 41, "w": 300, "tam": 4.8, "negrita": true,
      "texto": "Una regla de negocio es algo que el negocio sostiene siempre",

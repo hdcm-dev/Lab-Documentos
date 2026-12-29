@@ -4,9 +4,9 @@
  "pregunta": "¿Quién más tiene algo que decir?",
  "seccion": "§1.1",
  "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
- "version_documento": "0.21",
+ "version_documento": "0.24",
  "nombre_corto": "Análisis de arquitectura .NET",
- "fecha": "28/12/2026",
+ "fecha": "29/12/2026",
  "elementos": [
   {
    "tipo": "caja",

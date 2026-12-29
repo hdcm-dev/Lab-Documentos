@@ -4,9 +4,9 @@
   "pregunta": "¿En qué nivel va cada requisito?",
   "seccion": "§1.8",
   "documento": "../../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.21",
+  "version_documento": "0.24",
   "nombre_corto": "Análisis de arquitectura .NET",
-  "fecha": "28/12/2026",
+  "fecha": "29/12/2026",
   "leyenda": "Lectura propia de las definiciones de ISO/IEC/IEEE 29148. Ejemplos del ejercicio, hipotético. Fuente: §1.8, Diagrama 14.",
   "elementos": [
     {"tipo": "caja", "id": "brs", "n": 1, "x": 10, "y": 36, "w": 192, "h": 24, "zona": "Z4", "tam_titulo": 4.4, "tam": 4.2,

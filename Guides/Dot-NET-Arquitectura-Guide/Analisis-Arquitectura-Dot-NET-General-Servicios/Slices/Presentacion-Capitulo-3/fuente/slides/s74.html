@@ -1,0 +1,70 @@
+<section id="s74" lang="es">
+<p class="ojo">§3.1 · Antes de los pasos · tres árboles · ilustrativo</p>
+<h2>En los tres árboles, la interfaz del repositorio queda adentro</h2>
+<p class="preg">¿Cómo se ve cada arquitectura en un proyecto?</p>
+<div class="pin zona z1" style="left:128px;top:300px;width:534px;height:72px;padding:6px 16px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Hexagonal · Cockburn, 2005</p><p style="font-weight:400;font-style:italic;font-size:22px;color:#4B5565">un adentro y puertos de los dos lados</p></div>
+<div class="pin" style="left:128px;top:380px;width:534px;height:378px;background:#FCFBF8;border-radius:12px;padding:10px 12px;box-sizing:border-box">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">src/</p>
+<div style="display:grid;grid-template-columns:314px 1fr;column-gap:6px;background:#E2E6EB;border:2px solid #2D5F8B;border-radius:8px;padding:1px 8px;margin:0 -8px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330">├─ Application</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">adentro</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;├─ Cliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;├─ CargarCliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;└─ Ports</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;&#160;&#160;&#160;├─ Driving/ICargarCliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;background:#F3DE7A;color:#1C2330;font-weight:600;border-radius:4px;grid-column:1/3">│&#160;&#160;&#160;&#160;&#160;└─ Driven/IClienteRepositorio</p>
+</div>
+<div style="display:grid;grid-template-columns:314px 1fr;column-gap:6px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">├─ Adapters.Api</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">afuera</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">├─ Adapters.Web</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ Adapters.SqlServer</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">&#160;&#160;&#160;└─ ClienteRepositorio</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">tests/</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">├─ CargarClienteTests</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ RepositorioEnMemoria</p>
+</div>
+</div>
+<div class="pin zona z1" style="left:693px;top:300px;width:534px;height:72px;padding:6px 16px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Onion · Palermo, 2008</p><p style="font-weight:400;font-style:italic;font-size:22px;color:#4B5565">el núcleo en capas</p></div>
+<div class="pin" style="left:693px;top:380px;width:534px;height:378px;background:#FCFBF8;border-radius:12px;padding:10px 12px;box-sizing:border-box">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">src/</p>
+<div style="display:grid;grid-template-columns:330px 1fr;column-gap:6px;background:#E2E6EB;border:2px solid #2D5F8B;border-radius:8px;padding:1px 8px;margin:0 -8px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330">├─ Core</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">adentro</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;├─ Domain.Model</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;│&#160;&#160;└─ Cliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;├─ Domain.Services</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;background:#F3DE7A;color:#1C2330;font-weight:600;border-radius:4px;grid-column:1/3">│&#160;&#160;│&#160;&#160;└─ IClienteRepositorio</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;└─ Application.Services</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;&#160;&#160;&#160;└─ CargarCliente</p>
+</div>
+<div style="display:grid;grid-template-columns:330px 1fr;column-gap:6px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">├─ Infrastructure</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">afuera</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">│&#160;&#160;└─ ClienteRepositorio</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ UI.Api · UI.Web</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">tests/</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">├─ CargarClienteTests</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ RepositorioEnMemoria</p>
+</div>
+</div>
+<div class="pin zona z1" style="left:1258px;top:300px;width:534px;height:72px;padding:6px 16px;border:3px solid #2D5F8B"><p style="color:#2D5F8B">Clean · Martin, 2012</p><p style="font-weight:400;font-style:italic;font-size:22px;color:#4B5565">los círculos con nombre, como en el ejercicio</p></div>
+<div class="pin" style="left:1258px;top:380px;width:534px;height:378px;background:#FCFBF8;border-radius:12px;padding:10px 12px;box-sizing:border-box">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">src/</p>
+<div style="display:grid;grid-template-columns:300px 1fr;column-gap:6px;background:#E2E6EB;border:2px solid #2D5F8B;border-radius:8px;padding:1px 8px;margin:0 -8px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330">├─ Domain</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">adentro</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;└─ Cliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">├─ Application</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;color:#1C2330;grid-column:1/3">│&#160;&#160;├─ CargarCliente</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;background:#F3DE7A;color:#1C2330;font-weight:600;border-radius:4px;grid-column:1/3">│&#160;&#160;└─ IClienteRepositorio</p>
+</div>
+<div style="display:grid;grid-template-columns:300px 1fr;column-gap:6px">
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap">├─ Infrastructure</p><p style="font-family:'Public Sans',Arial,sans-serif;font-size:20px;font-style:italic;line-height:25px;margin:0;color:#4B5565;white-space:nowrap">afuera</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">│&#160;&#160;└─ ClienteRepositorio</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">├─ Api</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ Web</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">tests/</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">├─ CargarClienteTests</p>
+<p style="font-family:'JetBrains Mono','Courier New',monospace;font-size:22px;line-height:25px;margin:0;color:#5F6775;white-space:nowrap;grid-column:1/3">└─ RepositorioEnMemoria</p>
+</div>
+</div>
+<p class="ley">Ilustrativo: ningún autor prescribe carpetas; la misma solución de §3.1, sin el prefijo Distribuidora. Recuadro azul: adentro. Amarillo: la interfaz del repositorio.</p>
+<div class="pie"><p>AR-S74 · §3.1 · los tres árboles</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<aside>La misma solución del ejercicio, ordenada bajo cada arquitectura; cambia dónde cae cada pieza y cómo se llama lo que la contiene. En la hexagonal hay un solo adentro, la aplicación, con sus puertos de los dos lados: el de entrada, ICargarCliente, y el de salida, IClienteRepositorio; afuera, los adaptadores primarios (la API, la web y la prueba), que la manejan, y los secundarios (el repositorio con EF Core y el falso en memoria), que ella maneja. En Onion, el application core tiene capas concéntricas: el Domain Model en el centro y, en la primera capa alrededor, las repository interfaces; Infrastructure, la UI y las pruebas quedan afuera. En Clean, los círculos tienen nombre: las entidades en Domain, los casos de uso y sus puertos en Application, los adaptadores en Infrastructure y en los hosts. En las tres, IClienteRepositorio está siempre adentro, y ClienteRepositorio, siempre afuera. Ninguno de los autores prescribe carpetas: los árboles son ilustrativos.</aside>
+</section>

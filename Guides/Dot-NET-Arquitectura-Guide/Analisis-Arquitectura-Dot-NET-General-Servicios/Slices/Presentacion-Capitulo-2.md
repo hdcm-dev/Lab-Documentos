@@ -77,7 +77,7 @@ El flujo que uno imagina al empezar: las historias, después los ADR, un backlog
 
 *AR-R08 · Anexo D · Diagrama 47*
 
-Ordenar la lista abre una carpeta nueva, docs/proceso, al lado de la del análisis, que al 27/3 tiene treinta hojas. La primera hoja del proceso es la lista de trabajo, versión 1, del 30/3: la ordenó la gerente, con el objetivo del producto arriba. Las historias y el ítem técnico T1 están en la misma lista.
+Ordenar la lista abre una carpeta nueva, docs/proceso, al lado de la del análisis, que al 27/3 tiene treinta y cinco hojas. La primera hoja del proceso es la lista de trabajo, versión 1, del 30/3: la ordenó la gerente, con el objetivo del producto arriba. Las historias y el ítem técnico T1 están en la misma lista.
 
 ## PL2 El ciclo de trabajo
 
@@ -111,7 +111,7 @@ El caso dudoso del primer ciclo: primero armar toda la infraestructura y despué
 
 *AR-R09 · Anexo D · Diagrama 47*
 
-Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, del 31/3, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint; la definición de terminado vale para todos los ítems.
+Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, del 31/3, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint y al componente de la herramienta de administración; la definición de terminado vale para todos los ítems.
 
 ## EN1 y EN2 Entregar y revisar
 
@@ -137,7 +137,7 @@ Termina el primer sprint: la gerente ve funcionando la carga de clientes y dice 
 
 *AR-R10 · Anexo D · Diagrama 47*
 
-La revisión del ciclo 1, el 13/4, suma la carpeta revisiones, con un acta por revisión, y una versión nueva de la lista. El acta dice quién vino, qué se mostró y con qué ejemplos, qué cumple la definición de terminado, qué se dijo, qué cambia en la lista y qué necesidad nueva vuelve al análisis. El ciclo 2 sigue del 14/4 al 27/4.
+La revisión del ciclo 1, el 13/4, suma la carpeta revisiones, con un acta por revisión, y una versión nueva de la lista. El acta dice quién vino, qué se mostró y con qué ejemplos, qué cumple la definición de terminado, qué se dijo, qué cambia en la lista, qué necesidad nueva vuelve al análisis y qué del análisis se tocó: P5 sigue abierta. El ciclo 2 sigue del 14/4 al 27/4.
 
 ## La bifurcación del spec: GitHub Spec Kit
 

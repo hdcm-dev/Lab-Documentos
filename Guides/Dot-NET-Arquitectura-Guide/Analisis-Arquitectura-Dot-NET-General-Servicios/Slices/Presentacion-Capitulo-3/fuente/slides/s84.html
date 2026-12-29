@@ -1,0 +1,26 @@
+<section id="s84" lang="es">
+<p class="ojo">§3.9 · Clean con rebanadas verticales · lo que comparten</p>
+<h2>La regla que comparten dos rebanadas va a la entidad</h2>
+<p class="preg">R2, el nombre obligatorio, vale en la carga y en la modificación</p>
+<div class="pin" style="left:168px;top:312px;width:400px;height:128px;box-sizing:border-box;background:#FCFBF8;border:3px solid #2D5F8B;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:6px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#2D5F8B">CargarCliente/ H1</p><p style="font-size:24px;margin:0">su caso de uso</p></div>
+<div class="pin" style="left:728px;top:312px;width:400px;height:128px;box-sizing:border-box;background:#FCFBF8;border:3px dashed #2D5F8B;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:6px"><p class="mono" style="font-size:24px;font-weight:600;margin:0;color:#2D5F8B">ModificarCliente/</p><p style="font-size:24px;margin:0;font-style:italic;color:#4B5565">Cuando entre H2</p></div>
+<p class="pin etq" style="left:168px;top:452px;width:960px;text-align:center">Ninguna rebanada la copia ni llama a otra</p>
+<div class="pin nodo" style="left:268px;top:600px;width:760px;height:120px;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;background:#A8C8E8;border:3px solid #2D5F8B"><p style="font-size:28px"><b>Domain: Cliente</b></p><p>R2 vale en la carga (H1) y en la modificación (H2)</p></div>
+<div class="pin caja z4" style="left:168px;top:752px;width:960px;height:78px;justify-content:center;padding:8px 24px"><p class="t" style="font-size:24px">R2 en dos rebanadas es el servicio gordo partido en carpetas (§3.8)</p></div>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="Dos rebanadas: CargarCliente, de H1, y ModificarCliente, que se suma cuando entre H2, con borde punteado. Entre las dos, una línea tachada: ninguna rebanada copia la regla ni llama a otra. Las dos apuntan hacia abajo, a la entidad Cliente, en Domain, donde vive R2, que vale en la carga y en la modificación.">
+<defs><marker id="ms84" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
+<g fill="none" stroke="#2D5F8B" stroke-width="3">
+<path d="M240 140 V220 H420 V296" marker-end="url(#ms84)"/>
+<path d="M800 140 V220 H620 V296" marker-end="url(#ms84)" stroke-dasharray="9 6"/>
+</g>
+<path d="M440 76 H600" fill="none" stroke="#4B5565" stroke-width="3" stroke-dasharray="7 7"/>
+<path d="M504 54 L536 98 M536 54 L504 98" fill="none" stroke="#4B5565" stroke-width="6"/>
+</svg>
+<div class="pin col" style="left:1200px;top:300px;width:592px;height:530px;gap:16px">
+<div class="caja z1" style="padding:18px 26px;gap:10px"><p class="cita">«las rebanadas no dependen unas de otras. Todo lo que comparten pertenece al dominio.»</p><p class="nota">Steve Smith, en su plantilla de un solo proyecto</p></div>
+<div class="caja z2" style="padding:16px 26px;gap:6px"><p class="rot" style="margin:0">Lo que comparten</p><p class="t" style="font-size:24px">Cliente y sus reglas, en Domain; el puerto, en Clientes/; ClienteRepositorio, en Infrastructure</p></div>
+</div>
+<p class="ley">Esquemática; hipotético. Fuente: §3.9, las dos tensiones (Opinión) y la cita de Smith [128]; R2, §3.5. Punteado: ModificarCliente se suma cuando entre H2. Tachada: una rebanada no llama a otra.</p>
+<div class="pie"><p>AR-S84 · §3.9 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<aside>La primera tensión de combinar Clean con rebanadas: ¿dónde va una regla que comparten dos rebanadas? R2, el nombre obligatorio, vale en la carga, H1, y en la modificación, H2. No se copia en cada rebanada, y una rebanada no llama a otra: la regla vive una sola vez, en la entidad Cliente, como dice §3.5. Steve Smith lo fija en su plantilla de un solo proyecto: las rebanadas no dependen unas de otras, y lo que comparten pertenece al dominio. Si R2 aparece en dos rebanadas, volviste al servicio gordo, partido en carpetas.</aside>
+</section>

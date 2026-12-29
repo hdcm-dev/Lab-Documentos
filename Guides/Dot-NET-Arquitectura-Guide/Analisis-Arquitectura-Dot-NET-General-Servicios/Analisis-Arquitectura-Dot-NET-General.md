@@ -2937,7 +2937,7 @@ Orden  Ítem                                            Tipo        Por qué en 
   3    H6 Indicar si el cliente es minorista o mayorista  Funcional   El impuesto depende del tipo de cliente (RF6)
   4    H8 El recibo de cada venta, con su impuesto     Funcional   Es lo que genera ingresos
   5    H5 La planilla de fin de mes para contabilidad  Funcional   El objetivo del cierre de marzo (§1.1)
-  6    T1 Cola de trabajos para exportaciones grandes  Técnico     Sale del ADR-0002 (§3.3); hace posible el ASR de H5
+  6    T1 Cola de trabajos para exportaciones grandes  Técnico     Lo pide el ASR de H5 (§1.6); se decide después, en un ADR (§3.3)
   7    H2 Modificar los datos de un cliente            Funcional
   8    H3 Dar de baja a un cliente                     Funcional
   9    H7 El cliente carga la dirección de su comercio Funcional
@@ -5477,7 +5477,7 @@ Estado del ADR-0004: proposed; con estas respuestas, la opción C gana terreno
 
 Para imprimir: F27, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md). El ADR usa el F24.
 
-**Cuando terminás: a dónde va la decisión.** Al ADR-0004, en `docs/decisiones/`, y al capítulo 5, que guarda los datos según cómo se despliegue.
+**Cuando terminás: a dónde va la decisión.** Al ADR-0004, en `docs/decisiones/0004-como-se-despliega.md`, y al capítulo 5, que guarda los datos según cómo se despliegue.
 
 #### Repaso del paso
 
@@ -6122,11 +6122,15 @@ En este ejemplo gana la herencia, porque los subtipos tienen datos distintos (`C
 ### 5.6 Consultas sobre el modelo
 
 ```csharp
-// Cliente con sus roles y su domicilio, en una sola consulta (carga anticipada)
+// Cliente con su domicilio, en una sola consulta (carga anticipada)
 var cliente = await db.Clientes
+    .Include(c => c.Domicilio)
+    .SingleAsync(c => c.Id == id, ct);
+
+// Su cuenta con sus roles, si entra al sistema: los roles son de Usuario (§5.2), no de Cliente
+var cuenta = await db.Usuarios
     .Include(u => u.Roles)
-    .Include(u => u.Domicilio)
-    .SingleAsync(u => u.Id == id, ct);
+    .SingleOrDefaultAsync(u => u.Id == cliente.UsuarioId, ct);
 
 // Todos los recibos de un cliente: cada elemento es ReciboMinorista o ReciboMayorista
 var recibos = await db.Recibos
@@ -6241,8 +6245,8 @@ flowchart LR
 
    ```text
    Distribuidora.Infrastructure/Migrations/
-   ├─ 20261222143000_AgregarEmail.cs            Up() aplica, Down() revierte
-   ├─ 20261222143000_AgregarEmail.Designer.cs   metadatos que usa EF
+   ├─ 20260422143000_AgregarEmail.cs            Up() aplica, Down() revierte
+   ├─ 20260422143000_AgregarEmail.Designer.cs   metadatos que usa EF
    └─ AppDbContextModelSnapshot.cs              foto del modelo actual
    ```
 

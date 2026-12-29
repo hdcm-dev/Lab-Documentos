@@ -351,6 +351,7 @@ portal-distribuidora/                    el repositorio, el 4/3
 └── docs/
     ├── analisis/                        la carpeta del análisis
     │   ├── 00-indice.md                 F2 · hoja 2 (2/3): el índice manda
+    │   ├── 00-plan.md                   F19 · 2/3, sin número de hoja: las tareas y el diagrama de Gantt
     │   ├── 00-caratula.md               F2 · hoja 1 (2/3): el pedido, con las palabras de la gerente
     │   ├── interesados.md               F5 · hoja 4 (4/3): el mapa, versión 1
     │   ├── documentos.md                F6 · hoja 5 (4/3): el inventario
@@ -368,6 +369,7 @@ portal-distribuidora/                    el repositorio, el 4/3
 | `01-escuchar/preparar.md` | Antes de salir | [F1 Lista para antes de salir](Anexo-D-Formularios-Y-Repositorio.md#f1-lista-para-antes-de-salir-preparar-el-escenario-11) y [F3 Pedido de una reunión](Anexo-D-Formularios-Y-Repositorio.md#f3-pedido-de-una-reunión-preparar-el-escenario-11) | Lo que tiene que estar listo y el pedido de arriba, con su respuesta |
 | `00-caratula.md` | 1 · 2/3 | [F2 Carátula e índice](Anexo-D-Formularios-Y-Repositorio.md#f2-carátula-e-índice-en-el-campo-la-carpeta-del-análisis-11) | El pedido con sus palabras, quién lo hizo y cuándo |
 | `00-indice.md` | 2 · 2/3 | [F2 Carátula e índice](Anexo-D-Formularios-Y-Repositorio.md#f2-carátula-e-índice-en-el-campo-la-carpeta-del-análisis-11) | Cada hoja, con su número y su fecha |
+| `00-plan.md` | 2/3 | [F19 Plan del análisis](Anexo-D-Formularios-Y-Repositorio.md#f19-plan-del-análisis-anexo-d) | Las tareas del análisis y su diagrama de Gantt |
 | `01-escuchar/E01-gerente.md` | 3 · 4/3 | [F4 Hoja de entrevista u observación](Anexo-D-Formularios-Y-Repositorio.md#f4-hoja-de-entrevista-u-observación-el-anotador-11) | Lo que dijo la gerente, con sus palabras |
 | `interesados.md` | 4 · 4/3 | [F5 Mapa de interesados](Anexo-D-Formularios-Y-Repositorio.md#f5-mapa-de-interesados-en-el-campo-el-mapa-de-interesados-11) | Quién más tiene algo que decir: la versión 1 del mapa |
 | `documentos.md` | 5 · 4/3 | [F6 Inventario de documentos](Anexo-D-Formularios-Y-Repositorio.md#f6-inventario-de-documentos-en-el-campo-el-inventario-de-documentos-11) | Los papeles del negocio: qué es cada uno, quién lo dio y cuándo, y dónde está |
@@ -389,8 +391,8 @@ Estado:          análisis, paso 1 (escuchar), desde el 2/3
 Quién es quién:  la gerente; administración (2 personas); contabilidad; quien mantiene
                  el sistema actual (nadie lo nombró)
 Dónde está:      la carpeta del análisis, en docs/analisis/; código y pruebas, todavía no hay
-Por dónde empezar a leer: 1. esta portada  2. la carátula  3. el mapa de interesados
-                          4. las preguntas abiertas
+Por dónde empezar a leer: 1. esta portada  2. la carátula  3. el objetivo y el alcance, versión 1
+                          4. el mapa de interesados  5. las preguntas abiertas
 ```
 
 `01-escuchar/preparar.md`, la lista para antes de salir (F1) y el pedido de la reunión (F3):
@@ -993,7 +995,7 @@ Es el escenario que anticipaba el SWEBOK: hay un dolor y un deseo, pero faltan l
 | Contabilidad | *Customer*: recibe la planilla | Facturar a tiempo, sin cargar datos a mano | Alto | Medio: si la planilla no le sirve, no la acepta | La gerente | Pendiente: sin fecha |
 | Las dos personas de administración | *Customer*: cargan a los clientes en el sistema actual | Cargar cada cliente una sola vez, sin errores ni demoras | Alto | Bajo | La gerente | Pendiente: 6/3 |
 | Minoristas y mayoristas | Usuarios finales | Pedir y recibir el comprobante correcto | Medio | Bajo | La gerente | Por ahora no: se los conoce por sus recibos y por administración |
-| Quien mantiene el sistema actual y su servidor | *Operator* | Que nada lo tire abajo | Bajo, hasta que algo falla | Alto: sin su servidor, no hay sistema | Nadie: salió de tu pregunta «¿quién mantiene el servidor?» | Pendiente: ¿quién es? (P9) |
+| Quien mantiene el sistema actual y su servidor | *Operator* | Que nada lo tire abajo | Bajo, hasta que algo falla | Alto: sin su servidor, no hay sistema | Nadie: salió de tu pregunta «¿quién mantiene el servidor?» | Pendiente: ¿quién es? |
 | El organismo que fija el impuesto | Regulador | Que se cumpla su norma | Ninguno en este sistema | Alto: su norma no se negocia | Nadie: lo trae el impuesto que nombró la gerente | No se entrevista: se lee su norma |
 
 El regulador también es un *stakeholder*: la nota de la definición de 29148 nombra a los organismos reguladores (§1.1, en la evidencia).
@@ -1069,7 +1071,7 @@ Si un resultado no coincide con la entrevista que dio la opción, no elegís vos
 | D2 | Un recibo minorista de una compra chica | Administración, en la entrevista 2, 6/3 | PDF | El total, sin línea de impuesto | Sí: el nombre del cliente | Aparte; en la carpeta, una copia con el nombre tapado | P7: ¿hay compras minoristas sin impuesto? |
 | D3 | Un recibo mayorista | Administración, 6/3 | PDF | Una línea de impuesto y un código de importación | Sí: el nombre del cliente | Igual que D2 | P8: ¿qué es el código de importación y quién lo informa? |
 | D4 | La norma del impuesto | Pedida a contabilidad el 6/3; no llegó | — | — | — | — | Sigue pendiente |
-| D5 | Capturas de la pantalla de carga de clientes del sistema actual | Administración, en la observación 1, 6/3 | Imágenes | Los campos que se cargan: nombre, DNI, teléfono, email y tipo de cliente. No hay forma de sacar de ahí la lista de los clientes activos | Sí, en los ejemplos de la pantalla | Aparte; en la carpeta, una captura con los datos tapados | P11: ¿quién entra al sistema, el comercio o una persona del comercio? |
+| D5 | Capturas de la pantalla de carga de clientes del sistema actual | Administración, en la observación 1, 6/3 | Imágenes | Los campos que se cargan: nombre, DNI, teléfono, email y tipo de cliente. No hay forma de sacar de ahí la lista de los clientes activos | Sí, en los ejemplos de la pantalla | Aparte; en la carpeta, una captura con los datos tapados | P10: ¿quién entra al sistema, el comercio o una persona del comercio? |
 
 La planilla D1 es, además, de donde salen los campos del requisito de §1.2: DNI, nombre, email y fecha de alta.
 
@@ -1089,7 +1091,7 @@ Hoja 15 · 9/3                 Ficha de documento: la planilla de fin de mes (D1
 De qué se trata:  la lista de los clientes activos del mes, para facturar.
                   La usa contabilidad; la mencionó la gerente.
 Copia:            D1, con los datos de personas tapados (la original, aparte)
-Glosario:         DNI            documento de la persona que figura como contacto del comercio (a confirmar: P11)
+Glosario:         DNI            documento de la persona que figura como contacto del comercio (a confirmar: P10)
                   Nombre         nombre y apellido de esa persona
                   Email          a dónde se manda la factura
                   Fecha de alta  el día en que administración cargó al cliente
@@ -1148,10 +1150,10 @@ P7   ¿Hay compras minoristas que no pagan impuesto?
                   [OBSERVADO] el recibo D2, de una compra chica, no tiene línea de impuesto
                   [INFIERO] puede haber un monto mínimo, o el recibo puede estar mal hecho
      Depende:     la regla del impuesto minorista (§1.4 y §1.5)
-     Estado:      respondida · 9/3 · la gerente: «el minorista paga sólo en las compras grandes»; el monto exacto queda como P10
+     Estado:      respondida · 9/3 · la gerente: «el minorista paga sólo en las compras grandes»; el monto exacto queda como P11
 ```
 
-La respuesta de P7 abrió otra pregunta, la P10. Es lo normal: cada respuesta afina la anterior, hasta que la regla se puede escribir sin ambigüedad (§1.4).
+La respuesta de P7 abrió otra pregunta, la P11. Es lo normal: cada respuesta afina la anterior, hasta que la regla se puede escribir sin ambigüedad (§1.4).
 
 **La hoja de cierre del paso.** Cuando las entrevistas dejan de traer novedades, cerrás el paso con una hoja que dice tres cosas (hipotética):
 
@@ -1159,7 +1161,9 @@ La respuesta de P7 abrió otra pregunta, la P10. Es lo normal: cada respuesta af
 Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
-Qué no:        P5 (cuántos clientes y cuántos pedidos por mes) y P9 (quién mantiene el servidor)
+Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
+               P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
+               5 de 22 clientes no cargarían la dirección de su comercio)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
 ```
 
@@ -1301,7 +1305,7 @@ Con esto ya podés empezar. Pero hay pedidos que parecen requisitos y son deseos
   - **«Un reporte» todavía es una solución.** Es el artefacto que se pide. La necesidad es lo que el reporte resuelve: facturar cada mes a los clientes activos.
   - **Lo que el planteo llama «reglas», la norma lo reparte en dos.** Qué campos incluir y qué filtrar es lo que el requisito le pide al sistema. El estilo o la plantilla, si los impone contabilidad, son *constraints*: vienen impuestos desde afuera. En este documento, «reglas» queda para las reglas del negocio (§1.5), que son otra cosa: por ejemplo, qué es un usuario «activo».
 - **Fuera de las condiciones (Opinión).** En matemática, fuera del dominio la fórmula no dice nada. En software, fuera de la condición el sistema igual hace algo, y si nadie lo escribió, queda librado al azar: es el servidor que se cae del caso vivido. Por eso cada condición trae la pregunta «¿y si no?», y la respuesta es otro requisito («si son más de 50 000 registros, la planilla se genera en segundo plano y con aviso») o un límite explícito («no se piden más de 50 000»).
-- **Las preguntas no compiten, se suman.** «¿De qué se trata?» describe el problema. «¿Para qué?» busca el valor y la necesidad que hay detrás de la solución pedida. «¿Qué campos?, ¿con qué formato?, ¿cuántos registros?» definen el requisito.
+- **Las preguntas no compiten, se suman.** «¿De qué se trata?» trae el pedido, con la solución que el cliente imagina. «¿Para qué?» busca la necesidad (el problema y su valor) que hay detrás de esa solución. «¿Qué campos?, ¿con qué formato?, ¿cuántos registros?» definen el requisito.
 - **«Que no sea lento» no es un requisito: es un deseo.** El SWEBOK pide enunciar los requisitos *"as clearly and as unambiguously as possible, and, where appropriate, quantitatively"* («con la mayor claridad y la menor ambigüedad posibles y, cuando corresponde, con cantidades») y advierte que *"Requirements that cannot be validated are really just “wishes.”"* («los requisitos que no se pueden validar son, en realidad, sólo “deseos”.») [101]. «Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso» sí es un requisito (cifras hipotéticas).
 - **El millón de registros es un requisito no funcional.** Los requisitos funcionales dicen qué hace el sistema: qué comportamiento tiene y qué información maneja. Los no funcionales dicen cómo tiene que hacerlo: con qué desempeño y con qué calidad [99]. Para el SWEBOK, los no funcionales *"act to constrain the solution"* («restringen la solución») y a veces se llaman *"constraints or quality requirements"* («*constraints* o *quality requirements*») [101]. La norma de calidad del producto de software, ISO/IEC 25010, los ubica en la eficiencia de desempeño: la capacidad (*capacity*, cuánto aguanta) y el comportamiento en el tiempo (*time behaviour*, qué tan rápido responde) [103]. Se retoman en §1.6.
 
@@ -1320,7 +1324,7 @@ Con esto ya podés empezar. Pero hay pedidos que parecen requisitos y son deseos
 
 | En el negocio (quién lo dice) | En el sistema | Qué deja abierto |
 |---|---|---|
-| Cliente: un comercio chico o un mayorista (la gerente) | Cliente, con su tipo: minorista o mayorista. Si entra al sistema para pedir, tiene además una cuenta de usuario | ¿Entra al sistema el comercio o una persona del comercio? (P11) |
+| Cliente: un comercio chico o un mayorista (la gerente) | Cliente, con su tipo: minorista o mayorista. Si entra al sistema para pedir, tiene además una cuenta de usuario | ¿Entra al sistema el comercio o una persona del comercio? (P10) |
 | Las dos personas de administración autorizadas (la gerente) | Personas de administración, cada una con su cuenta de usuario y el permiso para cargar clientes | — |
 | «Cargar a los clientes nuevos y mantener sus datos al día» (la gerente) | Alta, modificación y baja de clientes, y su listado: el ABM | ¿Qué pasa con un cliente que deja de comprar? Es la baja |
 | Cliente activo (la gerente y contabilidad) | Cliente que no está dado de baja | Lo confirma contabilidad (P3) |
@@ -1495,7 +1499,7 @@ Con esto ya podés elegir. Pero hay tres caminos, y cada uno escribe los requisi
 **Concepto: dos corrientes, la cascada como contraste y el camino del *spec*.**
 
 - **La línea de Jacobson.** Ivar Jacobson inventó los casos de uso: el relato, paso a paso, de cómo alguien usa el sistema para lograr algo. Con Grady Booch y James Rumbaugh armó el Proceso Unificado (UP, por *Unified Process*): un proceso guiado por los casos de uso, centrado en la arquitectura, iterativo e incremental; es decir, se construye en vueltas y cada vuelta agrega una parte. Sus diagramas usan UML (*Unified Modeling Language*), un lenguaje gráfico para modelar software. UML es la notación, no la metodología.
-- **La corriente ágil** nace del Manifiesto Ágil (2001) y no es un método, sino tres capas: el Manifiesto da los valores; Scrum y XP (*Extreme Programming*) son los marcos de trabajo; y las prácticas, como las historias de usuario o escribir la prueba antes que el código, dicen cómo se hace cada cosa. Se ve en detalle más abajo.
+- **La corriente ágil** toma su nombre del Manifiesto Ágil (2001) y no es un método, sino tres capas: el Manifiesto da los valores; Scrum y XP (*Extreme Programming*) son los marcos de trabajo; y las prácticas, como las historias de usuario o escribir la prueba antes que el código, dicen cómo se hace cada cosa. Se ve en detalle más abajo.
 - **La cascada** pone todo el análisis al principio y después avanza paso a paso. Sirve de contraste para ver qué cambia en las otras dos.
 - **El desarrollo guiado por especificaciones** (*spec-driven development*) es lo más nuevo, y no es una corriente sino una forma de trabajar con asistentes de código con IA: primero se escribe la especificación (el *spec*), y de ella salen el plan, las tareas y el código. GitHub lo propone con su herramienta Spec Kit [109]; se ve en §2.4.
 
@@ -1649,6 +1653,8 @@ flowchart TB
     XPT -.->|"surgió de prácticas<br/>ágiles establecidas"| BDD["BDD (2006)<br/>Dado / Cuando / Entonces"]
     SCA -.->|"Scrum no dice cómo<br/>escribir los ítems"| XPP
 ```
+
+Las flechas que salen del Manifiesto marcan capas, no origen: XP es de fines de los años noventa [114], anterior al Manifiesto, y entre sus firmantes están Kent Beck, Ken Schwaber y Jeff Sutherland [59].
 
 **Opinión: cómo encajan.** Scrum organiza el trabajo y deja huecos a propósito (*"purposefully incomplete"*); los equipos los llenan con las prácticas de XP: escriben el *Product Backlog* como historias y prueban con TDD. El ADR no está en este árbol: no es una práctica ágil, sino de arquitectura (§3.3).
 
@@ -1834,7 +1840,7 @@ Este paso no se hace en la organización del cliente sino con tu equipo, alreded
 ```text
 Hoja 25 · 18/3                Decisión del camino
 
-Sale de:        hoja 20 (cierre del paso 1: quedan P5 y P9 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
 Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
 Camino elegido: Scrum + XP
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
@@ -2008,8 +2014,8 @@ La mesa sirve de medida: *"A table covered in red (question) cards tells us that
 **La primera regla tiene tres ambigüedades.** En la lista de reglas de §1.5 va a ser RF1: las reglas de los recibos se numeran RF1 a RF6 (RF, de regla de facturación). Son el tipo de duda que resuelve la conversación con ejemplos, como en Example Mapping:
 
 1. ¿El 50 % se aplica sobre el total de la compra o sólo sobre lo que excede los USD 1.000?
-2. ¿«Sus compras» es cada recibo por separado, o lo acumulado en un período, por ejemplo un mes?
-3. ¿«Exceder» incluye exactamente USD 1.000?
+2. ¿«Una compra» es cada recibo por separado, o lo acumulado en un período, por ejemplo un mes?
+3. ¿«Supera» incluye exactamente USD 1.000?
 
 Para el ejemplo se eligió: 50 % sobre el total, por recibo, y exactamente USD 1.000 no paga. Escrito como criterios de aceptación, con los códigos EF1 a EF4 (EF, de escenario de facturación):
 
@@ -2194,7 +2200,7 @@ La tabla de las reglas de los clientes (R1 a R6), abajo, sigue esa idea: cada re
 | R5 | Un cliente dado de baja no se puede modificar | Toda la empresa | Modificación (H2) |
 | R6 | Sólo una persona de administración autorizada carga, modifica o da de baja clientes | Esta aplicación | Carga, modificación, baja y listado (H1 a H4) |
 
-- **El caso dudoso: R6.** «Sólo una persona de administración autorizada carga clientes» suena a regla de la empresa. **Opinión:** es de esta aplicación, porque dice quién puede hacer qué en el panel del administrador; otra aplicación de la misma empresa, como la página pública que la gerente quiere sumar, tiene otros permisos. Las demás valen en cualquier aplicación que maneje usuarios.
+- **El caso dudoso: R6.** «Sólo una persona de administración autorizada carga clientes» suena a regla de la empresa. **Opinión:** es de esta aplicación, porque dice quién puede hacer qué en el panel del administrador; otra aplicación de la misma empresa, como la página pública que la gerente quiere sumar, tiene otros permisos. Las demás valen en cualquier aplicación que maneje clientes.
 - R1, el formato del DNI, es una regla de ejemplo: el formato real del DNI lo define el negocio.
 
 Las reglas de los recibos (H8), con la ambigüedad del impuesto minorista (RF1) ya resuelta en §1.4. Son inventadas para el ejemplo:
@@ -2206,7 +2212,7 @@ Las reglas de los recibos (H8), con la ambigüedad del impuesto minorista (RF1) 
 | RF3 | El mayorista informa un código de importación con formato `IMP-000000` | Toda la empresa | H8 |
 | RF4 | El importe de una compra es mayor que cero | Toda la empresa | H8 |
 | RF5 | El impuesto se calcula al emitir, se redondea a 2 decimales (mitad hacia arriba) y queda guardado; si la tasa cambia después, los recibos emitidos no cambian | Toda la empresa | H8 |
-| RF6 | Sólo a un cliente mayorista se le emiten recibos mayoristas | Esta aplicación | Roles (H6), recibo (H8) |
+| RF6 | Sólo a un cliente mayorista se le emiten recibos mayoristas | Esta aplicación | Tipo de cliente (H6), recibo (H8) |
 
 **Preguntas de juicio:**
 
@@ -2531,7 +2537,7 @@ flowchart LR
 - **Validar es volver a preguntar.** A contabilidad: «¿esta planilla, con estas columnas, les sirve para facturar?». A la gerente: «¿el impuesto del 50 % es sobre el total de la compra?».
 - **El caso dudoso: contabilidad pide otra columna después de aprobar.** No es un olvido del analista ni un fracaso: es un cambio sobre el *baseline*. Es un C en el registro de cambios del análisis, que decide la gerente; si se aprueba, entra al *backlog* con «Sale de: C__» y se ordena para decidir cuándo entra (en «En el campo», después del *baseline*).
 
-**Ejemplo en el ABM** (ilustrativo): la necesidad sería «que administración cargue cada cliente una sola vez»; el pedido, «cargar los clientes nuevos»; el requisito, la historia de la carga (H1) con sus criterios (E1 a E4, §1.4) y las reglas de los usuarios (R1 a R6, §1.5). En este ejemplo, R3 («no puede haber dos clientes con el mismo DNI») la descubre el analista al preguntar por el caso borde: en Example Mapping sería una tarjeta azul, con el criterio del DNI repetido (E2) como su ejemplo verde.
+**Ejemplo en el ABM** (ilustrativo): la necesidad sería «que administración cargue cada cliente una sola vez»; el pedido, «cargar los clientes nuevos»; el requisito, la historia de la carga (H1) con sus criterios (E1 a E4, §1.4) y las reglas de los clientes (R1 a R6, §1.5). En este ejemplo, R3 («no puede haber dos clientes con el mismo DNI») la descubre el analista al preguntar por el caso borde: en Example Mapping sería una tarjeta azul, con el criterio del DNI repetido (E2) como su ejemplo verde.
 
 **Opinión: la conclusión.** El requisito nace como hipótesis en la conversación; lo enuncia el analista, con sus *constraints*, sus *conditions* y sus cantidades; y se vuelve requisito cuando el cliente lo valida. La pobreza de la narrativa que señala quien escribe (§1.2) es, en términos de la norma, una elicitación incompleta: pocos *stakeholders* en la conversación, reglas sin ejemplos y condiciones sin número.
 
@@ -2820,7 +2826,7 @@ Funciona si cada pieza cumple una sola función:
 3. **¿Quién valida la planilla: la gerente o contabilidad?** Contabilidad, que es quien la usa. La gerente valida el objetivo (§1.1, §1.7).
 4. **Tu equipo usa Scrum, ¿tiene que escribir historias?** No; Scrum no las prescribe. Si las escribe, las toma de XP (§1.3).
 5. **¿Cuándo una historia está lista para construir?** Cuando tiene criterios que se pueden probar, cumple INVEST y no deja preguntas rojas abiertas (§1.4).
-6. **La regla del nombre obligatorio (R2) aparece en el paso 2 del caso de uso. ¿Dónde se anota?** Aparte, con enunciado propio en la tabla de reglas: vale también en la modificación (§1.5). En el código va a vivir en la clase `Usuario` (§3.5).
+6. **La regla del nombre obligatorio (R2) aparece en el paso 2 del caso de uso. ¿Dónde se anota?** Aparte, con enunciado propio en la tabla de reglas: vale también en la modificación (§1.5). En el código va a vivir en la clase `Cliente` (§3.5).
 7. **¿Todo requisito no funcional es un ASR?** No; sólo el que tiene un efecto medible sobre la arquitectura (§1.6).
 8. **Contabilidad pide una columna más después de aprobar. ¿Qué es?** Un cambio sobre la *baseline*: se anota y se ordena en el *backlog* (§1.7).
 
@@ -2923,7 +2929,7 @@ Con esto ya podés armarla. Pero la lista se refina todo el tiempo, y hay quien 
 | Paso imaginado | Qué se mantiene | Qué se ajusta |
 |---|---|---|
 | Historias: lo funcional | Son la práctica ágil para escribir requisitos y entran al *backlog* a medida que se escriben | También traen criterios de calidad, y de ahí salen los ASR (§1.6) |
-| ADR: lo técnico | Registran las decisiones de arquitectura | No se escriben todos al principio: los que fijan la estructura van antes del primer *sprint*, y los demás a medida que aparecen (§3.3) |
+| ADR: lo técnico | Registran las decisiones de arquitectura | No se escriben todos al principio: los que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código, y los demás a medida que aparecen (§3.3) |
 | Dos *backlogs* | Lo técnico sale de las historias más los ADR | Hay un solo *Product Backlog*, con ítems funcionales y técnicos, que ordena el *Product Owner*. El desglose técnico de cada ítem va en el *Sprint Backlog* (§2.2) |
 | *Sprints* armados con lo técnico | Lo técnico hace posible lo funcional | El *sprint* se arma con un objetivo, y cada uno entrega algo usable (§2.2) |
 
@@ -3101,12 +3107,13 @@ Hoja 37 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
 H1 Cargar un cliente nuevo
-  [ ] Crear la solución con Domain, Application, Infrastructure y Api (§3.4)
+  [ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
   [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
   [ ] Repositorio con EF Core, índice único por DNI y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
+  [ ] Componente Clientes.razor: cargar y listar clientes
 H4 Ver la lista de clientes
   [ ] Caso de uso ListarClientes y su prueba
   [ ] Endpoint GET /api/v1/clientes
@@ -3250,6 +3257,8 @@ Cambia:        H5 sube al primer lugar de la lista, y con ella el ítem técnico
                (lista de trabajo, versión 2)
 Nuevo:         [DICHO] administración: «¿y si un mayorista quiere ver sus recibos?»:
                necesidad nueva, vuelve al análisis (paso 1)
+Análisis tocado: P5 sigue abierta (el número del cierre de marzo no llegó; se vuelve a pedir);
+               sin cambios en el mapa versión 3 ni en el objetivo y el alcance versión 2
 Sigue:         el ciclo 2, del 14/4 al 27/4
 ```
 
@@ -3615,7 +3624,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 ### 3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)
 
-**De qué se trata.** Antes de escribir código hay que decidir cómo se arma el sistema, y dejar escrita esa decisión con su porqué. Los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6, son los que obligan a decidir. Se trabaja con esa hoja, las reglas y la lista de trabajo. Lo que dejás es un registro de decisión de arquitectura (ADR) por cada decisión, que el esqueleto (el paso siguiente) pone en práctica. No todas las decisiones se toman al principio: las que fijan la estructura van antes del primer ciclo, y las demás, cuando aparecen.
+**De qué se trata.** Antes de escribir código hay que decidir cómo se arma el sistema, y dejar escrita esa decisión con su porqué. Los requisitos que pesan en la arquitectura, que el análisis separó en el paso 6, son los que obligan a decidir. Se trabaja con esa hoja, las reglas y la lista de trabajo. Lo que dejás es un registro de decisión de arquitectura (ADR) por cada decisión, que el esqueleto (el paso siguiente) pone en práctica. No todas las decisiones se toman al principio: las que fijan la estructura van al empezar el primer ciclo, antes de la primera línea de código, y las demás, cuando aparecen.
 
 **Cómo leer el Diagrama 21.** Es la zona del diseño y el código, con el paso DI1 abierto: de los requisitos que pesan en la arquitectura a los ADR. La flecha punteada es la vuelta: una decisión nueva que aparece más adelante también se registra.
 
@@ -3651,7 +3660,7 @@ flowchart TB
 | **A quién pedir** | Al equipo, una mesa de diseño; a quien mantiene el servidor, lo que sepa de dónde va a correr el sistema |
 | **Qué leer antes** | Los requisitos que pesan en la arquitectura, uno por uno, y la regla de dependencias (§3.2) |
 | **Qué puede salir mal** | Decidir sin requisito que lo pida, o querer decidirlo todo al principio. Está en «Los casos difíciles» |
-| **Cuándo estás listo** | Cada requisito que pesa en la arquitectura tiene su decisión pendiente o tomada, y sabés cuáles van antes del primer ciclo |
+| **Cuándo estás listo** | Cada requisito que pesa en la arquitectura tiene su decisión pendiente o tomada, y sabés cuáles van al empezar el primer ciclo, antes de la primera línea de código |
 
 #### Lo esencial
 
@@ -3776,7 +3785,7 @@ El *quality scenario* de H5, con sus seis partes, está en §1.6.
 
 **La sigla.** ADR es *Architecture Decision Record*, el nombre que le dio Nygard [64]: registro de una decisión de arquitectura. adr.github.io escribe *Architectural Decision Record* [65]; es lo mismo.
 
-**Formalización: los ADR del ejercicio.** Se numeran en el orden en que se escriben:
+**Formalización: los ADR del ejercicio.** Se numeran en el orden en que se anotan en esta lista. El número queda reservado aunque el ADR se escriba después: el 0004 se escribe el 20/4 (capítulo 4), y el 0003, con H8, más tarde.
 
 | ADR | Decisión | Sale de | Dónde se desarrolla |
 |---|---|---|---|
@@ -3814,7 +3823,7 @@ Consequences
 | Qué pasa | Qué hacés | Quién decide |
 |---|---|---|
 | Una decisión que ningún requisito pide («usemos microservicios») | Preguntás qué requisito la pide. Si ninguno, no se toma; si aparece uno, se registra con él | El equipo, con el requisito a la vista |
-| Querer decidirlo todo antes del primer ciclo | Se deciden sólo las que fijan la estructura (ADR-0001); las demás, cuando aparecen | El equipo |
+| Querer decidirlo todo antes del primer ciclo | Se deciden sólo las que fijan la estructura (ADR-0001), al empezar el primer ciclo, antes de la primera línea de código; las demás, cuando aparecen | El equipo |
 | Una decisión depende de algo que no se sabe (cuántos clientes hay: P5) | Se registra como propuesta, con lo que falta saber, y se revisa cuando llegue el dato | El equipo propone; el dato lo da el negocio |
 | Una decisión cambia el costo o el plazo | Se lleva a quien decide el producto, con las opciones y sus consecuencias | La gerente |
 
@@ -3838,7 +3847,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 1. Llegaste con la hoja de los requisitos que pesan en la arquitectura. → [Preparar el escenario](#preparar-el-escenario-10)
 2. Sabés qué es un ADR: contexto, decisión y consecuencias. → [Lo esencial](#lo-esencial-13) y [Más a fondo](#más-a-fondo-el-adr-y-las-decisiones-del-ejercicio)
 3. Cada decisión tiene el requisito que la pide. → [Los casos difíciles](#los-casos-difíciles-10)
-4. Decidiste antes del primer ciclo sólo lo que fija la estructura. → [Los casos difíciles](#los-casos-difíciles-10)
+4. Decidiste al empezar el primer ciclo, antes de la primera línea de código, sólo lo que fija la estructura. → [Los casos difíciles](#los-casos-difíciles-10)
 5. Dejaste un ADR por decisión, numerado y fechado. → [En el campo](#en-el-campo-la-mesa-de-diseño)
 
 ### 3.4 El esqueleto del proyecto (paso de diseño DI2)
@@ -4282,7 +4291,7 @@ public sealed class Cliente
     public void DarDeBaja() => Activo = false;                             // R4: baja lógica
 
     private static string ValidarDni(string dni) =>
-        dni.Length is 7 or 8 && dni.All(char.IsAsciiDigit)
+        dni is { Length: 7 or 8 } && dni.All(char.IsAsciiDigit)
             ? dni
             : throw new ReglaDeNegocioException("El DNI debe tener 7 u 8 dígitos.");
 
@@ -4330,7 +4339,7 @@ public sealed class CargarCliente(IClienteRepositorio repo)
     }
 }
 
-// CU-03 Dar de baja a un cliente
+// H3 Dar de baja a un cliente
 public sealed class DarDeBajaCliente(IClienteRepositorio repo)
 {
     public async Task<bool> EjecutarAsync(int id, CancellationToken ct = default)
@@ -4344,7 +4353,7 @@ public sealed class DarDeBajaCliente(IClienteRepositorio repo)
     }
 }
 
-// CU-04 Listado de clientes activos
+// H4 Ver la lista de clientes
 public sealed class ListarClientes(IClienteRepositorio repo)
 {
     public async Task<IReadOnlyList<ClienteDto>> EjecutarAsync(CancellationToken ct = default) =>
@@ -4466,7 +4475,7 @@ public class CargarClienteTests
 | Qué pasa | Qué hacés | Quién decide |
 |---|---|---|
 | Un criterio no se puede probar («que sea fácil de usar») | No se inventa una prueba: el criterio vuelve al análisis para que tenga un ejemplo con números | Quien sabe del negocio |
-| La prueba necesita la base de datos | Se prueba el núcleo con un repositorio falso, en memoria; la base se prueba aparte, en el capítulo 5 | El equipo |
+| La prueba necesita la base de datos | Se prueba el núcleo con un repositorio falso, en memoria; la base se prueba aparte, con pruebas de integración contra una base de prueba; este documento no las desarrolla | El equipo |
 | Hay apuro y se escribe el código sin prueba | No cumple la definición de terminado: no cuenta como terminado | La definición de terminado del ciclo |
 | Una prueba pasa, pero el criterio decía otra cosa | La prueba se corrige contra el criterio, no al revés | El criterio, que aprobó el cliente |
 
@@ -4492,7 +4501,7 @@ Orden: primero fallan; después, el código mínimo que las hace pasar
 
 Para imprimir: F26, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
 
-**Cuando terminás: a dónde va el núcleo.** A las aplicaciones (§3.7), que lo usan, y a la persistencia (capítulo 5), que cambia el repositorio falso por uno de verdad.
+**Cuando terminás: a dónde va el núcleo.** A las aplicaciones (§3.7), que lo usan, y a la persistencia (capítulo 5), que afina el mapeo, las relaciones, la herencia, las consultas y las migraciones del repositorio sobre EF Core.
 
 
 #### Repaso del paso
@@ -4929,7 +4938,7 @@ public class ClienteService(ClienteDao dao)
 {
     public int Cargar(Cliente u)
     {
-        if (u.Dni.Length is not (7 or 8) || !u.Dni.All(char.IsAsciiDigit))   // R1
+        if (u.Dni is not { Length: 7 or 8 } || !u.Dni.All(char.IsAsciiDigit))   // R1
             throw new ArgumentException("El DNI debe tener 7 u 8 dígitos.");
         if (string.IsNullOrWhiteSpace(u.Nombre))                           // R2
             throw new ArgumentException("El nombre es obligatorio.");
@@ -5066,13 +5075,13 @@ flowchart TB
 
 #### Lo esencial
 
-**El caso evidente.** El portal de los clientes y la herramienta de administración usan las mismas reglas. Si cada aplicación lleva el núcleo adentro, el contrato entre ellas es la base de datos: un cambio en una tabla obliga a actualizar las dos a la vez. Si hay un solo servidor con una API, el contrato es la API: cada aplicación se actualiza por su lado, pero la API hay que versionarla.
+**El caso evidente.** El portal de los clientes y la herramienta de administración usan las mismas reglas. Si cada aplicación lleva el núcleo adentro, el contrato entre ellas es la base de datos: un cambio en una tabla que rompe obliga a coordinar el despliegue de las dos. Si hay un solo servidor con una API, el contrato es la API: cada aplicación se actualiza por su lado, pero la API hay que versionarla.
 
 **En una línea.** Desplegar es decidir **cómo se reparten las aplicaciones en las máquinas**, y la pregunta de fondo es **qué contrato las une**.
 
 #### Más a fondo: el análisis original (§4.1 a §4.8)
 
-**Contexto.** Del análisis salieron tres públicos: los clientes, que van a pedir por internet; las dos personas de administración, que cargan a los clientes y hoy lo hacen en un sistema propio; y, más adelante, quienes lean las novedades. El capítulo 1 lo marcó como un ASR: hasta tres aplicaciones que comparten clientes y reglas. El capítulo 3 dejó el núcleo listo y dos hosts que lo usan. Queda la pregunta que dio origen a este documento: ¿cada aplicación es un servicio que reutiliza las capas como bibliotecas, o hay un solo backend con API que todas consumen? Las secciones 4.1 a 4.8 son el análisis original de esa pregunta.
+**Contexto.** Del análisis salieron tres públicos: los clientes, que van a pedir por internet; las dos personas de administración, que cargan a los clientes y hoy lo hacen en un sistema propio; y, más adelante, quienes lean las novedades. El capítulo 1 lo marcó como un ASR: dos aplicaciones que comparten clientes y reglas, y más adelante una página pública. El capítulo 3 dejó el núcleo listo y dos hosts que lo usan. Queda la pregunta que dio origen a este documento: ¿cada aplicación es un servicio que reutiliza las capas como bibliotecas, o hay un solo backend con API que todas consumen? Las secciones 4.1 a 4.8 son el análisis original de esa pregunta.
 
 ### 4.1 El planteo en una línea
 
@@ -5274,6 +5283,8 @@ v2.MapGet("/{id:int}", async (int id, AppDbContext db) =>
         ? Results.Ok(new ClienteV2(u.Dni, u.Nombre, u.Telefono ?? "", u.Email))
         : Results.NotFound());
 ```
+
+Para que se vea sólo el versionado, los endpoints leen la base directamente. En el ejercicio, la lectura iría por un caso de uso de Application, y el host conocería a Infrastructure sólo en el composition root (§3.4 y §3.7).
 
 Los dos grupos leen la misma entidad, la versión 3 del ejemplo 2. La diferencia está sólo en la forma del JSON. `Asp.Versioning` [12] formaliza esto: declara las versiones y permite marcar las obsoletas.
 
@@ -5511,11 +5522,14 @@ ADR-0004 Cómo se despliegan el portal de los clientes, la herramienta de admini
 Status: proposed
 
 Context
-  Tres aplicaciones comparten clientes y reglas (ASR de §1.6). El núcleo Clean ya existe (ADR-0001). Opciones: A, varios hosts sobre el núcleo compartido;
-  B, un backend con API que consumen las vistas; C, un solo host (§4.3, §4.7).
+  Dos aplicaciones comparten clientes y reglas, y más adelante se suma una página pública de novedades (ASR de §1.6). El núcleo Clean ya existe (ADR-0001).
+  Las respuestas del 20/4 (hoja 41): el servidor aguanta dos aplicaciones andando, no dos bases; no habrá app móvil por ahora (§4.8, 1);
+  una instancia por aplicación (§4.8, 4); el Admin no hace falta aislarlo en la red interna (§4.8, 6).
+  Opciones: A, varios hosts sobre el núcleo compartido; B, un backend con API que consumen las vistas; C, un solo host (§4.3, §4.7).
 
 Decision
-  Pendiente. Se decide al responder las preguntas de §4.8: si habrá un cliente fuera de la web propia y si los equipos van a desplegar por separado.
+  Pendiente. Se decide al responder las preguntas 2, 3 y 5 de §4.8. La 1 ya tiene respuesta (no habrá app móvil por ahora):
+  C gana terreno, y pasa a B si aparece un cliente externo.
 
 Consequences
   A: un cambio de esquema que rompe obliga a coordinar despliegues (§4.5.1).
@@ -5537,7 +5551,7 @@ Consequences
 > **Venís de:** el capítulo 3, con las entidades del dominio; y del capítulo 1, con el tipo de cliente (H6), el domicilio (H7), los recibos (H8) y la regla de acceso de administración (R6).
 > **Vas a:** entregar el modelo persistido: el mapeo, las migraciones y los scripts.
 
-**En este tramo del viaje, el sombrero es el de quien construye, con quien administra la base.** Las entidades del capítulo 3 tienen que guardarse, y la base tiene que poder cambiar sin perder datos y sin cortar el servicio.
+**En este tramo del viaje, el sombrero es el de quien construye, con quien administra la base.** Las entidades del capítulo 3 ya se guardan en la base; ahora el modelo crece, y la base tiene que poder cambiar sin perder datos y sin cortar el servicio.
 
 **El paso y dónde está cada parte.** El capítulo entero es un solo paso, el IM3.
 
@@ -5551,7 +5565,7 @@ Consequences
 
 #### De qué se trata
 
-El núcleo del sistema ya tiene sus entidades, pero todavía vive en memoria. Este paso las guarda en una base de datos: decide cómo se mapea cada relación y cada herencia a tablas, y cómo la base acompaña los cambios del modelo sin perder datos. Se trabaja con las entidades del capítulo 3, las reglas que tocan a los datos (como el DNI único) y la decisión de despliegue del capítulo 4, que dice cuántas aplicaciones comparten la base. Lo que dejás es el modelo persistido: el mapeo, las migraciones versionadas y los scripts revisados para aplicar en producción. Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4: hay que coordinar el despliegue.
+El núcleo del sistema ya tiene sus entidades, y ya guarda en la base desde el capítulo 3 (§3.6, el repositorio sobre EF Core). Este paso afina esa persistencia: decide cómo se mapea cada relación y cada herencia a tablas, cómo se escriben las consultas y cómo la base acompaña los cambios del modelo sin perder datos. Se trabaja con las entidades del capítulo 3, las reglas que tocan a los datos (como el DNI único) y la decisión de despliegue del capítulo 4, que dice cuántas aplicaciones comparten la base. Lo que dejás es el modelo persistido: el mapeo, las migraciones versionadas y los scripts revisados para aplicar en producción. Si un cambio del modelo rompe a una aplicación que todavía no se actualizó, se vuelve al capítulo 4: hay que coordinar el despliegue.
 
 **Cómo leer el Diagrama 41.** Es la zona de la implementación, con el paso IM3 abierto: del modelo al mapeo, a las migraciones y a los scripts. La flecha punteada viene del capítulo 4: un cambio que rompe obliga a coordinar el despliegue.
 
@@ -5877,7 +5891,7 @@ Por qué `Emitir()` lo llama cada subtipo y no la base: si el constructor de la 
 - Para garantizar que el `Numero` no se repita alcanza con un índice único. La documentación lo aconseja así: *"If you just want to enforce uniqueness on a column, define a unique index rather than an alternate key"* («si sólo querés garantizar que los valores de una columna no se repitan, definí un *unique index* en lugar de una *alternate key*») [51].
 - `Guid.CreateVersion7()` (.NET 9 o posterior) genera un GUID que incluye la marca de tiempo.
 
-**El caso de uso aplica RF6** con los roles del muchos a muchos:
+**El caso de uso aplica RF6** con el tipo del cliente (`Cliente.EsMayorista`, §5.2):
 
 ```csharp
 public sealed record EmitirReciboComando(int ClienteId, decimal ImporteUsd, string? CodigoImportacion);
@@ -6564,11 +6578,13 @@ Este paso ocurre en el repositorio, donde se generan y se revisan las migracione
 ```text
 Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
 
-Migración:       AgregarTelefonoTexto, CopiaFinalTelefono y BorrarTelefonoViejo (§5.9, ejemplo 2)
+Migración:       AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono
+                 y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen
 Qué cambia:      la columna Telefono de Clientes pasa de número a texto
 ¿Rompe?:         sí: las aplicaciones v1 leen un número
-Cómo:            expand/contract en dos versiones: primero se agrega TelefonoTexto y se
-                 copian los datos; la columna vieja se quita cuando no quede ninguna v1
+Cómo:            expand/contract en dos tiempos: primero se agrega TelefonoTexto y se
+                 copian los datos; la columna vieja se quita cuando no quede ningún host v2
+                 (paso 3b de §5.9)
 Script:          generado con EF Core y revisado por el equipo antes de aplicar
 Respaldo:        el de la noche anterior, comprobado (quien mantiene el servidor)
 Ventana:         domingo 10/5, a la mañana

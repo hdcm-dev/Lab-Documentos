@@ -1,8 +1,8 @@
 <section id="r15" class="proy" lang="es">
-<p class="ojo">El proyecto · ciclo 1, DI3: el traslado de H1</p>
+<p class="ojo">El proyecto · DI3: el traslado</p>
 <h2>Dónde vive cada clase</h2>
-<p class="preg">La solución, con las clases de H1 en su proyecto</p>
-<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="La solución con sus proyectos y las clases de H1 en cada uno. Distribuidora.Api, Distribuidora.Web y Distribuidora.Infrastructure apuntan a Distribuidora.Application, que apunta a Distribuidora.Domain. Las pruebas, aparte, en tests.">
+<p class="preg">La solución, con las clases del ABM de clientes en su proyecto</p>
+<svg class="pin" style="left:128px;top:300px" width="1664" height="530" viewBox="0 0 1664 530" aria-label="La solución con sus proyectos y las clases del ABM de clientes en cada uno. Distribuidora.Api, Distribuidora.Web y Distribuidora.Infrastructure apuntan a Distribuidora.Application, que apunta a Distribuidora.Domain. Las pruebas, aparte, en tests.">
 <defs><marker id="mr15" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
 <path d="M420 70 H472 V100 H528" marker-end="url(#mr15)"/>
@@ -20,5 +20,5 @@
 <div class="pin caja verde" style="left:1300px;top:524px;width:492px;height:170px;padding:12px 20px;gap:10px"><p style="font-size:24px;font-weight:700;margin:0">tests/</p><p style="font-size:24px;font-style:italic;margin:-6px 0 0;color:#1C2330">las pruebas</p><div class="fila" style="gap:10px;flex-wrap:wrap"><p class="mono" style="font-size:24px;margin:0;padding:2px 10px;background:#FCFBF8;border:2px solid #2D5F8B;border-radius:8px;color:#2D5F8B">ClienteTests</p><p class="mono" style="font-size:24px;margin:0;padding:2px 10px;background:#FCFBF8;border:2px solid #2D5F8B;border-radius:8px;color:#2D5F8B">CargarClienteTests</p></div></div>
 <p class="ley">Hipotético. Fuente: §3.4, la columna «En el ABM» de la tabla de proyectos; §3.5, la tabla de traslado de H1; el árbol, Anexo D. En azul, lo que ubica el traslado: todavía son nombres, sin código. Flechas: las referencias del Diagrama 23.</p>
 <div class="pie"><p>AR-R15 · §3.4 · §3.5</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Así se ve la solución cuando el traslado de H1 ubicó cada clase. En Domain, la entidad Cliente y la excepción de las reglas. En Application, un caso de uso por historia, el puerto IClienteRepositorio, el comando y el DTO. En Infrastructure, el contexto de EF Core y el repositorio que cumple el puerto. En los hosts, los endpoints y el componente Clientes.razor, con su Program.cs. Y aparte, las pruebas de la entidad y del caso de uso.</aside>
+<aside>Así se ve la solución con las clases del ABM de clientes, cada una en su proyecto; el traslado de H1 ubica las suyas, y las demás historias siguen el mismo camino. En Domain, la entidad Cliente y la excepción de las reglas. En Application, un caso de uso por historia, el puerto IClienteRepositorio, el comando y el DTO. En Infrastructure, el contexto de EF Core y el repositorio que cumple el puerto. En los hosts, los endpoints y el componente Clientes.razor, con su Program.cs. Y aparte, las pruebas de la entidad y del caso de uso.</aside>
 </section>

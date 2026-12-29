@@ -4,12 +4,12 @@
 <p class="preg">¿Qué contrato une a las piezas que se despliegan por separado?</p>
 <div class="cuerpo col" style="gap:28px">
 <div class="fila" style="gap:28px;align-items:stretch;height:330px">
-<div class="caja z1" style="flex:1;padding:30px 36px;gap:16px"><h3 style="font-size:38px">A: núcleo compartido</h3><p class="t" style="font-size:32px">el contrato es el <b>esquema de la base</b>, más la versión de las DLL compartidas que tenga cada host</p><p class="ej" style="font-size:28px">un cambio en una tabla obliga a actualizar las dos a la vez</p></div>
+<div class="caja z1" style="flex:1;padding:30px 36px;gap:16px"><h3 style="font-size:38px">A: núcleo compartido</h3><p class="t" style="font-size:32px">el contrato es el <b>esquema de la base</b>, más la versión de las DLL compartidas que tenga cada host</p><p class="ej" style="font-size:28px">un cambio en una tabla que rompe obliga a coordinar el despliegue de las dos</p></div>
 <div class="caja z3" style="flex:1;padding:30px 36px;gap:16px"><h3 style="font-size:38px">B: backend + API</h3><p class="t" style="font-size:32px">el contrato es la <b>API HTTP</b>, más los mensajes de SignalR</p><p class="ej" style="font-size:28px">cada aplicación se actualiza por su lado, pero la API hay que versionarla</p></div>
 </div>
 <div class="caja z4" style="padding:26px 36px;gap:8px;border:3px solid #2D5F8B"><h3 style="font-size:32px;color:#2D5F8B">En una línea</h3><p class="t" style="font-size:32px">Desplegar es decidir <b>cómo se reparten las aplicaciones en las máquinas</b>, y la pregunta de fondo es <b>qué contrato las une</b>.</p></div>
 </div>
 <p class="ley">Fuente: «Lo esencial» del paso DI4 y §4.1 del documento.</p>
 <div class="pie"><p>AR-S46 · §4.1</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>El planteo cabe en una línea: desplegar es decidir cómo se reparten las aplicaciones en las máquinas, y la pregunta de fondo es qué contrato las une. En A, el contrato es el esquema de la base, más la versión de las DLL de cada host: un cambio en una tabla obliga a actualizar las dos aplicaciones a la vez. En B, el contrato es la API HTTP, más los mensajes de SignalR: cada aplicación se actualiza por su lado, pero la API hay que versionarla.</aside>
+<aside>El planteo cabe en una línea: desplegar es decidir cómo se reparten las aplicaciones en las máquinas, y la pregunta de fondo es qué contrato las une. En A, el contrato es el esquema de la base, más la versión de las DLL de cada host: un cambio en una tabla que rompe obliga a coordinar el despliegue de las dos aplicaciones. En B, el contrato es la API HTTP, más los mensajes de SignalR: cada aplicación se actualiza por su lado, pero la API hay que versionarla.</aside>
 </section>

@@ -28,9 +28,9 @@
 <p class="rot">Cómo se ve: la ficha de migración (F28) · hipotético</p>
 <div class="form medio denso">
 <p class="enc">Hoja 43 · 10/5 (ciclo 3)<br>Ficha de migración: el teléfono pasa a texto</p>
-<div class="r"><p class="k">Migración</p><p>AgregarTelefonoTexto, CopiaFinalTelefono y BorrarTelefonoViejo (§5.9, ejemplo 2)</p></div>
+<div class="r"><p class="k">Migración</p><p>AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen</p></div>
 <div class="r"><p class="k">¿Rompe?</p><p>sí: las aplicaciones v1 leen un número</p></div>
-<div class="r"><p class="k">Cómo</p><p>expand/contract en dos versiones: primero se agrega TelefonoTexto y se copian los datos; la columna vieja se quita cuando no quede ninguna v1</p></div>
+<div class="r"><p class="k">Cómo</p><p>expand/contract en dos tiempos: primero se agrega TelefonoTexto y se copian los datos; la columna vieja se quita cuando no quede ningún host v2 (paso 3b de §5.9)</p></div>
 <div class="r"><p class="k">Script</p><p>generado con EF Core y revisado por el equipo antes de aplicar</p></div>
 <div class="r"><p class="k">Respaldo</p><p>el de la noche anterior, comprobado (quien mantiene el servidor)</p></div>
 <div class="r"><p class="k">Ventana</p><p>domingo 10/5, a la mañana</p></div>
@@ -41,5 +41,5 @@
 </div>
 <p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio y el formulario F28; la carpeta Migrations/, de §5.9. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
 <div class="pie"><p>AR-R23 · Anexo D</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, una ficha por cada migración que se aplica en producción. La ficha del teléfono dice qué migración es, que rompe a las aplicaciones v1, cómo se hace en dos tiempos, quién hace el respaldo, en qué ventana se aplica, cómo se vuelve atrás y quién la aplicó.</aside>
+<aside>La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, una ficha por cada migración que se aplica en producción. La ficha del 10/5 es la de la primera migración del teléfono, la que agrega la columna nueva; las otras dos llevan su propia ficha cuando se aplican. Dice que el cambio rompe a las aplicaciones v1, cómo se hace en dos tiempos, quién hace el respaldo, en qué ventana se aplica, cómo se vuelve atrás y quién la aplicó.</aside>
 </section>

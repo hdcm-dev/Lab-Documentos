@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.21 · 27/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.24 · 29/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -23,14 +23,14 @@ flowchart TB
     subgraph AN["ANÁLISIS · capítulo 1 · docs/analisis/"]
         direction TB
         AN1A["AN1 Escuchar · 4/3, la primera reunión<br/>E01-gerente.md (F4) · interesados.md (F5)<br/>documentos.md (F6) · preguntas-abiertas.md (F7)<br/>objetivo-y-alcance.md, versión 1 (F16)<br/>cambia: el índice; la portada"]
-        AN1B["AN1 Escuchar · 6/3 a 9/3, las otras entrevistas<br/>E02 y O01 (F4) · documentos/ (F15) · la guía de E03 (F17)<br/>el proceso del cierre de mes (F20) · la encuesta Q01 (F29)<br/>el registro de cambios (F18)<br/>cambia: el mapa (versión 2); el inventario; las preguntas;<br/>objetivo y alcance (versión 2, propuesta)"]
+        AN1B["AN1 Escuchar · 6/3 a 9/3, las otras entrevistas<br/>E02, O01 y E03 (F4) · documentos/ (F15) · la guía de E03 (F17)<br/>el proceso del cierre de mes (F20) · la encuesta Q01 (F29)<br/>el registro de cambios (F18)<br/>cambia: el mapa (versión 2); el inventario; las preguntas;<br/>objetivo y alcance (versión 2, propuesta)"]
         AN1C["AN1 Cierre del paso · 13/3<br/>01-escuchar/cierre.md (F8) · hoja 20<br/>cambia: objetivo y alcance (versión 2, 11/3); el mapa (versión 3); la portada"]
         AN2["AN2 Separar · 16/3<br/>02-requisitos/ (F9) · hoja 21<br/>cambia: las preguntas; el índice"]
-        AN3["AN3 Elegir el camino · 18/3<br/>03-camino.md (F10) · hoja 25<br/>cambia: la portada"]
-        AN4["AN4 Escribir · 20/3<br/>04-historias/ (F11) · hoja 27<br/>cambia: el estado de las fichas; las preguntas"]
+        AN3["AN3 Elegir el camino · 18/3<br/>03-camino.md (F10) · hoja 25<br/>cambia: el índice; la portada"]
+        AN4["AN4 Escribir · 20/3<br/>04-historias/ (F11) · hoja 27<br/>cambia: el índice (el estado de las fichas); las preguntas"]
         AN5["AN5 Reglas · 23/3<br/>05-reglas.md (F12) · hoja 30<br/>cambia: las preguntas; el índice"]
-        AN6["AN6 Arquitectura · 25/3<br/>06-arquitectura.md (F13) · hoja 32<br/>cambia: las preguntas de números (P5, P9)"]
-        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el estado de cada pieza; el registro (C3);<br/>la portada; la etiqueta del baseline"]
+        AN6["AN6 Arquitectura · 25/3<br/>06-arquitectura.md (F13) · hoja 32<br/>cambia: el índice; las preguntas de números (P5, P9)"]
+        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el índice (el estado de cada pieza); las preguntas (P5, P9);<br/>el registro (C3); la portada; la etiqueta del baseline"]
         AN1A --> AN1B --> AN1C --> AN2 --> AN3 --> AN4 --> AN5 --> AN6 --> AN7
     end
 
@@ -61,11 +61,11 @@ flowchart TB
     EN -.->|"una necesidad nueva, y los productos vivos se revisan"| AN1A
 ```
 
-**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3.
+**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3. Las hojas del proceso y del diseño (36 a 43) van seguidas en el ejemplo, pero entre ellas nacen otras que el ejemplo no muestra: la lista de trabajo versión 2, el plan y la revisión de cada ciclo siguiente, y los ADR-0002 a 0004. En una carpeta real, cada una toma el número siguiente.
 
 ## El repositorio del proyecto: dónde va cada hoja
 
-En papel, la carpeta del análisis es una carpeta con hojas. En un proyecto de software, la misma carpeta vive en el repositorio, junto al código: cada hoja es un archivo Markdown, salvo la versión nueva de un documento vivo (el mapa, el objetivo y el alcance, el plan, la lista de trabajo, las preguntas, el inventario, el índice y el registro de cambios), que es una hoja nueva en el índice y un cambio guardado nuevo (en git, un *commit*) del mismo archivo, con «Hoja N:» al principio del mensaje. Cada paso es una carpeta. El recorrido de quien empieza es este:
+En papel, la carpeta del análisis es una carpeta con hojas. En un proyecto de software, la misma carpeta vive en el repositorio, junto al código: cada hoja es un archivo Markdown, salvo la versión nueva de un documento vivo (el mapa, el objetivo y el alcance, la lista de trabajo, las preguntas, el inventario, el índice y el registro de cambios), que es una hoja nueva en el índice y un cambio guardado nuevo (en git, un *commit*) del mismo archivo, con «Hoja N:» al principio del mensaje; el plan del análisis se versiona igual, pero sin número de hoja. Cada paso es una carpeta. El recorrido de quien empieza es este:
 
 1. Creás el repositorio, lo subís a un remoto que vean los dos (por ejemplo, en GitHub) y armás el árbol de abajo, con el script de andamiaje.
 2. Copiás los formularios F0 a F29 a `docs/plantillas/`, en Markdown.
@@ -94,6 +94,7 @@ portal-distribuidora/                       el repositorio del proyecto
 │   │   │   ├── preparar.md                 F1, y los pedidos de reunión (F3)
 │   │   │   ├── E01-gerente.md              F4 · una hoja por entrevista
 │   │   │   ├── E02-administrador.md
+│   │   │   ├── E03-contabilidad.md
 │   │   │   ├── O01-carga-de-clientes.md    F4 · una hoja por observación
 │   │   │   ├── Q01-clientes.md             F29 · una hoja por encuesta; las respuestas por persona, fuera del repositorio
 │   │   │   ├── proceso-cierre-de-mes.md    F20 · una descripción por proceso
@@ -229,7 +230,7 @@ Al cerrar cada paso, el estado de la carpeta se lee en tres lugares: el índice 
 
 ## Planificar el análisis: la tabla de tareas y el diagrama de Gantt
 
-El análisis no es una conversación suelta: son actividades, cada una deja hojas en la carpeta, varias dependen de la agenda de otras personas, y alguien va a preguntar cuánto tarda. Por eso la carpeta tiene, al principio, el **plan del análisis**: una tabla de tareas y su diagrama de Gantt. El plan también es una hoja más: cuando una reunión se corre, se hace una versión nueva y la anterior queda, como con el objetivo y el alcance.
+El análisis no es una conversación suelta: son actividades, cada una deja hojas en la carpeta, varias dependen de la agenda de otras personas, y alguien va a preguntar cuánto tarda. Por eso la carpeta tiene, al principio, el **plan del análisis** (`00-plan.md`, del 2/3): una tabla de tareas y su diagrama de Gantt. El plan no lleva número de hoja, como la portada y `preparar.md`. Igual se versiona: cuando una reunión se corre, se hace una versión nueva y la anterior queda en el historial.
 
 **Cómo se arma** (**Opinión**: el método es una propuesta, con las palabras del PMI):
 
@@ -239,7 +240,7 @@ El análisis no es una conversación suelta: son actividades, cada una deja hoja
 4. **Los hitos:** los puntos que todos tienen que ver. En el análisis hay dos: el cierre del paso de escuchar y el *baseline* de la validación.
 5. **Lo cercano, en detalle; lo lejano, a grandes rasgos.** Al empezar sabés qué entrevistas vas a tener esta semana, no cuántas sesiones de ejemplos va a pedir cada historia. El PMI llama a eso *rolling wave planning*.
 
-El camino más largo de tareas encadenadas es el **camino crítico**: si una de sus tareas se atrasa, se atrasa todo el análisis. En el ejemplo, están en él la entrevista con contabilidad y también la de administración, porque de ella sale la encuesta, que cierra el mismo día, el 9/3: la decisión de los cambios espera a las dos. La primera reunión con la gerente, no: tiene un día de margen antes de la entrevista con administración.
+El camino más largo de tareas encadenadas es el **camino crítico**: si una de sus tareas se atrasa, se atrasa todo el análisis. En el ejemplo, están en él la entrevista con contabilidad y también la de administración, porque de ella sale la encuesta, que cierra el mismo día, el 9/3: la decisión de los cambios espera a las dos. Desde ahí sigue, sin margen, hasta la validación: las reglas y los requisitos que pesan en la arquitectura los junta el mismo analista, uno después del otro (AN5 y AN6), y la validación espera a los dos. La primera reunión con la gerente, no: tiene un día de margen antes de la entrevista con administración.
 
 <details>
 <summary>Evidencia: actividad, dependencia, duración, hito, camino crítico y diagrama de Gantt (PMI [107])</summary>
@@ -258,20 +259,22 @@ El camino más largo de tareas encadenadas es el **camino crítico**: si una de 
 
 | N.º | Tarea | Paso | Quién | Depende de | Duración | Inicio | Fin | Deja en la carpeta |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Preparar el escenario y pedir la primera reunión | AN1 | Analista | — | 1 día | 2/3 | 2/3 | Portada (F0), carátula e índice (F2), lista (F1), pedido de reunión (F3) |
-| 2 | Entrevista 1: la gerente | AN1 | Analista y gerente | 1 | 1 día | 4/3 | 4/3 | Hoja de entrevista (F4), mapa versión 1 (F5), objetivo y alcance versión 1 (F16) |
-| 3 | Entrevista 2 y observación: administración | AN1 | Analista y administración | 2 | 1 día | 6/3 | 6/3 | Hojas de entrevista y de observación (F4), mapa versión 2, inventario (F6), preguntas (F7) |
+| 1 | Preparar el escenario y pedir la primera reunión | AN1 | Analista | — | 1 día | 2/3 | 2/3 | Portada (F0), carátula e índice (F2), plan del análisis (F19), lista (F1), pedido de reunión (F3) |
+| 2 | Entrevista 1: la gerente | AN1 | Analista y gerente | 1 | 1 día | 4/3 | 4/3 | Hoja de entrevista (F4), mapa versión 1 (F5), inventario (F6), preguntas (F7), objetivo y alcance versión 1 (F16) |
+| 3 | Entrevista 2 y observación: administración | AN1 | Analista y administración | 2 | 1 día | 6/3 | 6/3 | Hojas de entrevista y de observación (F4), mapa versión 2 |
 | 4 | Encuesta a los clientes: probarla, abrirla y cerrarla | AN1 | Analista y una muestra de clientes | 3 | 2 días | 6/3 | 9/3 | Encuesta Q01 (F29): el cuestionario y el resultado |
-| 5 | Guía y entrevista 3: contabilidad | AN1 | Analista y contabilidad | 2 | 1 día | 9/3 | 9/3 | Guía (F17), hoja de entrevista (F4), descripción del proceso (F20), ficha de la planilla (F15) |
-| 6 | Decidir los cambios con la gerente | AN1 | Gerente | 3, 4 y 5 | 2 días | 10/3 | 11/3 | Registro de cambios del análisis (F18), objetivo y alcance versión 2 (propuesta y aprobada) |
+| 5 | Guía y entrevista 3: contabilidad | AN1 | Analista y contabilidad | 2 | 1 día | 9/3 | 9/3 | Guía (F17), hoja de entrevista (F4), descripción del proceso (F20), ficha de la planilla (F15), registro de cambios del análisis (F18), objetivo y alcance versión 2, propuesta |
+| 6 | Decidir los cambios con la gerente | AN1 | Gerente | 3, 4 y 5 | 2 días | 10/3 | 11/3 | Objetivo y alcance versión 2, aprobada |
 | 7 | Cerrar el paso de escuchar | AN1 | Analista | 6 | 2 días | 12/3 | 13/3 | Mapa versión 3, cierre (F8) |
 | 8 | Separar necesidad, solución y requisito | AN2 | Analista | 7 | 2 días | 16/3 | 17/3 | Fichas de requisito (F9) |
 | 9 | Elegir el camino | AN3 | Equipo | 8 | 1 día | 18/3 | 18/3 | Decisión del camino (F10) |
 | 10 | Sesiones de ejemplos | AN4 | Analista y quien sabe de cada tema | 9 | 2 días | 19/3 | 20/3 | Hojas de historia (F11) |
 | 11 | Juntar y confirmar las reglas | AN5 | Analista | 10 | 1 día | 23/3 | 23/3 | Lista de reglas (F12) |
-| 12 | Charla con quien mantiene el servidor | AN6 | Analista | 10 | 2 días | 24/3 | 25/3 | Requisitos que pesan en la arquitectura (F13) |
-| 13 | Preparar la validación | AN7 | Analista | 11 y 12 | 1 día | 26/3 | 26/3 | Un resumen por interesado |
+| 12 | Juntar los requisitos que pesan en la arquitectura (P9 abierta: la charla queda pendiente) | AN6 | Analista | 11 | 2 días | 24/3 | 25/3 | Requisitos que pesan en la arquitectura (F13) |
+| 13 | Preparar la validación | AN7 | Analista | 12 | 1 día | 26/3 | 26/3 | Un resumen por interesado |
 | 14 | Reunión de validación | AN7 | Todos | 13 | 1 día | 27/3 | 27/3 | Acta (F14): el *baseline* |
+
+La columna «Deja en la carpeta» nombra sólo lo que nace, cada hoja en la tarea de su fecha; lo que una tarea actualiza, como el índice, las preguntas abiertas o el registro de cambios, no se repite.
 
 **Diagrama 48. El plan del análisis del ejercicio, como diagrama de Gantt** (hipotético; el año es sólo para el gráfico, uno en que esas fechas caen en días hábiles):
 
@@ -293,15 +296,15 @@ gantt
     Separar necesidad, solución y requisito      :crit, t8, 2026-03-16, 2d
     Elegir el camino                             :crit, t9, 2026-03-18, 1d
     Sesiones de ejemplos                         :crit, t10, 2026-03-19, 2d
-    Juntar y confirmar las reglas                :t11, 2026-03-23, 1d
-    Charla con quien mantiene el servidor        :crit, t12, 2026-03-24, 2d
+    Juntar y confirmar las reglas                :crit, t11, 2026-03-23, 1d
+    Requisitos que pesan (P9 abierta, sin la charla) :crit, t12, 2026-03-24, 2d
     section AN7 Validar
     Preparar la validación                       :crit, t13, 2026-03-26, 1d
     Reunión de validación                        :crit, t14, 2026-03-27, 1d
     Baseline del análisis                        :milestone, m2, 2026-03-27, 0d
 ```
 
-Las barras marcadas son el camino crítico. La encuesta queda abierta el fin de semana (7/3 y 8/3): en la tabla cuenta dos días hábiles, y en el diagrama ocupa cuatro días de calendario. El plan cubre sólo el análisis: cómo se planifica la construcción, en ciclos cortos, lo cuenta el capítulo 2.
+Las barras marcadas son el camino crítico: todas, salvo la preparación y la primera reunión con la gerente. La encuesta empieza el mismo 6/3: el cuestionario se arma y se prueba ese día, después de la entrevista con administración (hoja 11: «Probada: el 6/3»); por eso las dos barras arrancan el mismo día. Queda abierta el fin de semana (7/3 y 8/3): en la tabla cuenta dos días hábiles, y en el diagrama ocupa cuatro días de calendario. El plan cubre sólo el análisis: cómo se planifica la construcción, en ciclos cortos, lo cuenta el capítulo 2.
 
 ## Ejemplo: una entrevista que describe un proceso
 
@@ -402,7 +405,7 @@ Dónde está cada cosa:
 Por dónde empezar a leer:
   1. esta portada  2. la carátula  3. el objetivo y el alcance, versión 2
   4. el mapa de interesados, versión 3  5. el acta de validación (hoja 35)
-  6. las preguntas que siguen abiertas: P5 y P9
+  6. las preguntas que siguen abiertas: P5, P9, P10 y P12
 ```
 
 **La línea «Estado», a mitad de camino** (hipotético): la portada se actualiza al cerrar cada paso. El 13/3, al cerrar el paso 1, decía «Actualizada: 13/3» y «Estado: análisis, paso 1 (escuchar) cerrado el 13/3, con la hoja 20; sigue el paso 2 (separar), desde el 16/3».
@@ -478,35 +481,35 @@ Dónde están los papeles con datos de personas: carpeta aparte, con acceso sól
 ```text
 Carpeta del análisis · Portal de la distribuidora · al 27/3, el baseline
 
-Hoja  Fecha  Código  Qué es                                            Estado al 27/3                       Reemplaza a
-  1   2/3    —       Carátula: el pedido de la gerente                 —                                        —
-  2   2/3    —       Índice (esta hoja)                                crece con cada hoja                      —
-  3   4/3    E01     Entrevista 1: la gerente                          confirmada                               —
-  4   4/3    —       Mapa de interesados, versión 1                    reemplazada por la hoja 10               —
-  5   4/3    —       Inventario de documentos                          vigente                                  —
-  6   4/3    —       Preguntas abiertas                                vigente: siguen abiertas P5 y P9         —
-  7   4/3    —       Objetivo y alcance, versión 1                     reemplazada por la hoja 17               —
-  8   6/3    E02     Entrevista 2: administración                      confirmada                               —
-  9   6/3    O01     Observación 1: administración cargando un cliente confirmada                               —
- 10   6/3    —       Mapa de interesados, versión 2                    reemplazada por la hoja 19          hoja 4
- 11   6/3    Q01     Encuesta a los clientes: cuestionario y resultado cerrada el 9/3, con resultado            —
- 12   9/3    —       Guía de la entrevista 3: contabilidad             usada el 9/3                             —
- 13   9/3    E03     Entrevista 3: contabilidad                        confirmada                               —
- 14   9/3    —       Descripción del proceso: el cierre de fin de mes  —                                        —
- 15   9/3    D1      Ficha de documento: la planilla de fin de mes     vigente                                  —
- 16   9/3    —       Registro de cambios del análisis                  vigente: C1 aprobado y C2 rechazado      —
- 17   9/3    —       Objetivo y alcance, versión 2, propuesta          reemplazada por la hoja 18          hoja 7
- 18  11/3    —       Objetivo y alcance, versión 2                     fijada en el baseline del 27/3     hoja 17
- 19  …       —       Mapa de interesados, versión 3                    vigente                            hoja 10
- 20  13/3    —       Cierre del paso: escuchar (AN1)                   —                                        —
- 21  16/3    —       Ficha de requisito n.º 1: la planilla             aprobada en el acta, hoja 35             —
- 22  …       —       Ficha de requisito n.º 2                          aprobada en el acta, hoja 35             —
- 24  …       —       Con la gerente: «puedo mirarlo cada dos semanas»  —                                        —
- 25  18/3    —       Decisión del camino (AN3)                         —                                        —
- 27  20/3    H1      Historia H1: la carga de un cliente               aprobada en el acta, hoja 35             —
- 30  23/3    —       Reglas del negocio (AN5)                          aprobada en el acta, hoja 35             —
- 32  25/3    —       Requisitos que pesan en la arquitectura (AN6)     aprobada en el acta, hoja 35             —
- 35  27/3    —       Acta de validación: el baseline                   firmada                                  —
+Hoja  Fecha  Código  Qué es                                            Estado al 27/3                                       Reemplaza a
+  1   2/3    —       Carátula: el pedido de la gerente                 —                                                        —
+  2   2/3    —       Índice (esta hoja)                                crece con cada hoja                                      —
+  3   4/3    E01     Entrevista 1: la gerente                          confirmada                                               —
+  4   4/3    —       Mapa de interesados, versión 1                    reemplazada por la hoja 10                               —
+  5   4/3    —       Inventario de documentos                          vigente                                                  —
+  6   4/3    —       Preguntas abiertas                                vigente: siguen abiertas P5, P9, P10 y P12               —
+  7   4/3    —       Objetivo y alcance, versión 1                     reemplazada por la hoja 17                               —
+  8   6/3    E02     Entrevista 2: administración                      confirmada                                               —
+  9   6/3    O01     Observación 1: administración cargando un cliente confirmada                                               —
+ 10   6/3    —       Mapa de interesados, versión 2                    reemplazada por la hoja 19                          hoja 4
+ 11   6/3    Q01     Encuesta a los clientes: cuestionario y resultado cerrada el 9/3, con resultado                            —
+ 12   9/3    —       Guía de la entrevista 3: contabilidad             usada el 9/3                                             —
+ 13   9/3    E03     Entrevista 3: contabilidad                        confirmada                                               —
+ 14   9/3    —       Descripción del proceso: el cierre de fin de mes  —                                                        —
+ 15   9/3    D1      Ficha de documento: la planilla de fin de mes     vigente                                                  —
+ 16   9/3    —       Registro de cambios del análisis                  vigente: C1 aprobado, C2 rechazado, C3 propuesto         —
+ 17   9/3    —       Objetivo y alcance, versión 2, propuesta          reemplazada por la hoja 18                          hoja 7
+ 18  11/3    —       Objetivo y alcance, versión 2                     fijada en el baseline del 27/3                     hoja 17
+ 19  …       —       Mapa de interesados, versión 3                    vigente                                            hoja 10
+ 20  13/3    —       Cierre del paso: escuchar (AN1)                   —                                                        —
+ 21  16/3    —       Ficha de requisito n.º 1: la planilla             aprobada en el acta, hoja 35                             —
+ 22  …       —       Ficha de requisito n.º 2                          aprobada en el acta, hoja 35                             —
+ 24  …       —       Con la gerente: «puedo mirarlo cada dos semanas»  —                                                        —
+ 25  18/3    —       Decisión del camino (AN3)                         —                                                        —
+ 27  20/3    H1      Historia H1: la carga de un cliente               aprobada en el acta, hoja 35                             —
+ 30  23/3    —       Reglas del negocio (AN5)                          aprobada en el acta, hoja 35                             —
+ 32  25/3    —       Requisitos que pesan en la arquitectura (AN6)     aprobada en el acta, hoja 35                             —
+ 35  27/3    —       Acta de validación: el baseline                   firmada                                                  —
 ```
 
 Las hojas 23, 26, 28, 29, 31, 33 y 34 son las otras hojas de esos pasos (más fichas, historias y notas), que el ejemplo no muestra; las fechas que el ejercicio no fija van con «…».
@@ -545,7 +548,7 @@ Cuánto tiempo:   ________                      (ej.: una hora la primera; media
 Dónde:           ____________________________  (ej.: en la distribuidora)
 Ayuda que pido:  ____________________________  (ej.: coordinar charlas cortas con el administración y con contabilidad)
 Dos opciones de día y hora: ______________ / ______________  (ej.: martes o jueves a la mañana)
-Respuesta:       ____________________________  (ej.: confirmó el martes 4/3 a las 10)
+Respuesta:       ____________________________  (ej.: propuso el miércoles 4/3 a las 10)
 ```
 
 **Ejemplo lleno** (hipotético; es nuevo; el correo que lo acompaña está en §1.1, «Preparar el escenario»):
@@ -661,7 +664,7 @@ GRILLA                  Poco poder                         Mucho poder
 | Contabilidad | *Customer*: recibe la planilla | Facturar a tiempo, sin cargar datos a mano | Alto | Medio: si la planilla no le sirve, no la acepta | La gerente | Pendiente: sin fecha |
 | Las dos personas de administración | *Customer*: cargan a los clientes en el sistema actual | Cargar cada cliente una sola vez, sin errores ni demoras | Alto | Bajo | La gerente | Pendiente: 6/3 |
 | Minoristas y mayoristas | Usuarios finales | Pedir y recibir el comprobante correcto | Medio | Bajo | La gerente | Por ahora no: se los conoce por sus recibos y por administración |
-| Quien mantiene el sistema actual y su servidor | *Operator* | Que nada lo tire abajo | Bajo, hasta que algo falla | Alto: sin su servidor, no hay sistema | Nadie: salió de tu pregunta «¿quién mantiene el servidor?» | Pendiente: ¿quién es? (P9) |
+| Quien mantiene el sistema actual y su servidor | *Operator* | Que nada lo tire abajo | Bajo, hasta que algo falla | Alto: sin su servidor, no hay sistema | Nadie: salió de tu pregunta «¿quién mantiene el servidor?» | Pendiente: ¿quién es? |
 | El organismo que fija el impuesto | Regulador | Que se cumpla su norma | Ninguno en este sistema | Alto: su norma no se negocia | Nadie: lo trae el impuesto que nombró la gerente | No se entrevista: se lee su norma |
 
 El regulador también es un *stakeholder*: la nota de la definición de 29148 nombra a los organismos reguladores (§1.1, en la evidencia).
@@ -698,7 +701,7 @@ ___  ________________   ________________   _____  _________________   _________ 
 | D2 | Un recibo minorista de una compra chica | Administración, en la entrevista 2, 6/3 | PDF | El total, sin línea de impuesto | Sí: el nombre del cliente | Aparte; en la carpeta, una copia con el nombre tapado | P7: ¿hay compras minoristas sin impuesto? |
 | D3 | Un recibo mayorista | Administración, 6/3 | PDF | Una línea de impuesto y un código de importación | Sí: el nombre del cliente | Igual que D2 | P8: ¿qué es el código de importación y quién lo informa? |
 | D4 | La norma del impuesto | Pedida a contabilidad el 6/3; no llegó | — | — | — | — | Sigue pendiente |
-| D5 | Capturas de la pantalla de carga de clientes del sistema actual | Administración, en la observación 1, 6/3 | Imágenes | Los campos que se cargan: nombre, DNI, teléfono, email y tipo de cliente. No hay forma de sacar de ahí la lista de los clientes activos | Sí, en los ejemplos de la pantalla | Aparte; en la carpeta, una captura con los datos tapados | P11: ¿quién entra al sistema, el comercio o una persona del comercio? |
+| D5 | Capturas de la pantalla de carga de clientes del sistema actual | Administración, en la observación 1, 6/3 | Imágenes | Los campos que se cargan: nombre, DNI, teléfono, email y tipo de cliente. No hay forma de sacar de ahí la lista de los clientes activos | Sí, en los ejemplos de la pantalla | Aparte; en la carpeta, una captura con los datos tapados | P10: ¿quién entra al sistema, el comercio o una persona del comercio? |
 
 ## F7 Ficha de pregunta abierta («En el campo», las preguntas abiertas, §1.1)
 
@@ -738,7 +741,7 @@ P7   ¿Hay compras minoristas que no pagan impuesto?
                   [OBSERVADO] el recibo D2, de una compra chica, no tiene línea de impuesto
                   [INFIERO] puede haber un monto mínimo, o el recibo puede estar mal hecho
      Depende:     la regla del impuesto minorista (§1.4 y §1.5)
-     Estado:      respondida · 9/3 · la gerente: «el minorista paga sólo en las compras grandes»; el monto exacto queda como P10
+     Estado:      respondida · 9/3 · la gerente: «el minorista paga sólo en las compras grandes»; el monto exacto queda como P11
 ```
 
 ## F8 Cierre del paso («En el campo», la hoja de cierre, §1.1)
@@ -761,7 +764,9 @@ Revisó:        ____________________________  (ej.: la gerente, que confirmó el
 Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
-Qué no:        P5 (cuántos clientes y cuántos pedidos por mes) y P9 (quién mantiene el servidor)
+Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
+               P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
+               5 de 22 clientes no cargarían la dirección de su comercio)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
 ```
 
@@ -832,7 +837,7 @@ Qué la cambia:   ______________________________________________________________
 ```text
 Hoja 25 · 18/3                Decisión del camino
 
-Sale de:        hoja 20 (cierre del paso 1: quedan P5 y P9 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
 Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
 Camino elegido: Scrum + XP
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
@@ -1002,7 +1007,7 @@ Hoja 15 · 9/3                 Ficha de documento: la planilla de fin de mes (D1
 De qué se trata:  la lista de los clientes activos del mes, para facturar.
                   La usa contabilidad; la mencionó la gerente.
 Copia:            D1, con los datos de personas tapados (la original, aparte)
-Glosario:         DNI            documento de la persona que figura como contacto del comercio (a confirmar: P11)
+Glosario:         DNI            documento de la persona que figura como contacto del comercio (a confirmar: P10)
                   Nombre         nombre y apellido de esa persona
                   Email          a dónde se manda la factura
                   Fecha de alta  el día en que administración cargó al cliente
@@ -1123,13 +1128,14 @@ C2   9/3   Alcance: conectar la planilla con el sistema contable
 ## F19 Plan del análisis (Anexo D)
 
 ```text
-PLAN DEL ANÁLISIS · versión ___   Reemplaza a: ___       Hoja ____   Fecha: ________
+PLAN DEL ANÁLISIS · versión ___   Reemplaza a: ___                   Fecha: ________
 
 N.º  Tarea                         Paso  Quién           Depende  Duración  Inicio  Fin    Deja (hoja)
 ___  ___________________________   ___   _____________   ______   _______   _____   _____  ___________
 (ej.:
 5    Guía y entrevista 3:          AN1   analista y      2        1 día     9/3     9/3    F17, F4,
-     contabilidad                        contabilidad                                      F20, F15)
+     contabilidad                        contabilidad                                      F20, F15,
+                                                                                           F18, F16)
 ___  ___________________________   ___   _____________   ______   _______   _____   _____  ___________
 ___  ___________________________   ___   _____________   ______   _______   _____   _____  ___________
 
@@ -1181,7 +1187,7 @@ Orden  Ítem                          Tipo        Sale de          Por qué en e
 _____  ___________________________   _________   ______________   ______________________________
 (ej.:
   1    H1 Cargar un cliente nuevo    funcional   acta, hoja 35    sin clientes no hay nada que probar
-  6    T1 Cola de trabajos           técnico     ADR-0002         hace posible el requisito de H5
+  6    T1 Cola de trabajos           técnico     ASR, hoja 32     hace posible el requisito de H5
  10    Aviso por correo: planilla    funcional   C3               el pedido nuevo del acta, aprobado por la gerente)
 _____  ___________________________   _________   ______________   ______________________________
 Cambios de orden: ______________________________________ (quién, cuándo y por qué)
@@ -1230,12 +1236,13 @@ Hoja 37 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
 H1 Cargar un cliente nuevo
-  [ ] Crear la solución con Domain, Application, Infrastructure y Api (§3.4)
+  [ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
   [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
   [ ] Repositorio con EF Core, índice único por DNI y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
+  [ ] Componente Clientes.razor: cargar y listar clientes
 H4 Ver la lista de clientes
   [ ] Caso de uso ListarClientes y su prueba
   [ ] Endpoint GET /api/v1/clientes
@@ -1282,6 +1289,8 @@ Cambia:        H5 sube al primer lugar de la lista, y con ella el ítem técnico
                (lista de trabajo, versión 2)
 Nuevo:         [DICHO] administración: «¿y si un mayorista quiere ver sus recibos?»:
                necesidad nueva, vuelve al análisis (paso 1)
+Análisis tocado: P5 sigue abierta (el número del cierre de marzo no llegó; se vuelve a pedir);
+               sin cambios en el mapa versión 3 ni en el objetivo y el alcance versión 2
 Sigue:         el ciclo 2, del 14/4 al 27/4
 ```
 
@@ -1428,11 +1437,13 @@ La aplicó:      ______________   Verificada: [ ] sí, el ________
 ```text
 Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
 
-Migración:       AgregarTelefonoTexto, CopiaFinalTelefono y BorrarTelefonoViejo (§5.9, ejemplo 2)
+Migración:       AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono
+                 y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen
 Qué cambia:      la columna Telefono de Clientes pasa de número a texto
 ¿Rompe?:         sí: las aplicaciones v1 leen un número
-Cómo:            expand/contract en dos versiones: primero se agrega TelefonoTexto y se
-                 copian los datos; la columna vieja se quita cuando no quede ninguna v1
+Cómo:            expand/contract en dos tiempos: primero se agrega TelefonoTexto y se
+                 copian los datos; la columna vieja se quita cuando no quede ningún host v2
+                 (paso 3b de §5.9)
 Script:          generado con EF Core y revisado por el equipo antes de aplicar
 Respaldo:        el de la noche anterior, comprobado (quien mantiene el servidor)
 Ventana:         domingo 10/5, a la mañana

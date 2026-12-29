@@ -1,5 +1,5 @@
 <section id="r17" class="proy" lang="es">
-<p class="ojo">El proyecto · ciclo 1 (del 31/3 al 13/4), IM2: el núcleo</p>
+<p class="ojo">El proyecto · IM2: el núcleo del ABM</p>
 <h2>El proyecto después del dominio y los casos de uso</h2>
 <p class="preg">Qué se agrega y cómo se ve</p>
 <div class="cuerpo fila" style="gap:32px;align-items:flex-start">
@@ -28,14 +28,14 @@
 <p>public interface IClienteRepositorio</p>
 <p class="c">// CU-01 Cargar un cliente nuevo</p>
 <p>public sealed class CargarCliente(IClienteRepositorio repo)</p>
-<p class="c">// CU-03 Dar de baja a un cliente</p>
+<p class="c">// H3 Dar de baja a un cliente</p>
 <p>public sealed class DarDeBajaCliente(IClienteRepositorio repo)</p>
-<p class="c">// CU-04 Listado de clientes activos</p>
+<p class="c">// H4 Ver la lista de clientes</p>
 <p>public sealed class ListarClientes(IClienteRepositorio repo)</p>
 </div>
 </div>
 </div>
-<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 y el árbol del repositorio; el código, §3.6, en extracto (sólo las firmas). En azul, los proyectos que reciben código en este paso.</p>
+<p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47 y el árbol del repositorio; el código, §3.6, en extracto (sólo las firmas): es el del ABM completo; en el ciclo 1 entran H1 y H4. En azul, los proyectos que reciben código en este paso.</p>
 <div class="pie"><p>AR-R17 · §3.6 · Anexo D</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>Con las pruebas que fallan, se escribe el código mínimo que las hace pasar: la entidad Cliente, que protege sus reglas, en Domain; el puerto y un caso de uso por clase en Application, cada uno con el caso de uso del análisis en un comentario; y el repositorio que implementa el puerto con EF Core en Infrastructure. Application no sabe nada de EF Core, de HTTP ni de Blazor. Lo que queda es el núcleo, funcionando y probado.</aside>
+<aside>Con las pruebas que fallan, se escribe el código mínimo que las hace pasar: la entidad Cliente, que protege sus reglas, en Domain; el puerto y un caso de uso por clase en Application, cada uno con su caso de uso o su historia del análisis en un comentario; y el repositorio que implementa el puerto con EF Core en Infrastructure. Application no sabe nada de EF Core, de HTTP ni de Blazor. Lo que queda es el núcleo, funcionando y probado.</aside>
 </section>

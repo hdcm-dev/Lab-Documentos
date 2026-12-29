@@ -24,6 +24,6 @@
 <div class="caja blanco" style="flex:1;padding:18px 26px;gap:6px"><h3 style="font-size:30px">No es versionado semántico (1.2.3)</h3><p class="t" style="font-size:26px">es una secuencia lineal de cambios.</p></div>
 </div>
 <p class="ley">Esquemática: el Diagrama 46, en dos filas; la segunda se lee de derecha a izquierda. Fuente: §5.9 del documento, «Cómo genera y versiona EF Core las migraciones».</p>
-<div class="pie"><p>AR-S54 · §5.9 · Diagrama 46</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S54 · §5.9 · Diagrama 46</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>Cada cambio del modelo sigue el mismo ciclo. Se genera la migración, que deja tres archivos en la carpeta Migrations; se revisa y se hace el commit; la CI controla que nadie cambió el modelo sin generar su migración; se prepara un script o un bundle y se aplica en la base, que la anota en su tabla de historial. Hay versionado en dos lugares, en el código y en cada base, pero no es versionado semántico: es una secuencia lineal de cambios.</aside>
 </section>

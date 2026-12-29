@@ -4,14 +4,14 @@
 <div class="pz-banda z3" style="top:721px;height:242px"></div>
 <div class="pz-banda z3" style="top:971px;height:102px"></div>
 <div class="pz-banda z3" style="top:1081px;height:122px"></div>
-<svg class="pin" style="left:0;top:0" width="1080" height="1527" viewBox="0 0 1080 1527" aria-label="El camino del viaje baja por la izquierda: sale del pedido y pasa por los cinco tramos. En azul, la cadena de conceptos une necesidad, requisito, regla e historia, decisión (ADR), clase y método, y tabla y migración; una flecha llena va de IM4 a EN1 y EN2. Punteadas, las vueltas atrás: de AN7, de EN1 y EN2 y de DI3 a AN1; de EN1 y EN2 a PL1. A trazos, lo que gobierna: de DI4 a IM3, porque un cambio que rompe obliga a coordinar el despliegue.">
+<svg class="pin" style="left:0;top:0" width="1080" height="1527" viewBox="0 0 1080 1527" aria-label="El camino del viaje baja por la izquierda: sale del pedido y pasa por los cinco tramos. En azul, la cadena de conceptos une necesidad, requisito, regla e historia, decisión (ADR), clase y método, y tabla y migración; una flecha llena va de IM4 a EN1 y EN2. Punteadas, las vueltas atrás: de AN7, de EN1 y EN2 y de DI3 a AN1; de EN1 y EN2 a PL1; y de DI4 a IM3, porque un cambio que rompe obliga a coordinar el despliegue. A trazos, lo que gobierna: las ideas que sostienen todo, al pie.">
 <defs><marker id="mpa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker><marker id="mpg" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4B5565"/></marker></defs>
 <g fill="none" stroke="#1C2330" stroke-width="4"><path d="M58 195 V1103"/><path d="M58 195 H84"/></g>
 <circle cx="58" cy="195" r="8" fill="#1C2330"/>
 <g fill="none" stroke="#2D5F8B" stroke-width="4"><path d="M545 300 V308"/><path d="M545 330 V364" marker-end="url(#mpa)"/><path d="M545 421 V761" marker-end="url(#mpa)"/><path d="M545 787 V821" marker-end="url(#mpa)"/><path d="M545 847 V1121" marker-end="url(#mpa)"/></g>
 <g fill="none" stroke="#2D5F8B" stroke-width="3"><path d="M420 947 H434 V640 H424" marker-end="url(#mpa)"/></g>
 <g fill="none" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"><path d="M140 498 H110 V290"/><path d="M140 695 H98 V290"/><path d="M140 876 H86 V290"/><path d="M86 290 H121" marker-end="url(#mpg)"/><path d="M140 668 H110 V580 H121" marker-end="url(#mpg)"/></g>
-<g fill="none" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="7 6"><path d="M124 1027 H110 V1177 H140"/><path d="M110 1137 H121" marker-end="url(#mpg)"/></g>
+<g fill="none" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"><path d="M124 1027 H110 V1177 H140"/><path d="M110 1137 H121" marker-end="url(#mpg)"/></g>
 </svg>
 <p class="pin ojo pz-ojo" style="left:40px;top:16px;width:700px">Análisis de arquitectura .NET · el póster del conjunto</p>
 <h2 class="pin pz-h1" style="left:40px;top:40px;width:740px">De la conversación al código:<br>un viaje en cinco tramos</h2>
@@ -53,7 +53,7 @@
 <div class="pz-paso" style="top:1013px"><p><b>DI4</b> El despliegue</p></div>
 <div class="pz-cab z3" style="left:132px;top:1043px;height:24px"><p class="rot pz-rot">la pregunta de fondo:</p><p class="pz-som">¿Qué contrato une a las aplicaciones: la base o la API?</p></div>
 <div class="pz-paso cl" style="top:1123px"><p><b>IM3</b> Persistencia</p></div>
-<div class="pz-vuelta dos" style="top:1154px;width:300px;border-style:dashed"><p>un cambio que rompe obliga a coordinar el despliegue<span class="a"> · → IM3</span></p></div>
+<div class="pz-vuelta dos" style="top:1154px;width:300px"><p>un cambio que rompe obliga a coordinar el despliegue<span class="a"> · → IM3</span></p></div>
 <div class="pz-eslabon" style="top:278px"><p>necesidad</p></div>
 <div class="pz-eslabon" style="top:308px"><p>requisito</p></div>
 <div class="pz-eslabon" style="top:368px;height:53px;border-radius:14px"><p>regla e historia</p></div>
@@ -88,13 +88,13 @@
 <div class="pz-idea" style="left:512px;top:42px;width:266px"><h3>Cada excepción tiene quien decide</h3><p>No completás con lo que suponés, y no decidís por otro</p></div>
 <div class="pz-idea" style="left:790px;top:42px;width:210px"><h3>El clavo ardiente</h3><p>El clavo ardiente toma la iteración y deja afuera la conversación</p></div>
 </div>
-<svg class="pin" style="left:40px;top:1413px" width="1000" height="22" viewBox="0 0 1000 22" aria-label="Muestras de la leyenda: una flecha llena azul, una flecha punteada gris, una flecha a trazos gris, un eslabón azul y un paso con borde azul."><path d="M0 11 H22" stroke="#2D5F8B" stroke-width="3" fill="none"/><path d="M22 5 L32 11 L22 17 z" fill="#2D5F8B"/><path d="M168 11 H190" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/><path d="M190 5 L200 11 L190 17 z" fill="#4B5565"/><path d="M322 11 H344" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/><path d="M344 5 L354 11 L344 17 z" fill="#4B5565"/><rect x="498" y="2" width="30" height="18" rx="9" fill="#2D5F8B"/><rect x="720" y="1" width="30" height="20" rx="5" fill="#FCFBF8" stroke="#2D5F8B" stroke-width="2"/></svg>
-<p class="pin ley pz-ley" style="left:78px;top:1413px;width:124px;white-space:nowrap">hacia adelante</p>
-<p class="pin ley pz-ley" style="left:246px;top:1413px;width:110px;white-space:nowrap">vueltas atrás</p>
-<p class="pin ley pz-ley" style="left:400px;top:1413px;width:130px;white-space:nowrap">lo que gobierna</p>
-<p class="pin ley pz-ley" style="left:576px;top:1413px;width:180px;white-space:nowrap">eslabón de la cadena</p>
+<svg class="pin" style="left:40px;top:1413px" width="1000" height="22" viewBox="0 0 1000 22" aria-label="Muestras de la leyenda: una flecha llena azul, una flecha punteada gris, una línea a trazos gris, un eslabón azul y un paso con borde azul."><path d="M0 11 H14" stroke="#2D5F8B" stroke-width="3" fill="none"/><path d="M14 5 L24 11 L14 17 z" fill="#2D5F8B"/><path d="M103 11 H116" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/><path d="M116 5 L126 11 L116 17 z" fill="#4B5565"/><path d="M253 11 H277" stroke="#4B5565" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/><rect x="507" y="2" width="24" height="18" rx="9" fill="#2D5F8B"/><rect x="728" y="1" width="24" height="20" rx="5" fill="#FCFBF8" stroke="#2D5F8B" stroke-width="2"/></svg>
+<p class="pin ley pz-ley" style="left:70px;top:1413px;width:64px;white-space:nowrap">el flujo</p>
+<p class="pin ley pz-ley" style="left:172px;top:1413px;width:112px;white-space:nowrap">vueltas atrás</p>
+<p class="pin ley pz-ley" style="left:323px;top:1413px;width:214px;white-space:nowrap">lo que gobierna: las ideas</p>
+<p class="pin ley pz-ley" style="left:577px;top:1413px;width:180px;white-space:nowrap">eslabón de la cadena</p>
 <p class="pin ley pz-ley" style="left:798px;top:1413px;width:242px;white-space:nowrap">paso donde nace un eslabón</p>
-<p class="pin ley pz-ley" style="top:1436px">Esquemática. Los ejemplos son del ejercicio, hipotético. El subtítulo y las ideas del pie son planteo de quien escribe el documento (Opinión). Fuente: el documento v0.22, el Anexo D y el diseño del póster.</p>
-<div class="pie pz-pie" style="bottom:14px"><p>AR-P00 · el póster del conjunto</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
-<aside>El póster de todo el análisis, en una lámina A3. El pedido de la gerente entra arriba y el camino baja por cinco tramos, uno por capítulo, cada uno con su sombrero y sus pasos. En azul, la cadena de conceptos, de la necesidad a la tabla y la migración; a la derecha, la carpeta que crece, hoja por hoja y con su fecha; punteadas, las vueltas atrás, y a trazos lo que gobierna: el despliegue, sobre la migración. Al pie, el idioma y las ideas que sostienen todo.</aside>
+<p class="pin ley pz-ley" style="top:1436px">Esquemática. Los ejemplos son del ejercicio, hipotético. El subtítulo y las ideas del pie son planteo de quien escribe el documento (Opinión). Fuente: el documento v0.23, el Anexo D y el diseño del póster.</p>
+<div class="pie pz-pie" style="bottom:14px"><p>AR-P00 · el póster del conjunto</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
+<aside>El póster de todo el análisis, en una lámina A3. El pedido de la gerente entra arriba y el camino baja por cinco tramos, uno por capítulo, cada uno con su sombrero y sus pasos. En azul, la cadena de conceptos, de la necesidad a la tabla y la migración; a la derecha, la carpeta que crece, hoja por hoja y con su fecha; punteadas, las vueltas atrás, también la del despliegue a la migración, porque un cambio que rompe obliga a coordinar el despliegue. Al pie, el idioma y, a trazos, lo que gobierna: las ideas que sostienen todo.</aside>
 </section>

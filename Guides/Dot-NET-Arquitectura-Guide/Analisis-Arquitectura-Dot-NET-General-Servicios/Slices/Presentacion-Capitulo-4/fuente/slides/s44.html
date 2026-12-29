@@ -7,9 +7,10 @@
 <svg class="pin" style="left:128px;top:250px" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Esquema B: en el backend, el servicio de aplicación publica por INotificador al hub; el hub se conecta por WebSocket directo con un navegador SPA o WASM y con uno MVC con JS, y con el cliente .NET de SignalR de un host Blazor Server, que pasa el evento a sus circuitos y de ahí al navegador. Esquema A: la acción del admin publica en un canal compartido, que entrega al suscriptor del Host Portal, y su hub actualiza el navegador del usuario.">
 <defs><marker id="ms44" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2D5F8B"/></marker></defs>
 <g fill="none" stroke="#2D5F8B" stroke-width="3">
-<path d="M478 258 H520 V130 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
-<path d="M520 206 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
-<path d="M520 258 V311 H590" marker-end="url(#ms44)"/>
+<path d="M478 258 H520"/>
+<path d="M520 130 V311 H590" marker-end="url(#ms44)"/>
+<path d="M528 130 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
+<path d="M528 206 H590" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
 <path d="M1312 311 H1388" marker-start="url(#ms44)" marker-end="url(#ms44)"/>
 <path d="M350 477 H468" marker-end="url(#ms44)"/>
 <path d="M872 477 H988" marker-end="url(#ms44)"/>
@@ -34,6 +35,6 @@
 <div class="pin caja blanco" style="left:1580px;top:684px;width:192px;height:86px;padding:6px 14px;justify-content:center"><p class="t" style="font-size:24px;line-height:1.15">Navegador del usuario</p></div>
 <p class="pin" style="left:128px;top:798px;width:1664px;font-size:28px;font-weight:700;color:#1C2330">El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</p>
 <p class="ley">Esquemática. Fuente: §4.5.3, Diagramas 36 a 38. El INotificador, los dos saltos SignalR (Diagrama 37) y el canal compartido son opinión del documento.</p>
-<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 a 38</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S44 · §4.5.3 · Diagramas 36 a 38</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>En B, el hub vive en el backend, al lado de la API, y, en opinión del documento, la capa de aplicación publica por una interfaz propia, por ejemplo INotificador. Una SPA o una página MVC se conectan directo al hub; un host de vistas Blazor Server puede recibir el evento como cliente .NET y reenviarlo a sus circuitos, y así quedan dos saltos SignalR hasta el usuario. En A pasa algo equivalente: el Admin y el Portal son procesos distintos y también necesitan un canal compartido, como Redis pub/sub o RabbitMQ. El tiempo real entre aplicaciones separadas pide un canal compartido en los dos esquemas.</aside>
 </section>

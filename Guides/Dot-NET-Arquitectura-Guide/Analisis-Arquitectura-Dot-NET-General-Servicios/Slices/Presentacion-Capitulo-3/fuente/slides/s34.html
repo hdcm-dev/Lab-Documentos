@@ -24,6 +24,6 @@
 <div class="pin caja z1" style="left:870px;top:600px;width:922px;height:108px;justify-content:center;padding:10px 24px"><p class="t" style="font-size:24px">Las referencias apuntan hacia adentro: los hosts conocen a Application; Application, a Domain; Domain no conoce a nadie.</p></div>
 <div class="pin caja z4" style="left:870px;top:722px;width:922px;height:108px;justify-content:center;padding:10px 24px"><p class="t" style="font-size:24px">El host sí referencia a Infrastructure, pero sólo en un lugar.<br>En .NET, ese lugar es Program.cs.</p></div>
 <p class="ley">Esquemática: las flechas apuntan hacia adentro. Fuente: §3.4 y Diagrama 23 del documento; el <i>composition root</i>, Seemann [30]. Punteadas: la referencia sólo desde Program.cs.</p>
-<div class="pie"><p>AR-S34 · §3.4 · Diagrama 23</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S34 · §3.4 · Diagrama 23</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>La solución Distribuidora.sln tiene cinco proyectos, y las referencias apuntan hacia adentro: los hosts conocen a Application; Application, a Domain; Domain no conoce a nadie. Infrastructure también apunta a Application, porque implementa sus puertos. El host sí referencia a Infrastructure, pero sólo en el composition root, que en .NET es Program.cs.</aside>
 </section>

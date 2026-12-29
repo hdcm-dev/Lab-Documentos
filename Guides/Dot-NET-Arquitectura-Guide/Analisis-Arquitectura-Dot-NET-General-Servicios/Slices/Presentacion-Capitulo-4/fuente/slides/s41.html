@@ -32,6 +32,6 @@
 <p class="pin" style="left:1402px;top:694px;width:120px;font-size:24px;font-style:italic;color:#4B5565">EF Core</p>
 <div class="pin caja z4" style="left:1188px;top:742px;width:400px;height:76px;padding:4px 16px;gap:0;align-items:center;justify-content:center"><p class="t" style="font-weight:700;font-size:24px">Base</p><p class="t" style="font-size:24px">un solo dueño</p></div>
 <p class="ley">Esquemática. Núcleo = Domain + Application + Infrastructure (EF Core). Punteadas: lo futuro y los eventos del hub. Fuente: §4.3, Diagramas 32 y 33.</p>
-<div class="pie"><p>AR-S41 · §4.3 · Diagramas 32 y 33</p><p>Análisis de arquitectura .NET · v0.22 · 966a43523251</p></div>
+<div class="pie"><p>AR-S41 · §4.3 · Diagramas 32 y 33</p><p>Análisis de arquitectura .NET · v0.23 · 2df22918d30a</p></div>
 <aside>Los dos esquemas del planteo. En A, cada host, Portal, Admin y Landing, lleva su propia copia compilada del núcleo, y las tres aplicaciones usan un mismo esquema de la base; cada copia puede quedar en una versión distinta. En B, un solo backend, con Clean Architecture adentro, expone la API HTTP y el hub de SignalR; las vistas y la futura app móvil lo consumen por HTTP, y la base tiene un solo dueño. eShopOnWeb, de Microsoft, es un híbrido de los dos.</aside>
 </section>

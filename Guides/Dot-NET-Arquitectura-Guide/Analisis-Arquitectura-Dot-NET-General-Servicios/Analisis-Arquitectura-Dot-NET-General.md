@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.22 · 29/12/2026 · la carpeta del análisis en el tiempo: entrevistas confirmadas, encuestas, versiones, registro de cambios y *baseline* con etiqueta (D-63)
+> Borrador v0.23 · 29/12/2026 · las cuatro hojas que faltaban en el índice, la encuesta en el plan del análisis y las correcciones de una revisión de calidad independiente (D-64)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -376,7 +376,7 @@ portal-distribuidora/                    el repositorio, el 4/3
 | `preguntas-abiertas.md` | 6 · 4/3 | [F7 Ficha de pregunta abierta](Anexo-D-Formularios-Y-Repositorio.md#f7-ficha-de-pregunta-abierta-en-el-campo-las-preguntas-abiertas-11) | Lo que todavía no se sabe, con su número, para preguntarlo |
 | `01-escuchar/objetivo-y-alcance.md` | 7 · 4/3 | [F16 Cómo trabaja la organización, objetivo y alcance](Anexo-D-Formularios-Y-Repositorio.md#f16-cómo-trabaja-la-organización-objetivo-y-alcance-11) | Para qué es el sistema y qué entra: la versión 1, preliminar |
 
-**Cómo se ve cada archivo el 4/3** (hipotético). Cada uno es un recorte del ejemplo lleno de su formulario en el Anexo D, en el estado de ese día. Sirve para ver cuánto lleva cada hoja: casi todas entran en media página.
+**Cómo se ve cada archivo el 4/3** (hipotético). Cada uno es un recorte del ejemplo lleno de su formulario en el Anexo D, en el estado de ese día. Sirve para ver cuánto lleva cada hoja: casi todas entran en media página. El plan (`00-plan.md`) no va recortado acá: se ve en el Anexo D, en [F19](Anexo-D-Formularios-Y-Repositorio.md#f19-plan-del-análisis-anexo-d) y en [la tabla de tareas](Anexo-D-Formularios-Y-Repositorio.md#planificar-el-análisis-la-tabla-de-tareas-y-el-diagrama-de-gantt).
 
 `README.md`, la portada (F0):
 
@@ -1164,7 +1164,8 @@ Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaj
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
                P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
                5 de 22 clientes no cargarían la dirección de su comercio)
-Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
+Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7),
+               donde se anota quién las trae; P10 y P12 siguen abiertas
 ```
 
 **Qué de la teoría estás aplicando.** Cada concepto del paso se vuelve algo que hacés con el anotador en la mano:
@@ -2488,7 +2489,7 @@ flowchart TB
 | **Qué leer antes** | La lista de control de la verificación, en la formalización: conviene pasarla antes de la reunión, para no llevar requisitos mal formados |
 | **Qué puede salir mal** | Que el cliente apruebe sin leer, que aparezca un pedido nuevo o que alguien no venga. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Pasaste la verificación, cada interesado tiene su resumen y la reunión tiene fecha |
-| **En la carpeta** | *Creás:* el acta (F14, `07-validacion/acta-01.md`, hoja 35). *Actualizás:* el índice (la hoja 35, y el estado «aprobada en el acta» o «fijada en el baseline» de cada pieza); las preguntas abiertas (P5 y P9, con quién las trae); el registro de cambios, con el pedido nuevo (C3); la línea «Estado» de la portada; y ponés la etiqueta del *baseline*. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
+| **En la carpeta** | *Creás:* el acta (F14, `07-validacion/acta-01.md`, hoja 35). *Actualizás:* el índice (la hoja 35, y el estado «aprobada en el acta» o «fijada en el baseline» de cada pieza); las preguntas abiertas (P5 y P9, con quién las trae; P10 y P12 siguen abiertas); el registro de cambios, con el pedido nuevo (C3); la línea «Estado» de la portada; y ponés la etiqueta del *baseline*. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -2627,6 +2628,7 @@ Pedido nuevo: avisar por correo cuando la planilla esté lista (contabilidad):
               → C3 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
 Abierto:      P5 (cuántos clientes): contabilidad lo trae con el cierre de marzo; hasta entonces, las cifras de la planilla siguen siendo provisorias
               P9 (quién mantiene el servidor): la gerente lo averigua
+              P10 (quién entra al sistema) y P12 (por qué 5 de 22 clientes no cargarían la dirección; pide una o dos entrevistas cortas con clientes): siguen abiertas; se responden antes de las historias que las necesitan
 Baseline:     lo aprobado, al 27/3; cada pieza, con su hoja, su versión y su nivel:
                 objetivo y alcance ........... hoja 18 · versión 2
                 H1, H5 y H8 .................. desde la hoja 27 (H1) · versión 1 · con criterios
@@ -3111,7 +3113,7 @@ H1 Cargar un cliente nuevo
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
   [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
-  [ ] Repositorio con EF Core, índice único por DNI y su migración (capítulo 5)
+  [ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
   [ ] Componente Clientes.razor: cargar y listar clientes
 H4 Ver la lista de clientes

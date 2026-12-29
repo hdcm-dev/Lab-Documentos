@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.24 · 29/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.23 · 29/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -30,7 +30,7 @@ flowchart TB
         AN4["AN4 Escribir · 20/3<br/>04-historias/ (F11) · hoja 27<br/>cambia: el índice (el estado de las fichas); las preguntas"]
         AN5["AN5 Reglas · 23/3<br/>05-reglas.md (F12) · hoja 30<br/>cambia: las preguntas; el índice"]
         AN6["AN6 Arquitectura · 25/3<br/>06-arquitectura.md (F13) · hoja 32<br/>cambia: el índice; las preguntas de números (P5, P9)"]
-        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el índice (el estado de cada pieza); las preguntas (P5, P9);<br/>el registro (C3); la portada; la etiqueta del baseline"]
+        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el índice (el estado de cada pieza);<br/>las preguntas (P5 y P9, con quién las trae; P10 y P12, abiertas);<br/>el registro (C3); la portada; la etiqueta del baseline"]
         AN1A --> AN1B --> AN1C --> AN2 --> AN3 --> AN4 --> AN5 --> AN6 --> AN7
     end
 
@@ -61,7 +61,7 @@ flowchart TB
     EN -.->|"una necesidad nueva, y los productos vivos se revisan"| AN1A
 ```
 
-**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3. Las hojas del proceso y del diseño (36 a 43) van seguidas en el ejemplo, pero entre ellas nacen otras que el ejemplo no muestra: la lista de trabajo versión 2, el plan y la revisión de cada ciclo siguiente, y los ADR-0002 a 0004. En una carpeta real, cada una toma el número siguiente.
+**Cómo leerlo.** Cada caja dice qué paso es, cuándo pasó en el ejercicio, qué archivo o carpeta se agrega al repositorio y con qué formulario se arma. La línea «cambia:» dice qué hojas que ya existían se actualizan en ese paso; en las cajas del diseño y del código no va, porque esos capítulos no tocan la carpeta del análisis. El número de hoja es el de la carpeta. Al terminar el análisis, el 27/3, la carpeta tiene treinta y cinco hojas; el diseño y el código empiezan con el primer ciclo, el 31/3. Las hojas del proceso y del diseño (36 a 43) van seguidas en el ejemplo, pero entre ellas nacen otras que el ejemplo no numera: la lista de trabajo versión 2, el plan y la revisión de cada ciclo siguiente, y los ADR-0002 a 0004. En una carpeta real, cada una toma el número siguiente.
 
 ## El repositorio del proyecto: dónde va cada hoja
 
@@ -273,6 +273,8 @@ El camino más largo de tareas encadenadas es el **camino crítico**: si una de 
 | 12 | Juntar los requisitos que pesan en la arquitectura (P9 abierta: la charla queda pendiente) | AN6 | Analista | 11 | 2 días | 24/3 | 25/3 | Requisitos que pesan en la arquitectura (F13) |
 | 13 | Preparar la validación | AN7 | Analista | 12 | 1 día | 26/3 | 26/3 | Un resumen por interesado |
 | 14 | Reunión de validación | AN7 | Todos | 13 | 1 día | 27/3 | 27/3 | Acta (F14): el *baseline* |
+
+La tabla muestra el plan como quedó el 27/3: con la encuesta, que se sumó después de la entrevista con administración (E02), y con la charla de P9 pendiente. La versión 1 es la del 2/3, y queda en el historial de `00-plan.md`.
 
 La columna «Deja en la carpeta» nombra sólo lo que nace, cada hoja en la tarea de su fecha; lo que una tarea actualiza, como el índice, las preguntas abiertas o el registro de cambios, no se repite.
 
@@ -752,9 +754,9 @@ CIERRE DEL PASO: ESCUCHAR (AN1)                         Hoja ____   Fecha: _____
 Qué se sabe:   ___________________________________________________________________
                (ej.: quiénes son los interesados, mapa versión 3; cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18))
 Qué no:        ___________________________________________________________________
-               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema)
+               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema; P10 y P12, que siguen abiertas)
 Qué sigue:     ___________________________________________________________________
-               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7)
+               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7; P10 y P12 siguen abiertas)
 Revisó:        ____________________________  (ej.: la gerente, que confirmó el alcance)
 ```
 
@@ -767,7 +769,8 @@ Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaj
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
                P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
                5 de 22 clientes no cargarían la dirección de su comercio)
-Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7)
+Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7),
+               donde se anota quién las trae; P10 y P12 siguen abiertas
 ```
 
 ## F9 Ficha de requisito (paso de análisis AN2, §1.2)
@@ -967,6 +970,7 @@ Pedido nuevo: avisar por correo cuando la planilla esté lista (contabilidad):
               → C3 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
 Abierto:      P5 (cuántos clientes): contabilidad lo trae con el cierre de marzo; hasta entonces, las cifras de la planilla siguen siendo provisorias
               P9 (quién mantiene el servidor): la gerente lo averigua
+              P10 (quién entra al sistema) y P12 (por qué 5 de 22 clientes no cargarían la dirección; pide una o dos entrevistas cortas con clientes): siguen abiertas; se responden antes de las historias que las necesitan
 Baseline:     lo aprobado, al 27/3; cada pieza, con su hoja, su versión y su nivel:
                 objetivo y alcance ........... hoja 18 · versión 2
                 H1, H5 y H8 .................. desde la hoja 27 (H1) · versión 1 · con criterios
@@ -1240,7 +1244,7 @@ H1 Cargar un cliente nuevo
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
   [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
-  [ ] Repositorio con EF Core, índice único por DNI y su migración (capítulo 5)
+  [ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
   [ ] Componente Clientes.razor: cargar y listar clientes
 H4 Ver la lista de clientes

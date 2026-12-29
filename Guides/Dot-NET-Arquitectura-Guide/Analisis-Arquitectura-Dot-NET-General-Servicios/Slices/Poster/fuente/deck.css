@@ -146,7 +146,7 @@ section.poster { padding: 0; background: var(--paper); }
 .pz-idioma .pz-idc { border-left: 2px solid var(--z3); padding-left: 12px; }
 .pz-ideas { background: var(--ink); }
 .pz-itit { font-size: 20px; font-weight: 700; color: var(--paper); }
-.pz-idea { position: absolute; box-sizing: border-box; width: 237px; border-left: 3px solid var(--amarillo); padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 4px; }
+.pz-idea { position: absolute; box-sizing: border-box; width: 237px; border-left: 3px dashed var(--amarillo); padding: 0 0 0 12px; display: flex; flex-direction: column; gap: 4px; }
 .pz-idea h3 { font-size: 19px; font-weight: 700; line-height: 1.15; color: var(--amarillo); margin: 0; }
 .pz-idea p { font-size: 18px; line-height: 1.25; color: var(--z2); margin: 0; }
 .pz-ley { left: 40px; width: 1000px; font-size: 18px; line-height: 1.25; }

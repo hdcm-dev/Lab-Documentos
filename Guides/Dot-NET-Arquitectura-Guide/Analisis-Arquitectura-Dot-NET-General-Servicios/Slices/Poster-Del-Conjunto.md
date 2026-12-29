@@ -21,7 +21,7 @@ Lo que el póster tiene que mostrar sale de cinco hilos que atraviesan el docume
    - repreguntar en el análisis (de cualquier paso al paso 1);
    - la revisión del ciclo, que ajusta la lista;
    - la carpeta que no responde y obliga a volver a preguntar en el diseño;
-   - el cambio que rompe y obliga a coordinar el despliegue.
+   - el cambio que rompe y obliga a coordinar el despliegue: va del despliegue a la migración, como la flecha punteada del Diagrama 41.
 3. **De lado,** el idioma: el negocio habla de clientes y comprobantes; el sistema traduce, con una tabla, a cuentas de usuario, permisos y recibos; el código vuelve al idioma del negocio (`Cliente`).
 4. **De arriba hacia abajo,** la densidad: cada paso se lee en capas (de qué se trata, preparar, lo esencial, más a fondo, casos difíciles, en el campo, repaso).
 
@@ -72,7 +72,7 @@ flowchart TB
     RV -.->|"la lista se ajusta"| LT
     RV -.->|"una necesidad nueva"| N
     TR -.->|"la carpeta no responde:<br/>volver a preguntar"| N
-    BD -.->|"un cambio que rompe"| DE
+    DE -.->|"un cambio que rompe"| BD
 
     CAR[("La carpeta: hojas numeradas y fechadas,<br/>de la carátula a la ficha de migración")]
     Z1 -.- CAR
@@ -97,7 +97,7 @@ flowchart TB
 | Z5, la columna lateral | La carpeta, de punta a punta | 19 Las hojas, de la carátula (2/3) a la ficha de migración (10/5), cada una al lado de la zona donde nace |
 | Z6, la banda inferior | Las ideas que sostienen todo, a trazos sobre todas las zonas | 20 Usuario no es cliente. 21 Lo que no se sabe se pregunta. 22 Cada excepción tiene quien decide. 23 El clavo ardiente: iterar sin conversación |
 
-- **Las vueltas atrás,** punteadas y con rótulo: de la revisión a la lista; de la revisión a la necesidad; del traslado a la necesidad; de la base al despliegue.
+- **Las vueltas atrás,** punteadas y con rótulo: de la revisión a la lista; de la revisión a la necesidad; del traslado a la necesidad; del despliegue a la base.
 - **El idioma,** en el borde derecho de Z1 a Z3: «cliente» arriba (el negocio), «cuenta de usuario» en el medio (la traducción del sistema) y `Cliente` abajo (el código).
 - **Rótulo al pie:** AR-P00, «El póster del conjunto», v1, la fecha y el SHA del documento fuente.
 
@@ -117,6 +117,7 @@ Es la prueba del póster, para la revisión del PO y de la mesa del guión (nota
 
 - **Archivos:** [`AR-P00-poster-del-conjunto.jpg`](AR-P00-poster-del-conjunto.jpg) (A3 vertical, 3508 × 4961 px, 300 dpi, calidad 95) y su SVG maestro, [`AR-P00-poster-del-conjunto.svg`](AR-P00-poster-del-conjunto.svg).
 - **Definición:** [`AR-P00-poster-del-conjunto.def.json`](AR-P00-poster-del-conjunto.def.json). Tiene las 23 partes, cada una con la sección del documento de la que sale; las zonas; las hojas de la carpeta con su número y su fecha; el idioma; las 25 conexiones, y la leyenda y el rótulo. Toda corrección se hace ahí: el SVG nunca se edita a mano.
+- **La v1 no se actualiza:** quedó como antecedente. Su vuelta V4 sigue yendo de la migración al despliegue (de la parte 18 a la 17); la dirección vigente es la de la v2, del despliegue a la migración (§6).
 - **Compositor:** [`Generadores/arp00.py`](Generadores/arp00.py). Parte del de la lámina LD-01 y fija sólo la geometría y el estilo; el rótulo lleva el hash del documento fuente. La exportación usa Inkscape y Pillow en lugar de cairosvg.
 - **Verificador:** [`Generadores/verificar_arp00.py`](Generadores/verificar_arp00.py). Sale con error si falla alguna de estas cosas:
   - el tamaño;
@@ -146,9 +147,9 @@ El PO pidió el 29/12: «el poster este AR-P00-poster-del-conjunto.jpg lo podes 
   - los pasos de cada capítulo;
   - la cadena de conceptos, en azul, al lado del paso donde nace cada eslabón;
   - la carpeta, con la hoja, la fecha y el nombre de lo que deja cada paso;
-  - las vueltas atrás, a trazos, con su motivo y su destino;
+  - las vueltas atrás, punteadas, con su motivo y su destino; entre ellas, la del despliegue a la migración (de DI4 a IM3, como en el Diagrama 41);
   - el idioma de lado;
-  - las ideas que sostienen todo.
+  - las ideas que sostienen todo, a trazos: son lo que gobierna.
 - **Lo que quedó afuera por espacio:**
   - la relación «de arriba hacia abajo» (las capas de cada paso);
   - la flecha AN6 → DI1 del Diagrama 1. La cadena ya lleva del análisis a la decisión (ADR).

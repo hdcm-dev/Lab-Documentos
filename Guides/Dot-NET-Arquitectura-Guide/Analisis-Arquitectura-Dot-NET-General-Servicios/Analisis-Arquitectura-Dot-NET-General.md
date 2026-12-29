@@ -30,6 +30,7 @@
   - [Qué entregás al capítulo 3](#qué-entregás-al-capítulo-3)
   - [Preguntas de repaso del capítulo 2](#preguntas-de-repaso-del-capítulo-2)
 - [Capítulo 3. Del requisito al código](#capítulo-3-del-requisito-al-código)
+  - [El recorrido del código: adónde va cada requisito, qué hacés una vez y qué repetís](#el-recorrido-del-código-adónde-va-cada-requisito-qué-hacés-una-vez-y-qué-repetís)
   - [3.1 De las capas a Clean, y qué es un puerto](#31-de-las-capas-a-clean-y-qué-es-un-puerto)
   - [3.2 La regla que ordena todo](#32-la-regla-que-ordena-todo)
   - [3.3 Decidir y registrar la arquitectura: el ADR (paso de diseño DI1)](#33-decidir-y-registrar-la-arquitectura-el-adr-paso-de-diseño-di1)
@@ -3453,6 +3454,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 | Paso | Qué vas a lograr | Sección |
 |---|---|---|
+| La puerta del capítulo | Ver adónde va cada cosa que definiste y en qué orden se trabaja | [El recorrido del código](#el-recorrido-del-código-adónde-va-cada-requisito-qué-hacés-una-vez-y-qué-repetís), abajo |
 | Antes de los pasos | Entender por qué Clean Architecture ordena el código así, si venís de las capas | §3.1 y §3.2 |
 | DI1 Decidir la arquitectura | Decidir la arquitectura y dejarla registrada en un ADR | §3.3 |
 | DI2 El esqueleto | Armar los proyectos de la solución y sus referencias | §3.4 |
@@ -3460,6 +3462,161 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 | IM1 e IM2 Pruebas, dominio y casos de uso | Escribir primero la prueba de cada criterio, y después el código que la hace pasar | §3.6 |
 | IM4 Las aplicaciones | Construir la API y la herramienta de administración sobre el mismo núcleo | §3.7 |
 | Un puente | Si venís del esquema entidad–DAO–servicio–controlador, ver a dónde va cada pieza | §3.8 |
+
+### El recorrido del código: adónde va cada requisito, qué hacés una vez y qué repetís
+
+**De qué se trata.** Es la puerta del capítulo. Terminaste el análisis, tenés la lista de trabajo y el plan del primer ciclo, y vas a crear el proyecto de código. Acá está adónde va, en la arquitectura, cada cosa que definiste, por el camino de las historias y por el de los casos de uso, y en qué orden se trabaja. Se lee de corrido; la tabla del final es para consultar. El detalle está en cada paso, de §3.3 a §3.7, y los formularios, en el [Anexo D](Anexo-D-Formularios-Y-Repositorio.md).
+
+**El software empieza a existir acá.** En los capítulos 1 y 2, todo fue carpeta: treinta y cinco hojas al terminar el análisis, el 27/3, y después la lista de trabajo y el plan del primer ciclo. Ni una clase. Recién ahora «el diseño y el código empiezan con el primer ciclo, el 31/3» (Anexo D, Diagrama 47). No es demora: el código sin las carpetas es el método del clavo ardiente (§1.1), en el que «se itera sobre lo que se inventó, no sobre lo que se entendió». Con las carpetas en la mano, cada clase sale de una hoja, y lo que no está en ninguna se pregunta.
+
+**La respuesta corta a «qué hacés una vez y qué repetís».** Una vez por proyecto, decidís la estructura (el ADR-0001) y armás el esqueleto de la solución. En cada ciclo, hacés un plan al empezar y una revisión al terminar. Y por cada historia o caso de uso, de a uno y de punta a punta, repetís la misma cadena: la ficha de traslado, las pruebas, el dominio y el caso de uso, la persistencia y la aplicación. (**Opinión**: es una síntesis de §2.2, de §3.3 a §3.7 y del Diagrama 47.)
+
+#### El mapa: adónde va cada cosa, por los dos caminos
+
+**Trasladar es asignar responsabilidades** (§3.5): cada cosa que definiste va al lugar de la solución que tiene con qué cumplirla. Los lugares son los cinco proyectos del esqueleto (§3.4), la carpeta de las pruebas y la de las decisiones.
+
+**Cómo leer la tabla.** La primera columna dice qué es cada lugar. Las otras dos, qué llega ahí según lo que escribiste en el análisis: historias con criterios, o casos de uso. El ejemplo es la carga de un cliente, H1 y CU-01 (§1.4). Tres aclaraciones antes de leerla:
+
+- **El núcleo** es Domain más Application. Un **puerto** es una interfaz con la que el núcleo dice qué necesita de afuera; un **adaptador**, afuera, la cumple (§3.1).
+- **Los *hosts*** son las aplicaciones, Api y Web: reciben el pedido y llaman al núcleo (§3.7).
+- ***Boundary*, *control* y *entity*** son las tres clases de análisis del Proceso Unificado: la que habla con el entorno, la que coordina un caso de uso y la que guarda la información con sus reglas (§3.5).
+
+| El lugar de la solución | Si escribiste historias (Scrum + XP) | Si escribiste casos de uso (Proceso Unificado) |
+|---|---|---|
+| **Domain.** Lo que el negocio define: las entidades, con sus reglas adentro. `Cliente` | El glosario le da los nombres. Las reglas que la entidad cumple sola, con sus datos: R1, R2, R4 y R5 | Lo mismo. La clase *entity* |
+| **Application.** Lo que el sistema hace: una clase por caso de uso, `CargarCliente`, y los puertos | La historia H1. Las reglas que necesitan mirar a otros: R3, el DNI único | El caso de uso CU-01: la clase *control*. Los pasos del escenario principal son las líneas de su método |
+| **Infrastructure.** Lo que necesita de afuera: la base, la cola. Los adaptadores que cumplen los puertos | Lo que hay que guardar, las tareas largas: el repositorio de clientes, con el índice único que refuerza R3, y la cola de la planilla (T1) | Lo mismo |
+| **Api y Web,** los *hosts*. Quién entra y por dónde: el *endpoint* y el componente | El «Como persona de administración» y la regla R6: la política de autorización | La clase *boundary* y la precondición (**Opinión**) |
+| **`tests/`.** Cómo se confirma | Un criterio, una prueba: de E1 a E4 | Un escenario, una prueba: la prueba del DNI repetido verifica la extensión 3a |
+| **`docs/decisiones/`.** Lo que obliga a decidir: los ADR | Los requisitos que pesan en la arquitectura (hoja 32) | Lo mismo: el ADR sirve a cualquier proceso iterativo (§3.3) |
+
+**Adónde va cada regla** es la regla práctica de §3.5 (**Opinión**, allá y acá): la que la entidad cumple con sus datos va a la entidad; la que necesita mirar a otros, al caso de uso, por un puerto; y la que dice quién puede hacer qué (R6), al *host*. Las demás reglas propias de esta aplicación van al caso de uso, como RF6 en `EmitirRecibo`.
+
+**Dónde convergen los dos caminos.** En el diseño, antes de la primera clase. Con historias, la historia, sus criterios y sus reglas se reparten directamente; con casos de uso, el reparto pasa antes por las clases de análisis (Diagrama 25). De ahí en más hay un solo camino: `CargarCliente` en Application, `Cliente` en Domain, la misma prueba del DNI repetido y el mismo ADR-0001. Con el camino cambia la hoja de la que sale cada pieza, no la pieza. Es lo que dice §3.5: «Hay dos caminos de entrada, según la corriente que elegiste, y un solo destino: las capas de Clean.» El ejercicio usa los dos a la vez: arriba de `CargarCliente` dice `// CU-01 Cargar un cliente nuevo`, y su prueba dice `// E2 → R3` (§3.6).
+
+**Si elegiste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
+
+**Mucho no va al código, y sirve igual.** Las entrevistas, el mapa de interesados, el objetivo y el alcance, el acta y el *baseline* no se vuelven clases: dicen quién valida, qué rol da permisos, qué queda afuera y contra qué versión se prueba. La lista de trabajo y el plan del ciclo tampoco: dicen qué se traslada primero.
+
+#### La ficha de traslado: la hoja donde se decide
+
+**El mapa se aplica de a una historia, en una hoja: la ficha de traslado** (F25, §3.5). Es el puente entre las carpetas y el código: la abrís con la hoja de la historia, la lista de reglas y el glosario al lado, y en cada línea decidís un destino. Va en `docs/diseno/traslado/`, antes de programar, y las pruebas y el código la siguen «al pie de la letra».
+
+| Línea de la ficha | Qué decidís | Con H1 (la tabla de traslado de §3.5) |
+|---|---|---|
+| Historia | De qué hoja sale | H1, cargar un cliente nuevo (hoja 27) |
+| Caso de uso | La clase de Application | `CargarCliente` |
+| Entidades | Las clases de Domain | `Cliente` |
+| Reglas → dónde | Quién tiene los datos para cumplir cada regla | R1 y R2, el constructor de `Cliente`; R3, el caso de uso; R6, el *host* |
+| Criterios → pruebas | Qué prueba confirma cada criterio | De E1 a E4, una prueba por criterio |
+| Puertos | Qué necesita el caso de uso de afuera | `IClienteRepositorio`; su adaptador, en Infrastructure |
+| ADR | Qué decisión la condiciona | En la ficha de H8, el ADR-0003 |
+| Lo que la carpeta no responde | Qué vuelve al análisis | Una pregunta, P__ |
+
+El ejercicio muestra llena la ficha de H8 (hoja 42, del ciclo 3). La de H1 no tiene hoja: su contenido es la tabla de traslado de §3.5.
+
+**Con casos de uso, la misma ficha anota el reparto** (**Opinión**: el F25 está escrito para una historia): donde dice «Historia» va CU-01, y donde dice «Criterios», sus escenarios.
+
+**Con la ficha va el plan de pruebas** (F26, §3.6): qué prueba cumple cada criterio, y que falle antes de escribir el código. El de H1 es la hoja 39.
+
+**Si la carpeta no responde, se vuelve al análisis.** Una palabra que nadie definió, o una regla que ninguna hoja dice, no se resuelven en el código: van como pregunta a la hoja de preguntas abiertas (F7) o, si cambian algo aprobado, al registro de cambios (F18) (§3.5, «Los casos difíciles»). Es la última línea de la ficha.
+
+#### El tiempo: qué hacés una vez y qué repetís
+
+**El mapa dice adónde; esta tabla dice cuándo** (**Opinión**: ordena en el tiempo lo que dicen §2.2, §3.3 a §3.7 y el Diagrama 47). Las hojas y las fechas son las del ejercicio, hipotético.
+
+| Cuándo | Qué hacés | Qué dejás | Dónde se cuenta |
+|---|---|---|---|
+| **Una vez por proyecto**, al empezar el primer ciclo | DI1. El ADR que fija la estructura | El ADR-0001, Clean Architecture (hoja 38, 1/4) | §3.3 · F24 |
+| | DI2. El esqueleto | `Distribuidora.sln` con sus cinco proyectos; compila vacía | §3.4 |
+| **En cada ciclo** (o iteración) | PL2, al empezar. El plan del ciclo | El objetivo, las tareas de cada ítem y la *Definition of Done* (ciclo 1: hoja 37, 31/3) | §2.2 · F22 |
+| | EN1 y EN2, al terminar. Entregar y revisar | El acta de la revisión (ciclo 1: hoja 40, 13/4) | §2.3 · F23 |
+| | PL1. La lista se ajusta | Una versión nueva de la lista de trabajo | §2.1 · F21 |
+| **Por cada historia** (o caso de uso) | DI3. El traslado | La ficha de traslado | §3.5 · F25 |
+| | IM1. Las pruebas primero | El plan de pruebas y las pruebas, que fallan | §3.6 · F26 |
+| | IM2. El dominio y el caso de uso | Las clases de Domain y de Application; las pruebas pasan | §3.6 |
+| | IM3. La persistencia | El repositorio, su mapeo y su migración, en Infrastructure | §3.6 y capítulo 5 · F28 |
+| | IM4. Las aplicaciones | El *endpoint* y el componente, sin reglas propias | §3.7 |
+| **Cuando toca decidir** | DI1 otra vez. Una decisión que no fija la estructura | Otro ADR: en el ejercicio, el 0002 y el 0003 | §3.3 · F24 |
+| | DI4. El despliegue: una vez, cuando ya hay núcleo y aplicaciones que lo usan | La lista de control (hoja 41, 20/4) y el ADR-0004 | Capítulo 4 · F27 |
+| **Cuando la carpeta no responde** | Volver al análisis | Una pregunta (F7) o un cambio (F18) | §1.1 y §3.5 |
+
+**La tabla agrupa por frecuencia, no por fecha.** En el ciclo 1, el orden es: el plan del ciclo, el ADR-0001, el esqueleto y la cadena de H1. Son los pasos de «Cómo arranca el ciclo 1», más abajo.
+
+**El esqueleto no es un ciclo aparte.** Se arma una sola vez, pero adentro del ciclo 1 y con la primera historia: un *sprint* sólo de infraestructura no deja nada usable que mostrar. §2.2 propone «una rebanada delgada de H1 que atraviese todas las capas: el esqueleto se construye mientras se construye la carga de un cliente». Por eso la primera tarea de H1 en el plan es crear la solución. El ejercicio no le da hoja ni fecha: el Diagrama 47 lo pone entre el ADR-0001 y la primera prueba, los dos del 1/4.
+
+**Los demás ADR se escriben cuando toca decidir, no todos al principio** (§3.3). El ADR-0002 dice cómo se hace la cola de trabajos (T1), que ya estaba en la lista por el requisito de la planilla; el ejercicio no le da fecha ni hoja. El ADR-0003, la herencia de los recibos, sale de las reglas de H8, y lo nombra su ficha de traslado en el ciclo 3 (hoja 42, 28/4). El ADR-0004, el despliegue, quedó abierto desde el ADR-0001; se trabaja en el ciclo 2, con la lista de control del 20/4, y sigue propuesto.
+
+#### Cómo arranca el ciclo 1: H1, de la hoja a la aplicación
+
+**Es el ciclo 1 del ejercicio, del 31/3 al 13/4, con H1 (cargar un cliente nuevo) y H4 (ver la lista de clientes).** En cada paso: qué abrís, qué escribís y dónde queda. El código está en §3.6 y §3.7; acá no se repite.
+
+| Paso | Qué abrís | Qué escribís | Dónde queda |
+|---|---|---|---|
+| 1. El plan del ciclo 1 (PL2; hoja 37, 31/3) | La lista de trabajo (hoja 36): H1 y H4 son los dos primeros ítems | El objetivo, las tareas de cada historia y la *Definition of Done* | `docs/proceso/sprints/` |
+| 2. El ADR-0001 (DI1; hoja 38, 1/4) | Los requisitos que pesan en la arquitectura (hoja 32): dos aplicaciones que comparten clientes y reglas | La decisión: Clean Architecture, con las dependencias hacia adentro | `docs/decisiones/` |
+| 3. El esqueleto (DI2) | El ADR-0001 | La solución, con Domain, Application, Infrastructure, Api y Web; compila vacía | `Distribuidora.sln` y `src/` |
+| 4. La ficha de traslado de H1 (DI3) | La hoja de H1 (hoja 27), la lista de reglas (hoja 30) y el glosario | Adónde va cada pieza: la tabla de «La ficha de traslado», más arriba | `docs/diseno/traslado/` |
+| 5. Las pruebas, que fallan (IM1; su plan es la hoja 39, 1/4) | Los criterios, de E1 a E4 | El plan de pruebas y las cuatro pruebas, con un repositorio falso en memoria. Fallan: todavía no hay código | `docs/diseno/pruebas/` y `tests/` |
+| 6. La entidad y el caso de uso (IM2) | La ficha de traslado | `Cliente`, que valida R1 y R2: pasan E3 y E4. Después `CargarCliente`, que verifica R3 por el puerto `IClienteRepositorio`: pasan E2 y E1 | Domain y Application |
+| 7. El repositorio (IM3) | La ficha de traslado, en el puerto y en R3 | `ClienteRepositorio`, con EF Core, el índice único por DNI y su migración | Infrastructure |
+| 8. Las aplicaciones (IM4) | La lista de reglas, en R6 | El *endpoint* `POST /api/v1/clientes`, sólo para administración, y el componente `Clientes.razor`. Llaman a `CargarCliente`, sin reglas propias | Api y Web |
+
+**Los pasos 3 y 5 a 8 son las siete tareas de H1 en el plan** (hoja 37). El ADR, la ficha de traslado y el plan de pruebas son hojas del diseño, que el plan no lista como tareas. Las fechas son las del ejercicio: el 31/3, el plan; el 1/4, el ADR-0001 y el plan de pruebas; los demás pasos no tienen fecha.
+
+**Después viene H4, con la misma cadena** (`ListarClientes` y `GET /api/v1/clientes`), y el 13/4, la revisión (hoja 40): la gerente y administración ven las dos historias funcionando.
+
+**Si escribiste casos de uso, cambian cuatro pasos:**
+
+- **En el 1,** el plan es el de la iteración (§2.5): en el ejercicio, la iteración 1 de *elaboration*, con CU-01 y el listado.
+- **En el 4,** abrís CU-01 (§1.4) y repartís su comportamiento en *boundary*, *control* y *entity* (Diagrama 25); el diagrama de secuencia baja sus pasos a mensajes (Diagrama 28).
+- **En el 5,** hay una prueba por escenario: la del DNI repetido verifica la extensión 3a.
+- **En el 6,** las líneas del método siguen los pasos 2 a 5 del escenario principal. Con historias nadie te da ese orden: lo fijás vos en la ficha (**Opinión**).
+
+El ADR, el esqueleto, el repositorio y las aplicaciones no cambian.
+
+#### El ciclo siguiente, y la vuelta del código a la hoja
+
+**En el ciclo 2, del 14/4 al 27/4, el esqueleto ya existe.** Cada historia nueva suma sus clases a los proyectos que ya están. Lo que se repite es la cadena, de la ficha a la aplicación. El plan elige del tope de la lista, que la revisión del 13/4 ajustó: H5 subió al primer lugar, y con ella el ítem técnico T1 (§2.3).
+
+**Del código se vuelve a la hoja.** La prueba `Dni_repetido_se_rechaza` lleva el comentario `// E2 → R3`. El plan de pruebas de H1 (hoja 39) dice que cumple E2. Y E2 está en la hoja de H1 (hoja 27), que dice de qué ficha de requisito y de qué entrevista sale. Es la cadena del Diagrama 13 (§1.7), recorrida al revés.
+
+**Opinión: tres marcas alcanzan** para que esa vuelta exista, y los formularios del Anexo D ya las prevén:
+
+- **el código del criterio, de la regla o del caso de uso,** en un comentario, al lado de la línea que lo cumple (`// E2 → R3`, `// R1`, `// CU-01`);
+- **la ficha de traslado y el plan de pruebas** de cada historia (F25 y F26);
+- **la línea «Lo pide» de cada ADR** (F24). El ADR-0001 del ejercicio sigue la plantilla de Nygard, que no la trae.
+
+Si una regla aparece en dos lugares del código, o un criterio no tiene prueba, el traslado no se hizo (§3.5).
+
+#### Para consultar: los productos de las carpetas, y adónde va cada uno
+
+**Para cuando tengas una hoja en la mano y quieras saber qué se hace con ella.** Los productos van agrupados; la hoja y la fecha de cada uno en el ejercicio están en el Diagrama 47 del [Anexo D](Anexo-D-Formularios-Y-Repositorio.md). La matriz de trazabilidad de §1.7 ya lo anticipa para H1, H5 y H8, en su columna «Va a ser (capítulo 3)».
+
+| Producto de la carpeta (formulario) | Adónde va |
+|---|---|
+| La portada, la lista para antes de salir, la carátula y el índice, el pedido de reunión, el plan del análisis y el cierre del paso (F0 a F3, F19 y F8) | **No van al código.** Ordenan el trabajo: el número de hoja es el que nombran una ficha o un ADR |
+| Las entrevistas, las observaciones, las guías y la encuesta (F4, F17 y F29) | **No van directo.** Llegan por una ficha de requisito, una historia o una regla, que dice de qué hoja sale |
+| El inventario, las fichas de los documentos y la descripción de un proceso (F6, F15 y F20) | **No van directo.** Dan los campos de los requisitos y de las reglas: el código de importación del recibo termina en `CodigoImportacion` |
+| El mapa de interesados (F5) | **No va al código.** Dice quién valida y qué roles hay; el rol con permisos propios llega por la regla R6 |
+| El objetivo y el alcance (F16) | **No va al código.** La meta vuelve en el *Product Goal*; lo que «no incluye» no tiene caso de uso (**Opinión**) |
+| Las preguntas abiertas y el registro de cambios (F7 y F18) | **Sólo cuando se cierran.** P3, respondida, es la propiedad `Activo` de `Cliente`; C1, aprobado, volvió como la historia H7 |
+| La ficha de requisito (F9) | **Se reparte.** El requisito, a la historia; las *conditions* con números, a los requisitos que pesan; las *constraints* impuestas se respetan sin decidirlas |
+| El glosario y la tabla de traducción | **Domain:** los nombres de las clases |
+| La decisión del camino (F10) | **No va al código.** Dice por cuál de las dos columnas del mapa llegás |
+| La historia o el caso de uso (F11) | **Application:** la clase del caso de uso. El «para…» no va: ordena la lista |
+| Los criterios o los escenarios de un caso de uso | **`tests/`:** una prueba por cada uno |
+| Las tarjetas de Example Mapping | **Como lo que son:** las azules, reglas o criterios; las verdes, los datos de las pruebas; las rojas, preguntas abiertas |
+| La lista de reglas (F12) | **Domain, Application o el *host*,** según quién tiene los datos para cumplir cada una |
+| Los requisitos que pesan en la arquitectura (F13) | **A un ADR** (F24), y de ahí al esqueleto o a un adaptador de Infrastructure |
+| El acta de validación y el *baseline* (F14) | **No van al código.** Fijan la versión contra la que se prueba |
+| La lista de trabajo (F21) | **No va al código.** Dice qué se traslada primero; el ítem técnico T1 termina en Infrastructure |
+| El plan del ciclo, o de la iteración, y la *Definition of Done* (F22) | **Las tareas son las piezas,** en el orden en que se construyen; la *Definition of Done* dice cuándo una pieza cuenta |
+| El acta de la revisión (F23) | **No va al código.** Ajusta la lista y manda lo nuevo al análisis |
+
+#### Para seguir: las preguntas de cada paso
+
+**Las preguntas para crear las clases están en cada paso**, en su parte «En el campo»: «¿qué requisito pide esta decisión?» ([§3.3](#en-el-campo-la-mesa-de-diseño)); «¿el nombre dice de qué negocio se trata?» ([§3.4](#en-el-campo-el-repositorio)); «¿de qué hoja de la carpeta sale esto?», «¿qué clase tiene la información para cumplir esta regla?» y «¿cómo se prueba este criterio?» ([§3.5](#en-el-campo-la-mesa-de-diseño-con-la-carpeta-abierta)); y «¿qué criterio prueba esta prueba?» ([§3.6](#en-el-campo-el-repositorio-y-la-integración)).
 
 ### 3.1 De las capas a Clean, y qué es un puerto
 

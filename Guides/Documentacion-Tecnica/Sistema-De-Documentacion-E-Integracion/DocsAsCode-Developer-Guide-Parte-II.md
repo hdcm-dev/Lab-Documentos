@@ -281,7 +281,7 @@ pull request, el de la mini demo bloquea en los pull requests que tocan la demo,
 la compuerta de la demo del Framework Concept, otra guía del mismo repositorio. El 2026-12-28 esa guía se mudó a
 UICascaron con su workflow, y la protección de `main` pasó a exigir `docs-guard`
 [Compilado: ../../../.github/workflows/mini-demo-movilidad.yml, l. 17–23; `.github/workflows/framework-concept-demo.yml`,
-l. 1, en el commit `00eb564`; ../../../Concepts/Framework-Concept/README.md].
+l. 1, en el commit `00eb564`; ../../../CHANGELOG.md].
 
 ##### 4.4.2 Un cambio recorrido de punta a punta
 

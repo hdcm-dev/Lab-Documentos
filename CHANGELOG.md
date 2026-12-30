@@ -2,6 +2,18 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: dos fotos más del proyecto en la presentación del capítulo 1)
+
+El PO, mirando la lámina del proyecto el día del pedido: «me mostras como se ve el proyecto al iniciar, pero no al finalizar esa etapa, con los formularios de encuestas terminados», y sobre el árbol: «el 00-plan.md ? que seria?» y «si, suma».
+
+### Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/ y Slices/Capitulo-1/
+
+#### Añadido
+
+- **AR-R29, «El plan dice qué tarea va primero y qué hoja deja cada una»**, después de AR-R00: el árbol con `00-plan.md` marcado y, al lado, el plan del análisis (F19) como diagrama de Gantt. Son las catorce tareas del 2/3 al 27/3, con el camino crítico, y la encuesta en ocre, porque se sumó después de E02.
+- **AR-R30, «Al cerrar el análisis, cada paso dejó sus hojas en la carpeta»**, después de AR-R28: la carpeta `docs/analisis/` completa al 27/3, con lo nuevo desde el pedido en azul, y al lado la encuesta Q01 (hoja 11, F29) terminada: el cuestionario, el resultado, el cruce con E02 y la pregunta que sigue.
+- Capturas, `Presentacion-Capitulo-1.md`, PDF y PowerPoint regenerados: 36 láminas. Las 34 que ya estaban salieron idénticas.
+
 ## 2026-12-30 (análisis de arquitectura .NET: el documento principal en PDF)
 
 El PO pidió: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-General.md` asi tengo el markdown y el pdf».

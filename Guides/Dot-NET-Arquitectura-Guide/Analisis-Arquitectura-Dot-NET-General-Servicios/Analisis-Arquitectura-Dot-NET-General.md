@@ -1789,6 +1789,10 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 | **Si algo cambia** (la planilla de contabilidad) | Hay que reabrir el documento aprobado, y el cambio llega cuando ya se diseñó o se programó | Se replanifica la iteración siguiente y se refina el caso de uso | En la revisión se reordena el *backlog*: el 13/4, H5 sube al primer lugar (§2.3). Si cambia algo ya aprobado, es un C en el registro de cambios, y si la gerente lo aprueba, entra al *backlog* (§1.7) |
 | **La carpeta** (el marco documental) | Un documento de requisitos completo y aprobado antes de diseñar, el diseño y el plan de prueba | La visión, el modelo de casos de uso con sus especificaciones, la arquitectura, el plan de cada iteración y los casos de prueba que verifican los casos de uso | El *backlog* con sus historias y criterios, el plan de cada *sprint* (F22) y el acta de cada revisión (F23), dos formularios del Anexo D que se ven en §2.2 y §2.3, y la *Definition of Done* |
 
+**¿Y el *spec*?** El Diagrama 4 y la hoja de decisión lo ofrecen como una opción más para este tramo (§2.4). **Opinión**, como en §2.4: no ordena lo mismo que los caminos de esta tabla. El *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit es la herramienta que la lleva a comandos; los caminos ordenan el trabajo del equipo en el tiempo, con su ritmo y sus revisiones. Por eso también se puede combinar con uno: un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint* (§2.4) o, en el Proceso Unificado, para cada caso de uso de una iteración, partido en historias (§1.4). Con la cascada choca: Spec Kit va del *spec* al código funcionalidad por funcionalidad, y la cascada escribe todo el análisis antes de diseñar y entrega una vez.
+
+Adentro de cada funcionalidad, Spec Kit se combina con técnicas del capítulo 1, los escenarios Dado / Cuando / Entonces de BDD y las preguntas de Example Mapping (las marcas *NEEDS CLARIFICATION*), y con el registro de decisiones al estilo de un ADR (§3.3), que en Spec Kit es la investigación del plan (§2.4). Al repositorio le suma sus propias carpetas: una `constitution.md` por proyecto y, por funcionalidad, una carpeta con `spec.md`, `plan.md`, `research.md` y `tasks.md`, entre otros (el árbol, en el Anexo D).
+
 **Opinión: lo que no cambia con el camino.** La carpeta del análisis de este capítulo (la carátula, las entrevistas, el mapa de interesados, las reglas, los requisitos que pesan en la arquitectura y el acta de validación) tiene sentido por los tres caminos, porque escuchar, separar y validar (AN1, AN2 y AN7) son actividades del análisis, no de un camino en particular (§I.3). Las reglas se enuncian aparte, las decisiones de arquitectura se registran (en este documento, en un ADR, §3.3) y el código llega a las mismas capas (capítulo 3). Lo que cambia es cuándo se escribe cada cosa, qué tan detallada nace y cada cuánto la ve el cliente.
 
 **Opinión: cuándo elegir cada camino.**
@@ -3387,6 +3391,8 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 
 **En una línea.** El ***spec*** es la especificación de una funcionalidad, el qué y el porqué, de la que salen el plan, las tareas y el código.
 
+**Requisito y *spec*.** Un requisito es un enunciado; el *spec* es la colección de requisitos de una funcionalidad (**Opinión**; la norma, en §1.8, y el desarrollo, más abajo).
+
 #### Más a fondo: el camino del *spec*
 
 **Contexto.** Tu equipo trabaja con asistentes de código con IA. En lugar de pasarles historias sueltas, quiere que una especificación guíe la generación del código, y que el código se pueda contrastar contra ella.
@@ -3404,6 +3410,8 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 | Implementar | `/speckit.implement` y `/speckit.converge` | Ejecuta las tareas y agrega lo que falte construir |
 
 La plantilla del *spec* trae historias priorizadas (P1, P2…), cada una se puede probar por separado, con escenarios Dado / Cuando / Entonces; requisitos funcionales numerados (FR-001…); entidades clave; y criterios de éxito medibles e independientes de la tecnología (SC-001…).
+
+**Requisito y *spec*: cómo se relacionan.** La norma de §1.8 [100] define el requisito como un «enunciado que traduce o expresa una necesidad y sus *constraints* y *conditions* asociadas» (3.1.19). No define una especificación sola: define cuatro, una por nivel, del negocio al software (3.1.4, 3.1.29, 3.1.33 y 3.1.27; §1.8). La del software es una «colección estructurada de los requisitos esenciales del software (funciones, rendimiento, *design constraints* y *attributes*) y de sus interfaces externas» (3.1.27). La norma no usa la palabra *spec*: es el nombre de Spec Kit. **Opinión:** el *spec* es una colección de requisitos de una sola funcionalidad, a mitad de camino entre dos niveles. Sus historias dicen lo que necesita el usuario, cerca de la especificación del *stakeholder* (3.1.29), y sus requisitos funcionales (FR-001…) dicen qué tiene que hacer el sistema, cerca de la del software (3.1.27). Del rendimiento, el *spec* guarda sólo lo medible que ve el usuario, como criterio de éxito; las metas técnicas (*Performance Goals*) y las *design constraints*, que la del software incluye, van al plan. Junta las historias y los FR, que son requisitos; los escenarios Dado / Cuando / Entonces, que son los ejemplos que los comprueban (§1.4); las entidades, que nombran los conceptos del dominio; y los criterios de éxito, que dicen cómo se mide. Por eso no reemplaza a las historias: las contiene, como dice más abajo.
 
 <details>
 <summary>Evidencia: GitHub Spec Kit [108] y su presentación [109]</summary>
@@ -3435,6 +3443,15 @@ La plantilla del *spec* trae historias priorizadas (P1, P2…), cada una se pued
 | La decisión de la cola de trabajos | La investigación del plan (*Decision*, *Rationale*, *Alternatives considered*): **Opinión**, cumple la función de un ADR |
 | Las tareas del *Sprint Backlog* | `tasks.md`, agrupadas por historia |
 
+**Cómo llegás al *spec* de una funcionalidad** (**Opinión**: son cuatro pasos con lo que ya tiene la carpeta; Spec Kit no los numera así):
+
+1. **Elegís la funcionalidad.** En Scrum + XP suele ser un ítem de la lista de trabajo; en el ejemplo, H1, la carga de un cliente, que es una sola historia. En el Proceso Unificado, un caso de uso, partido en historias. Cada historia de adentro tiene que valer por sí sola: si se implementa sólo esa, «tiene que quedar un MVP viable que dé valor».
+2. **Juntás sus hojas.** La historia y sus criterios (hoja 27), las reglas que cita (hoja 30), las palabras del negocio que nombra (el glosario, §1.2), los requisitos que pesan en la arquitectura que la tocan (hoja 32) y sus preguntas abiertas (hoja 6).
+3. **Llenás la plantilla, cada hoja en su sección**, como en la tabla de arriba, y sin tecnología: el qué y el porqué.
+4. **Lo que falta no se inventa.** Se marca *NEEDS CLARIFICATION* y se pregunta con `/speckit.clarify`, igual que una pregunta abierta del análisis. Para H1, la hoja 27 dice «ninguna abierta»; lo que falta es una medida para el criterio de éxito, y por eso va marcada.
+
+Recién con el *spec* completo siguen el plan, que trae la tecnología, las tareas y el código. Para H1, el resultado es la formalización de más abajo: los cuatro criterios, las cuatro reglas que H1 cita y la medida que falta, marcada.
+
 **Preguntas de juicio:**
 
 - *¿El spec reemplaza a las historias?* No: las contiene. Las historias, sus escenarios y las reglas siguen ahí, con otro formato.
@@ -3460,15 +3477,20 @@ Acceptance Scenarios:
 1. Given no hay ningún cliente con DNI 30111222, When administración carga a Ana con ese DNI y datos válidos, Then Ana queda cargada y activa.
 2. Given ya existe un cliente con DNI 30111222, When se intenta cargar otro con ese DNI,
    Then se rechaza con «El DNI ya está registrado.»
+3. Given cualquier estado, When administración ingresa el DNI «30A11222»,
+   Then se rechaza con «El DNI debe tener 7 u 8 dígitos.»
+4. Given cualquier estado, When administración deja el nombre vacío,
+   Then se rechaza con «El nombre es obligatorio.»
 
 ## Requirements
 - FR-001: System MUST rechazar un DNI que no tenga 7 u 8 dígitos (R1).
 - FR-002: System MUST exigir el nombre (R2).
 - FR-003: System MUST impedir dos clientes con el mismo DNI (R3).
+- FR-004: System MUST permitir la carga sólo a una persona de administración autorizada (R6).
 Key Entities: Cliente (DNI, nombre, teléfono, email, activo).
 
 ## Success Criteria
-- SC-001: administración carga un cliente en menos de un minuto.
+- SC-001: [NEEDS CLARIFICATION: ¿en cuánto tiempo tiene que poder cargar un cliente administración? No está en la carpeta]
 ```
 
 #### Repaso del paso

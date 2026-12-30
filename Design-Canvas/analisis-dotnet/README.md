@@ -7,7 +7,7 @@ Las fuentes de las presentaciones del [Análisis de arquitectura .NET](../../Gui
 
 | Carpeta | Presentación | Lo generado (capturas, .md, PDF y PowerPoint) |
 |---|---|---|
-| [presentaciones/capitulo-1](presentaciones/capitulo-1/) | De la conversación con el cliente al código: capítulo 1 (43 láminas; la copia de la cuenta A tiene 34, hasta que se vuelva a subir) | [Slices/Capitulo-1](../../Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-1/Presentacion-Capitulo-1.md) |
+| [presentaciones/capitulo-1](presentaciones/capitulo-1/) | De la conversación con el cliente al código: capítulo 1 (45 láminas; la copia de la cuenta A tiene 34, hasta que se vuelva a subir) | [Slices/Capitulo-1](../../Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-1/Presentacion-Capitulo-1.md) |
 | [presentaciones/capitulo-2](presentaciones/capitulo-2/) | De la conversación con el cliente al código: capítulo 2 (19 láminas) | [Slices/Capitulo-2](../../Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-2/Presentacion-Capitulo-2.md) |
 | [presentaciones/capitulo-3](presentaciones/capitulo-3/) | De la conversación con el cliente al código: capítulo 3 (53 láminas) | [Slices/Capitulo-3](../../Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-3/Presentacion-Capitulo-3.md) |
 | [presentaciones/capitulo-4](presentaciones/capitulo-4/) | De la conversación con el cliente al código: capítulo 4 (16 láminas) | [Slices/Capitulo-4](../../Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-4/Presentacion-Capitulo-4.md) |

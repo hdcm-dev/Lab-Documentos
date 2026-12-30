@@ -5327,7 +5327,7 @@ Es la imagen de §2.2, «una rebanada delgada de H1 que atraviese todas las capa
 
 #### El ejercicio, organizado por rebanadas
 
-**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo de archivo, sueltos como en §3.6, y a la derecha por funcionalidad). H1 vive en tres carpetas con el mismo nombre: el caso de uso en Application, su *endpoint* en Api y su prueba en `tests/`.
+**Los dos árboles** (ilustrativos: los archivos de §3.6 y §3.7, a la izquierda por tipo de archivo, sueltos como en §3.6, y a la derecha por funcionalidad). H1 lleva el mismo nombre en tres lugares: la carpeta `CargarCliente/` del caso de uso en Application, el archivo `CargarClienteEndpoint.cs` de su *endpoint* en `Api/Clientes/` y la carpeta `CargarCliente/` de su prueba en `tests/`.
 
 ```text
 Por tipo de archivo (§3.4 a §3.7)      Clean con rebanadas
@@ -5727,7 +5727,9 @@ Los dos grupos leen la misma entidad, la versión 3 del ejemplo 2. La diferencia
 - **El hub vive en el backend, al lado de la API.** Desde cualquier servicio registrado en DI se puede enviar a los clientes con `IHubContext` [16].
 - **Opinión (diseño):** para respetar la regla de dependencias [1] [2], la capa de aplicación publica por una interfaz propia, por ejemplo `INotificador`, y la capa web o de infraestructura la implementa con `IHubContext`.
 - **Los mensajes del hub también son contrato.** Agregar parámetros a un método de hub, del lado del cliente o del servidor, es un cambio que rompe. La recomendación oficial es usar un objeto como parámetro, porque agregarle propiedades no rompe [17]. Por eso el §4.5.2 vale también para SignalR.
-- **Con más de una instancia** hacen falta sticky sessions, salvo dos excepciones: Azure SignalR Service, o todos los clientes sólo con WebSockets y `SkipNegotiation`. Además hace falta un backplane: en infraestructura propia, el recomendado es Redis [18].
+- **Con más de una instancia** hacen falta dos cosas [18]:
+  - ***Sticky sessions*** (también *session affinity*, afinidad de sesión): *"SignalR requires the same server process handle all HTTP requests for a specific connection"* («SignalR necesita que todas las solicitudes HTTP de una misma conexión las atienda el mismo proceso servidor»). Hay dos excepciones: Azure SignalR Service, o todos los clientes sólo con WebSockets y `SkipNegotiation`.
+  - **Un *backplane***, la pieza que reparte los mensajes entre los servidores: *"The backplane knows all connected clients and which servers they're on"* («el *backplane* conoce a todos los clientes conectados y en qué servidor está cada uno»). Sin él, un mensaje para todos los clientes llega sólo a los que están conectados al servidor que lo manda. En infraestructura propia, el recomendado es Redis.
 - **Navegador conectado a un hub de otro origen:**
   - Hace falta CORS con credenciales [19].
   - El token viaja por query string (`access_token`), porque el navegador no permite encabezados en WebSockets ni en SSE. Los clientes .NET lo mandan en el encabezado `Authorization` [20].
@@ -5883,7 +5885,7 @@ flowchart TD
 1. ¿Va a haber una app móvil u otro cliente fuera de la web propia? ¿Para cuándo?
 2. ¿Todas las vistas van a ser Blazor Interactive Server? La respuesta cambia el costo de SignalR en B (§4.5.3, Diagrama 37).
 3. ¿Qué eventos en tiempo real hacen falta, y entre quiénes? Por ejemplo, Admin → Portal o backend → usuario.
-4. ¿Cuántas instancias va a tener cada pieza? Con más de una hacen falta sticky sessions y backplane [18].
+4. ¿Cuántas instancias va a tener cada pieza? Con más de una hacen falta *sticky sessions* y *backplane* (§4.5.3) [18].
 5. ¿Uno o varios equipos?
 6. ¿El Admin tiene que quedar aislado en la red, separado de lo público?
 

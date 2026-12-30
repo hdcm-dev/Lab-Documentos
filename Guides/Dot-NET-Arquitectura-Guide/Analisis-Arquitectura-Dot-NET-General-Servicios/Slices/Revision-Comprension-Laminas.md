@@ -293,7 +293,7 @@ Archivos que revisé:
 
 ## Segunda prueba, después del retrabajo (29/12, tarde)
 
-Con el mismo método, sobre las láminas rehechas: un lector en frío nuevo y un juez por capítulo. **Resultado sobre 131 láminas: 69 pasan, 60 hay que afinarlas y 2 hay que rehacerlas.** El lector llegó a la idea en 129. Las dos que no entendió, AR-S09 (capítulo 1) y AR-S81 (capítulo 3), se rehicieron en una segunda ronda (al final). Las «afinar» las entendió con esfuerzo: la recomendación de cada una es la línea de base de un retoque posterior.
+Con el mismo método, sobre las láminas rehechas: un lector en frío nuevo y un juez por capítulo. **Resultado sobre 131 láminas: 69 pasan, 60 hay que afinarlas y 2 hay que rehacerlas.** El lector llegó a la idea en 129. Las dos que no entendió, AR-S09 (capítulo 1) y AR-S81 (capítulo 3), se rehicieron en una segunda ronda (al final). De las 60 «afinar», 57 el lector las entendió con esfuerzo; las otras 3 (AR-S79 y AR-S32 del capítulo 3, AR-S55 del capítulo 5) las entendió de una, pero el juez pide retoques por el título o por un dibujo. La recomendación de cada una es la línea de base de un retoque posterior.
 
 
 ### capítulo 1

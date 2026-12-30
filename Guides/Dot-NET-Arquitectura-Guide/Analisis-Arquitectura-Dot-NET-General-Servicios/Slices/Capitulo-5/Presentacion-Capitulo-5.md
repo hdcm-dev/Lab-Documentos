@@ -2,12 +2,12 @@
 
 Las láminas del capítulo 5 del [análisis de arquitecturas](../../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 18 y cuentan dos cosas a la vez:
 
-- **El tema.** El capítulo es un solo paso, el IM3. Abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento (Diagrama 41), con la cadena del paso a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas, de §5.1 a §5.9 (AR-S51 a AR-S59; AR-S50 es el mapa del capítulo).
+- **El tema.** El capítulo es un solo paso, el IM3. Abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento (Diagrama 41), con la cadena del paso a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas, de §5.1 a §5.9 (AR-S51 a AR-S59, con AR-S53b y AR-S57b; AR-S50 es el mapa del capítulo).
 - **Cómo evoluciona el proyecto.** Al cerrar el paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve la ficha de migración: el formulario lleno F28 del [Anexo D](../../Anexo-D-Formularios-Y-Repositorio.md). Otra muestra la carpeta de las migraciones en el código, con un fragmento de la migración del documento, y la última, qué se entrega.
 
 **Descargas:** [PDF](Presentacion-Capitulo-5.pdf) · [PowerPoint](Presentacion-Capitulo-5.pptx).
 
-**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude, con el estilo de la [presentación del capítulo 1](../Capitulo-1/Presentacion-Capitulo-1.md). Su fuente, una página HTML por lámina, está en [`Design-Canvas/analisis-dotnet/presentaciones/capitulo-5/`](../../../../../Design-Canvas/analisis-dotnet/presentaciones/capitulo-5/). [`Generadores/capturar_presentacion.py`](../Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](../Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos y las reglas fiscales, inventadas, como en el documento; el código es ilustrativo y no se compiló. El estado y las reglas de las piezas están en el [LEEME](../LEEME.md).
+**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude, con el estilo de la [presentación del capítulo 1](../Capitulo-1/Presentacion-Capitulo-1.md). Su fuente, una página HTML por lámina, está en [`Design-Canvas/analisis-dotnet/presentaciones/capitulo-5/`](../../../../../Design-Canvas/analisis-dotnet/presentaciones/capitulo-5/). [`Generadores/capturar_presentacion.py`](../Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](../Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos y las reglas fiscales, inventadas, como en el documento; el código es ilustrativo y no se compiló. El estado y las reglas de las piezas están en el [LEEME](../LEEME.md). El pie de cada lámina dice la versión del documento y su huella (los primeros 12 caracteres del sha256 del texto) contra la que se hizo o se revisó esa lámina por última vez; puede ser anterior a la versión vigente.
 
 | Bloque | Láminas |
 |---|---|
@@ -15,7 +15,7 @@ Las láminas del capítulo 5 del [análisis de arquitecturas](../../Analisis-Arq
 | IM3 La persistencia | 4: el flujo del paso |
 | El mapeo (§5.1 a §5.5) | 5 a 10 |
 | Del modelo al SQL (§5.6 a §5.9) | 11 a 15 |
-| Cerrar la persistencia | 16 a 18: el proyecto después de IM3, el código y qué entregás |
+| Cerrar la persistencia | 16 a 18: el proyecto después de IM3, la carpeta de las migraciones (ilustrativa) y qué entregás |
 
 ## El recorrido completo y el mapa del capítulo 5
 
@@ -97,9 +97,9 @@ Herencia y composición expresan cosas distintas; el principio clásico es prefe
 
 ### 10. Si sólo importa su valor, el domicilio va como tipo complejo
 
-![AR-S53 · §5.5](capturas/10-s53b.png)
+![AR-S53b · §5.5](capturas/10-s53b.png)
 
-*AR-S53 · §5.5*
+*AR-S53b · §5.5*
 
 La composición es una idea del dominio. En EF Core se puede guardar de tres maneras. Como entidad 1 a 1 (§5.2), con su tabla propia, Domicilios, y su Id propio. Como tipo propio, con OwnsOne: las columnas quedan dentro de la tabla Clientes, con el patrón Navegación_Propiedad, por ejemplo Direccion_Calle, y la identidad depende del dueño. Como tipo complejo, con ComplexProperty (EF Core 8 o posterior): las columnas quedan en la tabla del dueño, no tiene identidad propia y las propiedades se copian; EF no lo descubre por convención. El documento opina que, si el domicilio sólo importa por su valor (nadie lo busca por su cuenta ni lo comparte), el tipo complejo expresa mejor la composición. Si se consulta solo o crece con historia propia (domicilios anteriores, validaciones postales), conviene la entidad 1 a 1.
 
@@ -107,17 +107,17 @@ La composición es una idea del dominio. En EF Core se puede guardar de tres man
 
 ### 11. EF Core traduce cada consulta a SQL
 
-![AR-S57 · §5.6 y §5.7](capturas/11-s57.png)
+![AR-S57 · §5.6](capturas/11-s57.png)
 
-*AR-S57 · §5.6 y §5.7*
+*AR-S57 · §5.6*
 
 Lo que EF hace con las consultas: cada consulta LINQ se traduce a SQL. Include sirve «para indicar qué related data se incluyen en los resultados de la consulta»: el cliente con su domicilio, en una sola consulta (carga anticipada). La consulta de todos los recibos de un cliente trae minoristas y mayoristas mezclados: cada elemento es ReciboMinorista o ReciboMayorista. En la de mayoristas, «al consultar derived entities que usan el patrón TPH, EF Core agrega un predicate» sobre la columna discriminadora, Tipo. ToQueryString devuelve «el SQL que ejecutaría la consulta», sin ejecutarla; sirve para comparar el SQL de TPH, TPT y TPC con la misma consulta. El SQL de la lámina es ilustrativo: resume ese comportamiento y no se generó corriendo EF.
 
 ### 12. Compilar consultas o el modelo mejora poco: medí antes
 
-![AR-S57 · §5.6 y §5.7](capturas/12-s57b.png)
+![AR-S57b · §5.7](capturas/12-s57b.png)
 
-*AR-S57 · §5.6 y §5.7*
+*AR-S57b · §5.7*
 
 Preparar una consulta tiene un costo que EF ya ahorra: «EF guarda las consultas en caché según la forma del query tree». Para una consulta muy usada existe la consulta compilada (EF.CompileAsyncQuery), que se saltea la búsqueda en la caché y es la forma más optimizada de ejecutar una consulta en EF Core. La mejora es chica: en el benchmark de la documentación, 564,2 µs contra 671,6 µs, y la propia página pide «hacé un benchmark en tu plataforma antes de tomar cualquier decisión». El modelo compilado (dotnet ef dbcontext optimize) puede mejorar el tiempo de arranque en aplicaciones con modelos grandes, pero hay que regenerarlo cada vez que cambia el modelo y tiene limitaciones, como los Global query filters. El documento opina que con un modelo chico como este no hace falta: conviene medir el arranque antes de agregarlo.
 
@@ -143,7 +143,7 @@ Cada cambio del modelo sigue el mismo ciclo. Se genera la migración, que deja t
 
 *AR-S59 · §5.9*
 
-Es el ejemplo 2 del documento; la regla se repite en los dos ejemplos (el 1, agregar el email, aparece en el código del proyecto, más adelante): nunca cambiar ni quitar algo que todavía lee un host vivo. Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en la versión 1, así que el cambio se hace en tres tiempos. Primero se expande, con la migración AgregarTelefonoTexto: se agrega una columna de texto, la vieja pasa a admitir nulos y se copian los datos; v1 no nota el cambio. Después se migra: los hosts pasan a la versión 2 de a uno y escriben las dos columnas; al terminar, la migración CopiaFinalTelefono repite la copia. Al final se contrae, en dos pasos: en el 3a se despliega la versión 3, que deja de usar la columna vieja, cuando no queda ningún v1; la migración BorrarTelefonoViejo se genera, pero no se aplica. En el 3b se aplica y se borra la columna, cuando ya no queda ningún host v2 que la lea. Ilustrativo, para el esquema A: el Portal y el Admin comparten la entidad y la base.
+Es el ejemplo 2 del documento; la regla se repite en los dos ejemplos (el 1, agregar el email, se ve como código, también ilustrativo, en la lámina de la carpeta Migrations/): nunca cambiar ni quitar algo que todavía lee un host vivo. Cambiar el tipo del teléfono en el lugar haría caer a los hosts que siguen en la versión 1, así que el cambio se hace en tres tiempos. Primero se expande, con la migración AgregarTelefonoTexto: se agrega una columna de texto, la vieja pasa a admitir nulos y se copian los datos; v1 no nota el cambio. Después se migra: los hosts pasan a la versión 2 de a uno y escriben las dos columnas; al terminar, la migración CopiaFinalTelefono repite la copia. Al final se contrae, en dos pasos: en el 3a se despliega la versión 3, que deja de usar la columna vieja, cuando no queda ningún v1; la migración BorrarTelefonoViejo se genera, pero no se aplica. En el 3b se aplica y se borra la columna, cuando ya no queda ningún host v2 que la lea. Ilustrativo, para el esquema A: el Portal y el Admin comparten la entidad y la base.
 
 ## Cerrar la persistencia: el proyecto después de IM3 y qué entregás
 
@@ -155,7 +155,7 @@ Es el ejemplo 2 del documento; la regla se repite en los dos ejemplos (el 1, agr
 
 La persistencia deja dos cosas en el repositorio: en el código, las migraciones, dentro de Distribuidora.Infrastructure; y en la carpeta del diseño, docs/diseno/migraciones/, una ficha por cada migración que se aplica en producción (el formulario F28 del Anexo D, Diagrama 47). El resto del árbol no cambia: docs/ tiene además analisis/ y proceso/, decisiones/ (F24), diseno/traslado/ (F25), diseno/pruebas/ (F26) y despliegue.md (F27); src/ tiene Distribuidora.Domain, Application, Api y Web; y está tests/. La ficha es la Hoja 43 · 10/5 (ciclo 3): la de la primera migración del teléfono, AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen. Dice que el cambio rompe a las aplicaciones v1, cómo se hace en dos tiempos (expand/contract; la columna vieja se quita en el paso 3b de §5.9), quién hace el respaldo y cómo se vuelve atrás. Además, el script se generó con EF Core y lo revisó el equipo antes de aplicar, y la ventana fue el domingo 10/5, a la mañana. La aplicó quien mantiene el servidor, y quedó verificada el 10/5.
 
-### 17. El código después de la persistencia
+### 17. Cómo queda la carpeta de las migraciones
 
 ![AR-R24 · §5.9](capturas/17-r24.png)
 

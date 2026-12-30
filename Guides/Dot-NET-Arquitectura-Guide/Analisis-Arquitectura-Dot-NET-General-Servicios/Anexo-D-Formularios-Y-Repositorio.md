@@ -754,9 +754,9 @@ CIERRE DEL PASO: ESCUCHAR (AN1)                         Hoja ____   Fecha: _____
 Qué se sabe:   ___________________________________________________________________
                (ej.: quiénes son los interesados, mapa versión 3; cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18))
 Qué no:        ___________________________________________________________________
-               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema; P10 y P12, que siguen abiertas)
+               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema; P10, P11 y P12, que siguen abiertas)
 Qué sigue:     ___________________________________________________________________
-               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7; P10 y P12 siguen abiertas)
+               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7; P11 al paso 4, §1.4; P10 y P12 siguen abiertas)
 Revisó:        ____________________________  (ej.: la gerente, que confirmó el alcance)
 ```
 
@@ -767,10 +767,11 @@ Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
-               P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
+               P10 (quién entra al sistema, el comercio o una persona del comercio),
+               P11 (desde qué monto paga el impuesto el minorista) y P12 (por qué
                5 de 22 clientes no cargarían la dirección de su comercio)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7),
-               donde se anota quién las trae; P10 y P12 siguen abiertas
+               donde se anota quién las trae; P11 se lleva al paso 4 (§1.4), para preguntarla al escribir las historias; P10 y P12 siguen abiertas
 ```
 
 ## F9 Ficha de requisito (paso de análisis AN2, §1.2)
@@ -841,7 +842,7 @@ Qué la cambia:   ______________________________________________________________
 ```text
 Hoja 25 · 18/3                Decisión del camino
 
-Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10, P11 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
 Opciones:       Scrum + XP · Proceso Unificado · cascada
 Camino elegido: Scrum + XP
 Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
@@ -856,14 +857,14 @@ Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el
 HISTORIA H____                                          Hoja ____   Fecha: ________
 Versión: ____   Reemplaza a la hoja: ____   Incorpora los cambios: C____  (ej.: H7, versión 1: ninguna)
 
-Como:        ____________________________  (ej.: administrador)
+Como:        ____________________________  (ej.: persona de administración)
 Quiero:      ____________________________  (ej.: cargar un cliente nuevo con su DNI, nombre, teléfono y email)
-Para:        ____________________________  (ej.: que pueda ingresar al portal)
+Para:        ____________________________  (ej.: que pueda pedir por internet)
 Sale de:     ficha de requisito n.º ____ / hoja ____ / cambio C____  (ej.: H7 sale del cambio C1)
 Criterios:   Dado ______________ Cuando ______________ Entonces ______________
              (ej.: dado un DNI que ya existe, cuando lo cargo, entonces el sistema lo rechaza)
              Dado ______________ Cuando ______________ Entonces ______________
-Escritos con: _____________________ el ________   (ej.: el administrador, el 20/3)
+Escritos con: _____________________ el ________   (ej.: administración, el 20/3)
 Reglas:      R____ R____ RF____      Tarjetas rojas → P____ P____
 ```
 
@@ -1190,8 +1191,8 @@ Preguntas:       P____ P____
 
 ```text
 LISTA DE TRABAJO · versión ___   Reemplaza a: ___        Hoja ____   Fecha: ________
-Objetivo del producto: _______________________________________________________________
-                       (ej.: que la distribuidora deje de perder días con las planillas)
+Meta del producto: ___________________________________________________________________
+                   (ej.: que la distribuidora deje de perder días con las planillas)
 La ordena:   ______________   (ej.: la gerente)
 
 Orden  Ítem                          Tipo        Sale de          Por qué en este lugar
@@ -1199,7 +1200,7 @@ _____  ___________________________   _________   ______________   ______________
 (ej.:
   1    H1 Cargar un cliente nuevo    funcional   acta, hoja 35    sin clientes no hay nada que probar
   6    T1 Cola de trabajos           técnico     ASR, hoja 32     hace posible el requisito de H5
- 10    Aviso por correo: planilla    funcional   C3               el pedido nuevo del acta, aprobado por la gerente)
+  —    Aviso por correo: planilla    funcional   C3 y su ficha    todavía no entra: el acta del 27/3 lo manda al paso 2; se ordena cuando la gerente lo apruebe)
 _____  ___________________________   _________   ______________   ______________________________
 Cambios de orden: ______________________________________ (quién, cuándo y por qué)
 ```
@@ -1209,7 +1210,7 @@ Cambios de orden: ______________________________________ (quién, cuándo y por 
 ```text
 Hoja 36 · 30/3          Lista de trabajo, versión 1 (la ordenó la gerente)
 
-Product Goal: que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
+Meta del producto (Product Goal): que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
 
 Orden  Ítem                                            Tipo        Por qué en este lugar
   1    H1 Cargar un cliente nuevo                      Funcional   Sin clientes cargados no hay nada que probar
@@ -1247,10 +1248,10 @@ Hoja 37 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
 H1 Cargar un cliente nuevo
-  [ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)
+  [ ] Crear la solución con los proyectos que fije el ADR-0001 (§3.3 y §3.4)
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
-  [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
+  [ ] La carga de un cliente (CargarCliente) con R3, y el acceso a los clientes, con la estructura que fije el ADR-0001
   [ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
   [ ] Componente Clientes.razor: cargar y listar clientes
@@ -1258,7 +1259,7 @@ H4 Ver la lista de clientes
   [ ] Caso de uso ListarClientes y su prueba
   [ ] Endpoint GET /api/v1/clientes
 
-Definition of Done
+Definición de terminado
   - los criterios de la historia son pruebas automáticas y pasan
   - el código está integrado en la rama principal y compila
   - la migración se aplica sobre una base vacía sin errores

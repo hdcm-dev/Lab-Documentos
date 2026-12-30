@@ -7,13 +7,13 @@ Las láminas del capítulo 4 del [análisis de arquitecturas](../../Analisis-Arq
 
 **Descargas:** [PDF](Presentacion-Capitulo-4.pdf) · [PowerPoint](Presentacion-Capitulo-4.pptx).
 
-**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude, con el estilo de la [presentación del capítulo 1](../Capitulo-1/Presentacion-Capitulo-1.md). Su fuente, una página HTML por lámina, está en [`Design-Canvas/analisis-dotnet/presentaciones/capitulo-4/`](../../../../../Design-Canvas/analisis-dotnet/presentaciones/capitulo-4/). [`Generadores/capturar_presentacion.py`](../Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](../Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento, y §4.7 es opinión del documento. El estado y las reglas de las piezas están en el [LEEME](../LEEME.md).
+**Cómo se hizo.** Las láminas se diseñaron con la herramienta de presentaciones de Claude, con el estilo de la [presentación del capítulo 1](../Capitulo-1/Presentacion-Capitulo-1.md). Su fuente, una página HTML por lámina, está en [`Design-Canvas/analisis-dotnet/presentaciones/capitulo-4/`](../../../../../Design-Canvas/analisis-dotnet/presentaciones/capitulo-4/). [`Generadores/capturar_presentacion.py`](../Generadores/capturar_presentacion.py) escribe las capturas. [`Generadores/verificar_presentacion.py`](../Generadores/verificar_presentacion.py) comprueba que cada cita entre «» esté textual en el documento o en el Anexo D. Los ejemplos del ejercicio son hipotéticos, como en el documento, y §4.7 es opinión del documento. El estado y las reglas de las piezas están en el [LEEME](../LEEME.md). El pie de cada lámina dice la versión del documento y su huella (los primeros 12 caracteres del sha256 del texto) contra la que se hizo o se revisó esa lámina por última vez; puede ser anterior a la versión vigente.
 
 | Bloque | Láminas |
 |---|---|
 | Apertura | 1 a 3: la portada, el recorrido completo y el mapa del capítulo |
 | DI4 La decisión de despliegue: el flujo y lo esencial | 4 y 5 |
-| Más a fondo: el análisis original, de §4.2 a §4.8 | 6 a 14 |
+| Más a fondo: el análisis original, de §4.1 a §4.8 (la línea de §4.1 se adelanta en la lámina 5) | 6 a 14 |
 | Cerrar la decisión: el proyecto y qué entregás | 15 y 16 |
 
 ## El recorrido completo y el mapa del capítulo 4
@@ -40,7 +40,7 @@ El mapa de todo el recorrido, en tres zonas: análisis, proceso, y diseño y có
 
 *AR-S40 · capítulo 4*
 
-El capítulo 4 es un solo paso, DI4: la decisión de despliegue, es decir, cómo se reparten las aplicaciones en las máquinas. Se llega del capítulo 3, con el núcleo Clean funcionando y dos hosts que lo comparten, y del capítulo 1, con el requisito de las dos aplicaciones que comparten clientes y reglas, que pesa en la arquitectura: es un ASR, un requisito arquitectónicamente significativo, con un efecto medible sobre la arquitectura (§1.6). Se sale con la decisión registrada como ADR-0004, el registro de una decisión de arquitectura, con el contrato entre las partes y su versionado. El paso se lee en tres partes: al empezar, de qué se trata, el mapa, preparar el escenario y lo esencial; más a fondo, el análisis original de §4.1 a §4.8; y al final, los casos difíciles, la reunión en el campo y el repaso.
+El capítulo 4 es un solo paso, DI4: la decisión de despliegue, es decir, cómo se reparten las aplicaciones en las máquinas. Se llega del capítulo 3, con el núcleo Clean funcionando y dos hosts que lo comparten, y del capítulo 1, con el requisito de las dos aplicaciones que comparten clientes y reglas, que pesa en la arquitectura: es un ASR, un requisito arquitectónicamente significativo, con un efecto medible sobre la arquitectura (§1.6). Se sale con la decisión registrada como ADR-0004, el registro de una decisión de arquitectura, con el contrato entre las partes y su versionado. El paso se lee en tres partes: al empezar, de qué se trata, el mapa, preparar el escenario y lo esencial, que adelanta la línea de §4.1; más a fondo, el análisis original de §4.1 a §4.8; y al final, los casos difíciles, la reunión en el campo y el repaso.
 
 ## DI4 La decisión de despliegue: el flujo del paso y lo esencial
 
@@ -60,7 +60,7 @@ El paso del despliegue, el único del capítulo, sale de DI1 en la zona de dise�
 
 El planteo cabe en una línea: desplegar es decidir cómo se reparten las aplicaciones en las máquinas, y la pregunta de fondo es qué contrato las une. En A, el contrato es el esquema de la base, más la versión de las DLL de cada host: un cambio en una tabla que rompe obliga a coordinar el despliegue de las dos aplicaciones. En B, el contrato es la API HTTP, más los mensajes de SignalR: cada aplicación se actualiza por su lado, pero la API hay que versionarla.
 
-## Más a fondo: el análisis original, de §4.2 a §4.8
+## Más a fondo: el análisis original, de §4.1 a §4.8 (la línea de §4.1 se adelanta en la lámina 5)
 
 ### 6. Ni A ni B son microservicios
 

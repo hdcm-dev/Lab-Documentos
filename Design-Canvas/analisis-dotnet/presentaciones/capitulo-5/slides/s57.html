@@ -22,6 +22,6 @@
 <div class="caja z4" style="flex-direction:row;align-items:center;gap:18px;padding:14px 24px;margin-top:4px"><p class="t mono" style="font-size:24px;font-weight:600;white-space:nowrap">.ToQueryString()</p><p class="t" style="font-size:26px">muestra el SQL de una consulta sin ejecutarla</p></div>
 </div>
 <p class="ley">Ilustrativo: el SQL resume lo que describe el documento y no se generó corriendo EF. Fuente: §5.6 del documento.</p>
-<div class="pie"><p>AR-S57 · §5.6 y §5.7</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<div class="pie"><p>AR-S57 · §5.6</p><p>Análisis de arquitectura .NET · v0.26 · 2914a26dd3f6</p></div>
 <aside>Lo que EF hace con las consultas: cada consulta LINQ se traduce a SQL. Include sirve «para indicar qué related data se incluyen en los resultados de la consulta»: el cliente con su domicilio, en una sola consulta (carga anticipada). La consulta de todos los recibos de un cliente trae minoristas y mayoristas mezclados: cada elemento es ReciboMinorista o ReciboMayorista. En la de mayoristas, «al consultar derived entities que usan el patrón TPH, EF Core agrega un predicate» sobre la columna discriminadora, Tipo. ToQueryString devuelve «el SQL que ejecutaría la consulta», sin ejecutarla; sirve para comparar el SQL de TPH, TPT y TPC con la misma consulta. El SQL de la lámina es ilustrativo: resume ese comportamiento y no se generó corriendo EF.</aside>
 </section>

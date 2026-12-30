@@ -2,6 +2,66 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.26: revisión general de coherencia)
+
+El PO: «suma una revisión general para darle coherencia, si surgen correcciones, evalualas y aplicalas».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Corregido
+
+- **Términos:**
+  - «caso de uso» lleva una nota cuando nombra la clase de Application (`CargarCliente`) y no el relato de Jacobson (CU-01);
+  - el plan del ciclo 1 ya no lo usa antes del ADR-0001;
+  - las dos formas de llegar al código se llaman «entradas» (por historias o por casos de uso), no «caminos»;
+  - el camino del ejercicio se llama Scrum + XP en todas partes;
+  - la meta del producto (*Product Goal*) deja de traducirse «objetivo»;
+  - *Definition of Done* y «definición de terminado» se usan igual;
+  - los requisitos que pesan en la arquitectura tienen un solo nombre.
+- **Línea de tiempo:**
+  - el plan del ciclo 1 no anticipa la estructura que decide el ADR-0001;
+  - la encuesta Q01 se prueba el 6/3 y está abierta del 7/3 al 9/3, también en la lámina p8;
+  - el aviso por correo (C3) no entra a la lista antes de que la gerente lo apruebe;
+  - P11 se lleva al paso 4, sin anticipar una historia que todavía no existe.
+- **Numeración y remisiones:**
+  - la apertura del capítulo 1 ya no ofrece la «especificación» entre los caminos;
+  - los Anexos A y B no remiten a secciones que ya no existen (la «sección 0» y «Del pedido del cliente al requisito»), y sus F0 a F3 dejan de confundirse con los formularios;
+  - §1.8 ubica la tabla de reglas en §1.5;
+  - el Anexo C apunta el Diagrama 42 a su sección;
+  - dos láminas del capítulo 5 dejan de repetir el id de la anterior.
+- **Lo agregado el 29 y el 30/12:**
+  - la tabla de Spec Kit de §2.4 lleva sólo las reglas de H1 (FR-001 a FR-004: R1, R2, R3 y R6);
+  - §2.4 aclara que su «P1» es una prioridad y no una pregunta del análisis, y la tabla de códigos de I.4 suma los de Spec Kit (FR, SC y P);
+  - la formalización conserva el actor de E2;
+  - §1.7 ya no dice «desde esta versión»;
+  - el ejemplo de C1 nombra la hoja de sus datos;
+  - los ejemplos de F11 usan los nombres vigentes de H1;
+  - la escena de la primera reunión coincide con el mapa de interesados versión 1 (hoja 4) y con la hoja E01.
+- **Presentaciones:**
+  - el encabezado del capítulo 1 dice 45 láminas, con sus rangos;
+  - el mazo pone AR-S18 (§1.4) en AN4, después de H1, y AR-S19 y AR-S19b al final de AN7, como anticipo de §2.4;
+  - el capítulo 4 sigue al documento: «Más a fondo» va de §4.1 a §4.8;
+  - la lámina AR-R24 muestra la carpeta de las migraciones como ilustrativa;
+  - las cinco portadas dicen v0.26;
+  - cada encabezado explica que el pie de una lámina dice la versión contra la que se revisó por última vez.
+- **Regenerado:**
+  - las capturas, el md, el PDF y el PowerPoint de los cinco capítulos (el capítulo 1, completo, por el orden nuevo);
+  - AR-S00 a AR-S15;
+  - el PDF del documento.
+- **Perfil:** la decisión D-69.
+- **Verificación:**
+  - seis revisores en Opus, uno por mirada, con un refutador cada uno, confirmaron 39 hallazgos (6 «bloquea», 19 «corrige» y 14 «menor») y descartaron 7;
+  - un integrador en Fable aplicó 36;
+  - un verificador final encontró 6 arreglos incompletos o al revés, y los 3 que faltaban, y se aplicaron todos;
+  - verificar_presentacion da 0 fallas; en el capítulo 1 hay un aviso más que antes, por el texto del relato en la escena;
+  - verificar_slices da 0 fallas;
+  - ci-local queda igual que la base.
+- **Queda para la fase 2596:**
+  - los pendientes 90 y 91;
+  - el póster AR-P00;
+  - s80 y s82 del capítulo 3;
+  - el color de s61.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.26: el spec se suma a un camino)
 
 La entrada anterior dejó una pregunta para el PO: si el *spec* es un camino más o algo que se suma a un camino. El PO: «si, alinealo como algo que se suma, perfecto».

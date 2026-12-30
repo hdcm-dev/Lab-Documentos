@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S01</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Mapa del capítulo 1</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Qué pasos tiene el análisis?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="84" y="35" width="152" height="123" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.9" data-caja="zona"/>
+<text xml:space="preserve" x="86.60" y="42.04" font-size="4.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="zona"><tspan>Estás acá: análisis, capítulo 1</tspan></text>
+<polyline points="72.00,90.00 84.00,90.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="venis-zona"/>
+<polyline points="236.00,90.00 248.00,90.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="zona-vas"/>
+<polyline points="160.00,59.00 160.00,62.40" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an1-an2"/>
+<polyline points="160.00,74.40 160.00,77.80" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an2-an3"/>
+<polyline points="160.00,89.80 160.00,93.20" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an3-an4"/>
+<polyline points="160.00,105.20 160.00,108.60" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an4-an5"/>
+<polyline points="160.00,120.60 160.00,124.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an5-an6"/>
+<polyline points="160.00,136.00 160.00,139.40" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="an6-an7"/>
+<rect x="10" y="72" width="62" height="36" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="venis"/>
+<text xml:space="preserve" x="12.60" y="88.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="venis"><tspan>Venís de</tspan></text>
+<text xml:space="preserve" x="12.60" y="95.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="venis"><tspan>el encargo de la gerente</tspan></text>
+<rect x="248" y="62" width="62" height="56" rx="1.6" fill="#f2f2ee" stroke="#2b2b2b" stroke-width="0.35" data-caja="vas"/>
+<text xml:space="preserve" x="250.60" y="79.44" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="vas"><tspan>Vas a</tspan></text>
+<text xml:space="preserve" x="250.60" y="86.34" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="vas"><tspan>entregarle al capítulo 2:</tspan></text>
+<text xml:space="preserve" x="250.60" y="92.32" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="vas"><tspan>historias, reglas,</tspan></text>
+<text xml:space="preserve" x="250.60" y="98.30" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="vas"><tspan>requisitos que pesan,</tspan></text>
+<text xml:space="preserve" x="250.60" y="104.28" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="vas"><tspan>validación</tspan></text>
+<rect x="98" y="47.0" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an1"/>
+<text xml:space="preserve" x="100.60" y="54.51" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an1"><tspan>AN1 Escuchar</tspan></text>
+<rect x="98" y="62.4" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an2"/>
+<text xml:space="preserve" x="100.60" y="69.91" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an2"><tspan>AN2 Separar</tspan></text>
+<rect x="98" y="77.8" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an3"/>
+<text xml:space="preserve" x="100.60" y="85.31" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an3"><tspan>AN3 Elegir el camino</tspan></text>
+<rect x="98" y="93.2" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an4"/>
+<text xml:space="preserve" x="100.60" y="100.71" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an4"><tspan>AN4 Escribir</tspan></text>
+<rect x="98" y="108.6" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an5"/>
+<text xml:space="preserve" x="100.60" y="116.11" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an5"><tspan>AN5 Reglas</tspan></text>
+<rect x="98" y="124.0" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an6"/>
+<text xml:space="preserve" x="100.60" y="131.51" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an6"><tspan>AN6 Arquitectura</tspan></text>
+<rect x="98" y="139.4" width="124" height="12" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="an7"/>
+<text xml:space="preserve" x="100.60" y="146.91" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="an7"><tspan>AN7 Validar</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática: la zona de análisis de AR-S00, ampliada. Fuente: la apertura del capítulo 1 y §I.3 del documento.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S01 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 2914a26dd3f6</tspan></text>
+</svg>

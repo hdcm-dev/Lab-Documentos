@@ -1,0 +1,36 @@
+<section id="s19b" lang="es">
+<p class="ojo">Anticipo de §2.4 · del análisis al spec</p>
+<h2>Cómo llegás al spec de una funcionalidad</h2>
+<p class="preg">Cuatro pasos con lo que ya tiene la carpeta (Opinión)</p>
+<div class="cuerpo fila" style="gap:36px;align-items:flex-start">
+<div class="col" style="gap:18px;width:760px">
+<div style="display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start"><p style="margin:0;width:48px;height:48px;border-radius:24px;background:#8A5A00;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">1</p><div><p style="margin:0;font-size:24px;font-weight:700;color:var(--ink)">Elegís la funcionalidad</p><p style="margin:2px 0 0;font-size:21px;line-height:1.25;color:var(--mute)">un ítem de la lista (en el ejemplo, H1) o un caso de uso partido en historias; cada historia vale por sí sola</p></div></div><div style="display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start"><p style="margin:0;width:48px;height:48px;border-radius:24px;background:#8A5A00;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">2</p><div><p style="margin:0;font-size:24px;font-weight:700;color:var(--ink)">Juntás sus hojas</p><p style="margin:2px 0 0;font-size:21px;line-height:1.25;color:var(--mute)">la historia y sus criterios, sus reglas, sus palabras, sus requisitos que pesan y sus preguntas</p></div></div><div style="display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start"><p style="margin:0;width:48px;height:48px;border-radius:24px;background:#8A5A00;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">3</p><div><p style="margin:0;font-size:24px;font-weight:700;color:var(--ink)">Llenás la plantilla</p><p style="margin:2px 0 0;font-size:21px;line-height:1.25;color:var(--mute)">cada hoja en su sección, sin tecnología: el qué y el porqué</p></div></div><div style="display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start"><p style="margin:0;width:48px;height:48px;border-radius:24px;background:#8A5A00;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center">4</p><div><p style="margin:0;font-size:24px;font-weight:700;color:var(--ink)">Lo que falta no se inventa</p><p style="margin:2px 0 0;font-size:21px;line-height:1.25;color:var(--mute)">se marca NEEDS CLARIFICATION y se pregunta; para H1, la medida del criterio de éxito</p></div></div>
+<p style="margin:6px 0 0;font-size:21px;line-height:1.3;color:var(--accent)">Recién con el spec completo siguen el plan (la tecnología), las tareas y el código.</p>
+</div>
+<div class="col" style="gap:0;flex:1">
+<p class="rot">El resultado, para H1 (recortado)</p>
+<div class="arbol" style="width:100%;padding:14px 20px"><pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:16px;line-height:1.3;color:var(--ink);white-space:pre-wrap"># Feature Specification: Cargar un cliente nuevo
+### User Story 1 - Cargar un cliente nuevo (Priority: P1)
+Como persona de administración, quiero cargar
+un cliente nuevo … para que pueda pedir por internet.
+Acceptance Scenarios:
+1. Given no hay ningún cliente con DNI 30111222,
+   When administración carga a Ana …,
+   Then Ana queda cargada y activa.
+## Requirements
+- FR-001: System MUST rechazar un DNI que no
+  tenga 7 u 8 dígitos (R1).
+- FR-003: System MUST impedir dos clientes con
+  el mismo DNI (R3).
+- FR-004: … sólo administración autorizada (R6).
+Key Entities: Cliente (DNI, nombre, teléfono,
+email, activo).
+## Success Criteria
+- SC-001: [NEEDS CLARIFICATION: ¿en cuánto tiempo
+  tiene que poder cargar un cliente administración?]</pre></div>
+</div>
+</div>
+<p class="ley">Opinión: los cuatro pasos son una forma de llegar al spec con la carpeta del análisis; Spec Kit no los numera así. El spec de H1 es la formalización de §2.4, recortada.</p>
+<div class="pie"><p>AR-S19b · §2.4</p><p>Análisis de arquitectura .NET · v0.26 · 2914a26dd3f6</p></div>
+<aside>Cómo se llega al spec de una funcionalidad, en cuatro pasos. Primero se elige la funcionalidad: en Scrum + XP, un ítem de la lista, como H1; en el Proceso Unificado, un caso de uso partido en historias. Cada historia de adentro tiene que valer por sí sola: si se implementa sólo esa, tiene que quedar algo que dé valor. Después se juntan sus hojas: la historia y sus criterios, las reglas que cita, las palabras del negocio que nombra, los requisitos que pesan en la arquitectura que la tocan y sus preguntas abiertas. Con eso se llena la plantilla, cada hoja en su sección, sin tecnología. Y lo que falta no se inventa: se marca NEEDS CLARIFICATION y se pregunta, igual que en el análisis; para H1, falta la medida del criterio de éxito, y va marcada. Recién con el spec completo siguen el plan, que trae la tecnología, las tareas y el código. A la derecha, el spec de H1 que resulta, recortado.</aside>
+</section>

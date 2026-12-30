@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S02</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Los jugadores en la cancha</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Quién más tiene algo que decir?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="10" y="35" width="300" height="110" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="stake"/>
+<text xml:space="preserve" x="12.60" y="42.65" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="stake"><tspan font-style="italic">Stakeholders</tspan></text>
+<text xml:space="preserve" x="12.60" y="49.55" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="stake"><tspan font-style="italic">stake</tspan><tspan>: lo que alguien tiene en juego</tspan></text>
+<rect x="16" y="60" width="54" height="60" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="acquirer"/>
+<circle cx="43.00" cy="67.50" r="3.4" fill="#5a5a5a"/>
+<path d="M36.50,79.00 Q43.00,68.50 49.50,79.00 Z" fill="#5a5a5a"/>
+<text xml:space="preserve" x="43.00" y="94.92" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="acquirer"><tspan font-style="italic">Acquirer</tspan></text>
+<text xml:space="preserve" x="43.00" y="101.82" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="acquirer"><tspan>la gerente, que</tspan></text>
+<text xml:space="preserve" x="43.00" y="107.80" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="acquirer"><tspan>contrató</tspan></text>
+<text xml:space="preserve" x="17.60" y="64.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="acquirer"><tspan>1</tspan></text>
+<rect x="74" y="60" width="54" height="60" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="customer"/>
+<circle cx="101.00" cy="67.50" r="3.4" fill="#5a5a5a"/>
+<path d="M94.50,79.00 Q101.00,68.50 107.50,79.00 Z" fill="#5a5a5a"/>
+<text xml:space="preserve" x="101.00" y="94.92" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="customer"><tspan font-style="italic">Customer</tspan></text>
+<text xml:space="preserve" x="101.00" y="101.82" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="customer"><tspan>administración y</tspan></text>
+<text xml:space="preserve" x="101.00" y="107.80" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="customer"><tspan>contabilidad</tspan></text>
+<text xml:space="preserve" x="75.60" y="64.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="customer"><tspan>2</tspan></text>
+<rect x="132" y="60" width="54" height="60" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="finales"/>
+<circle cx="159.00" cy="67.50" r="3.4" fill="#5a5a5a"/>
+<path d="M152.50,79.00 Q159.00,68.50 165.50,79.00 Z" fill="#5a5a5a"/>
+<text xml:space="preserve" x="159.00" y="94.92" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="finales"><tspan>Usuarios finales</tspan></text>
+<text xml:space="preserve" x="159.00" y="101.82" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="finales"><tspan>clientes minoristas</tspan></text>
+<text xml:space="preserve" x="159.00" y="107.80" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="finales"><tspan>y mayoristas</tspan></text>
+<text xml:space="preserve" x="133.60" y="64.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="finales"><tspan>3</tspan></text>
+<rect x="190" y="60" width="54" height="60" rx="1.6" fill="#ecece8" stroke="#236c9c" stroke-width="0.6" stroke-dasharray="2.4 1.2" data-caja="operator"/>
+<circle cx="217.00" cy="67.50" r="3.4" fill="#5a5a5a"/>
+<path d="M210.50,79.00 Q217.00,68.50 223.50,79.00 Z" fill="#5a5a5a"/>
+<text xml:space="preserve" x="217.00" y="94.92" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="operator"><tspan font-style="italic">Operator</tspan></text>
+<text xml:space="preserve" x="217.00" y="101.82" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="operator"><tspan>quien mantiene el</tspan></text>
+<text xml:space="preserve" x="217.00" y="107.80" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="operator"><tspan>servidor</tspan></text>
+<text xml:space="preserve" x="191.60" y="64.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="operator"><tspan>4</tspan></text>
+<rect x="248" y="60" width="56" height="60" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="developer"/>
+<circle cx="276.00" cy="67.50" r="3.4" fill="#5a5a5a"/>
+<path d="M269.50,79.00 Q276.00,68.50 282.50,79.00 Z" fill="#5a5a5a"/>
+<text xml:space="preserve" x="276.00" y="97.91" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="developer"><tspan font-style="italic">Developer</tspan></text>
+<text xml:space="preserve" x="276.00" y="104.81" font-size="4.6" text-anchor="middle" fill="#2b2b2b" data-en="developer"><tspan>vos y tu equipo</tspan></text>
+<text xml:space="preserve" x="249.60" y="64.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="developer"><tspan>5</tspan></text>
+<text xml:space="preserve" x="217.00" y="133.00" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#236c9c" data-libre="1"><tspan>Caso dudoso: no estuvo en la reunión</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Los ejemplos marcados (h) son hipotéticos. Fuente: §1.1 del documento.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S02 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 2914a26dd3f6</tspan></text>
+</svg>

@@ -2,6 +2,238 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.26: revisión general de coherencia)
+
+El PO: «suma una revisión general para darle coherencia, si surgen correcciones, evalualas y aplicalas».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Corregido
+
+- **Términos:**
+  - «caso de uso» lleva una nota cuando nombra la clase de Application (`CargarCliente`) y no el relato de Jacobson (CU-01);
+  - el plan del ciclo 1 ya no lo usa antes del ADR-0001;
+  - las dos formas de llegar al código se llaman «entradas» (por historias o por casos de uso), no «caminos»;
+  - el camino del ejercicio se llama Scrum + XP en todas partes;
+  - la meta del producto (*Product Goal*) deja de traducirse «objetivo»;
+  - *Definition of Done* y «definición de terminado» se usan igual;
+  - los requisitos que pesan en la arquitectura tienen un solo nombre.
+- **Línea de tiempo:**
+  - el plan del ciclo 1 no anticipa la estructura que decide el ADR-0001;
+  - la encuesta Q01 se prueba el 6/3 y está abierta del 7/3 al 9/3, también en la lámina p8;
+  - el aviso por correo (C3) no entra a la lista antes de que la gerente lo apruebe;
+  - P11 se lleva al paso 4, sin anticipar una historia que todavía no existe.
+- **Numeración y remisiones:**
+  - la apertura del capítulo 1 ya no ofrece la «especificación» entre los caminos;
+  - los Anexos A y B no remiten a secciones que ya no existen (la «sección 0» y «Del pedido del cliente al requisito»), y sus F0 a F3 dejan de confundirse con los formularios;
+  - §1.8 ubica la tabla de reglas en §1.5;
+  - el Anexo C apunta el Diagrama 42 a su sección;
+  - dos láminas del capítulo 5 dejan de repetir el id de la anterior.
+- **Lo agregado el 29 y el 30/12:**
+  - la tabla de Spec Kit de §2.4 lleva sólo las reglas de H1 (FR-001 a FR-004: R1, R2, R3 y R6);
+  - §2.4 aclara que su «P1» es una prioridad y no una pregunta del análisis, y la tabla de códigos de I.4 suma los de Spec Kit (FR, SC y P);
+  - la formalización conserva el actor de E2;
+  - §1.7 ya no dice «desde esta versión»;
+  - el ejemplo de C1 nombra la hoja de sus datos;
+  - los ejemplos de F11 usan los nombres vigentes de H1;
+  - la escena de la primera reunión coincide con el mapa de interesados versión 1 (hoja 4) y con la hoja E01.
+- **Presentaciones:**
+  - el encabezado del capítulo 1 dice 45 láminas, con sus rangos;
+  - el mazo pone AR-S18 (§1.4) en AN4, después de H1, y AR-S19 y AR-S19b al final de AN7, como anticipo de §2.4;
+  - el capítulo 4 sigue al documento: «Más a fondo» va de §4.1 a §4.8;
+  - la lámina AR-R24 muestra la carpeta de las migraciones como ilustrativa;
+  - las cinco portadas dicen v0.26;
+  - cada encabezado explica que el pie de una lámina dice la versión contra la que se revisó por última vez.
+- **Regenerado:**
+  - las capturas, el md, el PDF y el PowerPoint de los cinco capítulos (el capítulo 1, completo, por el orden nuevo);
+  - AR-S00 a AR-S15;
+  - el PDF del documento.
+- **Perfil:** la decisión D-69.
+- **Verificación:**
+  - seis revisores en Opus, uno por mirada, con un refutador cada uno, confirmaron 39 hallazgos (6 «bloquea», 19 «corrige» y 14 «menor») y descartaron 7;
+  - un integrador en Fable aplicó 36;
+  - un verificador final encontró 6 arreglos incompletos o al revés, y los 3 que faltaban, y se aplicaron todos;
+  - verificar_presentacion da 0 fallas; en el capítulo 1 hay un aviso más que antes, por el texto del relato en la escena;
+  - verificar_slices da 0 fallas;
+  - ci-local queda igual que la base.
+- **Queda para la fase 2596:**
+  - los pendientes 90 y 91;
+  - el póster AR-P00;
+  - s80 y s82 del capítulo 3;
+  - el color de s61.
+
+## 2026-12-30 (análisis de arquitectura .NET v0.26: el spec se suma a un camino)
+
+La entrada anterior dejó una pregunta para el PO: si el *spec* es un camino más o algo que se suma a un camino. El PO: «si, alinealo como algo que se suma, perfecto».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **El *spec* deja de presentarse como camino.** Los caminos son tres: Scrum + XP, el Proceso Unificado y la cascada. El *spec* con GitHub Spec Kit se suma a uno iterativo, una vez por funcionalidad, y así lo dicen ahora:
+  - el mapa maestro (Diagrama 1), que pierde la rama «guiado por especificación», y su texto;
+  - la tabla de capítulos de la introducción;
+  - el Diagrama 4, el concepto y el Repaso de §1.3, la tabla de cuándo elegir y «¿Y el *spec*?»;
+  - la apertura del capítulo 2, que separa «El *spec*, sumado al camino» de «El otro camino iterativo»;
+  - §2.4, que pasa a llamarse «El *spec*, sumado al camino: GitHub Spec Kit», con «Más a fondo: el flujo del *spec*», y §2.5, que es «el otro camino iterativo»;
+  - «Si le sumaste el *spec*», en lugar de «Si elegiste el *spec*», en «Qué entregás al capítulo 3» y en «El mapa: adónde va cada cosa, por los dos caminos».
+- **La hoja de decisión del camino:** la hoja 25 de §1.3, su ejemplo en el Anexo D y el formulario F10 listan los tres caminos en «Opciones». La línea «Con el spec» va después de «Camino elegido», como en la formalización, y las copias dicen lo mismo.
+- **Anexo D:** la tabla «Según el camino» rotula su columna «Camino, o lo que se le suma».
+- **Opinión:** la clasificación del *spec* como algo que se suma, y no como camino, lleva el rótulo en §1.3 y en §2.4.
+- **Láminas:** AR-F03, AR-R03 y AR-S16 en el capítulo 1; AR-S20, AR-S25, AR-S26, AR-R27, AR-S28 y AR-S29 en el capítulo 2, con la descripción de su bloque en el índice del mazo y el encabezado. Se regeneraron las capturas, el md, el PDF y el PowerPoint de los dos capítulos, las láminas AR-S00 a AR-S15 (por el hash) y el PDF del documento.
+- **Perfil:** la decisión D-68.
+- **Verificación:** un verificador y un refutador en Opus confirmaron 14 hallazgos y descartaron 3. Los 14 están aplicados.
+
+## 2026-12-30 (análisis de arquitectura .NET v0.26: Spec Kit, del análisis al spec)
+
+El PO, sobre la lámina de los tres caminos: «el spec del kit github establece alguna metologia, es una variante de todos estos? que dicen ellos o se combinan con alguna de estas tecnicas, hay definición con el requisito con respecto al concepto del spec?». Después: «a mi me cuesta un monton que aprtes del analisis absorve, cuales son sus insumos y su estructura, como llego al spec, mi problema hoy».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.3, «¿Y el spec?» (Opinión):**
+  - el Diagrama 4 y la hoja de decisión lo ofrecen como una opción más;
+  - el *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit, su herramienta; los caminos ordenan el trabajo del equipo en el tiempo;
+  - por eso también se puede combinar con un camino iterativo, una vez por funcionalidad; con la cascada choca;
+  - se combina con BDD, con Example Mapping y con el registro de decisiones (§3.3);
+  - al repositorio le suma sus carpetas, con `research.md` (Anexo D).
+- **§2.4, «Requisito y spec»:**
+  - la norma define el requisito (3.1.19) y cuatro especificaciones, una por nivel;
+  - el spec es la colección de requisitos de una funcionalidad, entre la especificación del *stakeholder* y la del software (Opinión).
+- **§2.4, «Cómo llegás al spec de una funcionalidad» (Opinión), en cuatro pasos:** elegís la funcionalidad, juntás sus hojas, llenás la plantilla sin tecnología, y lo que falta no se inventa.
+- **Presentación del capítulo 1:**
+  - **AR-S16** suma una franja con una cadena spec → código por historia, adentro de cada ciclo;
+  - **AR-S17** suma qué archivos agrega Spec Kit;
+  - **AR-S19,** «El spec no se inventa: absorbe las hojas del análisis», muestra cada insumo con su hoja (27, 30, 32 y 6) y su sección del spec;
+  - **AR-S19b,** «Cómo llegás al spec de una funcionalidad», trae los cuatro pasos y el spec de H1.
+- **Verificación:** dos pasadas completas, cada una con un verificador y un refutador en Opus. La primera confirmó 9 hallazgos; entre ellos, que la norma define cuatro especificaciones y no una, y que el spec se elige junto con un camino. La segunda revisó lo corregido y lo nuevo, y confirmó 12 hallazgos más, todos aplicados salvo uno, que queda para el PO: si el spec es un camino más o se suma a un camino. Hoy el documento lo presenta de las dos formas, sin contradecirse.
+- **Ejemplo de H1 completo:** la formalización suma E3, E4 y FR-004 (R6). El criterio de éxito, que no tenía fuente en la carpeta, pasa a ser una marca *NEEDS CLARIFICATION*.
+
+## 2026-12-30 (análisis de arquitectura .NET v0.26: el mismo proyecto por los tres caminos, y del caso de uso a la historia)
+
+El PO, sobre la lámina de AN3: «no me deja en la cabeza de como avanzaria el proyecto, como estructura, como marco documental [...] yo que conoci algo de procesado unificado me cuesta mucho entender ese concepto de historias, pero teniendo alguna idea de casos de usos, y siquiero partir de ahi para entender la linea del scrum+xp con sus historia no esta eso».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.3, «El mismo proyecto por los tres caminos»:** una tabla con la distribuidora por cascada, Proceso Unificado y Scrum + XP. Las filas dicen cómo avanza, qué pasa en marzo y en abril y mayo, qué pasa si algo cambia, y qué carpeta arma cada camino. Debajo, lo que no cambia con el camino (Opinión).
+- **§1.4, «Si venís de los casos de uso: cómo se lee una historia»:** CU-01 y H1, renglón por renglón (Opinión):
+  - el actor pasa a ser el «Como»;
+  - el objetivo se separa en la acción y el valor;
+  - la precondición pasa a ser R6 y el Dado;
+  - el escenario principal sale de la conversación y queda como E1;
+  - las extensiones 2a y 3a pasan a ser E2 a E4.
+- **Presentación del capítulo 1, AR-S16 a AR-S18 (láminas 23 a 25), después de AR-S09:**
+  - el mismo proyecto avanzando por cada camino, en una línea de tiempo de marzo a mayo;
+  - la carpeta de cada camino y lo común a los tres;
+  - del caso de uso a la historia, renglón por renglón.
+
+#### Cambiado
+
+- **Versión:** el documento y el Anexo D pasan a la v0.26, y el Perfil suma la decisión D-67. Se regeneraron las láminas AR-S00 a AR-S15, por el hash en su rótulo, y el PDF del documento.
+- **Verificación:** un verificador revisó los dos bloques contra §1.3, §1.4, §2.2 a §2.5 y el Anexo D. Encontró 6 hallazgos para corregir y 6 menores, todos aplicados. Entre ellos: en el Proceso Unificado, la iteración 1 de *elaboration* ya implementa CU-01 de punta a punta (§2.5); al *baseline*, H1, H5 y H8 ya tienen sus ejemplos; y la precondición del caso de uso es la regla R6, no el Dado de los criterios.
+
+## 2026-12-30 (análisis de arquitectura .NET: la primera reunión como escena, en la presentación del capítulo 1)
+
+El PO, sobre la lámina del paso AN1: «despues de esa slice, inmediantamente armaria [...] un relato como seria ese primer encuentro entre el analista y la gerenete, que dialgo y como sería las preguntas [...] lo interesante que sea un cuento breve [...] con eso el lector puede ver como se va formando la idea el analista de lo que quiere lagrenete - luego stakcholder , entonces ahí el lector empieza a formalizar con lo que sigue las deifniciones que formó al leer ese dialogo».
+
+### Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/ y Slices/
+
+#### Añadido
+
+- **Un tipo de pieza nuevo, la lámina de escena (`AR-Enn`):** un momento del ejercicio contado como escena breve, con diálogo y lo que va anotando el analista. Las palabras de los personajes entre comillas son textuales del documento y la puesta en escena es Opinión.
+- **AR-E01 a AR-E03 (láminas 7 a 9), después del diagrama de AN1 y antes de «Los jugadores en la cancha»:** la primera reunión con la gerente, el 4/3, en tres momentos:
+  - ella cuenta su trabajo y él anota sus palabras;
+  - ella pide una solución y él vuelve al para qué, pregunta en lugar de suponer, y separa la necesidad, el pedido y las preguntas P3 a P6;
+  - al final, él pregunta quién más tiene algo en juego, y de ahí sale el mapa de interesados versión 1.
+
+  Lo que dice la gerente es el encargo de §I.2; las preguntas son las de la hoja 3.
+- Capturas, `Presentacion-Capitulo-1.md`, PDF y PowerPoint regenerados: 40 láminas.
+
+## 2026-12-30 (análisis de arquitectura .NET v0.25: cuando el relevamiento cambia, qué se agrega, qué se versiona y cómo queda la traza)
+
+El PO, mirando la encuesta Q01 en la presentación del capítulo 1: «la encuestas , las hojas de encuesta se versionan - o simplementen se van agregando hojas, [...] se inventarea la trazabilidad de estos cambios?», «es decir si rehice una encuesta , yeso cambio un caso de uso y/o historia queda una trazabilidad» y «podes resolver estos interrogantes en el documento principal y trasladarlo a las slice luego».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.7, «Cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza»:**
+  - **Tres reglas:** lo que registra lo que pasó (entrevistas, observaciones, encuestas) se agrega y no se corrige; lo que se deduce (el objetivo y el alcance, las historias, los casos de uso, las reglas) se versiona, y la versión anterior queda; el cambio entra por el registro de cambios (F18).
+  - **La traza en las dos direcciones,** con la cita de SWEBOK [101].
+  - **El caso del ejercicio con la encuesta en el medio:** E02 → Q01 → C1 → la versión 2 del objetivo y el alcance → H7.
+  - **Qué pasa si se rehace la encuesta después del *baseline*,** y la práctica de la industria. Las dos, marcadas como Opinión.
+  - Remite a §1.1 para las versiones y la cadena de números, sin repetirlas.
+- **Anexo D, dos formularios:**
+  - el registro de cambios (F18) suma la línea «Datos: hoja ____», para nombrar la encuesta u otra hoja que sostiene el cambio; en el ejemplo, la de C1 nombra la encuesta Q01, y así desde H7 se llega a la encuesta;
+  - la hoja de historia (F11) suma la línea de versión del objetivo y el alcance («Reemplaza a la hoja · Incorpora los cambios») y admite «Sale de: cambio C__».
+- **Presentación del capítulo 1, AR-R31 (lámina 37), «La encuesta no se corrige: el cambio se anota y deja su traza»:** la cadena del ejercicio en cinco tarjetas, con lo que se agrega en gris, el registro en ocre y lo que se versiona en azul, y qué pasa si se rehace la encuesta.
+
+#### Cambiado
+
+- **Versión:** el documento y el Anexo D pasan a la v0.25, y el Perfil suma la decisión D-66.
+- **El PDF del documento** se regeneró con la v0.25, y las láminas AR-S00 a AR-S15 se regeneraron con el hash nuevo en su rótulo.
+- **Verificación:** un verificador revisó el bloque nuevo contra §1.1, §1.5 y los formularios del Anexo D. Encontró 7 hallazgos para corregir y 5 menores, todos aplicados; los dos más importantes llevaron a los cambios en F18 y F11.
+
+## 2026-12-30 (análisis de arquitectura .NET: dos fotos más del proyecto en la presentación del capítulo 1)
+
+El PO, mirando la lámina del proyecto el día del pedido: «me mostras como se ve el proyecto al iniciar, pero no al finalizar esa etapa, con los formularios de encuestas terminados», y sobre el árbol: «el 00-plan.md ? que seria?» y «si, suma».
+
+### Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/ y Slices/Capitulo-1/
+
+#### Añadido
+
+- **AR-R29, «El plan dice qué tarea va primero y qué hoja deja cada una»**, después de AR-R00: el árbol con `00-plan.md` marcado y, al lado, el plan del análisis (F19) como diagrama de Gantt. Son las catorce tareas del 2/3 al 27/3, con el camino crítico, y la encuesta en ocre, porque se sumó después de E02.
+- **AR-R30, «Al cerrar el análisis, cada paso dejó sus hojas en la carpeta»**, después de AR-R28: la carpeta `docs/analisis/` completa al 27/3, con lo nuevo desde el pedido en azul, y al lado la encuesta Q01 (hoja 11, F29) terminada: el cuestionario, el resultado, el cruce con E02 y la pregunta que sigue.
+- Capturas, `Presentacion-Capitulo-1.md`, PDF y PowerPoint regenerados: 36 láminas. Las 34 que ya estaban salieron idénticas.
+
+## 2026-12-30 (análisis de arquitectura .NET: el documento principal en PDF)
+
+El PO pidió: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-General.md` asi tengo el markdown y el pdf».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **`Analisis-Arquitectura-Dot-NET-General.pdf`:** el documento v0.24 en A4, con 178 páginas. Tiene el índice y los 259 enlaces internos navegables, los 46 diagramas dibujados, y los enlaces a otros archivos del repositorio llevan a GitHub.
+- **`Slices/Generadores/exportar_documento_pdf.py`:** el generador que lo regenera en cada versión. Usa markdown-it-py, Mermaid 11.4.1 (versión fija, comprobada por huella) y chromium.
+## 2026-12-30 (análisis de arquitectura .NET: piloto del relato por lámina, capítulo 3)
+
+El PO pidió «armar e intercalar por cada slice, un relato que cuente y explique la slice - como guion y ayuda a entender», con «un ejemplo minimalista [...] izquierda caso de uso o historia, derecha clase en codigo», y «dale, arrancá con el piloto del capítulo 3».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-3/
+
+#### Añadido
+
+- **`Relato-Piloto.md`:** el relato de las láminas 26 a 30, el traslado (DI3).
+  - Por cada lámina, un relato de unas 200 palabras: qué se ve, qué significa, por qué aparece ahí y el puente a la siguiente.
+  - Las cinco llevan el ejemplo en dos columnas, siempre con H1, cargar un cliente: CU-01 y `CargarCliente`; E2 y su prueba; H1 y el comando; las reglas R1 a R3 en `EjecutarAsync`; R2, R4 y R5 en `Cliente`.
+  - Arranca con *Antes de empezar*, con las palabras y las piezas que vuelven en cada lámina.
+  - Las 34 citas y el código son textuales del documento. Lo revisaron un verificador y un lector en frío, y se corrigió con sus hallazgos.
+
+## 2026-12-30 (análisis de arquitectura .NET: `Slices/` ordenado por capítulo y las fuentes de las presentaciones en `Design-Canvas/`)
+
+El PO pidió ordenar la carpeta: «que mal estructurada las carpetas en [...] Slices te quedo Capitulo-1 y luego Presentacion-Captitulo-2 y Presentacion-Captitulo-4 Presentacion-Captitulo-5 podes ordenar eso un poquito?». El contenido no cambia: es una mudanza.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **Una carpeta por capítulo, `Capitulo-1/` a `Capitulo-5/`, y `Poster/`.** Cada una tiene la presentación del capítulo (`Presentacion-Capitulo-N.md`, `.pdf` y `.pptx`), sus `capturas/` y su `encabezado.md`. El capítulo 1 tiene además `Laminas/`, con AR-S00 a AR-S15, y `Capitulo-1-Analisis.md`. El póster tiene su diseño, su definición, su SVG y su JPG.
+- **Nombres parejos:** la presentación del capítulo 1 pasó de `Presentacion.md` y `Presentacion/` a `Capitulo-1/Presentacion-Capitulo-1.md` y `Capitulo-1/capturas/`.
+- **Los generadores leen las rutas nuevas:** `slices.py` busca las láminas en `Capitulo-1/Laminas/` y `arp00.py` trabaja en `Poster/`. Las definiciones de las láminas apuntan al documento desde su carpeta nueva. Regenerados, los SVG salen idénticos.
+- **Los enlaces de los encabezados funcionan donde están:** cada `encabezado.md` quedó al lado del `.md` que genera. Antes, guardados en `fuente/`, sus 48 enlaces relativos no llevaban a ningún lado.
+- **`LEEME.md`:** la sección «Cómo está ordenada esta carpeta» y los comandos para regenerar con las rutas nuevas.
+
+### Design-Canvas/analisis-dotnet/
+
+#### Añadido
+
+- **Las fuentes de las presentaciones** (`deck.json`, `deck.css` y una página HTML por lámina), mudadas desde `Slices/Presentacion*/fuente/` y `Slices/Poster/fuente/` a `presentaciones/capitulo-1` a `capitulo-5` y `presentaciones/poster`. Es el lugar común de lo que se hace con herramientas de Claude atadas a una cuenta, para poder importarlo desde cualquiera.
+- **`README.md` y `enlaces.json`:** el enlace y la versión de cada presentación en la cuenta A, y la huella sha256 de cada archivo. El 30/12 se compararon los 153 archivos con la copia de la cuenta A, y coinciden todos.
+
 ## 2026-12-29 (análisis de arquitectura .NET: las presentaciones, con el criterio de comprensión)
 
 El PO fijó cómo se mide una lámina: «no se trata de recortar en 40 palabras, se trata de que se entienda el concepto - es obvio que no puede 200 palabras, hay que afinar el criterio ahi».

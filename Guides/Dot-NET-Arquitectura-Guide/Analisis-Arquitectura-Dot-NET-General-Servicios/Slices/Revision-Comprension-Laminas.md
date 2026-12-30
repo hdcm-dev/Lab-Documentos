@@ -62,7 +62,7 @@ Las recomendaciones conservan lo que pidió y cambian la forma.
 - La cuarta opción de camino se llama distinto en f3 («especificación») y en p3 («spec con un asistente de IA»).
 - RF2 aparece junto a la R2 sin decir que RF es «regla de facturación», como la define el documento.
 
-Fuentes: `Slices/Presentacion/fuente/slides/`
+Fuentes: `Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/slides/` (hasta el 30/12, `Slices/Presentacion/fuente/slides/`)
 
 `tope_motivo`: `Slices/Capitulo-1/` (AR-S00, AR-S03, AR-S04 y AR-S09 `.def.json`)
 
@@ -271,7 +271,7 @@ Quedan dos datos por verificar antes de usarlos:
 Dos correcciones de leyenda que no dependen del juicio: en r23 y r24 dice «en ocre, lo que cambia», pero en ninguna de las dos capturas hay nada en ocre.
 
 Archivos que revisé:
-- Slices/Presentacion-Capitulo-5/fuente/slides/
+- Design-Canvas/analisis-dotnet/presentaciones/capitulo-5/slides/ (hasta el 30/12, Slices/Presentacion-Capitulo-5/fuente/slides/)
 - (copia de trabajo)
 
 | Lámina | Lector | Veredicto | Idea buscada | Distancia | Recomendación |

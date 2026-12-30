@@ -1,0 +1,33 @@
+<section id="r24" class="proy" lang="es">
+<p class="ojo">§5.9 · ejemplo 1 · cómo queda la carpeta Migrations/ (ilustrativo)</p>
+<h2>Cómo queda la carpeta de las migraciones</h2>
+<p class="preg">Qué se agrega y cómo se ve</p>
+<div class="cuerpo col" style="gap:12px">
+<div class="col" style="gap:0">
+<p class="rot" style="margin:0 0 8px">El repositorio: src/, la carpeta de las migraciones (§5.9)</p>
+<div class="arbol denso" style="width:1664px">
+<p>Distribuidora.Infrastructure/<span style="color:#2D5F8B;font-weight:600">Migrations/</span></p>
+<p class="n i1">├── 20260422143000_AgregarEmail.cs · Up() aplica, Down() revierte</p>
+<p class="n i1">├── 20260422143000_AgregarEmail.Designer.cs · metadatos que usa EF</p>
+<p class="n i1">└── AppDbContextModelSnapshot.cs · foto del modelo actual</p>
+</div>
+</div>
+<div class="col" style="gap:0">
+<p class="rot" style="margin:0 0 8px">Cómo se ve: la migración AgregarEmail, la que escribe EF al comparar el modelo con el snapshot · ilustrativo</p>
+<div class="codigo" style="padding:14px 24px">
+<p>protected override void Up(MigrationBuilder migrationBuilder)</p>
+<p>{</p>
+<p class="i1">migrationBuilder.AddColumn&lt;string&gt;(</p>
+<p class="i2">name: "Email", table: "Clientes", nullable: true);   <span class="c">// clave: los hosts v1 insertan sin Email</span></p>
+<p>}</p>
+<p>protected override void Down(MigrationBuilder migrationBuilder)</p>
+<p>{</p>
+<p class="i1">migrationBuilder.DropColumn(name: "Email", table: "Clientes");</p>
+<p>}</p>
+</div>
+</div>
+</div>
+<p class="ley">Parte de una versión de Cliente sin email, anterior a la del ejercicio (§5.9). Ilustrativo: el código no se compiló, y los nombres de los archivos son los del ejemplo de §5.9. Fuente: §5.9 del documento, ejemplo 1. En azul, lo nuevo; en ocre, lo que cambia en este paso.</p>
+<div class="pie"><p>AR-R24 · §5.9</p><p>Análisis de arquitectura .NET · v0.26 · 2914a26dd3f6</p></div>
+<aside>En el código, al generar una migración se agregan tres archivos a la carpeta Migrations de Infrastructure: la migración, con Up para aplicar y Down para revertir; sus metadatos; y el snapshot, la foto del modelo con la que se compara la próxima. La de agregar el email suma la columna admitiendo nulos, porque los hosts de la versión 1 insertan sin ella.</aside>
+</section>

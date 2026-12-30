@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S14</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Verificar, validar,</tspan><tspan font-style="italic"> baseline</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Está bien escrito? ¿Es lo que necesitan?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<polyline points="54.00,64.00 61.20,64.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="necesidad-conversacion"/>
+<polyline points="105.20,64.00 112.40,64.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="conversacion-requisito"/>
+<polyline points="156.40,64.00 163.60,64.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="requisito-verificacion"/>
+<polyline points="207.60,64.00 214.80,64.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="verificacion-validacion"/>
+<polyline points="258.80,64.00 266.00,64.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="validacion-baseline"/>
+<polyline points="236.80,84.00 236.80,98.00 83.20,98.00 83.20,84.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="falta"/>
+<rect x="150.06" y="94.93" width="19.87" height="6.14" fill="#ffffff" data-fondo="falta"/>
+<text xml:space="preserve" x="160.00" y="99.37" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="falta"><tspan>falta algo</tspan></text>
+<rect x="10" y="44" width="44" height="40" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="necesidad"/>
+<text xml:space="preserve" x="32.00" y="65.80" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="necesidad"><tspan>Necesidad</tspan></text>
+<rect x="61.2" y="44" width="44" height="40" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="conversacion"/>
+<text xml:space="preserve" x="83.20" y="65.58" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="conversacion"><tspan>Conversación</tspan></text>
+<rect x="112.4" y="44" width="44" height="40" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="requisito"/>
+<text xml:space="preserve" x="134.40" y="65.80" font-size="5.0" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="requisito"><tspan>Requisito</tspan></text>
+<rect x="163.6" y="44" width="44" height="40" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.9" data-caja="verificacion"/>
+<text xml:space="preserve" x="185.60" y="59.98" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="verificacion"><tspan>Verificación</tspan></text>
+<text xml:space="preserve" x="185.60" y="66.10" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="verificacion"><tspan>¿está bien</tspan></text>
+<text xml:space="preserve" x="185.60" y="71.30" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="verificacion"><tspan>formado?</tspan></text>
+<text xml:space="preserve" x="165.20" y="48.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="verificacion"><tspan>1</tspan></text>
+<rect x="214.8" y="44" width="44" height="40" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.9" data-caja="validacion"/>
+<text xml:space="preserve" x="236.80" y="59.98" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="validacion"><tspan>Validación</tspan></text>
+<text xml:space="preserve" x="236.80" y="66.10" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="validacion"><tspan>¿es lo que</tspan></text>
+<text xml:space="preserve" x="236.80" y="71.30" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="validacion"><tspan>necesitan?</tspan></text>
+<text xml:space="preserve" x="216.40" y="48.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="validacion"><tspan>2</tspan></text>
+<rect x="266" y="44" width="44" height="40" rx="1.6" fill="#c9c9c2" stroke="#2b2b2b" stroke-width="0.35" data-caja="baseline"/>
+<text xml:space="preserve" x="288.00" y="59.98" font-size="4.4" font-weight="bold" text-anchor="middle" fill="#2b2b2b" data-en="baseline"><tspan font-style="italic">Baseline</tspan></text>
+<text xml:space="preserve" x="288.00" y="66.10" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="baseline"><tspan>lo aprobado,</tspan></text>
+<text xml:space="preserve" x="288.00" y="71.30" font-size="4.0" text-anchor="middle" fill="#2b2b2b" data-en="baseline"><tspan>fechado</tspan></text>
+<text xml:space="preserve" x="267.60" y="48.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="baseline"><tspan>3</tspan></text>
+<text xml:space="preserve" x="10.00" y="122.00" font-size="4.8" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan font-style="italic">Validar</tspan><tspan>: confirmar con quien lo va a usar que lo escrito es lo que necesita.</tspan><tspan font-style="italic"> Verificar</tspan><tspan>: confirmar que está bien escrito.</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática: el Diagrama 12 del documento, resumido. Fuente: §1.7 del documento.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S14 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 2914a26dd3f6</tspan></text>
+</svg>

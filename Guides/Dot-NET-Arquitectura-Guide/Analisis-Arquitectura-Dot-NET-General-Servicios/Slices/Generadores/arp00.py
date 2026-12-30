@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generador determinista del póster AR-P00 (el póster del conjunto).
 
-Lee ../AR-P00-poster-del-conjunto.def.json y escribe el SVG maestro
+Lee ../Poster/AR-P00-poster-del-conjunto.def.json y escribe el SVG maestro
 (A3 vertical, 297 x 420 mm). Con --jpg exporta además el JPG calidad 95
 a 300 dpi (3508 x 4961 px): Inkscape escribe un PNG y Pillow lo pasa a JPG.
 
@@ -21,9 +21,9 @@ from xml.sax.saxutils import escape
 
 AQUI = Path(__file__).resolve().parent
 SLICES = AQUI.parent
-DEF = SLICES / "AR-P00-poster-del-conjunto.def.json"
-SVG = SLICES / "AR-P00-poster-del-conjunto.svg"
-JPG = SLICES / "AR-P00-poster-del-conjunto.jpg"
+DEF = SLICES / "Poster" / "AR-P00-poster-del-conjunto.def.json"
+SVG = SLICES / "Poster" / "AR-P00-poster-del-conjunto.svg"
+JPG = SLICES / "Poster" / "AR-P00-poster-del-conjunto.jpg"
 
 FAMILIA = "DejaVu Sans"
 FUENTES = {
@@ -418,7 +418,7 @@ def insignia(s, x, y, texto, color):
 
 def exportar_jpg():
     from PIL import Image
-    png = SLICES / "AR-P00-poster-del-conjunto.tmp.png"
+    png = SLICES / "Poster" / "AR-P00-poster-del-conjunto.tmp.png"
     subprocess.run(["nice", "-n", "10", "inkscape", str(SVG), "--export-type=png",
                     f"--export-filename={png}", "--export-width=3508", "--export-height=4961",
                     "--export-background=#ffffff", "--export-background-opacity=1"],

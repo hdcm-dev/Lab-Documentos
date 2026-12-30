@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Escribe Presentacion.md: cada lámina capturada, en orden, con su comentario (las notas del orador de la lámina).
+"""Escribe Presentacion-Capitulo-N.md: cada lámina capturada, en orden, con su comentario (las notas del orador de la lámina).
 
 Uso: armar_presentacion_md.py <carpeta-project> <carpeta-de-capturas-relativa-al-md> <encabezado.md> <salida.md>
 """

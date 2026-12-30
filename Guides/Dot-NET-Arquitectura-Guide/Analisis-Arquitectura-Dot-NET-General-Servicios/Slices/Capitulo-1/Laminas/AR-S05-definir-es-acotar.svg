@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S05</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Definir es acotar</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Por qué un requisito necesita sus condiciones?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<rect x="10" y="38" width="130" height="70" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="formula"/>
+<text xml:space="preserve" x="16.00" y="65.30" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="formula"><tspan>En matemática</tspan></text>
+<text xml:space="preserve" x="16.00" y="74.62" font-size="7.0" text-anchor="start" fill="#2b2b2b" data-en="formula"><tspan>«a ÷ b»</tspan></text>
+<text xml:space="preserve" x="16.00" y="83.72" font-size="7.0" text-anchor="start" fill="#2b2b2b" data-en="formula"><tspan>vale si b ≠ 0</tspan></text>
+<text xml:space="preserve" x="11.60" y="42.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="formula"><tspan>1</tspan></text>
+<text xml:space="preserve" x="160.00" y="80.00" font-size="16" text-anchor="middle" fill="#2b2b2b" data-libre="1"><tspan>≈</tspan></text>
+<rect x="180" y="38" width="130" height="70" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="condicion"/>
+<text xml:space="preserve" x="186.00" y="62.44" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="condicion"><tspan>En el requisito, la</tspan><tspan font-style="italic"> condition</tspan></text>
+<text xml:space="preserve" x="186.00" y="69.34" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="condicion"><tspan>«generar la planilla en segundo plano»</tspan></text>
+<text xml:space="preserve" x="186.00" y="75.32" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="condicion"><tspan>vale si son más de 50 000 filas (h)</tspan></text>
+<text xml:space="preserve" x="186.00" y="81.30" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="condicion"><tspan>«una circunstancia o un evento en el que el</tspan></text>
+<text xml:space="preserve" x="186.00" y="87.28" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="condicion"><tspan>requisito se aplica»</tspan></text>
+<text xml:space="preserve" x="181.60" y="42.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="condicion"><tspan>2</tspan></text>
+<rect x="10" y="120" width="300" height="34" rx="1.6" fill="#f6f6f3" stroke="#236c9c" stroke-width="0.6" stroke-dasharray="2.4 1.2" data-caja="fuera"/>
+<text xml:space="preserve" x="16.00" y="135.41" font-size="5.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="fuera"><tspan>Fuera de la condición</tspan></text>
+<text xml:space="preserve" x="16.00" y="142.31" font-size="4.6" text-anchor="start" fill="#2b2b2b" data-en="fuera"><tspan>el sistema igual hace algo: si nadie lo escribió, queda librado al azar (Opinión)</tspan></text>
+<text xml:space="preserve" x="11.60" y="124.60" font-size="3.0" font-weight="bold" text-anchor="start" fill="#5a5a5a" data-en="fuera"><tspan>3</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Los ejemplos marcados (h) son hipotéticos. Fuente: §1.2 del documento.</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S05 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 2914a26dd3f6</tspan></text>
+</svg>

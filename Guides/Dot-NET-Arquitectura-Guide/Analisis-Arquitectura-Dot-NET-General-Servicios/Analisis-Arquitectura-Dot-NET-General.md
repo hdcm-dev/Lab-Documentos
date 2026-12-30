@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.24 · 29/12/2026 · el capítulo 3: del análisis a la arquitectura del código, las tres arquitecturas con el puerto y Clean con rebanadas verticales (D-65)
+> Borrador v0.26 · 30/12/2026 · el mismo proyecto por los tres caminos (§1.3) y, para quien viene de los casos de uso, cómo se lee una historia (§1.4); el *spec*, que se suma a un camino iterativo (§1.3 y §2.4) (D-67 y D-68)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -25,7 +25,7 @@
   - [2.1 El *Product Backlog* (paso de planificación PL1)](#21-el-product-backlog-paso-de-planificación-pl1)
   - [2.2 El *sprint* (paso de planificación PL2)](#22-el-sprint-paso-de-planificación-pl2)
   - [2.3 Entrega y revisión (pasos de entrega EN1 y EN2)](#23-entrega-y-revisión-pasos-de-entrega-en1-y-en2)
-  - [2.4 La bifurcación del *spec*: GitHub Spec Kit](#24-la-bifurcación-del-spec-github-spec-kit)
+  - [2.4 El *spec*, sumado al camino: GitHub Spec Kit](#24-el-spec-sumado-al-camino-github-spec-kit)
   - [2.5 La bifurcación del Proceso Unificado: el plan de iteración](#25-la-bifurcación-del-proceso-unificado-el-plan-de-iteración)
   - [Qué entregás al capítulo 3](#qué-entregás-al-capítulo-3)
   - [Preguntas de repaso del capítulo 2](#preguntas-de-repaso-del-capítulo-2)
@@ -88,8 +88,8 @@ Este documento es un hilo conductor sobre un problema concreto. Empieza en la co
 
 | Capítulo | Qué vas a poder hacer | Qué le entregás al capítulo siguiente |
 |---|---|---|
-| 1. Análisis | Separar lo que el cliente necesita de lo que te pide, escribir historias de usuario con sus criterios de aceptación (o casos de uso), enunciar las reglas del negocio y reconocer los requisitos que obligan a decidir la arquitectura | Historias, reglas y requisitos de arquitectura, validados con el cliente |
-| 2. Proceso | Armar la lista ordenada de lo que hay que hacer (*Product Backlog*), planificar un ciclo de trabajo (*sprint*) o escribir una especificación (*spec*) | La lista ordenada, el plan del ciclo y el acuerdo de cuándo algo está terminado (*Definition of Done*) |
+| 1. Análisis | Separar lo que el cliente necesita de lo que te pide, escribir historias de usuario con sus criterios de aceptación (o casos de uso), enunciar las reglas del negocio y reconocer los requisitos que pesan en la arquitectura | Historias, reglas y requisitos que pesan en la arquitectura, validados con el cliente |
+| 2. Proceso | Armar la lista ordenada de lo que hay que hacer (*Product Backlog*), planificar un ciclo de trabajo (*sprint*) y, si se le suma el *spec*, escribir la especificación de cada funcionalidad | La lista ordenada, el plan del ciclo y el acuerdo de cuándo algo está terminado (*Definition of Done*) |
 | 3. Del requisito al código | Registrar cada decisión de arquitectura (ADR), armar el esqueleto del proyecto y trasladar lo que escribiste a clases, métodos y pruebas | Las decisiones registradas y el núcleo del sistema funcionando |
 | 4. Despliegue | Decidir en cuántas aplicaciones se reparte el sistema (*hosts*), si se comunican por una API y cómo se la versiona | La decisión de despliegue y el contrato de la API |
 | 5. Persistencia | Guardar el modelo en la base de datos con Entity Framework Core y hacer evolucionar la base con migraciones | El modelo guardado en la base |
@@ -126,7 +126,7 @@ La gerente habla de su trabajo, no del sistema: no dice «usuarios», ni «altas
 
 De ahí salen, a lo largo de los capítulos:
 
-- **en el análisis (capítulo 1):** ocho historias de usuario con sus criterios, las reglas del negocio y los requisitos que obligan a decidir la arquitectura;
+- **en el análisis (capítulo 1):** ocho historias de usuario con sus criterios, las reglas del negocio y los requisitos que pesan en la arquitectura;
 - **en el proceso (capítulo 2):** la lista de trabajo ordenada y el primer ciclo de trabajo;
 - **en el diseño y el código (capítulo 3):** las decisiones de arquitectura, el esqueleto del proyecto, las clases y sus pruebas;
 - **en el despliegue (capítulo 4):** si el portal de los clientes y la herramienta de administración son una aplicación o varias, y cómo se comunican;
@@ -160,17 +160,14 @@ flowchart TB
         AN3{"AN3 Elegir<br/>el camino"}
         AN4a["AN4 Historias con criterios"]
         AN4b["AN4 Casos de uso"]
-        AN4c["AN4 Especificación (spec)"]
         AN5["AN5 Reglas de negocio"]
         AN6["AN6 Requisitos que pesan<br/>en la arquitectura"]
         AN7["AN7 Validar con el cliente"]
         AN1 --> AN2 --> AN3
         AN3 -->|"Scrum + XP"| AN4a
         AN3 -->|"Proceso Unificado"| AN4b
-        AN3 -->|"guiado por especificación"| AN4c
         AN4a --> AN5
         AN4b --> AN5
-        AN4c --> AN5
         AN5 --> AN6 --> AN7
     end
 
@@ -218,7 +215,7 @@ flowchart TB
 | Prueba | ¿Funciona? | Pruebas | 3 |
 | Entrega | ¿Es lo que se necesitaba? | Lo construido, mostrado al cliente | 2 |
 
-Cómo cambia cada actividad en cada forma de trabajo se ve en §1.3, después de presentarlas. **El camino principal de este documento es Scrum + XP**; los otros dos, el Proceso Unificado y la especificación (*spec*), aparecen donde se separan.
+Cómo cambia cada actividad en cada forma de trabajo se ve en §1.3, después de presentarlas. **El camino principal de este documento es Scrum + XP**; el Proceso Unificado aparece donde se separa, y la cascada, como contraste (§1.3). El *spec* no es otro camino: se le puede sumar a uno iterativo, una vez por funcionalidad (§1.3 y §2.4).
 
 ### I.4 Cómo leer cada capítulo
 
@@ -271,6 +268,7 @@ En este borrador, los pasos de los cinco capítulos ya tienen todas sus partes y
 | CU-01 | El caso de uso de la carga de un cliente | §1.4 |
 | R1 a R6 | Las reglas del negocio de los clientes | §1.5 |
 | RF1 a RF6 | Las reglas del negocio de los recibos; RF, de regla de facturación | §1.5 |
+| FR-001…, SC-001…, P1 (*Priority*) | Los requisitos funcionales, los criterios de éxito y la prioridad del *spec* de Spec Kit; no son las preguntas P1… ni las reglas RF1… | §2.4 |
 | T1 | Un ítem técnico de la lista de trabajo | §2.1 |
 | ADR-0001 a ADR-0004 | Las decisiones de arquitectura registradas | §3.3 |
 
@@ -286,7 +284,7 @@ En este borrador, los pasos de los cinco capítulos ya tienen todas sus partes y
 |---|---|---|
 | AN1 Escuchar | Identificar a los interesados, entrevistarlos y volver con notas ordenadas, el objetivo y el alcance | §1.1 |
 | AN2 Separar | Distinguir lo que el cliente necesita de lo que te pide, y escribirlo como requisito | §1.2 |
-| AN3 Elegir el camino | Elegir una forma de trabajo (Scrum + XP, Proceso Unificado o especificación) y saber por qué | §1.3 |
+| AN3 Elegir el camino | Elegir una forma de trabajo (Scrum + XP, el Proceso Unificado o la cascada) y saber por qué; el *spec*, si se usa, se suma a un camino iterativo | §1.3 |
 | AN4 Escribir | Escribir historias de usuario con criterios de aceptación, o casos de uso | §1.4 |
 | AN5 Reglas | Separar las reglas del negocio de los pasos de cada proceso | §1.5 |
 | AN6 Arquitectura | Reconocer los requisitos que van a obligar a decidir la arquitectura | §1.6 |
@@ -728,11 +726,11 @@ En una o dos oraciones  lo anterior, de corrido
 - *Si un pedido nuevo aparece a mitad del trabajo, ¿es scope creep?* Sólo si entra sin ajustar tiempo, costo o recursos. Si se negocia y se ordena en la lista de trabajo (el *backlog*, que se presenta en §1.3), es un cambio de alcance controlado.
 - *Si el objetivo no tiene plazo, ¿sirve?* Sirve como meta. Para saber si se cumplió, le falta la letra T.
 
-**El modelo** (**Opinión**: es una propuesta, armada con las definiciones de arriba). Para imprimir: [F16](Anexo-D-Formularios-Y-Repositorio.md#f16-cómo-trabaja-la-organización-objetivo-y-alcance-11), en el Anexo D:
+**El modelo** (**Opinión**: es una propuesta, armada con las definiciones de arriba). Para imprimir, completo: [F16](Anexo-D-Formularios-Y-Repositorio.md#f16-cómo-trabaja-la-organización-objetivo-y-alcance-11), en el Anexo D (acá, la parte del objetivo y el alcance):
 
 ```text
 OBJETIVO Y ALCANCE                                Fecha: ___________
-Versión: ___   Reemplaza a: ___   Incorpora los cambios: C___
+Versión: ___   Reemplaza a la hoja: ___   Incorpora los cambios: C___
 Estado: [ ] a discutir  [ ] aprobada  [ ] fijada en el baseline del ___
 
 Meta        el estado que se quiere alcanzar, en palabras (cualitativa)
@@ -799,6 +797,7 @@ Hoja 16 · abierta el 9/3      Registro de cambios del análisis
 
 C1   9/3   Alcance: que los clientes carguen ellos mismos la dirección de su comercio
            Lo propone: administración (hoja 8, entrevista 2, el 6/3): «cada vez que un cliente se muda, nos llama para que se la cambiemos»
+           Datos: hoja 11, la encuesta Q01, cerrada el 9/3: 15 de 22 la cargarían
            Impacto: una función más en el alcance; administración deja de cambiar direcciones a mano
            Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
            Al aprobarse se actualizan: hoja 18 (objetivo y alcance, versión 2) e índice (hoja 2)
@@ -1164,10 +1163,11 @@ Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
-               P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
+               P10 (quién entra al sistema, el comercio o una persona del comercio),
+               P11 (desde qué monto paga el impuesto el minorista) y P12 (por qué
                5 de 22 clientes no cargarían la dirección de su comercio)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7),
-               donde se anota quién las trae; P10 y P12 siguen abiertas
+               donde se anota quién las trae; P11 se lleva al paso 4 (§1.4), para preguntarla al escribir las historias; P10 y P12 siguen abiertas
 ```
 
 **Qué de la teoría estás aplicando.** Cada concepto del paso se vuelve algo que hacés con el anotador en la mano:
@@ -1463,7 +1463,7 @@ flowchart TB
     AN2 --> D
     subgraph AN3["AN3 Elegir el camino · estás acá"]
         direction TB
-        D["Tres datos: cada cuánto revisa el cliente,<br/>qué tan cerrado está el acuerdo<br/>y qué sabe hacer el equipo"] --> O["Los caminos posibles: Scrum + XP,<br/>Proceso Unificado, cascada, especificación"]
+        D["Tres datos: cada cuánto revisa el cliente,<br/>qué tan cerrado está el acuerdo<br/>y qué sabe hacer el equipo"] --> O["Los caminos posibles: Scrum + XP,<br/>Proceso Unificado, cascada;<br/>a uno iterativo se le puede sumar el spec"]
         O --> E["El camino elegido,<br/>con su porqué"]
         E --> H["La hoja de decisión,<br/>con lo que la haría cambiar"]
     end
@@ -1499,12 +1499,12 @@ Con esto ya podés elegir. Pero hay tres caminos, y cada uno escribe los requisi
 
 **Contexto.** Ya sabés con quién hablar y qué es un requisito. Ahora tenés que escribirlos y ordenarlos. Ahí aparece la bifurcación: ¿historias o casos de uso? ¿Scrum, XP, Proceso Unificado? Los cursos los presentan por separado, como si fueran rivales. No lo son: responden preguntas distintas.
 
-**Concepto: dos corrientes, la cascada como contraste y el camino del *spec*.**
+**Concepto: dos corrientes, la cascada como contraste y el *spec*, que se suma a un camino.** Una **corriente** agrupa caminos con la misma idea (la línea de Jacobson, la ágil); el **camino** es la forma concreta que sigue el equipo: Scrum + XP, el Proceso Unificado o la cascada.
 
 - **La línea de Jacobson.** Ivar Jacobson inventó los casos de uso: el relato, paso a paso, de cómo alguien usa el sistema para lograr algo. Con Grady Booch y James Rumbaugh armó el Proceso Unificado (UP, por *Unified Process*): un proceso guiado por los casos de uso, centrado en la arquitectura, iterativo e incremental; es decir, se construye en vueltas y cada vuelta agrega una parte. Sus diagramas usan UML (*Unified Modeling Language*), un lenguaje gráfico para modelar software. UML es la notación, no la metodología.
 - **La corriente ágil** toma su nombre del Manifiesto Ágil (2001) y no es un método, sino tres capas: el Manifiesto da los valores; Scrum y XP (*Extreme Programming*) son los marcos de trabajo; y las prácticas, como las historias de usuario o escribir la prueba antes que el código, dicen cómo se hace cada cosa. Se ve en detalle más abajo.
 - **La cascada** pone todo el análisis al principio y después avanza paso a paso. Sirve de contraste para ver qué cambia en las otras dos.
-- **El desarrollo guiado por especificaciones** (*spec-driven development*) es lo más nuevo, y no es una corriente sino una forma de trabajar con asistentes de código con IA: primero se escribe la especificación (el *spec*), y de ella salen el plan, las tareas y el código. GitHub lo propone con su herramienta Spec Kit [109]; se ve en §2.4.
+- **El desarrollo guiado por especificaciones** (*spec-driven development*) es lo más nuevo, y no es una corriente ni un camino (**Opinión**; el porqué, en «¿Y el *spec*?»): es una forma de especificar y generar cada funcionalidad con asistentes de código con IA, que se suma a un camino iterativo. Primero se escribe la especificación (el *spec*), y de ella salen el plan, las tareas y el código. GitHub lo propone con su herramienta Spec Kit [109]; se ve en §2.4.
 
 <details>
 <summary>Evidencia: qué es un <em>spec</em> en el <em>spec-driven development</em> [109]</summary>
@@ -1513,7 +1513,7 @@ Con esto ya podés elegir. Pero hay tres caminos, y cada uno escribe los requisi
 
 </details>
 
-**Cómo leer el Diagrama 5.** Arriba están las dos formas de trabajar: la línea de Jacobson y la corriente ágil. Abajo hay dos grupos que corren aparte y que vas a usar después: cómo se organiza el código (capas, hexagonal, Clean), que se ve en el capítulo 3, y dos ideas que no pertenecen a ninguna corriente: las reglas de negocio (§1.5) y el registro de decisiones de arquitectura (ADR, §3.3). Los nombres de abajo no hace falta entenderlos ahora; el diagrama sólo muestra que son otra pregunta.
+**Cómo leer el Diagrama 5.** Arriba están las dos corrientes: la línea de Jacobson y la corriente ágil. Abajo hay dos grupos que corren aparte y que vas a usar después: cómo se organiza el código (capas, hexagonal, Clean), que se ve en el capítulo 3, y dos ideas que no pertenecen a ninguna corriente: las reglas de negocio (§1.5) y el registro de decisiones de arquitectura (ADR, §3.3). Los nombres de abajo no hace falta entenderlos ahora; el diagrama sólo muestra que son otra pregunta.
 
 **Diagrama 5. Las corrientes y sus puentes**
 
@@ -1768,7 +1768,7 @@ flowchart LR
 
 | Actividad | Pregunta que te hacés | Cascada | Proceso Unificado | Scrum + XP | Producto | Capítulo |
 |---|---|---|---|---|---|---|
-| Análisis | ¿Qué se necesita? | Requisitos, al principio | *Requirements* y *analysis*, fuertes en *inception* y *elaboration* | Historias y criterios; refinamiento continuo del *backlog* | Historias, reglas, ASR | 1 |
+| Análisis | ¿Qué se necesita? | Requisitos, al principio | *Requirements* y *analysis*, fuertes en *inception* y *elaboration* | Historias y criterios; refinamiento continuo del *backlog* | Historias, reglas, requisitos que pesan en la arquitectura (ASR, §1.6) | 1 |
 | Planificación | ¿Qué se hace primero? | Un plan al inicio | Un plan por fase y por iteración | *Sprint Planning*: por qué, qué y cómo | *Backlog* ordenado, *Sprint Backlog* | 2 |
 | Diseño | ¿Cómo se organiza? | Antes de codificar | *Design*; la arquitectura, en *elaboration* | ADR cuando aparece la decisión; diseño simple y *refactoring* | ADR, esqueleto | 3 y 4 |
 | Implementación | ¿Cómo se construye? | Codificación | *Implementation*, fuerte en *construction* | TDD, *pair programming*, integración continua | Clases, métodos, migraciones | 3 y 5 |
@@ -1779,6 +1779,22 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 
 **Análisis: la bifurcación.** Mirá dónde estás parado (el mapa de §I.3): estás en la actividad de análisis, con necesidades y primeros requisitos en la mano. Lo que cambia según el camino es **la forma** de lo que vas a escribir y **cuándo** lo detallás. Lo que no cambia es la necesidad, las reglas, los requisitos de calidad y la validación.
 
+**El mismo proyecto por los tres caminos** (ilustrativo; **Opinión**: es la distribuidora, con sus fechas, recorrida por cada camino según lo que el documento cita de cada uno, completado con juicio propio donde no hay fuente). La tabla de «¿En qué momento se plantean los requisitos?» dice cuándo se escribe cada requisito; esta dice cómo avanzaría el proyecto entero, qué vería la gerente y qué carpeta quedaría:
+
+| | Cascada | Proceso Unificado | Scrum + XP (el camino del ejercicio) |
+|---|---|---|---|
+| **Cómo avanza** | Una etapa detrás de la otra: requisitos, análisis, diseño, codificación, prueba y operación [96]. Se entrega una vez, al final | Cuatro fases con hitos (*inception*, *elaboration*, *construction*, *transition*) e iteraciones planificadas, cada una un miniproyecto [66] | *Sprints* de dos semanas en el ejercicio (Scrum pide un mes o menos): en cada uno se analiza, se planifica, se construye y se revisa [61] |
+| **Marzo** | Se escribe todo el análisis antes de diseñar: los casos de uso y las reglas, R1 a R6 y RF1 a RF6, enteros | *Inception*: la visión y los casos de uso críticos, CU-01 entre ellos. Empieza *elaboration*: CU-01 con sus extensiones y la arquitectura | La carpeta del análisis hasta el *baseline* del 27/3: las historias enunciadas; H1, H5 y H8 con sus ejemplos; las reglas (R1 a R6 y RF1 a RF6) y los requisitos que pesan en la arquitectura (ASR, §1.6). H2 a H4, H6 y H7 se detallan en el refinamiento |
+| **Abril y mayo** | Diseño, después codificación, después prueba. La gerente no ve nada funcionando hasta el final | Sigue *elaboration*: la iteración 1 implementa CU-01 y el listado, y su hito es la carga de punta a punta, la línea base de la arquitectura (§2.5). Después, *construction*: una iteración detrás de otra, cada una con su plan, con el resto de los casos de uso | El ciclo 1, del 31/3 al 13/4, con H1 y H4. La gerente lo revisa el 13/4, y H5, la planilla, sube al primer lugar y entra al ciclo 2, del 14/4 al 27/4 |
+| **Si algo cambia** (la planilla de contabilidad) | Hay que reabrir el documento aprobado, y el cambio llega cuando ya se diseñó o se programó | Se replanifica la iteración siguiente y se refina el caso de uso | En la revisión se reordena el *backlog*: el 13/4, H5 sube al primer lugar (§2.3). Si cambia algo ya aprobado, es un C en el registro de cambios, y si la gerente lo aprueba, entra al *backlog* (§1.7) |
+| **La carpeta** (el marco documental) | Un documento de requisitos completo y aprobado antes de diseñar, el diseño y el plan de prueba | La visión, el modelo de casos de uso con sus especificaciones, la arquitectura, el plan de cada iteración y los casos de prueba que verifican los casos de uso | El *backlog* con sus historias y criterios, el plan de cada *sprint* (F22) y el acta de cada revisión (F23), dos formularios del Anexo D que se ven en §2.2 y §2.3, y la *Definition of Done* |
+
+**¿Y el *spec*?** No es una cuarta columna de esta tabla: se suma a un camino iterativo, y así lo muestran el Diagrama 4 y la hoja de decisión; el flujo, en §2.4. **Opinión**, como en §2.4: no ordena lo mismo que los caminos. El *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit es la herramienta que la lleva a comandos; los caminos ordenan el trabajo del equipo en el tiempo, con su ritmo y sus revisiones. Por eso se suma a uno: un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint* (§2.4) o, en el Proceso Unificado, para cada caso de uso de una iteración, partido en historias (§1.4). Con la cascada choca: Spec Kit va del *spec* al código funcionalidad por funcionalidad, y la cascada escribe todo el análisis antes de diseñar y entrega una vez.
+
+Adentro de cada funcionalidad, Spec Kit se combina con técnicas del capítulo 1, los escenarios Dado / Cuando / Entonces de BDD y las preguntas de Example Mapping (las marcas *NEEDS CLARIFICATION*), y con el registro de decisiones al estilo de un ADR (§3.3), que en Spec Kit es la investigación del plan (§2.4). Al repositorio le suma sus propias carpetas: una `constitution.md` por proyecto y, por funcionalidad, una carpeta con `spec.md`, `plan.md`, `research.md` y `tasks.md`, entre otros (el árbol, en el Anexo D).
+
+**Opinión: lo que no cambia con el camino.** La carpeta del análisis de este capítulo (la carátula, las entrevistas, el mapa de interesados, las reglas, los requisitos que pesan en la arquitectura y el acta de validación) tiene sentido por los tres caminos, porque escuchar, separar y validar (AN1, AN2 y AN7) son actividades del análisis, no de un camino en particular (§I.3). Las reglas se enuncian aparte, las decisiones de arquitectura se registran (en este documento, en un ADR, §3.3) y el código llega a las mismas capas (capítulo 3). Lo que cambia es cuándo se escribe cada cosa, qué tan detallada nace y cada cuánto la ve el cliente.
+
 **Opinión: cuándo elegir cada camino.**
 
 | Situación | Camino | Por qué |
@@ -1787,7 +1803,7 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 | El equipo ya se organiza y le falta disciplina técnica | XP | Da las prácticas de ingeniería y una planificación liviana propia |
 | Un equipo que arranca de cero, como el del ejercicio | **Scrum + XP** | Scrum para el marco; XP para construir: historias, pruebas del cliente, TDD, integración continua |
 | Requisitos estables, contrato cerrado y fases con hitos | Proceso Unificado | Casos de uso detallados en *elaboration*, iteraciones planificadas |
-| Se trabaja con asistentes de código con IA y se quiere que la especificación guíe la generación | Guiado por especificaciones (*spec-driven*, con GitHub Spec Kit) | El *spec* es la fuente: de él salen el plan, las tareas y el código (§2.4) |
+| Se trabaja con asistentes de código con IA y se quiere que la especificación guíe la generación | Un camino iterativo (Scrum + XP o el Proceso Unificado) **más** el *spec* con GitHub Spec Kit | El *spec* no reemplaza al camino: se suma, una vez por funcionalidad, y de él salen el plan, las tareas y el código (§2.4) |
 
 **Preguntas de juicio:**
 
@@ -1803,6 +1819,7 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 
 ```text
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible para revisar cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  los requisitos se escriben como historias con criterios; el detalle se completa en el refinamiento, justo antes de construir; los casos de uso se usan sólo donde la interacción es compleja (la carga, CU-01)
 ```
@@ -1843,9 +1860,10 @@ Este paso no se hace en la organización del cliente sino con tu equipo, alreded
 ```text
 Hoja 25 · 18/3                Decisión del camino
 
-Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
-Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
+Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10, P11 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Opciones:       Scrum + XP · Proceso Unificado · cascada
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  historias con criterios; el detalle, justo antes de construir; casos de uso sólo donde la interacción es compleja (la carga, CU-01)
 Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el alcance
@@ -1870,7 +1888,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 
 1. Averiguaste cada cuánto revisa el cliente, qué tan cerrado está el acuerdo y qué sabe hacer el equipo. → [Preparar el escenario](#preparar-el-escenario-2)
 2. Sabés qué decide el camino (cómo se escriben los requisitos y cuándo se detallan) y qué no cambia con él. → [Lo esencial](#lo-esencial-2)
-3. Conocés los caminos: Scrum + XP, el Proceso Unificado, la cascada y la especificación. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos)
+3. Conocés los caminos (Scrum + XP, el Proceso Unificado y la cascada) y sabés que el *spec* se suma a uno iterativo. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos)
 4. Elegiste uno con su porqué y con lo que haría cambiarlo, sabiendo que lo ágil no es analizar menos. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos) y [Los casos difíciles](#los-casos-difíciles-2)
 5. Dejaste la hoja de decisión del camino. → [En el campo](#en-el-campo-la-mesa-de-trabajo-con-el-equipo)
 6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-2)
@@ -1986,6 +2004,21 @@ Extensiones
 
 **Opinión: cómo se relacionan.** La historia dice qué necesita quién y para qué; la conversación la completa; los criterios la vuelven verificable; el caso de uso ordena la interacción y sus extensiones. Más adelante, en el código (capítulo 3), cada caso de uso termina siendo una clase (`CargarCliente`) y cada criterio de aceptación, una prueba.
 
+**Si venís de los casos de uso: cómo se lee una historia** (**Opinión**: es una correspondencia para orientarse, no una regla). El salto es menor de lo que parece. El caso de uso cuenta la interacción entera en un solo texto, con su escenario principal y sus extensiones (en el Proceso Unificado, ese texto se refina de iteración en iteración). La historia escribe primero quién, qué y para qué, y deja el resto para la conversación y para los criterios, que se escriben con ejemplos justo antes de construir. Renglón por renglón, CU-01 y H1:
+
+| En el caso de uso (CU-01) | En la historia (H1) y sus criterios | Qué cambia |
+|---|---|---|
+| Actor principal: una persona de administración | «Como persona de administración» | Nada: es quién |
+| Objetivo: registrar un cliente para que pueda pedir por internet | «quiero cargar un cliente nuevo» y «para que pueda pedir por internet» | La historia separa la acción del valor |
+| Precondición: entró al sistema con su usuario | No va en la frase ni en los criterios: es la regla R6, que H1 cita en la lista de historias; los criterios la suponen (quien actúa, en el Cuando, es administración) | Se escribe como regla, no como precondición |
+| Escenario principal, pasos 1 a 5 | Los datos del paso 1 ya están en la frase de H1; el resto no se escribe de antemano: sale de la conversación y queda como ejemplo en E1, la carga que sale bien | El detalle llega justo antes de construir |
+| Extensión 2a: un dato no cumple una regla | E3 (un DNI con letras, por R1) y E4 (el nombre vacío, por R2) | Una extensión se vuelve uno o más ejemplos con datos, uno por regla |
+| Extensión 3a: el DNI ya está registrado | E2 (el DNI 30111222, repetido, por R3) | Ídem |
+| Las reglas R1 a R3, aparte | Las mismas reglas, aparte (§1.5) | Nada |
+| Un caso de uso cuenta toda la interacción | Una historia es la porción que se estima y se planifica; un caso de uso grande puede partirse en varias historias | El tamaño: la historia es para planificar |
+
+Por eso el documento usa las dos: H1 para planificar y construir de a porciones, y CU-01 donde la interacción es compleja, como dice la decisión del camino (§1.3, la formalización). En el código, las dos terminan en la misma clase de Application (§3.5).
+
 **Cómo se enriquece la conversación: Example Mapping.** Para la planilla de contabilidad (la historia H5 de la lista del final de esta sección), la conversación se puede ordenar con una técnica de tarjetas: Example Mapping (mapa de ejemplos).
 
 Matt Wynne la propuso en 2015 [102]: *"Before you pull a user story into development, it's crucial to have a conversation to clarify and confirm the acceptance criteria."* («antes de pasar una *user story* a desarrollo, es crucial tener una conversación para aclarar y confirmar los *acceptance criteria*.») La conversación se anota en tarjetas de cuatro colores:
@@ -2012,7 +2045,7 @@ La mesa sirve de medida: *"A table covered in red (question) cards tells us that
   [Roja]  ¿Qué carga tolera el servidor en horario de atención? (la responde quien lo opera)
 ```
 
-**El caso dudoso: H8, el recibo con impuesto.** Cuando le preguntás por el impuesto, la gerente lo detalla: «si una compra minorista supera los USD 1.000, paga un impuesto del 50 %; los mayoristas pagan siempre el 5 % e informan su código de importación». La primera frase parece clara. No lo es.
+**El caso dudoso: H8, el recibo con impuesto.** Cuando le preguntás por el impuesto, la gerente lo detalla: «si una compra minorista supera los USD 1.000, paga un impuesto del 50 %; los mayoristas pagan siempre el 5 % e informan su código de importación» (responde P11). La primera frase parece clara. No lo es.
 
 **La primera regla tiene tres ambigüedades.** En la lista de reglas de §1.5 va a ser RF1: las reglas de los recibos se numeran RF1 a RF6 (RF, de regla de facturación). Son el tipo de duda que resuelve la conversación con ejemplos, como en Example Mapping:
 
@@ -2051,7 +2084,7 @@ Para el ejemplo se eligió: 50 % sobre el total, por recibo, y exactamente USD 1
 | H7 | Como cliente, quiero cargar yo mismo la dirección de mi comercio, para que los pedidos lleguen bien (sale del cambio C1, §1.1) | Se escriben en el refinamiento | — |
 | H8 | Como cliente, quiero que cada compra me emita un recibo con el impuesto que corresponde, para tener mi comprobante | EF1 a EF4 | RF1 a RF6 |
 
-Las demás (H2 a H4, H6 y H7) quedan con una línea a propósito: en el camino ágil, el detalle se escribe justo antes de construir (§1.3).
+Las demás (H2 a H4, H6 y H7) quedan con una línea a propósito: en Scrum + XP, el detalle se escribe justo antes de construir (§1.3).
 
 #### Los casos difíciles
 
@@ -2584,6 +2617,39 @@ Validación (con cada stakeholder)
 | Facturar cada mes | E01 y E03 | Planilla de contabilidad (H5) | El mapa de Example Mapping; el *quality scenario* | — | La exportación y la decisión de la cola (ADR) |
 | Emitir el comprobante con su impuesto | E01 | Recibo con impuesto (H8) | EF1 a EF4 | RF1 a RF6 | `ReciboCompra` y sus subtipos |
 
+
+**Cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza.** Si rehacés una encuesta y lo que encontrás cambia una historia o un caso de uso, ¿se corrige la encuesta vieja? ¿Queda rastro del cambio? §1.1 ya contó cómo se versiona el objetivo y el alcance, y cómo un cambio lleva un número (C1) que se recorre en las dos direcciones. Acá se juntan las reglas para toda la carpeta, con lo que dicen las hojas del Anexo D:
+
+- **Lo que registra lo que pasó no se versiona: se agrega.** Las entrevistas, las observaciones y las encuestas (E01, O01, Q01) cuentan lo que se dijo o se respondió en una fecha o en unos días. Son hojas que nacen y no cambian, un archivo cada una (**Opinión**, como el resto del repositorio en el Anexo D). Si algo quedó mal anotado, la corrección «se anota debajo, con su fecha, sin borrar lo anterior» (§1.1). Si rehacés la encuesta, es una hoja nueva, Q02, con su número en el índice, y Q01 queda «cerrada el 9/3, con resultado». El informe de cada encuesta ya está en su hoja: la segunda parte, el resultado, con el cruce contra lo que dijo una entrevista y lo que sigue (F29).
+- **Lo que se deduce de eso sí se versiona, y la versión anterior queda.** Cada hoja lo dice a su manera. El objetivo y el alcance, en su cabecera: «Reemplaza a la hoja: ____   Incorpora los cambios: C____» (F16). El mapa de interesados, con «Reemplaza a la hoja» (F5). Las reglas, con una fila nueva, porque «la fila no se borra: se agrega la versión nueva con su fecha» (§1.5). La historia, con la misma línea que el objetivo y el alcance (F11). En la carpeta de papel, la versión nueva es una hoja nueva, y el índice muestra la anterior como reemplazada. En el repositorio es el mismo archivo, y la anterior queda en el historial (§1.1, «Tres palabras para no confundirse»).
+- **El cambio entra por un solo canal: el registro de cambios del análisis (F18).** Cada C dice qué cambia, quién lo propone y en qué hoja, qué impacto tiene y qué se decidió. Desde el *baseline* (lo aprobado y fijado el 27/3, en el acta) es, además, el único canal para cambiar lo aprobado: lo cuenta, más abajo, «Después del *baseline*».
+
+**La traza queda en las dos direcciones.** Hacia atrás, por la línea «Sale de» de las fichas, las historias y las reglas, y por «Lo propone: … en la hoja» del registro: H7 sale del cambio C1, y C1, de la entrevista de la hoja 8. Para que también lleve a la encuesta que lo puso a prueba, el registro tiene la línea «Datos: hoja ____» (F18); en el ejemplo, la de C1 nombra la hoja 11. Hacia adelante, por la cadena del Diagrama 13 y la matriz de arriba, hasta el código y sus pruebas, que llevan la marca del criterio y de la regla: `// E2 → R3` es el criterio E2 de H1 y la regla R3 (con dos cifras, E02, sería una entrevista). Con esa marca, desde el código se vuelve a la hoja («El recorrido del código», capítulo 3). SWEBOK (§7.4) dice para qué sirve: *"Tracing is fundamental to performing impact analysis when requirements change."* («la trazabilidad es fundamental para analizar el impacto cuando los requisitos cambian.») [101].
+
+**El ejercicio ya tiene un caso completo, con una encuesta en el medio.** En la entrevista 2 (E02, hoja 8), administración propone que los clientes carguen ellos mismos la dirección de su comercio. La encuesta Q01 (hoja 11) lo pone a prueba con los clientes: «15 de 22 la cargarían · coincide → la propuesta sigue: es C1 en el registro (hoja 16)». La gerente aprueba C1 el 11/3, la versión 2 del objetivo y el alcance dice «incorpora el cambio C1» (§1.1), y C1 vuelve más adelante como la historia H7. **Opinión**, porque el ejercicio no tiene ese caso: si la encuesta hubiera dado lo contrario, el cruce decía «no coincide» y abría una pregunta (P) o llevaba ese dato al impacto de C1; decidía igual la gerente, y si lo rechazaba, C1 quedaba en el registro con su motivo y H7 no nacía.
+
+**Si rehacés la encuesta después del *baseline*** (ilustrativo; **Opinión**: es el recorrido de los formularios del Anexo D, aplicado a un caso que el ejercicio no tiene):
+
+```text
+Hoja nueva · Q02: los clientes, otra vez · cuestionario y resultado          (Q01 no se toca)
+  Cruce:  E02 dijo «cada vez que un cliente se muda, nos llama…» · la encuesta: __ de __
+          · no coincide → C__        (Q01, hoja 11, había dado 15 de 22)
+Registro de cambios (hoja 16)
+  C__    Qué cambia: [x] requisito: historia H7
+         Lo propone: el analista, en la hoja de Q02 · Datos: la hoja de Q02 y la hoja 11 (Q01)
+         Impacto: H7 y lo que ya salga de ella · Decide: la gerente
+         Si se aprueba → H7, versión 2
+Hoja de H7, versión 2
+  Reemplaza a la hoja: __ · Incorpora los cambios: C__ · Sale de: cambio C1 y cambio C__
+  → si H7 ya se refinó y se construyó, cambian sus criterios, sus pruebas y el código;
+    si todavía es un enunciado, cambia el enunciado
+  → el C aprobado entra a la lista de trabajo, con «Sale de: C__»
+```
+
+Leída de abajo hacia arriba, la misma cadena contesta la pregunta del análisis de impacto: si cambia esta prueba, ¿de qué criterio, de qué historia, de qué cambio y de qué encuesta viene?
+
+**En la industria** (**Opinión**): el reparto es el habitual. Los registros del relevamiento son evidencia con fecha, no documentos vivos; un estudio con muchas respuestas suele cerrar con un informe aparte, que acá es la segunda parte de la hoja de la encuesta. Lo que se mantiene, se aprueba y se cambia con control son los requisitos, y la traza se lleva de forma explícita cuando el proyecto la necesita: una matriz como la de arriba, o enlaces entre la herramienta del *backlog*, el repositorio y las pruebas. En un equipo chico alcanza con la línea «Sale de», el registro de cambios y el historial del repositorio, donde cada versión de una hoja queda con su fecha, su autor y su mensaje (`git log -- <la hoja>`).
+
 #### Los casos difíciles
 
 **No completás con lo que suponés, y no decidís por otro** (**Opinión**; los casos son hipotéticos):
@@ -2711,7 +2777,7 @@ Estas son las definiciones de la cláusula 3 de ISO/IEC/IEEE 29148:2018 [100] qu
 | *trade-off* (3.1.34) | *"decision-making actions that select from various requirements and alternative solutions on the basis of net benefit to the stakeholders"* («acciones de decisión que eligen entre varios requisitos y soluciones alternativas según el beneficio neto para los *stakeholders*») | Contabilidad quiere la planilla al instante; el *operator* no quiere picos de carga. Se elige «en segundo plano y con aviso». La elección y su motivo van a un ADR (§3.3). |
 | *requirements management* (3.1.22) | *"activities that identify, document, maintain, communicate, trace and track requirements throughout the life cycle of a system, product or service"* («actividades que identifican, documentan, mantienen, comunican, trazan y siguen los requisitos durante todo el ciclo de vida de un sistema, producto o servicio») | El *backlog* y su refinamiento, o el registro de casos de uso: dónde vive cada requisito y en qué estado está. |
 | *requirements traceability* (3.1.23) | *"identification and documentation of the derivation path (upward) and allocation/flow-down path (downward) of requirements in the requirements set"* («identificación y documentación del camino de derivación (hacia arriba) y del camino de asignación o bajada (hacia abajo) de los requisitos dentro del conjunto») | Hacia arriba: la cola de trabajos existe porque contabilidad necesita el millón de filas. Hacia abajo: ese requisito terminó en tal clase y tal prueba. Es la cadena de §1.4. |
-| *requirements traceability matrix* (3.1.24) | *"structured information artifact that links requirements to their higher level requirements or needs or to lower level implementation"* («artefacto de información estructurado que vincula los requisitos con sus requisitos o necesidades de nivel superior, o con la implementación de nivel inferior») | Una tabla con una fila por requisito: necesidad de origen, historia, criterio, clase y prueba. La tabla de reglas R1 a R6 de §1.4 es una versión chica. |
+| *requirements traceability matrix* (3.1.24) | *"structured information artifact that links requirements to their higher level requirements or needs or to lower level implementation"* («artefacto de información estructurado que vincula los requisitos con sus requisitos o necesidades de nivel superior, o con la implementación de nivel inferior») | Una tabla con una fila por requisito: necesidad de origen, historia, criterio, clase y prueba. La matriz del ejercicio está en §1.7; la tabla de reglas R1 a R6 de §1.5 es una versión chica: con su columna «Aparece en», liga cada regla con las historias donde se usa. |
 | *baseline* (3.1.3) | *"formally approved version of a configuration item, regardless of media, formally designated and fixed at a specific time during the configuration item's life cycle"* («versión aprobada formalmente de un *configuration item*, en cualquier soporte, designada y fijada formalmente en un momento de su ciclo de vida») | La lista de requisitos validada el día que contabilidad la aprobó. Si después piden otra columna, es un cambio sobre esa *baseline*, no un olvido. |
 
 **Los documentos**
@@ -2751,7 +2817,7 @@ flowchart TB
 | Producto | Qué lo dispara | Cuándo se mira en Scrum + XP | Dónde queda |
 |---|---|---|---|
 | El mapa de interesados (F5) | Alguien nombra a una persona o un área nueva; cambia quién decide | En cada revisión del ciclo: ¿vino o se nombró alguien nuevo? | Una versión nueva del mapa; la línea «Análisis tocado» del acta de la revisión (F23) |
-| El objetivo y el alcance (F16) | Un C aprobado en el registro; un pedido que no entra | En cada revisión del ciclo, contra el objetivo del producto | El registro de cambios (F18) y una versión nueva |
+| El objetivo y el alcance (F16) | Un C aprobado en el registro; un pedido que no entra | En cada revisión del ciclo, contra la meta del producto | El registro de cambios (F18) y una versión nueva |
 | Las preguntas abiertas (F7) | Una respuesta; una contradicción; el resultado de una encuesta | En cada refinamiento: los ítems de arriba de la lista no llevan preguntas abiertas (§2.1) | El estado de cada pregunta |
 | Las fichas de requisito (F9) | Un pedido nuevo, en la validación o en una revisión | Cuando aparece: vuelve al paso 2 | `02-requisitos/`, y un C en el registro si toca algo aprobado |
 | Las historias y sus criterios (F11) | Un ejemplo que no coincide; una regla nueva; la respuesta a una pregunta | En el refinamiento, antes de elegirla; en la revisión, lo que vio el cliente | La hoja de la historia y la lista de trabajo |
@@ -2849,11 +2915,12 @@ Funciona si cada pieza cumple una sola función:
 | PL1 La lista de trabajo | Armar una sola lista, con lo funcional y lo técnico, y ordenarla con quien decide | §2.1 |
 | PL2 El ciclo de trabajo | Plantear un ciclo (*sprint*) con su objetivo y partir cada ítem en tareas | §2.2 |
 | EN1 y EN2 Entregar y revisar | Mostrar lo construido funcionando y ajustar la lista con lo que se aprende | §2.3 |
-| Otros caminos | Llevar lo mismo a una especificación con Spec Kit, o a un plan de iteración del Proceso Unificado | §2.4 y §2.5 |
+| El *spec*, sumado al camino | Especificar con Spec Kit cada ítem que entra en un ciclo, si el equipo trabaja con asistentes de código con IA | §2.4 |
+| El otro camino iterativo | Llevar lo mismo a un plan de iteración del Proceso Unificado | §2.5 |
 
 ### 2.1 El *Product Backlog* (paso de planificación PL1)
 
-**De qué se trata.** Con el análisis aprobado, el trabajo se ordena en una sola lista: lo que hay que construir, de lo más importante a lo menos. Entran las historias aprobadas y también los ítems técnicos que hacen falta para cumplirlas, porque los dos son trabajo del mismo equipo. Se trabaja con lo que dejó el capítulo 1: el acta de validación, las historias, las reglas, la hoja de los requisitos que pesan en la arquitectura y las preguntas que siguen abiertas. Lo que dejás es la lista ordenada, con el objetivo del producto, que el paso siguiente usa para planificar cada ciclo. La lista no se cierra nunca: cada revisión la ajusta, una historia que no se entiende vuelve al análisis, y las decisiones de diseño del capítulo 3 le suman ítems técnicos.
+**De qué se trata.** Con el análisis aprobado, el trabajo se ordena en una sola lista: lo que hay que construir, de lo más importante a lo menos. Entran las historias aprobadas y también los ítems técnicos que hacen falta para cumplirlas, porque los dos son trabajo del mismo equipo. Se trabaja con lo que dejó el capítulo 1: el acta de validación, las historias, las reglas, la hoja de los requisitos que pesan en la arquitectura y las preguntas que siguen abiertas. Lo que dejás es la lista ordenada, con la meta del producto, que el paso siguiente usa para planificar cada ciclo. La lista no se cierra nunca: cada revisión la ajusta, una historia que no se entiende vuelve al análisis, y las decisiones de diseño del capítulo 3 le suman ítems técnicos.
 
 **Cómo leer el Diagrama 15.** Es la zona del proceso del Diagrama 1, con el paso PL1 abierto: de lo aprobado en el análisis a la lista ordenada. Las flechas punteadas son las vueltas: la revisión ajusta la lista, y una historia que no se entiende vuelve al capítulo 1.
 
@@ -2867,7 +2934,7 @@ flowchart TB
         A["Un ítem por cada historia aprobada"] --> T["Los ítems técnicos que hacen falta<br/>(salen de los requisitos que pesan<br/>en la arquitectura y de los ADR)"]
         T --> O["Ordenar, con quien decide<br/>(Product Owner)"]
         O --> R["Refinar los ítems del tope:<br/>detalle, orden y tamaño"]
-        R --> L["La lista ordenada,<br/>con el objetivo del producto"]
+        R --> L["La lista ordenada,<br/>con la meta del producto"]
     end
     L --> PL2["PL2 El ciclo de trabajo<br/>(Sprint Planning)"]
     PL2 --> CON["Construir: capítulos 3 a 5"]
@@ -2900,7 +2967,7 @@ Con esto ya podés armarla. Pero la lista se refina todo el tiempo, y hay quien 
 
 **Contexto.** Tenés ocho historias, reglas y dos ASR. Pronto va a aparecer trabajo que nadie pidió como historia: montar la cola de trabajos para la planilla grande, por ejemplo. La pregunta de cualquiera que empieza: ¿armo un *backlog* funcional y otro técnico?
 
-**Concepto.** En Scrum hay **un solo *Product Backlog***: la lista ordenada de lo que hace falta para mejorar el producto, y la única fuente del trabajo del equipo. Lo ordena el *Product Owner*. Apunta a un ***Product Goal***, el estado futuro del producto. Se trabaja todo el tiempo: el **refinamiento** parte los ítems y les agrega detalle, orden y tamaño. Un ítem que el equipo puede terminar dentro de un *sprint* está listo para elegirse.
+**Concepto.** En Scrum hay **un solo *Product Backlog***: la lista ordenada de lo que hace falta para mejorar el producto, y la única fuente del trabajo del equipo. Lo ordena el *Product Owner*. Apunta a un ***Product Goal*** (en el texto, la meta del producto: es la meta de §1.1, no el objetivo), el estado futuro del producto. Se trabaja todo el tiempo: el **refinamiento** parte los ítems y les agrega detalle, orden y tamaño. Un ítem que el equipo puede terminar dentro de un *sprint* está listo para elegirse.
 
 <details>
 <summary>Evidencia: el <em>Product Backlog</em>, su orden y su refinamiento (Scrum Guide [61])</summary>
@@ -2921,7 +2988,7 @@ Con esto ya podés armarla. Pero la lista se refina todo el tiempo, y hay quien 
 
 - *"The Product Backlog is an emergent, ordered list of what is needed to improve the product. It is the single source of work undertaken by the Scrum Team."* («el *Product Backlog* es una lista emergente y ordenada de lo que hace falta para mejorar el producto. Es la única fuente del trabajo que hace el *Scrum Team*.») [61]
 - El «cómo» va en el *Sprint Backlog*: *"The Sprint Backlog is composed of the Sprint Goal (why), the set of Product Backlog items selected for the Sprint (what), as well as an actionable plan for delivering the Increment (how)."* («el *Sprint Backlog* se compone del *Sprint Goal* (por qué), los *Product Backlog items* elegidos para el *Sprint* (qué) y un plan accionable para entregar el *Increment* (cómo).») Es *"a plan by and for the Developers."* («un plan de los *Developers* y para ellos.»)
-- La calidad que vale para todos los ítems va en la *Definition of Done*: *"a formal description of the state of the Increment when it meets the quality measures required for the product."* («una descripción formal del estado del *Increment* cuando cumple las medidas de calidad que el producto requiere.») [61]
+- La calidad que vale para todos los ítems va en la *Definition of Done* (en el texto, la definición de terminado): *"a formal description of the state of the Increment when it meets the quality measures required for the product."* («una descripción formal del estado del *Increment* cuando cumple las medidas de calidad que el producto requiere.») [61]
 
 **¿Lo funcional da origen a lo técnico?** En parte.
 
@@ -2950,7 +3017,7 @@ Con esto ya podés armarla. Pero la lista se refina todo el tiempo, y hay quien 
 ```text
 Hoja 36 · 30/3          Lista de trabajo, versión 1 (la ordenó la gerente)
 
-Product Goal: que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
+Meta del producto (Product Goal): que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
 
 Orden  Ítem                                            Tipo        Por qué en este lugar
   1    H1 Cargar un cliente nuevo                      Funcional   Sin clientes cargados no hay nada que probar
@@ -3002,7 +3069,7 @@ Este paso ocurre en una reunión con quien decide (en el ejercicio, la gerente),
 | Una sola lista, fuente única del trabajo (*Product Backlog*) | Una sola hoja, con lo funcional y lo técnico |
 | La ordena el *Product Owner* | La columna «orden» y quién decidió cada cambio |
 | El refinamiento | Las reuniones con el equipo para partir y detallar los ítems del tope |
-| El objetivo del producto (*Product Goal*) | El renglón de arriba de la lista |
+| La meta del producto (*Product Goal*) | El renglón de arriba de la lista |
 | El requisito derivado (ISO/IEC/IEEE 29148) | Cada ítem técnico, con el requisito que lo pide |
 
 **Cuando terminás: a dónde va la lista.** Al paso siguiente, PL2, que elige del tope lo que entra en el ciclo.
@@ -3111,10 +3178,10 @@ Hoja 37 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
 H1 Cargar un cliente nuevo
-  [ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)
+  [ ] Crear la solución con los proyectos que fije el ADR-0001 (§3.3 y §3.4)
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
-  [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
+  [ ] La carga de un cliente (CargarCliente) con R3, y el acceso a los clientes, con la estructura que fije el ADR-0001
   [ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
   [ ] Componente Clientes.razor: cargar y listar clientes
@@ -3122,7 +3189,7 @@ H4 Ver la lista de clientes
   [ ] Caso de uso ListarClientes y su prueba
   [ ] Endpoint GET /api/v1/clientes
 
-Definition of Done
+Definición de terminado
   - los criterios de la historia son pruebas automáticas y pasan
   - el código está integrado en la rama principal y compila
   - la migración se aplica sobre una base vacía sin errores
@@ -3317,9 +3384,9 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 4. Lo nuevo fue a la lista, y las necesidades nuevas, al análisis. → [Los casos difíciles](#los-casos-difíciles-9)
 5. Dejaste el acta de la revisión. → [Más a fondo](#más-a-fondo-entregar-y-revisar), la formalización
 
-### 2.4 La bifurcación del *spec*: GitHub Spec Kit
+### 2.4 El *spec*, sumado al camino: GitHub Spec Kit
 
-**De qué se trata.** Es otro camino para el mismo tramo. Si el equipo trabaja con asistentes de código con IA, la especificación puede ser la fuente de la que sale el código. Lo que dejó el análisis (historias, criterios y reglas) se lleva a las plantillas de una herramienta, GitHub Spec Kit, en lugar de a una lista de trabajo. Se trabaja con la carpeta del análisis; lo que dejás es un *spec* por funcionalidad, que el asistente usa para planificar y generar. Las decisiones de diseño siguen siendo tuyas: van al plan, no al *spec*.
+**De qué se trata.** No es otro camino (**Opinión**, §1.3): es una forma de escribir lo de este tramo que se suma al camino elegido, una vez por funcionalidad (§1.3). Si el equipo trabaja con asistentes de código con IA, la especificación puede ser la fuente de la que sale el código. Lo que dejó el análisis (historias, criterios y reglas) se lleva a las plantillas de una herramienta, GitHub Spec Kit, además de a la lista de trabajo: cada ítem que entra en un *sprint* se especifica ahí. Se trabaja con la carpeta del análisis; lo que dejás es un *spec* por funcionalidad, que el asistente usa para planificar y generar. Las decisiones de diseño siguen siendo tuyas: van al plan, no al *spec*.
 
 #### Lo esencial
 
@@ -3327,7 +3394,9 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 
 **En una línea.** El ***spec*** es la especificación de una funcionalidad, el qué y el porqué, de la que salen el plan, las tareas y el código.
 
-#### Más a fondo: el camino del *spec*
+**Requisito y *spec*.** Un requisito es un enunciado; el *spec* es la colección de requisitos de una funcionalidad (**Opinión**; la norma, en §1.8, y el desarrollo, más abajo).
+
+#### Más a fondo: el flujo del *spec*
 
 **Contexto.** Tu equipo trabaja con asistentes de código con IA. En lugar de pasarles historias sueltas, quiere que una especificación guíe la generación del código, y que el código se pueda contrastar contra ella.
 
@@ -3343,7 +3412,9 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 | Partir en tareas | `/speckit.tasks` | Tareas ordenadas por dependencias y agrupadas por historia |
 | Implementar | `/speckit.implement` y `/speckit.converge` | Ejecuta las tareas y agrega lo que falte construir |
 
-La plantilla del *spec* trae historias priorizadas (P1, P2…), cada una se puede probar por separado, con escenarios Dado / Cuando / Entonces; requisitos funcionales numerados (FR-001…); entidades clave; y criterios de éxito medibles e independientes de la tecnología (SC-001…).
+La plantilla del *spec* trae historias priorizadas (P1, P2…) (P, de prioridad: no son las preguntas P1… del análisis), cada una se puede probar por separado, con escenarios Dado / Cuando / Entonces; requisitos funcionales numerados (FR-001…); entidades clave; y criterios de éxito medibles e independientes de la tecnología (SC-001…).
+
+**Requisito y *spec*: cómo se relacionan.** La norma de §1.8 [100] define el requisito como un «enunciado que traduce o expresa una necesidad y sus *constraints* y *conditions* asociadas» (3.1.19). No define una especificación sola: define cuatro, una por nivel, del negocio al software (3.1.4, 3.1.29, 3.1.33 y 3.1.27; §1.8). La del software es una «colección estructurada de los requisitos esenciales del software (funciones, rendimiento, *design constraints* y *attributes*) y de sus interfaces externas» (3.1.27). La norma no usa la palabra *spec*: es el nombre de Spec Kit. **Opinión:** el *spec* es una colección de requisitos de una sola funcionalidad, a mitad de camino entre dos niveles. Sus historias dicen lo que necesita el usuario, cerca de la especificación del *stakeholder* (3.1.29), y sus requisitos funcionales (FR-001…) dicen qué tiene que hacer el sistema, cerca de la del software (3.1.27). Del rendimiento, el *spec* guarda sólo lo medible que ve el usuario, como criterio de éxito; las metas técnicas (*Performance Goals*) y las *design constraints*, que la del software incluye, van al plan. Junta las historias y los FR, que son requisitos; los escenarios Dado / Cuando / Entonces, que son los ejemplos que los comprueban (§1.4); las entidades, que nombran los conceptos del dominio; y los criterios de éxito, que dicen cómo se mide. Por eso no reemplaza a las historias: las contiene, como dice más abajo.
 
 <details>
 <summary>Evidencia: GitHub Spec Kit [108] y su presentación [109]</summary>
@@ -3368,12 +3439,21 @@ La plantilla del *spec* trae historias priorizadas (P1, P2…), cada una se pued
 |---|---|
 | H1 y su valor | *User Story 1 (Priority: P1)*, con *Why this priority* |
 | Criterios E1 a E4 | *Acceptance Scenarios*: Dado / Cuando / Entonces |
-| Reglas R1 a R6 | *Functional Requirements*: FR-001 a FR-006 |
+| Las reglas del negocio (R1 a R6) | *Functional Requirements*, numerados en cada *spec*: el de H1 lleva las que cita, R1, R2, R3 y R6, como FR-001 a FR-004 |
 | `Cliente`, su tipo, `Domicilio`, `ReciboCompra` | *Key Entities*, sin detalles de implementación |
 | ASR de H5 | *Success Criteria* medibles; y en el plan, *Performance Goals* y *Constraints* |
 | Preguntas rojas de Example Mapping | Las marcas *NEEDS CLARIFICATION* y el paso `/speckit.clarify` |
 | La decisión de la cola de trabajos | La investigación del plan (*Decision*, *Rationale*, *Alternatives considered*): **Opinión**, cumple la función de un ADR |
 | Las tareas del *Sprint Backlog* | `tasks.md`, agrupadas por historia |
+
+**Cómo llegás al *spec* de una funcionalidad** (**Opinión**: son cuatro pasos con lo que ya tiene la carpeta; Spec Kit no los numera así):
+
+1. **Elegís la funcionalidad.** En Scrum + XP suele ser un ítem de la lista de trabajo; en el ejemplo, H1, la carga de un cliente, que es una sola historia. En el Proceso Unificado, un caso de uso, partido en historias. Cada historia de adentro tiene que valer por sí sola: si se implementa sólo esa, «tiene que quedar un MVP viable que dé valor».
+2. **Juntás sus hojas.** La historia y sus criterios (hoja 27), las reglas que cita (hoja 30), las palabras del negocio que nombra (el glosario, §1.2), los requisitos que pesan en la arquitectura que la tocan (hoja 32) y sus preguntas abiertas (hoja 6).
+3. **Llenás la plantilla, cada hoja en su sección**, como en la tabla de arriba, y sin tecnología: el qué y el porqué.
+4. **Lo que falta no se inventa.** Se marca *NEEDS CLARIFICATION* y se pregunta con `/speckit.clarify`, igual que una pregunta abierta del análisis. Para H1, la hoja 27 dice «ninguna abierta»; lo que falta es una medida para el criterio de éxito, y por eso va marcada.
+
+Recién con el *spec* completo siguen el plan, que trae la tecnología, las tareas y el código. Para H1, el resultado es la formalización de más abajo: los cuatro criterios, las cuatro reglas que H1 cita y la medida que falta, marcada.
 
 **Preguntas de juicio:**
 
@@ -3381,7 +3461,7 @@ La plantilla del *spec* trae historias priorizadas (P1, P2…), cada una se pued
 - *¿Spec Kit reemplaza a Scrum?* No responden a lo mismo. **Opinión:** Spec Kit ordena cómo se especifica y se genera cada *feature*; Scrum ordena el trabajo del equipo en el tiempo. Un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint*.
 - *Si la tecnología aparece en el spec, ¿está mal?* Según Spec Kit, sí: el *spec* dice el qué y el porqué; la tecnología va en el plan. Es la misma separación entre necesidad y solución de §1.2.
 
-**Cómo reconocerlo en tu entorno.** Si tu repositorio tiene `spec.md`, `plan.md` y `tasks.md` por *feature*, y una `constitution.md`, el equipo sigue este camino.
+**Cómo reconocerlo en tu entorno.** Si tu repositorio tiene `spec.md`, `plan.md` y `tasks.md` por *feature*, y una `constitution.md`, el equipo le sumó el *spec* a su camino.
 
 **Una advertencia.** Spec Kit cambia rápido: entre 2025 y 2026 cambió los nombres de sus comandos (`/specify`, después `/speckit.specify`, y `/speckit-specify` en el modo de *skills* de Copilot). Este documento cita el *commit* que se leyó [108].
 
@@ -3398,30 +3478,35 @@ Why this priority: sin clientes cargados no hay pedidos.
 Independent Test: cargar a Ana y verla activa.
 Acceptance Scenarios:
 1. Given no hay ningún cliente con DNI 30111222, When administración carga a Ana con ese DNI y datos válidos, Then Ana queda cargada y activa.
-2. Given ya existe un cliente con DNI 30111222, When se intenta cargar otro con ese DNI,
+2. Given ya existe un cliente con DNI 30111222, When administración intenta cargar otro con ese DNI,
    Then se rechaza con «El DNI ya está registrado.»
+3. Given cualquier estado, When administración ingresa el DNI «30A11222»,
+   Then se rechaza con «El DNI debe tener 7 u 8 dígitos.»
+4. Given cualquier estado, When administración deja el nombre vacío,
+   Then se rechaza con «El nombre es obligatorio.»
 
 ## Requirements
 - FR-001: System MUST rechazar un DNI que no tenga 7 u 8 dígitos (R1).
 - FR-002: System MUST exigir el nombre (R2).
 - FR-003: System MUST impedir dos clientes con el mismo DNI (R3).
+- FR-004: System MUST permitir la carga sólo a una persona de administración autorizada (R6).
 Key Entities: Cliente (DNI, nombre, teléfono, email, activo).
 
 ## Success Criteria
-- SC-001: administración carga un cliente en menos de un minuto.
+- SC-001: [NEEDS CLARIFICATION: ¿en cuánto tiempo tiene que poder cargar un cliente administración? No está en la carpeta]
 ```
 
 #### Repaso del paso
 
 Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés cuándo conviene el camino del *spec*: con asistentes de código con IA y una especificación que se revisa antes de generar. → [Lo esencial](#lo-esencial-10)
-2. El *spec* dice qué y por qué; la tecnología va al plan. → [Más a fondo](#más-a-fondo-el-camino-del-spec)
-3. Cada pieza del análisis tiene su lugar en las plantillas de Spec Kit. → [Más a fondo](#más-a-fondo-el-camino-del-spec)
+1. Sabés cuándo conviene sumar el *spec* al camino: con asistentes de código con IA y una especificación que se revisa antes de generar. → [Lo esencial](#lo-esencial-10)
+2. El *spec* dice qué y por qué; la tecnología va al plan. → [Más a fondo](#más-a-fondo-el-flujo-del-spec)
+3. Cada pieza del análisis tiene su lugar en las plantillas de Spec Kit. → [Más a fondo](#más-a-fondo-el-flujo-del-spec)
 
 ### 2.5 La bifurcación del Proceso Unificado: el plan de iteración
 
-**De qué se trata.** Es el otro camino posible para este tramo. En lugar de una lista y ciclos cortos, el trabajo se organiza en fases con hitos e iteraciones planificadas.
+**De qué se trata.** Es el otro camino iterativo para este tramo: si el elegido fuera el Proceso Unificado, en lugar de una lista y ciclos cortos, el trabajo se organiza en fases con hitos e iteraciones planificadas.
 
 En el Proceso Unificado no hay *backlog* ni *sprint*: hay fases con hitos e iteraciones planificadas, cada una un miniproyecto que termina en un incremento (§1.3). En el ejercicio, la iteración 1 de *elaboration* implementaría CU-01 y el listado, y su hito sería la carga funcionando de punta a punta sobre la arquitectura elegida: la *architecture baseline*. La diferencia con Scrum no está en lo que se construye, sino en cuánto se planifica de antemano y en quién decide el orden: el plan del proyecto en el Proceso Unificado; el *Product Owner*, *sprint* a *sprint*, en Scrum.
 
@@ -3432,7 +3517,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 - **El *Product Backlog* ordenado**, con su *Product Goal* (§2.1).
 - **El *Sprint Backlog* del primer *sprint***: objetivo, ítems y tareas (§2.2).
 - **La *Definition of Done*** (§2.2).
-- Si elegiste el *spec*: **`spec.md` de H1**, listo para el plan (§2.4).
+- Si le sumaste el *spec*: **`spec.md` de H1**, listo para el plan (§2.4).
 
 ### Preguntas de repaso del capítulo 2
 
@@ -3473,7 +3558,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **La respuesta corta a «qué hacés una vez y qué repetís».** Una vez por proyecto, decidís la estructura (el ADR-0001) y armás el esqueleto de la solución. En cada ciclo, hacés un plan al empezar y una revisión al terminar. Y por cada historia o caso de uso, de a uno y de punta a punta, repetís la misma cadena: la ficha de traslado, las pruebas, el dominio y el caso de uso, la persistencia y la aplicación. (**Opinión**: es una síntesis de §2.2, de §3.3 a §3.7 y del Diagrama 47.)
 
-#### El mapa: adónde va cada cosa, por los dos caminos
+#### El mapa: adónde va cada cosa, por las dos entradas
 
 **Trasladar es asignar responsabilidades** (§3.5): cada cosa que definiste va al lugar de la solución que tiene con qué cumplirla. Los lugares son los cinco proyectos del esqueleto (§3.4), la carpeta de las pruebas y la de las decisiones.
 
@@ -3494,9 +3579,9 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **Adónde va cada regla** es la regla práctica de §3.5 (**Opinión**, allá y acá): la que la entidad cumple con sus datos va a la entidad; la que necesita mirar a otros, al caso de uso, por un puerto; y la que dice quién puede hacer qué (R6), al *host*. Las demás reglas propias de esta aplicación van al caso de uso, como RF6 en `EmitirRecibo`.
 
-**Dónde convergen los dos caminos.** En el diseño, antes de la primera clase. Con historias, la historia, sus criterios y sus reglas se reparten directamente; con casos de uso, el reparto pasa antes por las clases de análisis (Diagrama 25). De ahí en más hay un solo camino: `CargarCliente` en Application, `Cliente` en Domain, la misma prueba del DNI repetido y el mismo ADR-0001. Con el camino cambia la hoja de la que sale cada pieza, no la pieza. Es lo que dice §3.5: «Hay dos caminos de entrada, según la corriente que elegiste, y un solo destino: las capas de Clean.» El ejercicio usa los dos a la vez: arriba de `CargarCliente` dice `// CU-01 Cargar un cliente nuevo`, y su prueba dice `// E2 → R3` (§3.6).
+**Dónde convergen las dos entradas.** En el diseño, antes de la primera clase. Con historias, la historia, sus criterios y sus reglas se reparten directamente; con casos de uso, el reparto pasa antes por las clases de análisis (Diagrama 25). De ahí en más el recorrido es uno solo: `CargarCliente` en Application, `Cliente` en Domain, la misma prueba del DNI repetido y el mismo ADR-0001. Con la entrada cambia la hoja de la que sale cada pieza, no la pieza. Es lo que dice §3.5: «Hay dos entradas, según cómo escribiste los requisitos (con historias o con casos de uso), y un solo destino: las capas de Clean.» El ejercicio usa las dos a la vez: arriba de `CargarCliente` dice `// CU-01 Cargar un cliente nuevo`, y su prueba dice `// E2 → R3` (§3.6).
 
-**Si elegiste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
+**Si le sumaste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
 
 **Mucho no va al código, y sirve igual.** Las entrevistas, el mapa de interesados, el objetivo y el alcance, el acta y el *baseline* no se vuelven clases: dicen quién valida, qué rol da permisos, qué queda afuera y contra qué versión se prueba. La lista de trabajo y el plan del ciclo tampoco: dicen qué se traslada primero.
 
@@ -4292,17 +4377,17 @@ flowchart TB
 
 **En una línea.** **Trasladar** es asignar cada responsabilidad del análisis a la clase que tiene la información para cumplirla.
 
-Con esto ya podés trasladar una historia. Pero hay un camino ágil y otro del Proceso Unificado, y un error típico: un método por historia en un servicio gordo. Eso es lo que sigue, más a fondo.
+Con esto ya podés trasladar una historia. Pero hay una entrada por historias y otra por casos de uso, y un error típico: un método por historia en un servicio gordo. Eso es lo que sigue, más a fondo.
 
 #### Más a fondo: asignar responsabilidades
 
 **Contexto.** Esta es la pregunta que queda colgada en casi todos los cursos. Tenés H1 con sus criterios E1 a E4 y las reglas R1 a R6, o CU-01 si seguiste el Proceso Unificado. Tenés el esqueleto vacío. ¿A qué clase va cada cosa que escribiste, y qué método la cumple?
 
-**Concepto.** Trasladar es **asignar responsabilidades**: decidir qué clase sabe qué y qué clase hace qué. Hay dos caminos de entrada, según la corriente que elegiste, y un solo destino: las capas de Clean.
+**Concepto.** Trasladar es **asignar responsabilidades**: decidir qué clase sabe qué y qué clase hace qué. Hay dos entradas, según cómo escribiste los requisitos (con historias o con casos de uso), y un solo destino: las capas de Clean.
 
-- **El destino.** Martin distingue las reglas de toda la empresa, que viven en las entidades, de las reglas propias de la aplicación, que viven en los casos de uso [28]. Cada caso de uso es una clase de Application; cada entidad, una clase de Domain que protege sus reglas.
-- **El camino del Proceso Unificado.** El *analysis model* reparte el comportamiento de cada caso de uso entre clases *boundary*, *control* y *entity*, y el diagrama de secuencia baja ese reparto a mensajes entre objetos [66] [94] [72] [73].
-- **El camino ágil.** La historia, sus criterios y sus reglas se trasladan directamente: los criterios se vuelven pruebas antes que código (TDD), y las reglas, métodos de la entidad o validaciones del caso de uso.
+- **El destino.** Martin distingue las reglas de toda la empresa, que viven en las entidades, de las reglas propias de la aplicación, que viven en los casos de uso [28]. Cada caso de uso es una clase de Application; cada entidad, una clase de Domain que protege sus reglas. Ojo con la palabra: Martin llama *use cases* a las clases de Application [28]; en este capítulo, «el caso de uso `CargarCliente`» es esa clase. CU-01 (§1.4) sigue siendo el relato de Jacobson: la clase lo realiza, como el *design model* de §1.3.
+- **La entrada de los casos de uso (Proceso Unificado).** El *analysis model* reparte el comportamiento de cada caso de uso entre clases *boundary*, *control* y *entity*, y el diagrama de secuencia baja ese reparto a mensajes entre objetos [66] [94] [72] [73].
+- **La entrada de las historias (Scrum + XP).** La historia, sus criterios y sus reglas se trasladan directamente: los criterios se vuelven pruebas antes que código (TDD), y las reglas, métodos de la entidad o validaciones del caso de uso.
 
 - **Lo que dice la academia.** Larman llama a esto asignar responsabilidades y lo considera la habilidad central del diseño orientado a objetos. Lo ordena en nueve principios, GRASP [110]. Tres sirven acá (resumen, no cita):
   - ***Information Expert***: cumple una responsabilidad la clase que tiene la información para cumplirla.
@@ -4324,7 +4409,7 @@ Con esto ya podés trasladar una historia. Pero hay un camino ágil y otro del P
 
 </details>
 
-**Análisis: el camino ágil, con H1.** Cada pieza de lo que escribiste tiene un destino:
+**Análisis: la entrada de las historias (Scrum + XP), con H1.** Cada pieza de lo que escribiste tiene un destino:
 
 | Lo que escribiste | Dónde va | Qué forma toma |
 |---|---|---|
@@ -4349,7 +4434,7 @@ Con esto ya podés trasladar una historia. Pero hay un camino ágil y otro del P
 - cada historia tiene su clase de caso de uso, chica y cohesiva, como el *use-case controller* de Larman;
 - los criterios son pruebas, y el «para…» es el orden del *backlog*.
 
-**Análisis: el camino del Proceso Unificado, con CU-01.** Si escribiste casos de uso, el traslado pasa antes por las clases de análisis:
+**Análisis: la entrada de los casos de uso (Proceso Unificado), con CU-01.** Si escribiste casos de uso, el traslado pasa antes por las clases de análisis:
 
 **Las clases de análisis: *boundary*, *control* y *entity*.** Son los estereotipos con que la línea de Jacobson reparte el comportamiento de un caso de uso. Martin cita esta propuesta, BCE, como una de las fuentes de Clean [28]. La guía de RUP las define así [94]:
 
@@ -6707,6 +6792,8 @@ flowchart LR
    └─ AppDbContextModelSnapshot.cs              foto del modelo actual
    ```
 
+   (Ilustrativo: los nombres son los del ejemplo 1 de más abajo, que parte de una versión de Cliente sin email.)
+
    El snapshot es la referencia para la próxima migración: se usa *"to determine what changed when adding the next migration"* («para determinar qué cambió al agregar la próxima *migration*») [39].
 
 3. **Revisar la migración antes del commit.**
@@ -7082,7 +7169,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 26. S. Ghemawat, R. Grandl, S. Petrovic, M. Whittaker, P. Patel, I. Posva y A. Vahdat, "Towards Modern Development of Cloud Applications", HotOS '23, 2023. https://researchr.org/publication/GhemawatGPWPPV23 · PDF: https://pages.cs.wisc.edu/~rgrandl/papers/ms.pdf
 27. Melvin E. Conway, "How Do Committees Invent?", *Datamation*, abril de 1968.
 
-*Referencias agregadas con la sección 0 y las migraciones. Se numeran a continuación para no renumerar las anteriores.*
+*Referencias agregadas en una versión anterior del documento: las de historias, casos de uso y arquitectura ([28] a [37], hoy citadas en los capítulos 1 a 3) y las de persistencia con EF Core ([38] a [58], capítulo 5). Se numeran a continuación para no renumerar las anteriores.*
 
 28. Robert C. Martin, "The Clean Architecture", 13 de agosto de 2012. https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html
 29. Ivar Jacobson et al., *Object-Oriented Software Engineering: A Use Case Driven Approach*, Addison-Wesley, 1992.
@@ -7135,7 +7222,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 73. Donald Bell, "Explore the UML sequence diagram", IBM Developer, revisado en 2023. https://developer.ibm.com/articles/the-sequence-diagram/
 74. Barry Boehm y Richard Turner, *Balancing Agility and Discipline: A Guide for the Perplexed*, Addison-Wesley, 2003.
 
-*Referencias agregadas con F3.*
+*Referencias agregadas con la antigua sección F3 de la v0.13 (hoy §3.8).*
 
 75. Microsoft, "Chapter 3: Architectural Patterns and Styles", en *Microsoft Application Architecture Guide* (patterns & practices). https://learn.microsoft.com/en-us/previous-versions/msp-n-p/ee658117(v=pandp.10)
 76. Microsoft, "Architectural principles", en *Architect Modern Web Applications with ASP.NET Core and Azure*. https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles
@@ -7150,7 +7237,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 85. Microsoft, "Designing a microservice domain model", en el mismo libro que [3]. https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model
 86. Microsoft, "Designing the infrastructure persistence layer", en el mismo libro que [3]. https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design
 
-*Referencias agregadas con F0.*
+*Referencias agregadas con la antigua sección F0 de la v0.13 (hoy capítulos 1 y 3).*
 
 87. Alistair Cockburn, "The Hexagonal (Ports & Adapters) Architecture", HaT Technical Report 2005.02, 4 de septiembre de 2005 (v 0.9). https://alistair.cockburn.us/hexagonal-architecture/
 88. Jeffrey Palermo, "The Onion Architecture: part 1", 29 de julio de 2008. https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/
@@ -7170,7 +7257,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 96. Winston W. Royce, "Managing the Development of Large Software Systems", *Proceedings, IEEE WESCON*, agosto de 1970, pp. 1–9. Copia: https://www.praxisframework.org/files/royce1970.pdf
 97. "Principles behind the Agile Manifesto". https://agilemanifesto.org/principles.html
 
-*Referencias agregadas con «Del pedido del cliente al requisito» (§1.3).*
+*Referencias agregadas con la distinción entre necesidad, solución y requisito (hoy §1.2) y con el Example Mapping (§1.3 y §1.4).*
 
 98. Julian Sammy, "Needs and Solutions, Requirements and Designs", IIBA, 1 de enero de 2013. https://www.iiba.org/professional-development/knowledge-centre/articles/needs-and-solutions/
 99. IIBA, glosario de la *BABOK Guide*. https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/glossary/
@@ -7224,7 +7311,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 Las citas de [28], [30]–[35] y [37]–[42] también se contrastaron con la página original el 22/12/2026. De [36] se confirmaron la editorial, la fecha y los capítulos en la ficha de InformIT. [29] se cita por la mención que hace [28].
 
-Las citas de [43]–[56] y [58] (sección F2) se contrastaron con la página original el 22/12/2026. [57] se cita por referencia bibliográfica.
+Las citas de [43]–[56] y [58] (antigua sección F2, hoy capítulo 5) se contrastaron con la página original el 22/12/2026. [57] se cita por referencia bibliográfica.
 
 Las citas de [59]–[74] (sección de corrientes, hoy §1.3) se contrastaron el 22/12/2026:
 - Con la página original: [59]–[65], [67], [68], [70]–[73].
@@ -7234,9 +7321,9 @@ Las citas de [59]–[74] (sección de corrientes, hoy §1.3) se contrastaron el 
 - [74] se cita por referencia bibliográfica: la página de la editorial devolvió 403, y los nombres «agile» y «plan-driven» se tomaron de la descripción del libro que muestran los buscadores.
 - La página del OMG sobre UML también devolvió 403. Por eso los datos de UML (origen, 1997, versión 2.5.1) se citan por [67].
 
-Las citas de F3 ([75]–[86] y las nuevas de [2] y [28]) se contrastaron con la página original el 22/12/2026. La página de Oracle sobre el patrón DAO (*Core J2EE Patterns*) devolvió 403: por eso el DAO se describe con [84] y [86].
+Las citas de la antigua sección F3 (hoy §3.8) ([75]–[86] y las nuevas de [2] y [28]) se contrastaron con la página original el 22/12/2026. La página de Oracle sobre el patrón DAO (*Core J2EE Patterns*) devolvió 403: por eso el DAO se describe con [84] y [86].
 
-Las citas de F0 se contrastaron el 22/12/2026:
+Las citas de la antigua sección F0 (hoy capítulos 1 y 3) se contrastaron el 22/12/2026:
 - Con la página original: [87]–[93] y las nuevas de [28] y [64].
 - [94], con la copia de la guía de RUP alojada por ISCTE-IUL.
 - [95], con la página original.
@@ -7244,7 +7331,7 @@ Las citas de F0 se contrastaron el 22/12/2026:
 - La nomenclatura del UP (§1.3) y las citas sobre los planes (§1.3), con el artículo [66].
 - No se pudieron abrir: la página de Ivar Jacobson (403), las de IBM sobre estereotipos de análisis (vacía o 404), los artículos de Boehm de 2002 y de Boehm y Turner de 2003 (403 y error de DNS) y la del *Agile Unified Process* (verificación de navegador). Por eso §1.3 no afirma cómo clasifican Boehm y Turner al UP.
 
-Las citas de «Del pedido del cliente al requisito» (§1.3) se contrastaron así:
+Las citas de la distinción entre necesidad, solución y requisito (hoy §1.2) y del Example Mapping (§1.3 y §1.4) se contrastaron así:
 - [98] y [99], con la página original, el 22/12/2026. De [99] se verificó sólo la entrada «need»: la de «requirement» no se pudo leer completa.
 - [100], el 26/12/2026, con la vista previa pública de la norma, leída como texto del PDF. La vista previa trae la cláusula 3 hasta la entrada 3.1.34; *user* (3.1.35) y la siguiente quedan afuera y no se citan. En las citas se omitieron las remisiones a otras entradas, como «(3.1.7)». En 3.1.31 (*supplier*), el PDF desplaza una línea del texto; la cita la reordena.
 - [101], el 26/12/2026, con la versión wiki del capítulo. Se buscó una frase sobre la dificultad de los usuarios para describir sus tareas; no está en ese texto, y por eso no se cita.
@@ -7360,7 +7447,7 @@ No se abrieron, y por eso no se citan: el artículo «Feature Slices for ASP.NET
 | 39 | Opción C: un solo host | [4.7 Opinión](#47-opinión) |
 | 40 | ¿B o C? | [4.7 Opinión](#47-opinión) |
 | 41 | La persistencia, paso a paso: estás en guardar el modelo | [La persistencia (paso de implementación IM3)](#la-persistencia-paso-de-implementación-im3) |
-| 42 | Modelo de dominio: herencia, composición y asociaciones | [Capítulo 5. Persistencia con Entity Framework Core](#capítulo-5-persistencia-con-entity-framework-core) |
+| 42 | Modelo de dominio: herencia, composición y asociaciones | [La persistencia (paso de implementación IM3)](#la-persistencia-paso-de-implementación-im3) |
 | 43 | Tablas con herencia TPH | [5.4 Estrategias de mapeo de la herencia: TPH, TPT y TPC](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc) |
 | 44 | Recibos con herencia TPT | [5.4 Estrategias de mapeo de la herencia: TPH, TPT y TPC](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc) |
 | 45 | Recibos con herencia TPC | [5.4 Estrategias de mapeo de la herencia: TPH, TPT y TPC](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc) |

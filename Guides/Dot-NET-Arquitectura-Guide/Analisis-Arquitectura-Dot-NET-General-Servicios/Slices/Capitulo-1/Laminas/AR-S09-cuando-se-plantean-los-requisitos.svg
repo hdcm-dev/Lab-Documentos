@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 320 180" font-family="DejaVu Sans">
+<defs>
+<marker id="p-continuo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b2b2b"/></marker>
+<marker id="p-trazos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#236c9c"/></marker>
+<marker id="p-punteado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a6418"/></marker>
+</defs>
+<rect x="0" y="0" width="320" height="180" fill="#ffffff"/>
+<text xml:space="preserve" x="310.00" y="11.50" font-size="3.2" font-weight="bold" text-anchor="end" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09</tspan></text>
+<text xml:space="preserve" x="10.00" y="18.00" font-size="9.0" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-titulo="1"><tspan>Cuándo se plantean los requisitos</tspan></text>
+<text xml:space="preserve" x="10.00" y="26.50" font-size="5.2" text-anchor="start" fill="#5a5a5a" data-titulo="1"><tspan>¿Cómo evoluciona el requisito en cada camino?</tspan></text>
+<line x1="10.0" y1="30" x2="310.0" y2="30" stroke="#2b2b2b" stroke-width="0.3"/>
+<polyline points="64,149.5 306,149.5" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="tiempo"/>
+<polyline points="168.00,49.00 174.00,49.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="cas1-cas2"/>
+<polyline points="240.00,49.00 246.00,49.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="cas2-cas3"/>
+<polyline points="278.00,62.00 278.00,66.00 116.00,66.00 116.00,62.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="cas-vuelta"/>
+<rect x="166.48" y="62.93" width="61.05" height="6.14" fill="#ffffff" data-fondo="cas-vuelta"/>
+<text xml:space="preserve" x="197.00" y="67.37" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="cas-vuelta"><tspan>si cambian, se vuelve al origen</tspan></text>
+<polyline points="126.67,87.00 132.67,87.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="up1-up2"/>
+<polyline points="195.34,87.00 201.33,87.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="up2-up3"/>
+<polyline points="264.00,87.00 270.00,87.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="up3-up4"/>
+<polyline points="290.00,100.00 290.00,104.00 95.34,104.00 95.34,100.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="up-vuelta"/>
+<rect x="147.19" y="100.93" width="90.96" height="6.14" fill="#ffffff" data-fondo="up-vuelta"/>
+<text xml:space="preserve" x="192.67" y="105.37" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="up-vuelta"><tspan>si cambian, se refinan en la iteración siguiente</tspan></text>
+<polyline points="108.40,125.00 114.40,125.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="agil1-agil2"/>
+<polyline points="158.80,125.00 164.80,125.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="agil2-agil3"/>
+<polyline points="209.20,125.00 215.20,125.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="agil3-agil4"/>
+<polyline points="259.60,125.00 265.60,125.00" fill="none" stroke="#2b2b2b" stroke-width="0.5" marker-end="url(#p-continuo)" data-con="agil4-agil5"/>
+<polyline points="287.80,138.00 287.80,142.00 86.20,142.00 86.20,138.00" fill="none" stroke="#8a6418" stroke-width="0.5" stroke-dasharray="0.6 1.0" marker-end="url(#p-punteado)" data-con="agil-vuelta"/>
+<rect x="155.19" y="138.93" width="63.62" height="6.14" fill="#ffffff" data-fondo="agil-vuelta"/>
+<text xml:space="preserve" x="187.00" y="143.37" font-size="3.8" text-anchor="middle" fill="#8a6418" data-insignia="agil-vuelta"><tspan>la regla nueva vuelve al</tspan><tspan font-style="italic"> backlog</tspan></text>
+<rect x="10" y="36" width="50" height="26" rx="1.6" fill="#f6f6f3" stroke="#2b2b2b" stroke-width="0.35" data-caja="cas-camino"/>
+<text xml:space="preserve" x="11.60" y="47.90" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="cas-camino"><tspan>Cascada</tspan></text>
+<text xml:space="preserve" x="11.60" y="53.35" font-size="3.4" text-anchor="start" fill="#2b2b2b" data-en="cas-camino"><tspan>unidad: la especificación</tspan></text>
+<rect x="64" y="36" width="104" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="cas1"/>
+<text xml:space="preserve" x="65.30" y="45.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="cas1"><tspan>Al principio</tspan></text>
+<text xml:space="preserve" x="65.30" y="50.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="cas1"><tspan>todos, enteros, antes de diseñar</tspan></text>
+<text xml:space="preserve" x="65.30" y="55.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="cas1"><tspan>Ej.: los cuatro casos de uso y R1 a R6</tspan></text>
+<rect x="174" y="36" width="66" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="cas2"/>
+<text xml:space="preserve" x="175.30" y="50.37" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="cas2"><tspan>Diseño y código</tspan></text>
+<rect x="246" y="36" width="64.0" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="cas3"/>
+<text xml:space="preserve" x="247.30" y="47.82" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="cas3"><tspan>Prueba</tspan></text>
+<text xml:space="preserve" x="247.30" y="53.06" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="cas3"><tspan>la confirmación, al final</tspan></text>
+<rect x="10" y="74" width="50" height="26" rx="1.6" fill="#ecece8" stroke="#2b2b2b" stroke-width="0.35" data-caja="up-camino"/>
+<text xml:space="preserve" x="11.60" y="85.90" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up-camino"><tspan>Proceso Unificado</tspan></text>
+<text xml:space="preserve" x="11.60" y="91.35" font-size="3.4" text-anchor="start" fill="#2b2b2b" data-en="up-camino"><tspan>unidad: el caso de uso</tspan></text>
+<rect x="64" y="74" width="62.67" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="up1"/>
+<text xml:space="preserve" x="65.30" y="83.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up1"><tspan font-style="italic">Inception</tspan></text>
+<text xml:space="preserve" x="65.30" y="88.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="up1"><tspan>los críticos</tspan></text>
+<text xml:space="preserve" x="65.30" y="93.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="up1"><tspan>Ej.: aparece CU-01</tspan></text>
+<rect x="132.67" y="74" width="62.67" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="up2"/>
+<text xml:space="preserve" x="133.97" y="83.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up2"><tspan font-style="italic">Elaboration</tspan></text>
+<text xml:space="preserve" x="133.97" y="88.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="up2"><tspan>la mayoría, en detalle</tspan></text>
+<text xml:space="preserve" x="133.97" y="93.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="up2"><tspan>Ej.: CU-01, con extensiones 2a y 3a</tspan></text>
+<rect x="201.33" y="74" width="62.67" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="up3"/>
+<text xml:space="preserve" x="202.63" y="81.26" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up3"><tspan font-style="italic">Construction</tspan></text>
+<text xml:space="preserve" x="202.63" y="86.50" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="up3"><tspan>en su iteración, se detalla y se</tspan></text>
+<text xml:space="preserve" x="202.63" y="90.79" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="up3"><tspan>prueba</tspan></text>
+<text xml:space="preserve" x="202.63" y="95.68" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="up3"><tspan>Ej.: CU-01, en el</tspan><tspan font-style="italic"> test model</tspan></text>
+<rect x="270.0" y="74" width="40" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="up4"/>
+<text xml:space="preserve" x="271.30" y="88.37" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="up4"><tspan font-style="italic">Transition</tspan></text>
+<rect x="10" y="112" width="50" height="26" rx="1.6" fill="#e8e8e3" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil-camino"/>
+<text xml:space="preserve" x="11.60" y="123.90" font-size="4.2" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil-camino"><tspan>Ágil</tspan></text>
+<text xml:space="preserve" x="11.60" y="129.35" font-size="3.4" text-anchor="start" fill="#2b2b2b" data-en="agil-camino"><tspan>unidad: la historia</tspan></text>
+<rect x="64" y="112" width="44.4" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil1"/>
+<text xml:space="preserve" x="65.30" y="121.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil1"><tspan font-style="italic">Backlog</tspan></text>
+<text xml:space="preserve" x="65.30" y="126.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="agil1"><tspan>desde el principio</tspan></text>
+<text xml:space="preserve" x="65.30" y="131.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="agil1"><tspan>Ej.: H1 está en el</tspan><tspan font-style="italic"> backlog</tspan></text>
+<rect x="114.4" y="112" width="44.4" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil2"/>
+<text xml:space="preserve" x="115.70" y="121.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil2"><tspan>Refinamiento</tspan></text>
+<text xml:space="preserve" x="115.70" y="126.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="agil2"><tspan>justo antes de construir</tspan></text>
+<text xml:space="preserve" x="115.70" y="131.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="agil2"><tspan>Ej.: H1 gana E1 a E4</tspan></text>
+<rect x="164.8" y="112" width="44.4" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil3"/>
+<text xml:space="preserve" x="166.10" y="121.41" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil3"><tspan font-style="italic">Sprint Planning</tspan></text>
+<text xml:space="preserve" x="166.10" y="126.64" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="agil3"><tspan>se elige</tspan></text>
+<text xml:space="preserve" x="166.10" y="131.53" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="agil3"><tspan>Ej.: se elige H1</tspan></text>
+<rect x="215.2" y="112" width="44.4" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil4"/>
+<text xml:space="preserve" x="216.50" y="119.39" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil4"><tspan font-style="italic">Sprint</tspan></text>
+<text xml:space="preserve" x="216.50" y="124.63" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="agil4"><tspan>se aclara conversando</tspan></text>
+<text xml:space="preserve" x="216.50" y="129.52" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="agil4"><tspan>Ej.: aparece una regla</tspan></text>
+<text xml:space="preserve" x="216.50" y="133.55" font-size="3.1" text-anchor="start" fill="#5a5a5a" data-en="agil4"><tspan>nueva</tspan></text>
+<rect x="265.6" y="112" width="44.4" height="26" rx="1.6" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-caja="agil5"/>
+<text xml:space="preserve" x="266.90" y="123.82" font-size="3.8" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="agil5"><tspan font-style="italic">Sprint Review</tspan></text>
+<text xml:space="preserve" x="266.90" y="129.06" font-size="3.3" text-anchor="start" fill="#2b2b2b" data-en="agil5"><tspan>el</tspan><tspan font-style="italic"> backlog</tspan><tspan> se ajusta</tspan></text>
+<text xml:space="preserve" x="306.00" y="155.50" font-size="3.6" text-anchor="end" fill="#5a5a5a" data-libre="1"><tspan>tiempo</tspan></text>
+<text xml:space="preserve" x="10.00" y="156.00" font-size="4.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>El camino decide cómo escribís los requisitos y cuándo los detallás.</tspan></text>
+<line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
+<text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Ejemplos del ABM del ejercicio (ilustrativo). Punteadas: si los requisitos cambian. Fuente: §1.3, Diagrama 7 y «Ejemplo en el ABM».</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 2914a26dd3f6</tspan></text>
+</svg>

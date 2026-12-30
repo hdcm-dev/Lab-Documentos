@@ -1,0 +1,160 @@
+{
+ "pieza": "AR-S14",
+ "titulo": "Verificar, validar, *baseline*",
+ "pregunta": "¿Está bien escrito? ¿Es lo que necesitan?",
+ "seccion": "§1.7",
+ "documento": "../../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.24",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "29/12/2026",
+ "leyenda": "Esquemática: el Diagrama 12 del documento, resumido. Fuente: §1.7 del documento.",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "necesidad",
+   "x": 10,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z4",
+   "anchor": "middle",
+   "titulo": "Necesidad",
+   "fuente": "N[\"Necesidad<br/>problema u oportunidad\"]"
+  },
+  {
+   "tipo": "caja",
+   "id": "conversacion",
+   "x": 61.2,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z4",
+   "anchor": "middle",
+   "titulo": "Conversación",
+   "tam_titulo": 4.4,
+   "fuente": "C[\"Conversación<br/>"
+  },
+  {
+   "tipo": "caja",
+   "id": "requisito",
+   "x": 112.4,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z1",
+   "anchor": "middle",
+   "titulo": "Requisito",
+   "fuente": "R[\"Requisito<br/>"
+  },
+  {
+   "tipo": "caja",
+   "id": "verificacion",
+   "n": 1,
+   "x": 163.6,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z3",
+   "marca": "resaltada",
+   "anchor": "middle",
+   "tam_titulo": 4.4,
+   "tam": 4.0,
+   "titulo": "Verificación",
+   "texto": "¿está bien formado?",
+   "fuente": "VE[\"Verificación<br/>¿está bien formado?\"]"
+  },
+  {
+   "tipo": "caja",
+   "id": "validacion",
+   "n": 2,
+   "x": 214.8,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z3",
+   "marca": "resaltada",
+   "anchor": "middle",
+   "tam_titulo": 4.4,
+   "tam": 4.0,
+   "titulo": "Validación",
+   "texto": "¿es lo que necesitan?",
+   "fuente": "VA[\"Validación<br/>¿es lo que necesitan<br/>los stakeholders?\"]"
+  },
+  {
+   "tipo": "caja",
+   "id": "baseline",
+   "n": 3,
+   "x": 266,
+   "y": 44,
+   "w": 44,
+   "h": 40,
+   "zona": "Z6",
+   "anchor": "middle",
+   "tam_titulo": 4.4,
+   "tam": 4.0,
+   "titulo": "*Baseline*",
+   "texto": "lo aprobado, fechado",
+   "fuente": "A[\"El acta: lo aprobado,<br/>fechado (el baseline)\"]"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "necesidad",
+   "hasta": "conversacion"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "conversacion",
+   "hasta": "requisito"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "requisito",
+   "hasta": "verificacion"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "verificacion",
+   "hasta": "validacion"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "validacion",
+   "hasta": "baseline"
+  },
+  {
+   "tipo": "flecha",
+   "id": "falta",
+   "puntos": [
+    [
+     236.8,
+     84
+    ],
+    [
+     236.8,
+     98
+    ],
+    [
+     83.2,
+     98
+    ],
+    [
+     83.2,
+     84
+    ]
+   ],
+   "trazo": "punteado",
+   "rotulo": "falta algo",
+   "ancho_rotulo": 40,
+   "fuente": "VA -->|\"falta algo\"| C"
+  },
+  {
+   "tipo": "texto",
+   "x": 10,
+   "y": 122,
+   "w": 300,
+   "tam": 4.8,
+   "texto": "*Validar*: confirmar con quien lo va a usar que lo escrito es lo que necesita. *Verificar*: confirmar que está bien escrito.",
+   "fuente": "**Validar** es confirmar con quien lo va a usar que lo escrito es lo que necesita; **verificar** es confirmar que está bien escrito."
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "pieza": "AR-S01",
+ "titulo": "Mapa del capítulo 1",
+ "pregunta": "¿Qué pasos tiene el análisis?",
+ "seccion": "cap. 1",
+ "documento": "../../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.24",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "29/12/2026",
+ "leyenda": "Esquemática: la zona de análisis de AR-S00, ampliada. Fuente: la apertura del capítulo 1 y §I.3 del documento.",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "venis",
+   "x": 10,
+   "y": 72,
+   "w": 62,
+   "h": 36,
+   "zona": "Z4",
+   "titulo": "Venís de",
+   "texto": "el encargo de la gerente",
+   "fuente": "> **Venís de:** el encargo de la gerente (§I.2)."
+  },
+  {
+   "tipo": "caja",
+   "id": "zona",
+   "x": 84,
+   "y": 35,
+   "w": 152,
+   "h": 123,
+   "zona": "Z1",
+   "marca": "resaltada",
+   "alinear": "arriba",
+   "tam_titulo": 4.4,
+   "titulo": "Estás acá: análisis, capítulo 1",
+   "fuente": "> **Estás acá:** la zona de análisis del mapa (Diagrama 1, §I.3), pasos de análisis (AN1 a AN7).",
+   "capa": "fondo"
+  },
+  {
+   "tipo": "caja",
+   "id": "vas",
+   "x": 248,
+   "y": 62,
+   "w": 62,
+   "h": 56,
+   "zona": "Z2",
+   "titulo": "Vas a",
+   "texto": "entregarle al capítulo 2: historias, reglas, requisitos que pesan, validación",
+   "fuente": "> **Vas a:** entregarle al capítulo 2 las historias con sus criterios, las reglas del negocio, los requisitos que pesan en la arquitectura y la validación del cliente."
+  },
+  {
+   "tipo": "flecha",
+   "desde": "venis",
+   "hasta": "zona"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "zona",
+   "hasta": "vas"
+  },
+  {
+   "tipo": "caja",
+   "id": "an1",
+   "x": 98,
+   "y": 47.0,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN1 Escuchar",
+   "fuente": "| AN1 Escuchar | Identificar a los interesados"
+  },
+  {
+   "tipo": "caja",
+   "id": "an2",
+   "x": 98,
+   "y": 62.4,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN2 Separar"
+  },
+  {
+   "tipo": "caja",
+   "id": "an3",
+   "x": 98,
+   "y": 77.8,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN3 Elegir el camino"
+  },
+  {
+   "tipo": "caja",
+   "id": "an4",
+   "x": 98,
+   "y": 93.2,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN4 Escribir"
+  },
+  {
+   "tipo": "caja",
+   "id": "an5",
+   "x": 98,
+   "y": 108.6,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN5 Reglas"
+  },
+  {
+   "tipo": "caja",
+   "id": "an6",
+   "x": 98,
+   "y": 124.0,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN6 Arquitectura"
+  },
+  {
+   "tipo": "caja",
+   "id": "an7",
+   "x": 98,
+   "y": 139.4,
+   "w": 124,
+   "h": 12,
+   "zona": "blanco",
+   "tam_titulo": 4.2,
+   "titulo": "AN7 Validar"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an1",
+   "hasta": "an2"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an2",
+   "hasta": "an3"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an3",
+   "hasta": "an4"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an4",
+   "hasta": "an5"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an5",
+   "hasta": "an6"
+  },
+  {
+   "tipo": "flecha",
+   "desde": "an6",
+   "hasta": "an7"
+  }
+ ]
+}

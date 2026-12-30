@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.24 · 29/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.26 · 30/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -184,13 +184,13 @@ git add -A; git commit -m "Andamiaje: el árbol de la carpeta del análisis"
 
 git no guarda carpetas vacías: cada carpeta aparece en el repositorio cuando tiene su primer archivo. La solución y sus proyectos (`Distribuidora.sln` y `src/`) se crean en el capítulo 3 (§3.4).
 
-**Según el camino.** El camino que elegiste en el paso 3 (§1.3) cambia una parte del árbol, no todo:
+**Según el camino.** El camino que elegiste en el paso 3 (§1.3), y si le sumaste el *spec*, cambian una parte del árbol, no todo:
 
-| Camino | Qué cambia en el árbol |
+| Camino, o lo que se le suma | Qué cambia en el árbol |
 |---|---|
 | Scrum + XP | Nada: es el árbol de arriba |
 | Proceso Unificado | `04-historias/` pasa a ser `04-casos-de-uso/`, con un archivo por caso de uso (`CU-01-cargar-cliente.md`: el escenario principal y sus extensiones). En `proceso/`, el backlog y los *sprints* se reemplazan por `plan-de-fases.md` y una carpeta `iteraciones/`, con un plan por iteración (§2.5). Se suma `docs/modelo/`, para los diagramas UML del modelo de análisis |
-| *Spec* con GitHub Spec Kit | Spec Kit agrega sus propias carpetas, que crean sus comandos: `.specify/memory/constitution.md`, con los principios del proyecto, y una carpeta por funcionalidad, `specs/001-cargar-cliente/`, con `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` y `tasks.md` [108]. Cada `spec.md` se escribe con las historias y las fichas de la carpeta del análisis (§2.4) |
+| Con el *spec* (GitHub Spec Kit), sumado a un camino iterativo | Spec Kit agrega sus propias carpetas, que crean sus comandos: `.specify/memory/constitution.md`, con los principios del proyecto, y una carpeta por funcionalidad, `specs/001-cargar-cliente/`, con `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` y `tasks.md` [108]. Cada `spec.md` se escribe con las historias y las fichas de la carpeta del análisis (§2.4) |
 | Cascada | En lugar de `04-historias/`, una carpeta `docs/requisitos/` con los documentos de la norma (§1.8: requisitos del negocio, de los interesados, del sistema y del software), que se aprueban juntos antes de pasar al diseño. Después, `docs/diseno/`. En `proceso/`, un plan por fases en lugar del backlog |
 
 **Lo que queda igual en todos los caminos:** la carpeta del análisis de los pasos 1, 2, 3, 5, 6 y 7, las decisiones (ADR), el código y las pruebas. Es lo que dice el paso 3: el camino cambia la forma de lo que se escribe y cuándo se detalla, no la necesidad, ni las reglas, ni la validación.
@@ -754,9 +754,9 @@ CIERRE DEL PASO: ESCUCHAR (AN1)                         Hoja ____   Fecha: _____
 Qué se sabe:   ___________________________________________________________________
                (ej.: quiénes son los interesados, mapa versión 3; cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18))
 Qué no:        ___________________________________________________________________
-               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema; P10 y P12, que siguen abiertas)
+               (ej.: P5, cuántos clientes y pedidos por mes; P9, quién mantiene el sistema; P10, P11 y P12, que siguen abiertas)
 Qué sigue:     ___________________________________________________________________
-               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7; P10 y P12 siguen abiertas)
+               (ej.: el paso 2 con las hojas de entrevista; P5 y P9 a la validación, §1.7; P11 al paso 4, §1.4; P10 y P12 siguen abiertas)
 Revisó:        ____________________________  (ej.: la gerente, que confirmó el alcance)
 ```
 
@@ -767,10 +767,11 @@ Hoja 20 · 13/3                Cierre del paso: escuchar (AN1)
 
 Qué se sabe:   quiénes son los interesados (mapa, versión 3); cómo se trabaja hoy; el objetivo y el alcance, versión 2 (hoja 18)
 Qué no:        P5 (cuántos clientes y cuántos pedidos por mes), P9 (quién mantiene el servidor),
-               P10 (quién entra al sistema, el comercio o una persona del comercio) y P12 (por qué
+               P10 (quién entra al sistema, el comercio o una persona del comercio),
+               P11 (desde qué monto paga el impuesto el minorista) y P12 (por qué
                5 de 22 clientes no cargarían la dirección de su comercio)
 Qué sigue:     el paso 2 (§1.2), con las hojas de entrevista; P5 y P9 se llevan a la validación con el cliente (§1.7),
-               donde se anota quién las trae; P10 y P12 siguen abiertas
+               donde se anota quién las trae; P11 se lleva al paso 4 (§1.4), para preguntarla al escribir las historias; P10 y P12 siguen abiertas
 ```
 
 ## F9 Ficha de requisito (paso de análisis AN2, §1.2)
@@ -826,8 +827,9 @@ Sale de:         hoja ____ / hoja ____   (ej.: el cierre del paso 1; la respuest
 El cliente revisa cada: __________       (ej.: dos semanas)
 El alcance está:  [ ] abierto  [ ] cerrado por acuerdo       Fecha fija: ____________
 El equipo sabe:  ___________________________________________ (ej.: nada todavía: es nuevo)
-Opciones:        [ ] Scrum + XP  [ ] Proceso Unificado  [ ] cascada  [ ] spec con IA
+Opciones:        [ ] Scrum + XP  [ ] Proceso Unificado  [ ] cascada
 Camino elegido:  ___________________________________________________________________
+Con el spec:     [ ] sí, por funcionalidad, con un camino iterativo (§2.4)  [ ] no
 Por qué:         ___________________________________________________________________
 Consecuencias:   ___________________________________________________________________
                  (ej.: historias con criterios; casos de uso sólo donde la interacción es compleja)
@@ -840,9 +842,10 @@ Qué la cambia:   ______________________________________________________________
 ```text
 Hoja 25 · 18/3                Decisión del camino
 
-Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
-Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
+Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10, P11 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
+Opciones:       Scrum + XP · Proceso Unificado · cascada
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  historias con criterios; el detalle, justo antes de construir; casos de uso sólo donde la interacción es compleja (la carga, CU-01)
 Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el alcance
@@ -852,15 +855,16 @@ Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el
 
 ```text
 HISTORIA H____                                          Hoja ____   Fecha: ________
+Versión: ____   Reemplaza a la hoja: ____   Incorpora los cambios: C____  (ej.: H7, versión 1: ninguna)
 
-Como:        ____________________________  (ej.: administrador)
+Como:        ____________________________  (ej.: persona de administración)
 Quiero:      ____________________________  (ej.: cargar un cliente nuevo con su DNI, nombre, teléfono y email)
-Para:        ____________________________  (ej.: que pueda ingresar al portal)
-Sale de:     ficha de requisito n.º ____ / hoja ____
+Para:        ____________________________  (ej.: que pueda pedir por internet)
+Sale de:     ficha de requisito n.º ____ / hoja ____ / cambio C____  (ej.: H7 sale del cambio C1)
 Criterios:   Dado ______________ Cuando ______________ Entonces ______________
              (ej.: dado un DNI que ya existe, cuando lo cargo, entonces el sistema lo rechaza)
              Dado ______________ Cuando ______________ Entonces ______________
-Escritos con: _____________________ el ________   (ej.: el administrador, el 20/3)
+Escritos con: _____________________ el ________   (ej.: administración, el 20/3)
 Reglas:      R____ R____ RF____      Tarjetas rojas → P____ P____
 ```
 
@@ -1095,6 +1099,8 @@ C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance
                       ____________________________________________________________
                       (ej.: que los clientes carguen ellos mismos su dirección)
        Lo propone: ______________ en la hoja ____   Por qué: «____________________»
+       Datos:      hoja ____, hoja ____
+                   (ej.: la encuesta que lo pone a prueba; un documento del negocio)
        Impacto:    ____________________________________________________________
                    (ej.: qué hojas, historias, reglas o plazos toca)
        Decide: ______________   [ ] aprobado  [ ] rechazado  [ ] pendiente   el ______
@@ -1103,6 +1109,7 @@ C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance
                    (ej.: el objetivo y el alcance; la ficha o la historia; el índice)
 C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance  [ ] requisito: ______________
        Lo propone: ______________ en la hoja ____   Por qué: «____________________»
+       Datos:      hoja ____
        Impacto:    ____________________________________________________________
        Decide: ______________   [ ] aprobado  [ ] rechazado  [ ] pendiente   el ______
        Al aprobarse se actualizan: hoja ____, hoja ____
@@ -1117,6 +1124,7 @@ Hoja 16 · abierta el 9/3      Registro de cambios del análisis
 
 C1   9/3   Alcance: que los clientes carguen ellos mismos la dirección de su comercio
            Lo propone: administración (hoja 8, entrevista 2, el 6/3): «cada vez que un cliente se muda, nos llama para que se la cambiemos»
+           Datos: hoja 11, la encuesta Q01, cerrada el 9/3: 15 de 22 la cargarían
            Impacto: una función más en el alcance; administración deja de cambiar direcciones a mano
            Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
            Al aprobarse se actualizan: hoja 18 (objetivo y alcance, versión 2) e índice (hoja 2)
@@ -1183,8 +1191,8 @@ Preguntas:       P____ P____
 
 ```text
 LISTA DE TRABAJO · versión ___   Reemplaza a: ___        Hoja ____   Fecha: ________
-Objetivo del producto: _______________________________________________________________
-                       (ej.: que la distribuidora deje de perder días con las planillas)
+Meta del producto: ___________________________________________________________________
+                   (ej.: que la distribuidora deje de perder días con las planillas)
 La ordena:   ______________   (ej.: la gerente)
 
 Orden  Ítem                          Tipo        Sale de          Por qué en este lugar
@@ -1192,7 +1200,7 @@ _____  ___________________________   _________   ______________   ______________
 (ej.:
   1    H1 Cargar un cliente nuevo    funcional   acta, hoja 35    sin clientes no hay nada que probar
   6    T1 Cola de trabajos           técnico     ASR, hoja 32     hace posible el requisito de H5
- 10    Aviso por correo: planilla    funcional   C3               el pedido nuevo del acta, aprobado por la gerente)
+  —    Aviso por correo: planilla    funcional   C3 y su ficha    todavía no entra: el acta del 27/3 lo manda al paso 2; se ordena cuando la gerente lo apruebe)
 _____  ___________________________   _________   ______________   ______________________________
 Cambios de orden: ______________________________________ (quién, cuándo y por qué)
 ```
@@ -1202,7 +1210,7 @@ Cambios de orden: ______________________________________ (quién, cuándo y por 
 ```text
 Hoja 36 · 30/3          Lista de trabajo, versión 1 (la ordenó la gerente)
 
-Product Goal: que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
+Meta del producto (Product Goal): que la distribuidora deje de perder días con las planillas: pedidos por internet y la facturación del mes sin carga a mano
 
 Orden  Ítem                                            Tipo        Por qué en este lugar
   1    H1 Cargar un cliente nuevo                      Funcional   Sin clientes cargados no hay nada que probar
@@ -1240,10 +1248,10 @@ Hoja 37 · 31/3          Plan del ciclo 1 (del 31/3 al 13/4)
 Sprint Goal: administración puede cargar clientes y verlos en una lista
 
 H1 Cargar un cliente nuevo
-  [ ] Crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4)
+  [ ] Crear la solución con los proyectos que fije el ADR-0001 (§3.3 y §3.4)
   [ ] Pruebas de E1 a E4, que fallan (§3.6)
   [ ] Entidad Cliente con R1 y R2
-  [ ] Caso de uso CargarCliente con R3, y el puerto IClienteRepositorio
+  [ ] La carga de un cliente (CargarCliente) con R3, y el acceso a los clientes, con la estructura que fije el ADR-0001
   [ ] Repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5)
   [ ] Endpoint POST /api/v1/clientes, sólo para administración (R6)
   [ ] Componente Clientes.razor: cargar y listar clientes
@@ -1251,7 +1259,7 @@ H4 Ver la lista de clientes
   [ ] Caso de uso ListarClientes y su prueba
   [ ] Endpoint GET /api/v1/clientes
 
-Definition of Done
+Definición de terminado
   - los criterios de la historia son pruebas automáticas y pasan
   - el código está integrado en la rama principal y compila
   - la migración se aplica sobre una base vacía sin errores

@@ -2,6 +2,17 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: el documento principal en PDF)
+
+El PO pidió: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-General.md` asi tengo el markdown y el pdf».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **`Analisis-Arquitectura-Dot-NET-General.pdf`:** el documento v0.24 en A4, con 178 páginas. Tiene el índice y los 259 enlaces internos navegables, los 46 diagramas dibujados, y los enlaces a otros archivos del repositorio llevan a GitHub.
+- **`Slices/Generadores/exportar_documento_pdf.py`:** el generador que lo regenera en cada versión. Usa markdown-it-py, Mermaid 11.4.1 (versión fija, comprobada por huella) y chromium.
+
 ## 2026-12-30 (análisis de arquitectura .NET: `Slices/` ordenado por capítulo y las fuentes de las presentaciones en `Design-Canvas/`)
 
 El PO pidió ordenar la carpeta: «que mal estructurada las carpetas en [...] Slices te quedo Capitulo-1 y luego Presentacion-Captitulo-2 y Presentacion-Captitulo-4 Presentacion-Captitulo-5 podes ordenar eso un poquito?». El contenido no cambia: es una mudanza.

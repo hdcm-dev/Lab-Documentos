@@ -2,6 +2,32 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.26: Spec Kit, del análisis al spec)
+
+El PO, sobre la lámina de los tres caminos: «el spec del kit github establece alguna metologia, es una variante de todos estos? que dicen ellos o se combinan con alguna de estas tecnicas, hay definición con el requisito con respecto al concepto del spec?». Después: «a mi me cuesta un monton que aprtes del analisis absorve, cuales son sus insumos y su estructura, como llego al spec, mi problema hoy».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.3, «¿Y el spec?» (Opinión):**
+  - el Diagrama 4 y la hoja de decisión lo ofrecen como una opción más;
+  - el *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit, su herramienta; los caminos ordenan el trabajo del equipo en el tiempo;
+  - por eso también se puede combinar con un camino iterativo, una vez por funcionalidad; con la cascada choca;
+  - se combina con BDD, con Example Mapping y con el registro de decisiones (§3.3);
+  - al repositorio le suma sus carpetas, con `research.md` (Anexo D).
+- **§2.4, «Requisito y spec»:**
+  - la norma define el requisito (3.1.19) y cuatro especificaciones, una por nivel;
+  - el spec es la colección de requisitos de una funcionalidad, entre la especificación del *stakeholder* y la del software (Opinión).
+- **§2.4, «Cómo llegás al spec de una funcionalidad» (Opinión), en cuatro pasos:** elegís la funcionalidad, juntás sus hojas, llenás la plantilla sin tecnología, y lo que falta no se inventa.
+- **Presentación del capítulo 1:**
+  - **AR-S16** suma una franja con una cadena spec → código por historia, adentro de cada ciclo;
+  - **AR-S17** suma qué archivos agrega Spec Kit;
+  - **AR-S19,** «El spec no se inventa: absorbe las hojas del análisis», muestra cada insumo con su hoja (27, 30, 32 y 6) y su sección del spec;
+  - **AR-S19b,** «Cómo llegás al spec de una funcionalidad», trae los cuatro pasos y el spec de H1.
+- **Verificación:** dos pasadas completas, cada una con un verificador y un refutador en Opus. La primera confirmó 9 hallazgos; entre ellos, que la norma define cuatro especificaciones y no una, y que el spec se elige junto con un camino. La segunda revisó lo corregido y lo nuevo, y confirmó 12 hallazgos más, todos aplicados salvo uno, que queda para el PO: si el spec es un camino más o se suma a un camino. Hoy el documento lo presenta de las dos formas, sin contradecirse.
+- **Ejemplo de H1 completo:** la formalización suma E3, E4 y FR-004 (R6). El criterio de éxito, que no tenía fuente en la carpeta, pasa a ser una marca *NEEDS CLARIFICATION*.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.26: el mismo proyecto por los tres caminos, y del caso de uso a la historia)
 
 El PO, sobre la lámina de AN3: «no me deja en la cabeza de como avanzaria el proyecto, como estructura, como marco documental [...] yo que conoci algo de procesado unificado me cuesta mucho entender ese concepto de historias, pero teniendo alguna idea de casos de usos, y siquiero partir de ahi para entender la linea del scrum+xp con sus historia no esta eso».

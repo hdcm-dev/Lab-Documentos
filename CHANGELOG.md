@@ -2,6 +2,31 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.27: el plazo del objetivo lo detecta el análisis, y los remanentes)
+
+El pendiente 90, respondido por el PO el 30/12 (aprueba la opción b). El 91, el ejemplo 2 de la migración, queda para la v0.28.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **El plazo del objetivo (pendiente 90):**
+  - la versión 1 del objetivo (4/3) sigue diciendo «desde el cierre de marzo», como lo pidió la gerente;
+  - en la entrevista con contabilidad (hoja 13, 9/3), la respuesta a «¿es posible para marzo?» queda escrita: no, con la razón;
+  - el registro de cambios suma C3: el plazo pasa al cierre de mayo, aprobado el 11/3 con la versión 2 del objetivo;
+  - el aviso por correo, el pedido nuevo del acta, pasa de C3 a C4 en todas sus citas;
+  - la versión 2 «incorpora los cambios C1 y C3», y la razón de H5 en la lista del 30/3 nombra el cierre de mayo;
+  - así el ejercicio muestra lo que el documento anuncia: un plazo que no se puede cumplir, detectado por el análisis;
+  - el porqué del plazo nuevo está en D-70: H5 entra al ciclo 2, que termina el 27/4; el servidor se actualiza los domingos (el 3/5); y el cierre de abril (30/4) queda antes.
+- **§3.9:** H1 lleva el mismo nombre en tres lugares (dos carpetas y un archivo). «En una línea» lo dice igual: la carpeta en Application y, en cada host, su archivo. Lo mismo en las láminas s80 y s82.
+- **§4.5.3:** *sticky sessions* y *backplane* quedan definidos, con cita textual de [18].
+- **Láminas:**
+  - p7 y p10 del capítulo 1, con el registro renumerado;
+  - en s61 del capítulo 3, la caja «para que pueda pedir por internet» deja el amarillo, que en esa lámina marca la acción y los datos.
+- **Póster AR-P00:** sus hojas siguen la numeración del índice F2. `verificar_arp00.py` vuelve a dar 0 fallas (daba 18).
+- **Versión:** el documento y el Anexo D pasan a la v0.27, y el Perfil suma la decisión D-70. Se regeneraron las láminas tocadas, AR-S00 a AR-S15, el póster y el PDF del documento.
+- **Verificación:** dos verificadores en Opus, uno para el 90 con la línea de tiempo y otro para la regresión, con un refutador cada uno. Confirmaron 5 hallazgos, todos aplicados: la frase de §3.9, la leyenda y la nota de s80, la cabecera v0.27 y lo generado sin regenerar. Descartaron 7.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.26: revisión general de coherencia)
 
 El PO: «suma una revisión general para darle coherencia, si surgen correcciones, evalualas y aplicalas».

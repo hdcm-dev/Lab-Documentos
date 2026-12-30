@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.26 · 30/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.27 · 30/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -30,7 +30,7 @@ flowchart TB
         AN4["AN4 Escribir · 20/3<br/>04-historias/ (F11) · hoja 27<br/>cambia: el índice (el estado de las fichas); las preguntas"]
         AN5["AN5 Reglas · 23/3<br/>05-reglas.md (F12) · hoja 30<br/>cambia: las preguntas; el índice"]
         AN6["AN6 Arquitectura · 25/3<br/>06-arquitectura.md (F13) · hoja 32<br/>cambia: el índice; las preguntas de números (P5, P9)"]
-        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el índice (el estado de cada pieza);<br/>las preguntas (P5 y P9, con quién las trae; P10 y P12, abiertas);<br/>el registro (C3); la portada; la etiqueta del baseline"]
+        AN7["AN7 Validar · 27/3, lo aprobado y fechado<br/>07-validacion/ (F14) · hoja 35<br/>cambia: el índice (el estado de cada pieza);<br/>las preguntas (P5 y P9, con quién las trae; P10 y P12, abiertas);<br/>el registro (C4); la portada; la etiqueta del baseline"]
         AN1A --> AN1B --> AN1C --> AN2 --> AN3 --> AN4 --> AN5 --> AN6 --> AN7
     end
 
@@ -499,7 +499,7 @@ Hoja  Fecha  Código  Qué es                                            Estado 
  13   9/3    E03     Entrevista 3: contabilidad                        confirmada                                               —
  14   9/3    —       Descripción del proceso: el cierre de fin de mes  —                                                        —
  15   9/3    D1      Ficha de documento: la planilla de fin de mes     vigente                                                  —
- 16   9/3    —       Registro de cambios del análisis                  vigente: C1 aprobado, C2 rechazado, C3 propuesto         —
+ 16   9/3    —       Registro de cambios del análisis                  vigente: C1 y C3 aprobados, C2 rechazado, C4 propuesto   —
  17   9/3    —       Objetivo y alcance, versión 2, propuesta          reemplazada por la hoja 18                          hoja 7
  18  11/3    —       Objetivo y alcance, versión 2                     fijada en el baseline del 27/3                     hoja 17
  19  …       —       Mapa de interesados, versión 3                    vigente                                            hoja 10
@@ -971,7 +971,7 @@ Se revisó:    el objetivo y el alcance, versión 2 (hoja 18); H1 a H8 con sus e
 Aprobado:     el objetivo y el alcance, versión 2; H1, H5 y H8, con sus ejemplos; H2 a H4, H6 y H7 como enunciado (sus criterios se escriben en el refinamiento); reglas R1 a R6 y RF1 a RF6
 Cambió:       nada de lo revisado
 Pedido nuevo: avisar por correo cuando la planilla esté lista (contabilidad):
-              → C3 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
+              → C4 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
 Abierto:      P5 (cuántos clientes): contabilidad lo trae con el cierre de marzo; hasta entonces, las cifras de la planilla siguen siendo provisorias
               P9 (quién mantiene el servidor): la gerente lo averigua
               P10 (quién entra al sistema) y P12 (por qué 5 de 22 clientes no cargarían la dirección; pide una o dos entrevistas cortas con clientes): siguen abiertas; se responden antes de las historias que las necesitan
@@ -1089,6 +1089,8 @@ Por fuente:      hoy: ¿cómo arman la planilla?  reglas: ¿a qué cliente se le
 Quién más:       ¿alguien más recibe la planilla o la usa?
 ```
 
+Lo que respondió contabilidad quedó en la hoja 13 (§1.1, «En el campo»): marzo no es posible, y el plazo se corre con el cambio C3 (F18, abajo).
+
 ## F18 Registro de cambios del análisis (§1.1)
 
 ```text
@@ -1135,6 +1137,13 @@ C2   9/3   Alcance: conectar la planilla con el sistema contable
            Decide: la gerente · rechazado el 11/3: queda para más adelante, en
            «no incluye»
            Al aprobarse se actualizan: no corresponde; la versión 2 lo anota en «no incluye»
+
+C3   9/3   Objetivo: el plazo pasa del cierre de marzo al cierre de mayo
+           Lo propone: contabilidad (hoja 13, entrevista 3): «para esa fecha no va a haber nada andando»
+           Datos: hoja 14, el cierre de fin de mes, el último día hábil (el 31/3); el plan del análisis, que llega al baseline el 27/3
+           Impacto: cambia el plazo del objetivo; el alcance no cambia. Mayo deja abril para construir la planilla, después de la carga de clientes
+           Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
+           Al aprobarse se actualizan: hoja 18 (objetivo y alcance, versión 2) e índice (hoja 2)
 ```
 
 ## F19 Plan del análisis (Anexo D)
@@ -1200,7 +1209,7 @@ _____  ___________________________   _________   ______________   ______________
 (ej.:
   1    H1 Cargar un cliente nuevo    funcional   acta, hoja 35    sin clientes no hay nada que probar
   6    T1 Cola de trabajos           técnico     ASR, hoja 32     hace posible el requisito de H5
-  —    Aviso por correo: planilla    funcional   C3 y su ficha    todavía no entra: el acta del 27/3 lo manda al paso 2; se ordena cuando la gerente lo apruebe)
+  —    Aviso por correo: planilla    funcional   C4 y su ficha    todavía no entra: el acta del 27/3 lo manda al paso 2; se ordena cuando la gerente lo apruebe)
 _____  ___________________________   _________   ______________   ______________________________
 Cambios de orden: ______________________________________ (quién, cuándo y por qué)
 ```
@@ -1217,7 +1226,7 @@ Orden  Ítem                                            Tipo        Por qué en 
   2    H4 Ver la lista de clientes                     Funcional   Administración necesita ver lo que cargó
   3    H6 Indicar si el cliente es minorista o mayorista  Funcional   El impuesto depende del tipo de cliente (RF6)
   4    H8 El recibo de cada venta, con su impuesto     Funcional   Es lo que genera ingresos
-  5    H5 La planilla de fin de mes para contabilidad  Funcional   El objetivo del cierre de marzo (§1.1)
+  5    H5 La planilla de fin de mes para contabilidad  Funcional   El objetivo del cierre de mayo (§1.1)
   6    T1 Cola de trabajos para exportaciones grandes  Técnico     Lo pide el ASR de H5 (§1.6); se decide después, en un ADR (§3.3)
   7    H2 Modificar los datos de un cliente            Funcional
   8    H3 Dar de baja a un cliente                     Funcional

@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.26 · 30/12/2026 · el mismo proyecto por los tres caminos (§1.3) y, para quien viene de los casos de uso, cómo se lee una historia (§1.4); el *spec*, que se suma a un camino iterativo (§1.3 y §2.4) (D-67 y D-68)
+> Borrador v0.27 · 30/12/2026 · el plazo del objetivo lo detecta el análisis y lo corre el cambio C3 (§1.1, D-70); H1 con el mismo nombre en tres lugares (§3.9); *sticky sessions* y *backplane* definidos (§4.5.3)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -719,7 +719,7 @@ En una o dos oraciones  lo anterior, de corrido
 
 </details>
 
-**Análisis.** «Que las planillas salgan solas» es una meta, no un objetivo: no se puede medir. «Que contabilidad facture el mes sin cargar datos a mano, desde el cierre de marzo» sí es un objetivo: tiene área, medida, responsable y plazo (hipotético). El alcance dice qué entra y, tan importante como eso, qué no entra.
+**Análisis.** «Que las planillas salgan solas» es una meta, no un objetivo: no se puede medir. «Que contabilidad facture el mes sin cargar datos a mano, desde el cierre de marzo» sí es un objetivo: tiene área, medida, responsable y plazo (hipotético). Que el plazo sea realista (la R de Doran) lo pone a prueba la entrevista con contabilidad: no lo es, y se corre con el cambio C3 (más abajo, en el registro de cambios). El alcance dice qué entra y, tan importante como eso, qué no entra.
 
 **Preguntas de juicio:**
 
@@ -808,9 +808,16 @@ C2   9/3   Alcance: conectar la planilla con el sistema contable
            Decide: la gerente · rechazado el 11/3: queda para más adelante, en
            «no incluye»
            Al aprobarse se actualizan: no corresponde; la versión 2 lo anota en «no incluye»
+
+C3   9/3   Objetivo: el plazo pasa del cierre de marzo al cierre de mayo
+           Lo propone: contabilidad (hoja 13, entrevista 3): «para esa fecha no va a haber nada andando»
+           Datos: hoja 14, el cierre de fin de mes, el último día hábil (el 31/3); el plan del análisis, que llega al baseline el 27/3
+           Impacto: cambia el plazo del objetivo; el alcance no cambia. Mayo deja abril para construir la planilla, después de la carga de clientes
+           Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
+           Al aprobarse se actualizan: hoja 18 (objetivo y alcance, versión 2) e índice (hoja 2)
 ```
 
-El cambio C1 vuelve más adelante como una historia: la del domicilio, H7 (§1.4).
+El cambio C1 vuelve más adelante como una historia: la del domicilio, H7 (§1.4). C3 es el plazo que no se puede cumplir: lo detecta la entrevista con contabilidad (hoja 13, en «En el campo»), y la versión 2 lo corrige.
 
 **Tres palabras para no confundirse.** En la carpeta de papel, una hoja nueva se ve. En el repositorio, el mismo archivo cambia muchas veces, y conviene separar tres cosas (**Opinión**: la definición de versión es una propuesta; las otras dos siguen a las fuentes):
 
@@ -823,15 +830,17 @@ El cambio C1 vuelve más adelante como una historia: la del domicilio, H7 (§1.4
 | Versión | Fecha | Estado | De dónde sale | Quién la confirma |
 |---|---|---|---|---|
 | 1 | 4/3 | Preliminar | La reunión exploratoria con la gerente (entrevista 1, hoja 3) | Nadie todavía: la dijo una sola persona |
-| 2, propuesta | 9/3 | A discutir | La versión 1, más las propuestas de las entrevistas individuales: C1 (administración) y C2 (contabilidad) | Se lleva a una reunión de revisión con la gerente |
-| 2, aprobada | 11/3 | Aprobada | La reunión de revisión: la gerente aprueba C1 y rechaza C2 | La gerente, el 11/3 |
+| 2, propuesta | 9/3 | A discutir | La versión 1, más las propuestas de las entrevistas individuales: C1 (administración), y C2 y C3 (contabilidad) | Se lleva a una reunión de revisión con la gerente |
+| 2, aprobada | 11/3 | Aprobada | La reunión de revisión: la gerente aprueba C1 y C3, y rechaza C2 | La gerente, el 11/3 |
 | *Baseline* | 27/3 | Fijada | La validación con el cliente (§1.7): la versión 2 aprobada se fija junto con el resto del análisis | La gerente, en el acta de validación |
+
+**Qué cambia la versión 2.** Suma al alcance que los clientes carguen la dirección de su comercio (C1) y corre el plazo del objetivo (C3): «Desde el cierre de mayo, contabilidad factura cada mes sin cargar datos a mano». El resto queda como en la versión 1.
 
 La propuesta y la aprobada son dos hojas distintas: la propuesta muestra lo que se discutió, y la aprobada, lo que se decidió. Desde el *baseline*, un cambio ya no se decide en una charla: es un C en el registro de cambios del análisis, que decide la gerente, y si se aprueba entra a la lista de trabajo del capítulo 2 (§1.7, «Cuando terminás»).
 
 **Cómo sabés de qué entrevista sale cada cambio.** Por la cadena de números, que se recorre en las dos direcciones:
 
-1. La versión 2 aprobada dice «incorpora el cambio C1».
+1. La versión 2 aprobada dice «incorpora los cambios C1 y C3».
 2. En el registro, C1 dice quién lo propuso, en qué hoja y con qué palabras: administración, en la hoja 8 (entrevista 2, del 6/3): «cada vez que un cliente se muda, nos llama para que se la cambiemos».
 3. En la hoja 8 está la entrevista completa, con su contexto.
 
@@ -1030,6 +1039,18 @@ Para confirmar:  «contabilidad factura cada mes sin cargar datos a mano, desde 
 Sus preguntas:   P3 (qué es «activo»), P5 (cuántos clientes), P6 (copia de cada planilla)
 Por fuente:      hoy: ¿cómo arman la planilla?  reglas: ¿a qué cliente se le factura? cantidades: ¿cuántas filas?  ejemplos: la del mes pasado, fila por fila
 Quién más:       ¿alguien más recibe la planilla o la usa?
+```
+
+**Lo que respondió** (hoja 13, la entrevista 3; un recorte, hipotético). La pregunta de la guía tiene su respuesta en la hoja de la entrevista, con la razón, y de ahí sale una propuesta de cambio:
+
+```text
+Hoja 13 · 9/3 · E03          Entrevista n.º 3            Técnica: entrevista, con observación
+Con quién:   contabilidad · recorte: lo que respondió a «Para confirmar» (guía, hoja 12)
+
+ 3. Para qué              «Sí, es lo que necesitamos: facturar sin copiar listas a mano»
+                          ¿Es posible para marzo? «No: el cierre de marzo lo hacemos el 31, y para esa fecha no va a haber nada andando»
+                          [INFIERO] el plan del análisis llega al baseline el 27/3; la planilla se construye después, y antes, la carga de clientes
+                          → propuesta de cambio al objetivo: correr el plazo · C3 en el registro (hoja 16)
 ```
 
 **La guía y el cuestionario.** La guía es lo que no te podés olvidar en una conversación, y se adapta a lo que te van contando. El cuestionario es lo contrario: las mismas preguntas cerradas para todos, con sus opciones a la vista, porque no vas a estar ahí para repreguntar. Por eso se arma con las opciones que ya dieron las entrevistas, y se prueba antes con dos o tres personas, en voz alta, para ver si se entiende (**Opinión**).
@@ -2524,7 +2545,7 @@ flowchart TB
 | **Qué leer antes** | La lista de control de la verificación, en la formalización: conviene pasarla antes de la reunión, para no llevar requisitos mal formados |
 | **Qué puede salir mal** | Que el cliente apruebe sin leer, que aparezca un pedido nuevo o que alguien no venga. Está en «Los casos difíciles» |
 | **Cuándo estás listo** | Pasaste la verificación, cada interesado tiene su resumen y la reunión tiene fecha |
-| **En la carpeta** | *Creás:* el acta (F14, `07-validacion/acta-01.md`, hoja 35). *Actualizás:* el índice (la hoja 35, y el estado «aprobada en el acta» o «fijada en el baseline» de cada pieza); las preguntas abiertas (P5 y P9, con quién las trae; P10 y P12 siguen abiertas); el registro de cambios, con el pedido nuevo (C3); la línea «Estado» de la portada; y ponés la etiqueta del *baseline*. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
+| **En la carpeta** | *Creás:* el acta (F14, `07-validacion/acta-01.md`, hoja 35). *Actualizás:* el índice (la hoja 35, y el estado «aprobada en el acta» o «fijada en el baseline» de cada pieza); las preguntas abiertas (P5 y P9, con quién las trae; P10 y P12 siguen abiertas); el registro de cambios, con el pedido nuevo (C4); la línea «Estado» de la portada; y ponés la etiqueta del *baseline*. *Revisás:* cada archivo tiene su fila en el índice, y cada fila su archivo; cada versión nueva dice a cuál reemplaza; los cambios a lo confirmado están en el registro con su C; las preguntas respondidas se aplicaron en sus hojas; no hay papeles con datos de personas en el repositorio; `git status` está limpio y se hizo el `git push` |
 
 #### Lo esencial
 
@@ -2626,7 +2647,7 @@ Validación (con cada stakeholder)
 
 **La traza queda en las dos direcciones.** Hacia atrás, por la línea «Sale de» de las fichas, las historias y las reglas, y por «Lo propone: … en la hoja» del registro: H7 sale del cambio C1, y C1, de la entrevista de la hoja 8. Para que también lleve a la encuesta que lo puso a prueba, el registro tiene la línea «Datos: hoja ____» (F18); en el ejemplo, la de C1 nombra la hoja 11. Hacia adelante, por la cadena del Diagrama 13 y la matriz de arriba, hasta el código y sus pruebas, que llevan la marca del criterio y de la regla: `// E2 → R3` es el criterio E2 de H1 y la regla R3 (con dos cifras, E02, sería una entrevista). Con esa marca, desde el código se vuelve a la hoja («El recorrido del código», capítulo 3). SWEBOK (§7.4) dice para qué sirve: *"Tracing is fundamental to performing impact analysis when requirements change."* («la trazabilidad es fundamental para analizar el impacto cuando los requisitos cambian.») [101].
 
-**El ejercicio ya tiene un caso completo, con una encuesta en el medio.** En la entrevista 2 (E02, hoja 8), administración propone que los clientes carguen ellos mismos la dirección de su comercio. La encuesta Q01 (hoja 11) lo pone a prueba con los clientes: «15 de 22 la cargarían · coincide → la propuesta sigue: es C1 en el registro (hoja 16)». La gerente aprueba C1 el 11/3, la versión 2 del objetivo y el alcance dice «incorpora el cambio C1» (§1.1), y C1 vuelve más adelante como la historia H7. **Opinión**, porque el ejercicio no tiene ese caso: si la encuesta hubiera dado lo contrario, el cruce decía «no coincide» y abría una pregunta (P) o llevaba ese dato al impacto de C1; decidía igual la gerente, y si lo rechazaba, C1 quedaba en el registro con su motivo y H7 no nacía.
+**El ejercicio ya tiene un caso completo, con una encuesta en el medio.** En la entrevista 2 (E02, hoja 8), administración propone que los clientes carguen ellos mismos la dirección de su comercio. La encuesta Q01 (hoja 11) lo pone a prueba con los clientes: «15 de 22 la cargarían · coincide → la propuesta sigue: es C1 en el registro (hoja 16)». La gerente aprueba C1 el 11/3, la versión 2 del objetivo y el alcance dice «incorpora los cambios C1 y C3» (§1.1), y C1 vuelve más adelante como la historia H7. **Opinión**, porque el ejercicio no tiene ese caso: si la encuesta hubiera dado lo contrario, el cruce decía «no coincide» y abría una pregunta (P) o llevaba ese dato al impacto de C1; decidía igual la gerente, y si lo rechazaba, C1 quedaba en el registro con su motivo y H7 no nacía.
 
 **Si rehacés la encuesta después del *baseline*** (ilustrativo; **Opinión**: es el recorrido de los formularios del Anexo D, aplicado a un caso que el ejercicio no tiene):
 
@@ -2693,7 +2714,7 @@ Se revisó:    el objetivo y el alcance, versión 2 (hoja 18); H1 a H8 con sus e
 Aprobado:     el objetivo y el alcance, versión 2; H1, H5 y H8, con sus ejemplos; H2 a H4, H6 y H7 como enunciado (sus criterios se escriben en el refinamiento); reglas R1 a R6 y RF1 a RF6
 Cambió:       nada de lo revisado
 Pedido nuevo: avisar por correo cuando la planilla esté lista (contabilidad):
-              → C3 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
+              → C4 en el registro de cambios (hoja 16); si se aprueba, va al paso 2 como ficha nueva
 Abierto:      P5 (cuántos clientes): contabilidad lo trae con el cierre de marzo; hasta entonces, las cifras de la planilla siguen siendo provisorias
               P9 (quién mantiene el servidor): la gerente lo averigua
               P10 (quién entra al sistema) y P12 (por qué 5 de 22 clientes no cargarían la dirección; pide una o dos entrevistas cortas con clientes): siguen abiertas; se responden antes de las historias que las necesitan
@@ -2847,7 +2868,7 @@ Todo lo de esta lista está en **la carpeta del análisis**, con su índice al d
 - **Los ASR**: el volumen de la planilla (H5) con su *quality scenario*, y las dos aplicaciones (§1.6).
 - **La validación**: el acta con lo aprobado y fechado, y la matriz de trazabilidad (§1.7).
 - **Las preguntas que siguen abiertas**, cada una con su contexto (§1.1, §1.7).
-- **El registro de cambios del análisis**, al 27/3: C1 y C2, con lo que se decidió, y C3, el pedido nuevo del acta (§1.1, §1.7). Desde ahí sigue vivo: es el único canal para cambiar lo aprobado.
+- **El registro de cambios del análisis**, al 27/3: C1 a C3, con lo que se decidió, y C4, el pedido nuevo del acta (§1.1, §1.7). Desde ahí sigue vivo: es el único canal para cambiar lo aprobado.
 
 **Resumen: cada pieza y su origen.** Las cuatro últimas filas son de arquitectura del código y anticipan el capítulo 3.
 
@@ -3024,7 +3045,7 @@ Orden  Ítem                                            Tipo        Por qué en 
   2    H4 Ver la lista de clientes                     Funcional   Administración necesita ver lo que cargó
   3    H6 Indicar si el cliente es minorista o mayorista  Funcional   El impuesto depende del tipo de cliente (RF6)
   4    H8 El recibo de cada venta, con su impuesto     Funcional   Es lo que genera ingresos
-  5    H5 La planilla de fin de mes para contabilidad  Funcional   El objetivo del cierre de marzo (§1.1)
+  5    H5 La planilla de fin de mes para contabilidad  Funcional   El objetivo del cierre de mayo (§1.1)
   6    T1 Cola de trabajos para exportaciones grandes  Técnico     Lo pide el ASR de H5 (§1.6); se decide después, en un ADR (§3.3)
   7    H2 Modificar los datos de un cliente            Funcional
   8    H3 Dar de baja a un cliente                     Funcional
@@ -5379,7 +5400,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 
 #### Lo esencial
 
-**En una línea.** Una **rebanada vertical** junta por funcionalidad todo lo de un caso de uso, en una carpeta con su nombre en cada proyecto; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
+**En una línea.** Una **rebanada vertical** junta por funcionalidad lo propio de un caso de uso bajo su nombre: su carpeta en Application y, en cada host, su archivo; **Clean** sigue diciendo hacia dónde apuntan las dependencias.
 
 #### Más a fondo: qué es una rebanada y por qué existe
 

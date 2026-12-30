@@ -1,6 +1,6 @@
 <section id="s82" lang="es">
 <p class="ojo">§3.9 · Clean con rebanadas verticales · el árbol</p>
-<h2>Por rebanadas, H1 vive en tres carpetas con el mismo nombre</h2>
+<h2>Por rebanadas, H1 lleva el mismo nombre en tres lugares</h2>
 <p class="preg">La misma solución de §3.4 a §3.7, con una carpeta por caso de uso</p>
 <div class="pin arbol denso" style="left:128px;top:300px;width:800px;height:530px;padding:16px 24px">
 <p style="padding-left:0px">src/</p>
@@ -38,6 +38,6 @@
 <p style="padding-left:0px">└─ Clientes/RepositorioEnMemoria.cs</p>
 </div>
 <p class="ley">Ilustrativo: el árbol de la derecha de §3.9, partido en dos columnas. En azul, la rebanada de H1: su carpeta en Application, su endpoint en Api y su prueba en tests/. Domain, Infrastructure y Web quedan donde estaban.</p>
-<div class="pie"><p>AR-S82 · §3.9</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Así queda el ejercicio con Clean y rebanadas. Los proyectos son los mismos de §3.4, con las mismas referencias. Lo que cambia es adentro: Application tiene la carpeta de la funcionalidad, Clientes, con el puerto que usan las tres rebanadas, y una carpeta por caso de uso: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. En Api, cada rebanada tiene su endpoint, y Program.cs se queda con el grupo y el permiso, la regla R6. Las pruebas siguen la misma forma, con el repositorio en memoria en la carpeta de la funcionalidad. H1 vive en tres carpetas con el mismo nombre: así se la encuentra en cada proyecto. Si otra funcionalidad usa el puerto, como EmitirRecibo en el capítulo 5, el puerto pasa a una carpeta compartida de Application.</aside>
+<div class="pie"><p>AR-S82 · §3.9</p><p>Análisis de arquitectura .NET · v0.27 · dfce45507989</p></div>
+<aside>Así queda el ejercicio con Clean y rebanadas. Los proyectos son los mismos de §3.4, con las mismas referencias. Lo que cambia es adentro: Application tiene la carpeta de la funcionalidad, Clientes, con el puerto que usan las tres rebanadas, y una carpeta por caso de uso: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. En Api, cada rebanada tiene su endpoint, y Program.cs se queda con el grupo y el permiso, la regla R6. Las pruebas siguen la misma forma, con el repositorio en memoria en la carpeta de la funcionalidad. H1 lleva el mismo nombre en tres lugares, la carpeta CargarCliente en Application, el archivo CargarClienteEndpoint.cs en Api/Clientes y la carpeta CargarCliente de su prueba en tests: así se la encuentra en cada proyecto. Si otra funcionalidad usa el puerto, como EmitirRecibo en el capítulo 5, el puerto pasa a una carpeta compartida de Application.</aside>
 </section>

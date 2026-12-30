@@ -1,0 +1,30 @@
+{
+  "pieza": "AR-S15",
+  "titulo": "Del negocio al software",
+  "pregunta": "¿En qué nivel va cada requisito?",
+  "seccion": "§1.8",
+  "documento": "../../../Analisis-Arquitectura-Dot-NET-General.md",
+  "version_documento": "0.24",
+  "nombre_corto": "Análisis de arquitectura .NET",
+  "fecha": "29/12/2026",
+  "leyenda": "Lectura propia de las definiciones de ISO/IEC/IEEE 29148. Ejemplos del ejercicio, hipotético. Fuente: §1.8, Diagrama 14.",
+  "elementos": [
+    {"tipo": "caja", "id": "brs", "n": 1, "x": 10, "y": 36, "w": 192, "h": 24, "zona": "Z4", "tam_titulo": 4.4, "tam": 4.2,
+     "titulo": "*Business requirements specification*", "texto": "el problema del negocio: «facturar a tiempo cada mes»",
+     "fuente": "BRS[\"Business requirements specification<br/>el problema del negocio<br/>«facturar a tiempo cada mes»\"]"},
+    {"tipo": "caja", "id": "strs", "n": 2, "x": 45, "y": 66, "w": 192, "h": 24, "zona": "Z1", "tam_titulo": 4.4, "tam": 4.2,
+     "titulo": "*Stakeholder requirements specification*", "texto": "lo que necesita cada *stakeholder*: «la planilla de clientes activos»",
+     "fuente": "StRS[\"Stakeholder requirements specification<br/>lo que necesita cada stakeholder<br/>«la planilla de clientes activos»\"]"},
+    {"tipo": "caja", "id": "syrs", "n": 3, "x": 80, "y": 96, "w": 192, "h": 24, "zona": "Z3", "tam_titulo": 4.4, "tam": 4.2,
+     "titulo": "*System requirements specification*", "texto": "el sistema y su entorno: «exportación, cola de trabajos, aviso»",
+     "fuente": "SyRS[\"System requirements specification<br/>el sistema y su entorno<br/>«exportación, cola de trabajos, aviso»\"]"},
+    {"tipo": "caja", "id": "srs", "n": 4, "x": 115, "y": 126, "w": 195, "h": 24, "zona": "Z6", "tam_titulo": 4.4, "tam": 4.2,
+     "titulo": "*Software requirements specification*", "texto": "lo que se programa: «campos, formato, 50 000 filas en 10 s»",
+     "fuente": "SRS[\"Software requirements specification<br/>lo que se programa<br/>«campos, formato, 50 000 filas en 10 s»\"]"},
+    {"tipo": "flecha", "desde": "brs", "hasta": "strs"},
+    {"tipo": "flecha", "desde": "strs", "hasta": "syrs"},
+    {"tipo": "flecha", "desde": "syrs", "hasta": "srs"},
+    {"tipo": "flecha", "id": "traza", "puntos": [[115, 138], [22, 138], [22, 60]], "trazo": "punteado",
+     "rotulo": "traza hacia arriba", "ancho_rotulo": 50, "fuente": "SRS -.->|\"traza hacia arriba\"| BRS"}
+  ]
+}

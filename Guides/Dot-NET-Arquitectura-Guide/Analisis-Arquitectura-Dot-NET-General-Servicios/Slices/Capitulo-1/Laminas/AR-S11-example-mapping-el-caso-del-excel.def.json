@@ -1,0 +1,32 @@
+{
+  "pieza": "AR-S11",
+  "titulo": "Example Mapping: el caso del Excel",
+  "pregunta": "¿Cómo se enriquece la conversación?",
+  "seccion": "§1.4",
+  "documento": "../../../Analisis-Arquitectura-Dot-NET-General.md",
+  "version_documento": "0.24",
+  "nombre_corto": "Análisis de arquitectura .NET",
+  "fecha": "29/12/2026",
+  "leyenda": "Amarilla, la historia; azul, una regla; verdes, sus ejemplos; roja, una pregunta (Wynne [102]). Ejemplos hipotéticos. Fuente: §1.4.",
+  "elementos": [
+    {"tipo": "bloque", "x": 10, "y": 34, "w": 300, "h": 90, "zona": "Z4"},
+    {"tipo": "caja", "id": "historia", "x": 18, "y": 40, "w": 196, "h": 24, "zona": "amarillo", "tam_titulo": 4.4, "tam": 4.2,
+     "titulo": "H5", "texto": "«Como contador, quiero los clientes activos del mes en una planilla, para facturar»",
+     "fuente": "[Amarilla] Como contador, quiero los clientes activos del mes en una planilla, para facturar."},
+    {"tipo": "caja", "id": "regla", "x": 18, "y": 70, "w": 196, "h": 15, "zona": "azul", "tam": 4.2,
+     "texto": "Incluye DNI, nombre, email y fecha de alta.", "fuente": "[Azul]  Incluye DNI, nombre, email y fecha de alta."},
+    {"tipo": "caja", "id": "ana", "x": 18, "y": 91, "w": 96, "h": 26, "zona": "verde", "tam": 4.0,
+     "texto": "Ana, activa, con fecha de alta 03/12/2026: aparece.",
+     "fuente": "[Verde] Ana, activa, con fecha de alta 03/12/2026: aparece."},
+    {"tipo": "caja", "id": "beto", "x": 118, "y": 91, "w": 96, "h": 26, "zona": "verde", "tam": 4.0,
+     "texto": "Beto, dado de baja el 10/12/2026: no aparece.",
+     "fuente": "[Verde] Beto, dado de baja el 10/12/2026: no aparece."},
+    {"tipo": "caja", "id": "pregunta", "x": 224, "y": 40, "w": 80, "h": 46, "zona": "rojo", "tam": 4.2,
+     "texto": "¿Contabilidad necesita también a los dados de baja durante el mes?",
+     "fuente": "[Roja]  ¿Contabilidad necesita también a los dados de baja durante el mes?"},
+    {"tipo": "texto", "x": 10, "y": 134, "w": 300, "tam": 4.0, "color": "gris",
+     "texto": "«una mesa cubierta de tarjetas rojas (*questions*) nos dice que todavía tenemos mucho que aprender sobre esta *story*.»"},
+    {"tipo": "texto", "x": 10, "y": 143, "w": 300, "tam": 4.0, "color": "gris",
+     "texto": "«una mesa cubierta de tarjetas azules (*rules*) nos dice que esta *story* es grande y complicada.»"}
+  ]
+}

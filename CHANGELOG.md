@@ -24,6 +24,19 @@ El PO pidió: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-Ge
 
 - **`Analisis-Arquitectura-Dot-NET-General.pdf`:** el documento v0.24 en A4, con 178 páginas. Tiene el índice y los 259 enlaces internos navegables, los 46 diagramas dibujados, y los enlaces a otros archivos del repositorio llevan a GitHub.
 - **`Slices/Generadores/exportar_documento_pdf.py`:** el generador que lo regenera en cada versión. Usa markdown-it-py, Mermaid 11.4.1 (versión fija, comprobada por huella) y chromium.
+## 2026-12-30 (análisis de arquitectura .NET: piloto del relato por lámina, capítulo 3)
+
+El PO pidió «armar e intercalar por cada slice, un relato que cuente y explique la slice - como guion y ayuda a entender», con «un ejemplo minimalista [...] izquierda caso de uso o historia, derecha clase en codigo», y «dale, arrancá con el piloto del capítulo 3».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-3/
+
+#### Añadido
+
+- **`Relato-Piloto.md`:** el relato de las láminas 26 a 30, el traslado (DI3).
+  - Por cada lámina, un relato de unas 200 palabras: qué se ve, qué significa, por qué aparece ahí y el puente a la siguiente.
+  - Las cinco llevan el ejemplo en dos columnas, siempre con H1, cargar un cliente: CU-01 y `CargarCliente`; E2 y su prueba; H1 y el comando; las reglas R1 a R3 en `EjecutarAsync`; R2, R4 y R5 en `Cliente`.
+  - Arranca con *Antes de empezar*, con las palabras y las piezas que vuelven en cada lámina.
+  - Las 34 citas y el código son textuales del documento. Lo revisaron un verificador y un lector en frío, y se corrigió con sus hallazgos.
 
 ## 2026-12-30 (análisis de arquitectura .NET: `Slices/` ordenado por capítulo y las fuentes de las presentaciones en `Design-Canvas/`)
 

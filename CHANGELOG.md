@@ -2,6 +2,28 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.26: el spec se suma a un camino)
+
+La entrada anterior dejó una pregunta para el PO: si el *spec* es un camino más o algo que se suma a un camino. El PO: «si, alinealo como algo que se suma, perfecto».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **El *spec* deja de presentarse como camino.** Los caminos son tres: Scrum + XP, el Proceso Unificado y la cascada. El *spec* con GitHub Spec Kit se suma a uno iterativo, una vez por funcionalidad, y así lo dicen ahora:
+  - el mapa maestro (Diagrama 1), que pierde la rama «guiado por especificación», y su texto;
+  - la tabla de capítulos de la introducción;
+  - el Diagrama 4, el concepto y el Repaso de §1.3, la tabla de cuándo elegir y «¿Y el *spec*?»;
+  - la apertura del capítulo 2, que separa «El *spec*, sumado al camino» de «El otro camino iterativo»;
+  - §2.4, que pasa a llamarse «El *spec*, sumado al camino: GitHub Spec Kit», con «Más a fondo: el flujo del *spec*», y §2.5, que es «el otro camino iterativo»;
+  - «Si le sumaste el *spec*», en lugar de «Si elegiste el *spec*», en «Qué entregás al capítulo 3» y en «El mapa: adónde va cada cosa, por los dos caminos».
+- **La hoja de decisión del camino:** la hoja 25 de §1.3, su ejemplo en el Anexo D y el formulario F10 listan los tres caminos en «Opciones». La línea «Con el spec» va después de «Camino elegido», como en la formalización, y las copias dicen lo mismo.
+- **Anexo D:** la tabla «Según el camino» rotula su columna «Camino, o lo que se le suma».
+- **Opinión:** la clasificación del *spec* como algo que se suma, y no como camino, lleva el rótulo en §1.3 y en §2.4.
+- **Láminas:** AR-F03, AR-R03 y AR-S16 en el capítulo 1; AR-S20, AR-S25, AR-S26, AR-R27, AR-S28 y AR-S29 en el capítulo 2, con la descripción de su bloque en el índice del mazo y el encabezado. Se regeneraron las capturas, el md, el PDF y el PowerPoint de los dos capítulos, las láminas AR-S00 a AR-S15 (por el hash) y el PDF del documento.
+- **Perfil:** la decisión D-68.
+- **Verificación:** un verificador y un refutador en Opus confirmaron 14 hallazgos y descartaron 3. Los 14 están aplicados.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.26: Spec Kit, del análisis al spec)
 
 El PO, sobre la lámina de los tres caminos: «el spec del kit github establece alguna metologia, es una variante de todos estos? que dicen ellos o se combinan con alguna de estas tecnicas, hay definición con el requisito con respecto al concepto del spec?». Después: «a mi me cuesta un monton que aprtes del analisis absorve, cuales son sus insumos y su estructura, como llego al spec, mi problema hoy».

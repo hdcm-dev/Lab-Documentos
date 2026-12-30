@@ -184,13 +184,13 @@ git add -A; git commit -m "Andamiaje: el árbol de la carpeta del análisis"
 
 git no guarda carpetas vacías: cada carpeta aparece en el repositorio cuando tiene su primer archivo. La solución y sus proyectos (`Distribuidora.sln` y `src/`) se crean en el capítulo 3 (§3.4).
 
-**Según el camino.** El camino que elegiste en el paso 3 (§1.3) cambia una parte del árbol, no todo:
+**Según el camino.** El camino que elegiste en el paso 3 (§1.3), y si le sumaste el *spec*, cambian una parte del árbol, no todo:
 
-| Camino | Qué cambia en el árbol |
+| Camino, o lo que se le suma | Qué cambia en el árbol |
 |---|---|
 | Scrum + XP | Nada: es el árbol de arriba |
 | Proceso Unificado | `04-historias/` pasa a ser `04-casos-de-uso/`, con un archivo por caso de uso (`CU-01-cargar-cliente.md`: el escenario principal y sus extensiones). En `proceso/`, el backlog y los *sprints* se reemplazan por `plan-de-fases.md` y una carpeta `iteraciones/`, con un plan por iteración (§2.5). Se suma `docs/modelo/`, para los diagramas UML del modelo de análisis |
-| *Spec* con GitHub Spec Kit | Spec Kit agrega sus propias carpetas, que crean sus comandos: `.specify/memory/constitution.md`, con los principios del proyecto, y una carpeta por funcionalidad, `specs/001-cargar-cliente/`, con `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` y `tasks.md` [108]. Cada `spec.md` se escribe con las historias y las fichas de la carpeta del análisis (§2.4) |
+| Con el *spec* (GitHub Spec Kit), sumado a un camino iterativo | Spec Kit agrega sus propias carpetas, que crean sus comandos: `.specify/memory/constitution.md`, con los principios del proyecto, y una carpeta por funcionalidad, `specs/001-cargar-cliente/`, con `spec.md`, `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md` y `tasks.md` [108]. Cada `spec.md` se escribe con las historias y las fichas de la carpeta del análisis (§2.4) |
 | Cascada | En lugar de `04-historias/`, una carpeta `docs/requisitos/` con los documentos de la norma (§1.8: requisitos del negocio, de los interesados, del sistema y del software), que se aprueban juntos antes de pasar al diseño. Después, `docs/diseno/`. En `proceso/`, un plan por fases en lugar del backlog |
 
 **Lo que queda igual en todos los caminos:** la carpeta del análisis de los pasos 1, 2, 3, 5, 6 y 7, las decisiones (ADR), el código y las pruebas. Es lo que dice el paso 3: el camino cambia la forma de lo que se escribe y cuándo se detalla, no la necesidad, ni las reglas, ni la validación.
@@ -826,8 +826,9 @@ Sale de:         hoja ____ / hoja ____   (ej.: el cierre del paso 1; la respuest
 El cliente revisa cada: __________       (ej.: dos semanas)
 El alcance está:  [ ] abierto  [ ] cerrado por acuerdo       Fecha fija: ____________
 El equipo sabe:  ___________________________________________ (ej.: nada todavía: es nuevo)
-Opciones:        [ ] Scrum + XP  [ ] Proceso Unificado  [ ] cascada  [ ] spec con IA
+Opciones:        [ ] Scrum + XP  [ ] Proceso Unificado  [ ] cascada
 Camino elegido:  ___________________________________________________________________
+Con el spec:     [ ] sí, por funcionalidad, con un camino iterativo (§2.4)  [ ] no
 Por qué:         ___________________________________________________________________
 Consecuencias:   ___________________________________________________________________
                  (ej.: historias con criterios; casos de uso sólo donde la interacción es compleja)
@@ -841,8 +842,9 @@ Qué la cambia:   ______________________________________________________________
 Hoja 25 · 18/3                Decisión del camino
 
 Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
-Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
+Opciones:       Scrum + XP · Proceso Unificado · cascada
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  historias con criterios; el detalle, justo antes de construir; casos de uso sólo donde la interacción es compleja (la carga, CU-01)
 Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el alcance

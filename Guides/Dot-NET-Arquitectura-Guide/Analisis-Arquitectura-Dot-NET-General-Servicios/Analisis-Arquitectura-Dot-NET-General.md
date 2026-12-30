@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.26 · 30/12/2026 · el mismo proyecto por los tres caminos (§1.3) y, para quien viene de los casos de uso, cómo se lee una historia (§1.4) (D-67)
+> Borrador v0.26 · 30/12/2026 · el mismo proyecto por los tres caminos (§1.3) y, para quien viene de los casos de uso, cómo se lee una historia (§1.4); el *spec*, que se suma a un camino iterativo (§1.3 y §2.4) (D-67 y D-68)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -25,7 +25,7 @@
   - [2.1 El *Product Backlog* (paso de planificación PL1)](#21-el-product-backlog-paso-de-planificación-pl1)
   - [2.2 El *sprint* (paso de planificación PL2)](#22-el-sprint-paso-de-planificación-pl2)
   - [2.3 Entrega y revisión (pasos de entrega EN1 y EN2)](#23-entrega-y-revisión-pasos-de-entrega-en1-y-en2)
-  - [2.4 La bifurcación del *spec*: GitHub Spec Kit](#24-la-bifurcación-del-spec-github-spec-kit)
+  - [2.4 El *spec*, sumado al camino: GitHub Spec Kit](#24-el-spec-sumado-al-camino-github-spec-kit)
   - [2.5 La bifurcación del Proceso Unificado: el plan de iteración](#25-la-bifurcación-del-proceso-unificado-el-plan-de-iteración)
   - [Qué entregás al capítulo 3](#qué-entregás-al-capítulo-3)
   - [Preguntas de repaso del capítulo 2](#preguntas-de-repaso-del-capítulo-2)
@@ -89,7 +89,7 @@ Este documento es un hilo conductor sobre un problema concreto. Empieza en la co
 | Capítulo | Qué vas a poder hacer | Qué le entregás al capítulo siguiente |
 |---|---|---|
 | 1. Análisis | Separar lo que el cliente necesita de lo que te pide, escribir historias de usuario con sus criterios de aceptación (o casos de uso), enunciar las reglas del negocio y reconocer los requisitos que obligan a decidir la arquitectura | Historias, reglas y requisitos de arquitectura, validados con el cliente |
-| 2. Proceso | Armar la lista ordenada de lo que hay que hacer (*Product Backlog*), planificar un ciclo de trabajo (*sprint*) o escribir una especificación (*spec*) | La lista ordenada, el plan del ciclo y el acuerdo de cuándo algo está terminado (*Definition of Done*) |
+| 2. Proceso | Armar la lista ordenada de lo que hay que hacer (*Product Backlog*), planificar un ciclo de trabajo (*sprint*) y, si se le suma el *spec*, escribir la especificación de cada funcionalidad | La lista ordenada, el plan del ciclo y el acuerdo de cuándo algo está terminado (*Definition of Done*) |
 | 3. Del requisito al código | Registrar cada decisión de arquitectura (ADR), armar el esqueleto del proyecto y trasladar lo que escribiste a clases, métodos y pruebas | Las decisiones registradas y el núcleo del sistema funcionando |
 | 4. Despliegue | Decidir en cuántas aplicaciones se reparte el sistema (*hosts*), si se comunican por una API y cómo se la versiona | La decisión de despliegue y el contrato de la API |
 | 5. Persistencia | Guardar el modelo en la base de datos con Entity Framework Core y hacer evolucionar la base con migraciones | El modelo guardado en la base |
@@ -160,17 +160,14 @@ flowchart TB
         AN3{"AN3 Elegir<br/>el camino"}
         AN4a["AN4 Historias con criterios"]
         AN4b["AN4 Casos de uso"]
-        AN4c["AN4 Especificación (spec)"]
         AN5["AN5 Reglas de negocio"]
         AN6["AN6 Requisitos que pesan<br/>en la arquitectura"]
         AN7["AN7 Validar con el cliente"]
         AN1 --> AN2 --> AN3
         AN3 -->|"Scrum + XP"| AN4a
         AN3 -->|"Proceso Unificado"| AN4b
-        AN3 -->|"guiado por especificación"| AN4c
         AN4a --> AN5
         AN4b --> AN5
-        AN4c --> AN5
         AN5 --> AN6 --> AN7
     end
 
@@ -218,7 +215,7 @@ flowchart TB
 | Prueba | ¿Funciona? | Pruebas | 3 |
 | Entrega | ¿Es lo que se necesitaba? | Lo construido, mostrado al cliente | 2 |
 
-Cómo cambia cada actividad en cada forma de trabajo se ve en §1.3, después de presentarlas. **El camino principal de este documento es Scrum + XP**; los otros dos, el Proceso Unificado y la especificación (*spec*), aparecen donde se separan.
+Cómo cambia cada actividad en cada forma de trabajo se ve en §1.3, después de presentarlas. **El camino principal de este documento es Scrum + XP**; el Proceso Unificado aparece donde se separa, y la cascada, como contraste (§1.3). El *spec* no es otro camino: se le puede sumar a uno iterativo, una vez por funcionalidad (§1.3 y §2.4).
 
 ### I.4 Cómo leer cada capítulo
 
@@ -1463,7 +1460,7 @@ flowchart TB
     AN2 --> D
     subgraph AN3["AN3 Elegir el camino · estás acá"]
         direction TB
-        D["Tres datos: cada cuánto revisa el cliente,<br/>qué tan cerrado está el acuerdo<br/>y qué sabe hacer el equipo"] --> O["Los caminos posibles: Scrum + XP,<br/>Proceso Unificado, cascada, especificación"]
+        D["Tres datos: cada cuánto revisa el cliente,<br/>qué tan cerrado está el acuerdo<br/>y qué sabe hacer el equipo"] --> O["Los caminos posibles: Scrum + XP,<br/>Proceso Unificado, cascada;<br/>a uno iterativo se le puede sumar el spec"]
         O --> E["El camino elegido,<br/>con su porqué"]
         E --> H["La hoja de decisión,<br/>con lo que la haría cambiar"]
     end
@@ -1499,12 +1496,12 @@ Con esto ya podés elegir. Pero hay tres caminos, y cada uno escribe los requisi
 
 **Contexto.** Ya sabés con quién hablar y qué es un requisito. Ahora tenés que escribirlos y ordenarlos. Ahí aparece la bifurcación: ¿historias o casos de uso? ¿Scrum, XP, Proceso Unificado? Los cursos los presentan por separado, como si fueran rivales. No lo son: responden preguntas distintas.
 
-**Concepto: dos corrientes, la cascada como contraste y el camino del *spec*.**
+**Concepto: dos corrientes, la cascada como contraste y el *spec*, que se suma a un camino.**
 
 - **La línea de Jacobson.** Ivar Jacobson inventó los casos de uso: el relato, paso a paso, de cómo alguien usa el sistema para lograr algo. Con Grady Booch y James Rumbaugh armó el Proceso Unificado (UP, por *Unified Process*): un proceso guiado por los casos de uso, centrado en la arquitectura, iterativo e incremental; es decir, se construye en vueltas y cada vuelta agrega una parte. Sus diagramas usan UML (*Unified Modeling Language*), un lenguaje gráfico para modelar software. UML es la notación, no la metodología.
 - **La corriente ágil** toma su nombre del Manifiesto Ágil (2001) y no es un método, sino tres capas: el Manifiesto da los valores; Scrum y XP (*Extreme Programming*) son los marcos de trabajo; y las prácticas, como las historias de usuario o escribir la prueba antes que el código, dicen cómo se hace cada cosa. Se ve en detalle más abajo.
 - **La cascada** pone todo el análisis al principio y después avanza paso a paso. Sirve de contraste para ver qué cambia en las otras dos.
-- **El desarrollo guiado por especificaciones** (*spec-driven development*) es lo más nuevo, y no es una corriente sino una forma de trabajar con asistentes de código con IA: primero se escribe la especificación (el *spec*), y de ella salen el plan, las tareas y el código. GitHub lo propone con su herramienta Spec Kit [109]; se ve en §2.4.
+- **El desarrollo guiado por especificaciones** (*spec-driven development*) es lo más nuevo, y no es una corriente ni un camino (**Opinión**; el porqué, en «¿Y el *spec*?»): es una forma de especificar y generar cada funcionalidad con asistentes de código con IA, que se suma a un camino iterativo. Primero se escribe la especificación (el *spec*), y de ella salen el plan, las tareas y el código. GitHub lo propone con su herramienta Spec Kit [109]; se ve en §2.4.
 
 <details>
 <summary>Evidencia: qué es un <em>spec</em> en el <em>spec-driven development</em> [109]</summary>
@@ -1789,7 +1786,7 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 | **Si algo cambia** (la planilla de contabilidad) | Hay que reabrir el documento aprobado, y el cambio llega cuando ya se diseñó o se programó | Se replanifica la iteración siguiente y se refina el caso de uso | En la revisión se reordena el *backlog*: el 13/4, H5 sube al primer lugar (§2.3). Si cambia algo ya aprobado, es un C en el registro de cambios, y si la gerente lo aprueba, entra al *backlog* (§1.7) |
 | **La carpeta** (el marco documental) | Un documento de requisitos completo y aprobado antes de diseñar, el diseño y el plan de prueba | La visión, el modelo de casos de uso con sus especificaciones, la arquitectura, el plan de cada iteración y los casos de prueba que verifican los casos de uso | El *backlog* con sus historias y criterios, el plan de cada *sprint* (F22) y el acta de cada revisión (F23), dos formularios del Anexo D que se ven en §2.2 y §2.3, y la *Definition of Done* |
 
-**¿Y el *spec*?** El Diagrama 4 y la hoja de decisión lo ofrecen como una opción más para este tramo (§2.4). **Opinión**, como en §2.4: no ordena lo mismo que los caminos de esta tabla. El *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit es la herramienta que la lleva a comandos; los caminos ordenan el trabajo del equipo en el tiempo, con su ritmo y sus revisiones. Por eso también se puede combinar con uno: un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint* (§2.4) o, en el Proceso Unificado, para cada caso de uso de una iteración, partido en historias (§1.4). Con la cascada choca: Spec Kit va del *spec* al código funcionalidad por funcionalidad, y la cascada escribe todo el análisis antes de diseñar y entrega una vez.
+**¿Y el *spec*?** No es una cuarta columna de esta tabla: se suma a un camino iterativo, y así lo muestran el Diagrama 4 y la hoja de decisión; el flujo, en §2.4. **Opinión**, como en §2.4: no ordena lo mismo que los caminos. El *spec-driven development* es una forma de especificar y generar cada funcionalidad, y Spec Kit es la herramienta que la lleva a comandos; los caminos ordenan el trabajo del equipo en el tiempo, con su ritmo y sus revisiones. Por eso se suma a uno: un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint* (§2.4) o, en el Proceso Unificado, para cada caso de uso de una iteración, partido en historias (§1.4). Con la cascada choca: Spec Kit va del *spec* al código funcionalidad por funcionalidad, y la cascada escribe todo el análisis antes de diseñar y entrega una vez.
 
 Adentro de cada funcionalidad, Spec Kit se combina con técnicas del capítulo 1, los escenarios Dado / Cuando / Entonces de BDD y las preguntas de Example Mapping (las marcas *NEEDS CLARIFICATION*), y con el registro de decisiones al estilo de un ADR (§3.3), que en Spec Kit es la investigación del plan (§2.4). Al repositorio le suma sus propias carpetas: una `constitution.md` por proyecto y, por funcionalidad, una carpeta con `spec.md`, `plan.md`, `research.md` y `tasks.md`, entre otros (el árbol, en el Anexo D).
 
@@ -1803,7 +1800,7 @@ Adentro de cada funcionalidad, Spec Kit se combina con técnicas del capítulo 1
 | El equipo ya se organiza y le falta disciplina técnica | XP | Da las prácticas de ingeniería y una planificación liviana propia |
 | Un equipo que arranca de cero, como el del ejercicio | **Scrum + XP** | Scrum para el marco; XP para construir: historias, pruebas del cliente, TDD, integración continua |
 | Requisitos estables, contrato cerrado y fases con hitos | Proceso Unificado | Casos de uso detallados en *elaboration*, iteraciones planificadas |
-| Se trabaja con asistentes de código con IA y se quiere que la especificación guíe la generación | Guiado por especificaciones (*spec-driven*, con GitHub Spec Kit) | El *spec* es la fuente: de él salen el plan, las tareas y el código (§2.4) |
+| Se trabaja con asistentes de código con IA y se quiere que la especificación guíe la generación | Un camino iterativo (Scrum + XP o el Proceso Unificado) **más** el *spec* con GitHub Spec Kit | El *spec* no reemplaza al camino: se suma, una vez por funcionalidad, y de él salen el plan, las tareas y el código (§2.4) |
 
 **Preguntas de juicio:**
 
@@ -1819,6 +1816,7 @@ Adentro de cada funcionalidad, Spec Kit se combina con técnicas del capítulo 1
 
 ```text
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible para revisar cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  los requisitos se escriben como historias con criterios; el detalle se completa en el refinamiento, justo antes de construir; los casos de uso se usan sólo donde la interacción es compleja (la carga, CU-01)
 ```
@@ -1860,8 +1858,9 @@ Este paso no se hace en la organización del cliente sino con tu equipo, alreded
 Hoja 25 · 18/3                Decisión del camino
 
 Sale de:        hoja 20 (cierre del paso 1: quedan P5, P9, P10 y P12 abiertas); hoja 24 (la gerente: «puedo mirarlo cada dos semanas»); fichas de requisito
-Opciones:       Scrum + XP · Proceso Unificado · cascada · spec con un asistente de IA
+Opciones:       Scrum + XP · Proceso Unificado · cascada
 Camino elegido: Scrum + XP
+Con el spec:    no, por ahora (se le puede sumar después, por funcionalidad; §2.4)
 Por qué:        equipo nuevo, cliente disponible cada dos semanas, requisitos que van a cambiar (la planilla de contabilidad todavía no está cerrada)
 Consecuencias:  historias con criterios; el detalle, justo antes de construir; casos de uso sólo donde la interacción es compleja (la carga, CU-01)
 Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el alcance
@@ -1886,7 +1885,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 
 1. Averiguaste cada cuánto revisa el cliente, qué tan cerrado está el acuerdo y qué sabe hacer el equipo. → [Preparar el escenario](#preparar-el-escenario-2)
 2. Sabés qué decide el camino (cómo se escriben los requisitos y cuándo se detallan) y qué no cambia con él. → [Lo esencial](#lo-esencial-2)
-3. Conocés los caminos: Scrum + XP, el Proceso Unificado, la cascada y la especificación. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos)
+3. Conocés los caminos (Scrum + XP, el Proceso Unificado y la cascada) y sabés que el *spec* se suma a uno iterativo. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos)
 4. Elegiste uno con su porqué y con lo que haría cambiarlo, sabiendo que lo ágil no es analizar menos. → [Más a fondo](#más-a-fondo-los-caminos-y-cuándo-se-plantean-los-requisitos) y [Los casos difíciles](#los-casos-difíciles-2)
 5. Dejaste la hoja de decisión del camino. → [En el campo](#en-el-campo-la-mesa-de-trabajo-con-el-equipo)
 6. La fila «En la carpeta» del paso está cumplida: lo que creaste, lo que actualizaste y lo que revisaste antes de cerrar. → [Preparar el escenario](#preparar-el-escenario-2)
@@ -2913,7 +2912,8 @@ Funciona si cada pieza cumple una sola función:
 | PL1 La lista de trabajo | Armar una sola lista, con lo funcional y lo técnico, y ordenarla con quien decide | §2.1 |
 | PL2 El ciclo de trabajo | Plantear un ciclo (*sprint*) con su objetivo y partir cada ítem en tareas | §2.2 |
 | EN1 y EN2 Entregar y revisar | Mostrar lo construido funcionando y ajustar la lista con lo que se aprende | §2.3 |
-| Otros caminos | Llevar lo mismo a una especificación con Spec Kit, o a un plan de iteración del Proceso Unificado | §2.4 y §2.5 |
+| El *spec*, sumado al camino | Especificar con Spec Kit cada ítem que entra en un ciclo, si el equipo trabaja con asistentes de código con IA | §2.4 |
+| El otro camino iterativo | Llevar lo mismo a un plan de iteración del Proceso Unificado | §2.5 |
 
 ### 2.1 El *Product Backlog* (paso de planificación PL1)
 
@@ -3381,9 +3381,9 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 4. Lo nuevo fue a la lista, y las necesidades nuevas, al análisis. → [Los casos difíciles](#los-casos-difíciles-9)
 5. Dejaste el acta de la revisión. → [Más a fondo](#más-a-fondo-entregar-y-revisar), la formalización
 
-### 2.4 La bifurcación del *spec*: GitHub Spec Kit
+### 2.4 El *spec*, sumado al camino: GitHub Spec Kit
 
-**De qué se trata.** Es otro camino para el mismo tramo. Si el equipo trabaja con asistentes de código con IA, la especificación puede ser la fuente de la que sale el código. Lo que dejó el análisis (historias, criterios y reglas) se lleva a las plantillas de una herramienta, GitHub Spec Kit, en lugar de a una lista de trabajo. Se trabaja con la carpeta del análisis; lo que dejás es un *spec* por funcionalidad, que el asistente usa para planificar y generar. Las decisiones de diseño siguen siendo tuyas: van al plan, no al *spec*.
+**De qué se trata.** No es otro camino (**Opinión**, §1.3): es una forma de escribir lo de este tramo que se suma al camino elegido, una vez por funcionalidad (§1.3). Si el equipo trabaja con asistentes de código con IA, la especificación puede ser la fuente de la que sale el código. Lo que dejó el análisis (historias, criterios y reglas) se lleva a las plantillas de una herramienta, GitHub Spec Kit, además de a la lista de trabajo: cada ítem que entra en un *sprint* se especifica ahí. Se trabaja con la carpeta del análisis; lo que dejás es un *spec* por funcionalidad, que el asistente usa para planificar y generar. Las decisiones de diseño siguen siendo tuyas: van al plan, no al *spec*.
 
 #### Lo esencial
 
@@ -3393,7 +3393,7 @@ Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te
 
 **Requisito y *spec*.** Un requisito es un enunciado; el *spec* es la colección de requisitos de una funcionalidad (**Opinión**; la norma, en §1.8, y el desarrollo, más abajo).
 
-#### Más a fondo: el camino del *spec*
+#### Más a fondo: el flujo del *spec*
 
 **Contexto.** Tu equipo trabaja con asistentes de código con IA. En lugar de pasarles historias sueltas, quiere que una especificación guíe la generación del código, y que el código se pueda contrastar contra ella.
 
@@ -3458,7 +3458,7 @@ Recién con el *spec* completo siguen el plan, que trae la tecnología, las tare
 - *¿Spec Kit reemplaza a Scrum?* No responden a lo mismo. **Opinión:** Spec Kit ordena cómo se especifica y se genera cada *feature*; Scrum ordena el trabajo del equipo en el tiempo. Un equipo puede correr el flujo de Spec Kit para cada ítem que entra en un *sprint*.
 - *Si la tecnología aparece en el spec, ¿está mal?* Según Spec Kit, sí: el *spec* dice el qué y el porqué; la tecnología va en el plan. Es la misma separación entre necesidad y solución de §1.2.
 
-**Cómo reconocerlo en tu entorno.** Si tu repositorio tiene `spec.md`, `plan.md` y `tasks.md` por *feature*, y una `constitution.md`, el equipo sigue este camino.
+**Cómo reconocerlo en tu entorno.** Si tu repositorio tiene `spec.md`, `plan.md` y `tasks.md` por *feature*, y una `constitution.md`, el equipo le sumó el *spec* a su camino.
 
 **Una advertencia.** Spec Kit cambia rápido: entre 2025 y 2026 cambió los nombres de sus comandos (`/specify`, después `/speckit.specify`, y `/speckit-specify` en el modo de *skills* de Copilot). Este documento cita el *commit* que se leyó [108].
 
@@ -3497,13 +3497,13 @@ Key Entities: Cliente (DNI, nombre, teléfono, email, activo).
 
 Al terminar el paso tenés que poder decir que sí a cada punto. Si alguno no te suena, la flecha dice a qué parte volver.
 
-1. Sabés cuándo conviene el camino del *spec*: con asistentes de código con IA y una especificación que se revisa antes de generar. → [Lo esencial](#lo-esencial-10)
-2. El *spec* dice qué y por qué; la tecnología va al plan. → [Más a fondo](#más-a-fondo-el-camino-del-spec)
-3. Cada pieza del análisis tiene su lugar en las plantillas de Spec Kit. → [Más a fondo](#más-a-fondo-el-camino-del-spec)
+1. Sabés cuándo conviene sumar el *spec* al camino: con asistentes de código con IA y una especificación que se revisa antes de generar. → [Lo esencial](#lo-esencial-10)
+2. El *spec* dice qué y por qué; la tecnología va al plan. → [Más a fondo](#más-a-fondo-el-flujo-del-spec)
+3. Cada pieza del análisis tiene su lugar en las plantillas de Spec Kit. → [Más a fondo](#más-a-fondo-el-flujo-del-spec)
 
 ### 2.5 La bifurcación del Proceso Unificado: el plan de iteración
 
-**De qué se trata.** Es el otro camino posible para este tramo. En lugar de una lista y ciclos cortos, el trabajo se organiza en fases con hitos e iteraciones planificadas.
+**De qué se trata.** Es el otro camino iterativo para este tramo: si el elegido fuera el Proceso Unificado, en lugar de una lista y ciclos cortos, el trabajo se organiza en fases con hitos e iteraciones planificadas.
 
 En el Proceso Unificado no hay *backlog* ni *sprint*: hay fases con hitos e iteraciones planificadas, cada una un miniproyecto que termina en un incremento (§1.3). En el ejercicio, la iteración 1 de *elaboration* implementaría CU-01 y el listado, y su hito sería la carga funcionando de punta a punta sobre la arquitectura elegida: la *architecture baseline*. La diferencia con Scrum no está en lo que se construye, sino en cuánto se planifica de antemano y en quién decide el orden: el plan del proyecto en el Proceso Unificado; el *Product Owner*, *sprint* a *sprint*, en Scrum.
 
@@ -3514,7 +3514,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 - **El *Product Backlog* ordenado**, con su *Product Goal* (§2.1).
 - **El *Sprint Backlog* del primer *sprint***: objetivo, ítems y tareas (§2.2).
 - **La *Definition of Done*** (§2.2).
-- Si elegiste el *spec*: **`spec.md` de H1**, listo para el plan (§2.4).
+- Si le sumaste el *spec*: **`spec.md` de H1**, listo para el plan (§2.4).
 
 ### Preguntas de repaso del capítulo 2
 
@@ -3578,7 +3578,7 @@ Todo está en la carpeta del proceso (`docs/proceso/`), al lado de la del análi
 
 **Dónde convergen los dos caminos.** En el diseño, antes de la primera clase. Con historias, la historia, sus criterios y sus reglas se reparten directamente; con casos de uso, el reparto pasa antes por las clases de análisis (Diagrama 25). De ahí en más hay un solo camino: `CargarCliente` en Application, `Cliente` en Domain, la misma prueba del DNI repetido y el mismo ADR-0001. Con el camino cambia la hoja de la que sale cada pieza, no la pieza. Es lo que dice §3.5: «Hay dos caminos de entrada, según la corriente que elegiste, y un solo destino: las capas de Clean.» El ejercicio usa los dos a la vez: arriba de `CargarCliente` dice `// CU-01 Cargar un cliente nuevo`, y su prueba dice `// E2 → R3` (§3.6).
 
-**Si elegiste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
+**Si le sumaste el *spec*,** llegás al mismo destino por el plan, que es donde entra la arquitectura (§2.4; **Opinión**: §2.4 no lleva el *spec* hasta el código).
 
 **Mucho no va al código, y sirve igual.** Las entrevistas, el mapa de interesados, el objetivo y el alcance, el acta y el *baseline* no se vuelven clases: dicen quién valida, qué rol da permisos, qué queda afuera y contra qué versión se prueba. La lista de trabajo y el plan del ciclo tampoco: dicen qué se traslada primero.
 

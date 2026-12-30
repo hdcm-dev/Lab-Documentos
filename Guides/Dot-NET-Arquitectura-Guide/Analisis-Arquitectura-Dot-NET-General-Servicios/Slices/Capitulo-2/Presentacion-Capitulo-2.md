@@ -2,8 +2,8 @@
 
 Las láminas del capítulo 2 del [análisis de arquitecturas](../../Analisis-Arquitectura-Dot-NET-General.md), en el orden del capítulo, con un comentario breve debajo de cada una. Son 19 y cuentan dos cosas a la vez:
 
-- **El tema.** Cada paso del proceso, PL1, PL2, y EN1 y EN2, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento (Diagramas 15 a 17), con la cadena del proceso a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (AR-S21 a AR-S24 y AR-S27). Los dos caminos alternativos, Spec Kit (§2.4) y el Proceso Unificado (§2.5), van como ideas (AR-S25, AR-S26 y AR-S28).
-- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../../Anexo-D-Formularios-Y-Repositorio.md), de F21 a F23. La carpeta del análisis aparece resumida y la del proceso, `docs/proceso/`, crece. Otra lámina muestra lo que agrega Spec Kit si se elige el camino del *spec*.
+- **El tema.** Cada paso del proceso, PL1, PL2, y EN1 y EN2, abre con su lámina de flujo: el diagrama Mermaid «paso a paso» del documento (Diagramas 15 a 17), con la cadena del proceso a la izquierda y el paso abierto a la derecha. Le siguen las láminas de sus ideas (AR-S21 a AR-S24 y AR-S27). Los dos apartados, el *spec*, que se suma al camino (§2.4), y el otro camino iterativo, el Proceso Unificado (§2.5), van como ideas (AR-S25, AR-S26 y AR-S28).
+- **Cómo evoluciona el proyecto.** Después de cada paso, una lámina muestra el repositorio con lo que se agrega, en azul, y cómo se ve el documento nuevo: un extracto del formulario lleno del [Anexo D](../../Anexo-D-Formularios-Y-Repositorio.md), de F21 a F23. La carpeta del análisis aparece resumida y la del proceso, `docs/proceso/`, crece. Otra lámina muestra lo que agrega Spec Kit si se le suma el *spec* al camino.
 
 **Descargas:** [PDF](Presentacion-Capitulo-2.pdf) · [PowerPoint](Presentacion-Capitulo-2.pptx).
 
@@ -15,7 +15,7 @@ Las láminas del capítulo 2 del [análisis de arquitecturas](../../Analisis-Arq
 | PL1 La lista de trabajo | 4 a 7 |
 | PL2 El ciclo de trabajo | 8 a 11 |
 | EN1 y EN2 Entregar y revisar | 12 a 14 |
-| La bifurcación del *spec*: GitHub Spec Kit | 15 a 17 |
+| El *spec*, sumado al camino: GitHub Spec Kit | 15 a 17 |
 | La bifurcación del Proceso Unificado | 18 |
 | Qué entregás al capítulo 3 | 19 |
 
@@ -43,7 +43,7 @@ El mapa de todo el recorrido, en tres zonas: análisis, proceso, y diseño y có
 
 *AR-S20 · capítulo 2*
 
-En este tramo del viaje cambiás de sombrero: ya no escuchás a la organización, organizás el trabajo con el equipo, junto con quien ordena la lista de trabajo, el Product Owner; en el ejercicio, la gerente. Ella decide el orden, y vos la ayudás a decidir, explicando qué hace falta y por qué. El capítulo 2 en sus pasos: la lista de trabajo (PL1, por planificación), el ciclo de trabajo (PL2), y entregar y revisar (EN1 y EN2, por entrega); y dos caminos alternativos, Spec Kit (§2.4) y el Proceso Unificado (§2.5). Se llega con la carpeta del análisis: el acta de validación con lo aprobado y fechado, el baseline del 27/3. Se sale con la lista de trabajo (Product Backlog) ordenada, el primer ciclo (sprint) planteado y la definición de terminado (Definition of Done): cada nombre en castellano, con su término de Scrum entre paréntesis.
+En este tramo del viaje cambiás de sombrero: ya no escuchás a la organización, organizás el trabajo con el equipo, junto con quien ordena la lista de trabajo, el Product Owner; en el ejercicio, la gerente. Ella decide el orden, y vos la ayudás a decidir, explicando qué hace falta y por qué. El capítulo 2 en sus pasos: la lista de trabajo (PL1, por planificación), el ciclo de trabajo (PL2), y entregar y revisar (EN1 y EN2, por entrega); y dos apartados: el spec, que se suma al camino (§2.4), y el otro camino iterativo, el Proceso Unificado (§2.5). Se llega con la carpeta del análisis: el acta de validación con lo aprobado y fechado, el baseline del 27/3. Se sale con la lista de trabajo (Product Backlog) ordenada, el primer ciclo (sprint) planteado y la definición de terminado (Definition of Done): cada nombre en castellano, con su término de Scrum entre paréntesis.
 
 ## PL1 La lista de trabajo: el flujo del paso, sus ideas y lo que deja en el proyecto
 
@@ -139,7 +139,7 @@ Termina el primer sprint: la gerente ve funcionando la carga de clientes y dice 
 
 La revisión del ciclo 1, el 13/4, suma la carpeta revisiones, con un acta por revisión, y una versión nueva de la lista: la lista de trabajo, versión 2. El acta es la hoja 40 de la carpeta, hecha con el formulario F23. Dice quién vino (la gerente y administración); qué se mostró y con qué ejemplos (H1, la carga de un cliente, con los ejemplos E1 a E4 y Ana, y H4, la lista); qué cumple la definición de terminado (H1 y H4); qué se dijo, con las palabras textuales, que la hoja marca con [DICHO]; qué cambia en la lista (H5 sube al primer lugar, y con ella T1); qué necesidad nueva vuelve al análisis (los recibos del mayorista); y qué del análisis se tocó: P5 sigue abierta, porque el número del cierre de marzo no llegó y se vuelve a pedir, sin cambios en el mapa versión 3 ni en el objetivo y el alcance versión 2. El ciclo 2 sigue del 14/4 al 27/4.
 
-## La bifurcación del spec: GitHub Spec Kit
+## El spec, sumado al camino: GitHub Spec Kit
 
 ### 15. Con asistentes de IA, el spec puede ser la fuente del código
 
@@ -147,7 +147,7 @@ La revisión del ciclo 1, el 13/4, suma la carpeta revisiones, con un acta por r
 
 *AR-S28 · §2.4*
 
-Otro camino para el mismo tramo, si el equipo trabaja con asistentes de código con IA: el spec-driven development, el desarrollo guiado por la especificación, invierte la relación de siempre: la especificación no se descarta cuando empieza el código, sino que es la fuente de la que sale la implementación. GitHub Spec Kit lo lleva a un flujo de comandos: los principios (/speckit.constitution), una vez por proyecto, y por cada funcionalidad especificar (/speckit.specify), planificar (/speckit.plan), partir en tareas (/speckit.tasks) e implementar (/speckit.implement, y /speckit.converge, que agrega lo que falte construir). Los controles son opcionales: aclarar (/speckit.clarify) antes de planificar, y revisar (/speckit.checklist y /speckit.analyze, la consistencia entre spec, plan y tareas). El spec dice qué y por qué; la tecnología va al plan. Las decisiones de diseño siguen siendo tuyas: van al plan, no al spec.
+El spec-driven development, el desarrollo guiado por la especificación, no es otro camino: se suma al camino elegido, una vez por funcionalidad, si el equipo trabaja con asistentes de código con IA. Invierte la relación de siempre: la especificación no se descarta cuando empieza el código, sino que es la fuente de la que sale la implementación. GitHub Spec Kit lo lleva a un flujo de comandos: los principios (/speckit.constitution), una vez por proyecto, y por cada funcionalidad especificar (/speckit.specify), planificar (/speckit.plan), partir en tareas (/speckit.tasks) e implementar (/speckit.implement, y /speckit.converge, que agrega lo que falte construir). Los controles son opcionales: aclarar (/speckit.clarify) antes de planificar, y revisar (/speckit.checklist y /speckit.analyze, la consistencia entre spec, plan y tareas). El spec dice qué y por qué; la tecnología va al plan. Las decisiones de diseño siguen siendo tuyas: van al plan, no al spec.
 
 ### 16. El spec contiene las historias: no hay que empezar de nuevo
 
@@ -163,7 +163,7 @@ Llevar el análisis a Spec Kit no obliga a empezar de nuevo: casi todo lo del ca
 
 *AR-R27 · §2.4 · Anexo D*
 
-Si el equipo elige el camino del spec, Spec Kit agrega sus propias carpetas, que crean sus comandos: .specify/memory/constitution.md, con los principios del proyecto, y una carpeta por funcionalidad, specs/001-cargar-cliente/, con spec.md, plan.md, research.md (la investigación), data-model.md (el modelo de datos), contracts/, quickstart.md y tasks.md (las tareas). La carpeta docs/ sigue con el análisis y el proceso. El spec.md de H1 dice qué hace la funcionalidad y por qué, sin decir con qué tecnología: eso va al plan. Cada spec.md se escribe con las historias y las fichas de la carpeta del análisis: la historia de usuario es H1 («Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»), y el requisito FR-003 es la regla R3. La hoja completa también trae Why this priority (sin clientes cargados no hay pedidos), Independent Test (cargar a Ana y verla activa), el escenario 1, FR-001 y FR-002, Key Entities (Cliente: DNI, nombre, teléfono, email, activo) y Success Criteria (SC-001: administración carga un cliente en menos de un minuto).
+Si el equipo le suma el spec al camino, Spec Kit agrega sus propias carpetas, que crean sus comandos: .specify/memory/constitution.md, con los principios del proyecto, y una carpeta por funcionalidad, specs/001-cargar-cliente/, con spec.md, plan.md, research.md (la investigación), data-model.md (el modelo de datos), contracts/, quickstart.md y tasks.md (las tareas). La carpeta docs/ sigue con el análisis y el proceso. El spec.md de H1 dice qué hace la funcionalidad y por qué, sin decir con qué tecnología: eso va al plan. Cada spec.md se escribe con las historias y las fichas de la carpeta del análisis: la historia de usuario es H1 («Como persona de administración, quiero cargar un cliente nuevo con su DNI, nombre, teléfono y email, para que pueda pedir por internet»), y el requisito FR-003 es la regla R3. La hoja completa también trae Why this priority (sin clientes cargados no hay pedidos), Independent Test (cargar a Ana y verla activa), el escenario 1, FR-001 y FR-002, Key Entities (Cliente: DNI, nombre, teléfono, email, activo) y Success Criteria (SC-001: administración carga un cliente en menos de un minuto).
 
 ## La bifurcación del Proceso Unificado: el plan de iteración
 
@@ -173,7 +173,7 @@ Si el equipo elige el camino del spec, Spec Kit agrega sus propias carpetas, que
 
 *AR-S26 · §2.5*
 
-El otro camino posible para este tramo. En el Proceso Unificado no hay backlog ni sprint: hay fases con hitos, inicio, elaboración, construcción y transición (en inglés, inception, elaboration, construction y transition), e iteraciones planificadas, cada una un miniproyecto que termina en un incremento. En el ejercicio, la iteración 1 de elaboration implementaría CU-01, el caso de uso de la carga de un cliente, y el listado, y su hito sería la carga funcionando de punta a punta sobre la arquitectura elegida: la architecture baseline. La diferencia con Scrum no está en lo que se construye, sino en cuánto se planifica de antemano y en quién decide el orden: el plan del proyecto en el Proceso Unificado; el Product Owner, sprint a sprint, en Scrum. En el repositorio, el backlog y los sprints se reemplazan por plan-de-fases.md y una carpeta iteraciones/, con un plan por iteración.
+El otro camino iterativo para este tramo. En el Proceso Unificado no hay backlog ni sprint: hay fases con hitos, inicio, elaboración, construcción y transición (en inglés, inception, elaboration, construction y transition), e iteraciones planificadas, cada una un miniproyecto que termina en un incremento. En el ejercicio, la iteración 1 de elaboration implementaría CU-01, el caso de uso de la carga de un cliente, y el listado, y su hito sería la carga funcionando de punta a punta sobre la arquitectura elegida: la architecture baseline. La diferencia con Scrum no está en lo que se construye, sino en cuánto se planifica de antemano y en quién decide el orden: el plan del proyecto en el Proceso Unificado; el Product Owner, sprint a sprint, en Scrum. En el repositorio, el backlog y los sprints se reemplazan por plan-de-fases.md y una carpeta iteraciones/, con un plan por iteración.
 
 ## Qué entregás al capítulo 3
 
@@ -183,4 +183,4 @@ El otro camino posible para este tramo. En el Proceso Unificado no hay backlog n
 
 *AR-S29 · capítulo 2*
 
-Al cerrar el capítulo, la carpeta del proceso queda al lado de la del análisis, con sus hojas numeradas y fechadas: el Product Backlog ordenado con su Product Goal, el Sprint Backlog del primer sprint y la Definition of Done. Si se eligió el camino del spec, se suma el spec.md de H1, listo para el plan. Con eso empieza el capítulo 3, del requisito al código.
+Al cerrar el capítulo, la carpeta del proceso queda al lado de la del análisis, con sus hojas numeradas y fechadas: el Product Backlog ordenado con su Product Goal, el Sprint Backlog del primer sprint y la Definition of Done. Si se le sumó el spec al camino, se agrega el spec.md de H1, listo para el plan. Con eso empieza el capítulo 3, del requisito al código.

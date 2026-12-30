@@ -2,6 +2,23 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: la primera reunión como escena, en la presentación del capítulo 1)
+
+El PO, sobre la lámina del paso AN1: «despues de esa slice, inmediantamente armaria [...] un relato como seria ese primer encuentro entre el analista y la gerenete, que dialgo y como sería las preguntas [...] lo interesante que sea un cuento breve [...] con eso el lector puede ver como se va formando la idea el analista de lo que quiere lagrenete - luego stakcholder , entonces ahí el lector empieza a formalizar con lo que sigue las deifniciones que formó al leer ese dialogo».
+
+### Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/ y Slices/
+
+#### Añadido
+
+- **Un tipo de pieza nuevo, la lámina de escena (`AR-Enn`):** un momento del ejercicio contado como escena breve, con diálogo y lo que va anotando el analista. Las palabras de los personajes entre comillas son textuales del documento y la puesta en escena es Opinión.
+- **AR-E01 a AR-E03 (láminas 7 a 9), después del diagrama de AN1 y antes de «Los jugadores en la cancha»:** la primera reunión con la gerente, el 4/3, en tres momentos:
+  - ella cuenta su trabajo y él anota sus palabras;
+  - ella pide una solución y él vuelve al para qué, pregunta en lugar de suponer, y separa la necesidad, el pedido y las preguntas P3 a P6;
+  - al final, él pregunta quién más tiene algo en juego, y de ahí sale el mapa de interesados versión 1.
+
+  Lo que dice la gerente es el encargo de §I.2; las preguntas son las de la hoja 3.
+- Capturas, `Presentacion-Capitulo-1.md`, PDF y PowerPoint regenerados: 40 láminas.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.25: cuando el relevamiento cambia, qué se agrega, qué se versiona y cómo queda la traza)
 
 El PO, mirando la encuesta Q01 en la presentación del capítulo 1: «la encuestas , las hojas de encuesta se versionan - o simplementen se van agregando hojas, [...] se inventarea la trazabilidad de estos cambios?», «es decir si rehice una encuesta , yeso cambio un caso de uso y/o historia queda una trazabilidad» y «podes resolver estos interrogantes en el documento principal y trasladarlo a las slice luego».

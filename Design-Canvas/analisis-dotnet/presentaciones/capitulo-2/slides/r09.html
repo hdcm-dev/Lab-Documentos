@@ -21,13 +21,13 @@
 <p class="l"><b>Sprint Goal:</b> administración puede cargar clientes y verlos en una lista</p>
 <div style="background:#F3DE7A;border-radius:8px;padding:6px 12px;margin:8px -12px 6px;display:flex;flex-direction:column;gap:2px">
 <div style="display:flex;justify-content:space-between;align-items:baseline"><p class="l h">H1 Cargar un cliente nuevo</p><p class="l" style="color:#8A5A00;font-weight:700">← el desglose técnico de la historia</p></div>
-<p class="l t2">[ ] Crear la solución con Domain, Application, Infrastructure, Api y Web</p>
+<p class="l t2">[ ] Crear la solución con los proyectos que fije el ADR-0001</p>
 <p class="l t2">[ ] Repositorio con EF Core e índice único por DNI</p>
 <p class="l t2">[ ] Endpoint POST /api/v1/clientes, sólo para administración</p>
 <p class="l t2" style="color:#4B5565">… y cuatro tareas más</p>
 </div>
 <p class="l h">H4 Ver la lista de clientes <span style="font-weight:400;color:#4B5565">· dos tareas</span></p>
-<p class="l h" style="margin-top:8px">Definition of Done</p>
+<p class="l h" style="margin-top:8px">Definición de terminado</p>
 <p class="l t2">- los criterios de la historia son pruebas automáticas y pasan</p>
 <p class="l t2">- el Product Owner vio la historia funcionando</p>
 <p class="l t2" style="color:#4B5565">… y dos criterios más</p>
@@ -35,6 +35,6 @@
 </div>
 </div>
 <p class="ley">Hipotético. Fuente: Anexo D, Diagrama 47, el árbol del repositorio; el plan es la hoja 37 de la carpeta, del formulario F22. En azul, lo nuevo; en amarillo, el desglose técnico de H1.</p>
-<div class="pie"><p>AR-R09 · Anexo D · Diagrama 47</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
-<aside>Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, la hoja 37 del 31/3, hecha con el formulario F22, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint y al componente de la herramienta de administración; completas: crear la solución con Domain, Application, Infrastructure, Api y Web (§3.4); las pruebas de E1 a E4, que fallan (§3.6); la entidad Cliente con R1 y R2; el caso de uso CargarCliente con R3, y el puerto IClienteRepositorio; el repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5); el endpoint POST /api/v1/clientes, sólo para administración (R6); y el componente Clientes.razor, para cargar y listar clientes. Las de H4: el caso de uso ListarClientes y su prueba, y el endpoint GET /api/v1/clientes. La definición de terminado vale para todos los ítems: los criterios de la historia son pruebas automáticas y pasan; el código está integrado en la rama principal y compila; la migración se aplica sobre una base vacía sin errores; y el Product Owner vio la historia funcionando.</aside>
+<div class="pie"><p>AR-R09 · Anexo D · Diagrama 47</p><p>Análisis de arquitectura .NET · v0.26 · 2914a26dd3f6</p></div>
+<aside>Planificar el ciclo suma la carpeta sprints, con un plan por ciclo. El del ciclo 1, la hoja 37 del 31/3, hecha con el formulario F22, dice el objetivo en una frase, las tareas de H1 y de H4, y la definición de terminado. Las tareas de H1 son el desglose técnico de la historia, de la solución al endpoint y al componente de la herramienta de administración; completas: crear la solución con los proyectos que fije el ADR-0001 (§3.3 y §3.4); las pruebas de E1 a E4, que fallan (§3.6); la entidad Cliente con R1 y R2; la carga de un cliente (CargarCliente) con R3, y el acceso a los clientes, con la estructura que fije el ADR-0001; el repositorio con EF Core e índice único por DNI (§3.6), y su migración (capítulo 5); el endpoint POST /api/v1/clientes, sólo para administración (R6); y el componente Clientes.razor, para cargar y listar clientes. Las de H4: el caso de uso ListarClientes y su prueba, y el endpoint GET /api/v1/clientes. La definición de terminado vale para todos los ítems: los criterios de la historia son pruebas automáticas y pasan; el código está integrado en la rama principal y compila; la migración se aplica sobre una base vacía sin errores; y el Product Owner vio la historia funcionando.</aside>
 </section>

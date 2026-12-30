@@ -1,6 +1,6 @@
 # AR-P00 · El póster del conjunto — diseño
 
-Diseño v1, alineado con el documento v0.21; la imagen v2 (§6) está alineada con el v0.22. Es la pieza que va antes de los pósteres de cada capítulo: quien la mire tiene que entender de un vistazo todo el recorrido y cómo se relacionan sus conceptos. La pidió el PO el 27/12: «construí, en base al análisis estructural de todo el documento, un póster de todo el conjunto; quien lo vea debería lograr una comprensión visual de todo el conjunto y de cómo se relaciona de forma conceptual». Las reglas, el lenguaje gráfico y el backstage son los del [LEEME](../LEEME.md). El 28/12 el PO pidió la imagen («dale con la imagen del póster»); está generada y espera su revisión (§5).
+Diseño v1, alineado con el documento v0.27 (las hojas de la carpeta, con la numeración del índice F2); la imagen v2 (§6) está alineada con el v0.22. Es la pieza que va antes de los pósteres de cada capítulo: quien la mire tiene que entender de un vistazo todo el recorrido y cómo se relacionan sus conceptos. La pidió el PO el 27/12: «construí, en base al análisis estructural de todo el documento, un póster de todo el conjunto; quien lo vea debería lograr una comprensión visual de todo el conjunto y de cómo se relaciona de forma conceptual». Las reglas, el lenguaje gráfico y el backstage son los del [LEEME](../LEEME.md). El 28/12 el PO pidió la imagen («dale con la imagen del póster»); está generada y espera su revisión (§5).
 
 ## 1. El análisis estructural del documento
 
@@ -85,7 +85,7 @@ flowchart TB
 
 - **Formato:** A3 vertical, como los pósteres de capítulo (LEEME, §1). Se lee de arriba hacia abajo y, adentro de cada zona, de izquierda a derecha.
 - **Encabezado:** «De la conversación al código: un viaje en cinco tramos». Debajo, en una línea: «El sistema es el del negocio; lo informático es un medio».
-- **Leyenda:** «Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: el documento, v0.21». Los tres trazos del LEEME: continuo, el flujo hacia adelante; a trazos, lo que gobierna (las ideas transversales); punteado, las vueltas atrás.
+- **Leyenda:** «Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: el documento, v0.27». Los tres trazos del LEEME: continuo, el flujo hacia adelante; a trazos, lo que gobierna (las ideas transversales); punteado, las vueltas atrás.
 
 | Zona | Qué muestra | Partes numeradas (máximo 25 palabras cada una) |
 |---|---|---|

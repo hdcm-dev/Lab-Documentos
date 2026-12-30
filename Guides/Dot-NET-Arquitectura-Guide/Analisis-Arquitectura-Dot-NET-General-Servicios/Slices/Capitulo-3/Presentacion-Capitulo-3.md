@@ -408,7 +408,7 @@ Un puente para quien programa con el esquema clásico. Las piezas son casi las m
 
 *AR-S80 · §3.9*
 
-Por qué existen las rebanadas. Si ordenás sólo por tipo de archivo, un cambio chico, como cargar un cliente, deja una pieza en cada capa: el endpoint en Program.cs, el caso de uso en Application, la entidad en Domain y el repositorio en Infrastructure. Bogard lo describe así: cuando agrega o cambia una funcionalidad, toca muchas capas distintas. Con rebanadas, lo propio de cada caso de uso, su endpoint y su caso de uso, queda junto, en carpetas con su nombre, y la entidad y la infraestructura siguen compartidas abajo. Su regla: minimizar el acoplamiento entre rebanadas y maximizarlo dentro de una rebanada.
+Por qué existen las rebanadas. Si ordenás sólo por tipo de archivo, un cambio chico, como cargar un cliente, deja una pieza en cada capa: el endpoint en Program.cs, el caso de uso en Application, la entidad en Domain y el repositorio en Infrastructure. Bogard lo describe así: cuando agrega o cambia una funcionalidad, toca muchas capas distintas. Con rebanadas, lo propio de cada caso de uso, su endpoint y su caso de uso, queda junto y con su nombre: el caso de uso, en su carpeta de Application; el endpoint, en su archivo de Api/Clientes; y la entidad y la infraestructura siguen compartidas abajo. Su regla: minimizar el acoplamiento entre rebanadas y maximizarlo dentro de una rebanada.
 
 ### 47. Clean fija los proyectos; las rebanadas ordenan sus carpetas
 
@@ -418,13 +418,13 @@ Por qué existen las rebanadas. Si ordenás sólo por tipo de archivo, un cambio
 
 Cómo se combinan, puesto como grilla: son las mismas tres columnas de AR-S80, ahora cruzadas con los proyectos. Las filas son lo que fija Clean: los proyectos, Api y Web, Application, Domain e Infrastructure, los mismos de §3.4, con las mismas referencias y la regla de que las dependencias apuntan hacia adentro (§3.2). Las columnas son las tres rebanadas de clientes: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. Las rebanadas ordenan lo de adentro: en Application, dentro de la carpeta de la funcionalidad, Clientes/, una carpeta por caso de uso, con su comando, su DTO si lo tiene y su caso de uso; y, si querés, también en los hosts: en Api/Clientes/, un endpoint por caso de uso. En Domain y en Infrastructure ninguna rebanada tiene carpeta, porque lo que comparten lo sigue poniendo Clean: la entidad Cliente con sus reglas, en Domain; el puerto IClienteRepositorio, en la carpeta de la funcionalidad de Application, porque lo usan las tres; y ClienteRepositorio, en Infrastructure, que lo implementa. En Api, Program.cs se queda con el grupo y el permiso, la regla R6; en Web, Clientes.razor junta las tres rebanadas y se queda donde está. El árbol entero está en AR-S82, y el puerto que se queda, en AR-S85. Es el árbol de la derecha de §3.9 (AR-S82) puesto en grilla, y la tabla de cómo se combina con Clean. En Domain e Infrastructure ninguna rebanada tiene carpeta propia: lo que comparten va en la franja de abajo.
 
-### 48. Por rebanadas, H1 vive en tres carpetas con el mismo nombre
+### 48. Por rebanadas, H1 lleva el mismo nombre en tres lugares
 
 ![AR-S82 · §3.9](capturas/48-s82.png)
 
 *AR-S82 · §3.9*
 
-Así queda el ejercicio con Clean y rebanadas. Los proyectos son los mismos de §3.4, con las mismas referencias. Lo que cambia es adentro: Application tiene la carpeta de la funcionalidad, Clientes, con el puerto que usan las tres rebanadas, y una carpeta por caso de uso: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. En Api, cada rebanada tiene su endpoint, y Program.cs se queda con el grupo y el permiso, la regla R6. Las pruebas siguen la misma forma, con el repositorio en memoria en la carpeta de la funcionalidad. H1 vive en tres carpetas con el mismo nombre: así se la encuentra en cada proyecto. Si otra funcionalidad usa el puerto, como EmitirRecibo en el capítulo 5, el puerto pasa a una carpeta compartida de Application.
+Así queda el ejercicio con Clean y rebanadas. Los proyectos son los mismos de §3.4, con las mismas referencias. Lo que cambia es adentro: Application tiene la carpeta de la funcionalidad, Clientes, con el puerto que usan las tres rebanadas, y una carpeta por caso de uso: CargarCliente para H1, ListarClientes para H4 y DarDeBajaCliente para H3. En Api, cada rebanada tiene su endpoint, y Program.cs se queda con el grupo y el permiso, la regla R6. Las pruebas siguen la misma forma, con el repositorio en memoria en la carpeta de la funcionalidad. H1 lleva el mismo nombre en tres lugares, la carpeta CargarCliente en Application, el archivo CargarClienteEndpoint.cs en Api/Clientes y la carpeta CargarCliente de su prueba en tests: así se la encuentra en cada proyecto. Si otra funcionalidad usa el puerto, como EmitirRecibo en el capítulo 5, el puerto pasa a una carpeta compartida de Application.
 
 ### 49. Cada historia, o cada caso de uso, da una rebanada
 

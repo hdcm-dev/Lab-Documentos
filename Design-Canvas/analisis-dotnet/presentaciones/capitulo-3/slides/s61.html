@@ -15,7 +15,7 @@
 <div class="pin caja z2" style="left:128px;top:336px;width:480px;height:76px;padding:6px 20px;justify-content:center;gap:0"><p class="t" style="font-size:26px">Como persona de administración,</p><p class="t" style="font-size:20px;color:#4B5565">sin destino propio en la tabla</p></div>
 <div class="pin caja amarillo" style="left:128px;top:418px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px;font-weight:700">quiero cargar un cliente nuevo</p></div>
 <div class="pin caja amarillo" style="left:128px;top:520px;width:480px;height:80px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">con su DNI, nombre, teléfono y email,</p></div>
-<div class="pin caja amarillo" style="left:128px;top:752px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">para que pueda pedir por internet</p></div>
+<div class="pin caja z2" style="left:128px;top:752px;width:480px;height:62px;padding:8px 20px;justify-content:center"><p class="t" style="font-size:26px">para que pueda pedir por internet</p></div>
 <div class="pin cod" style="left:700px;top:300px;width:1092px;height:196px;border:3px solid #2D5F8B;background:#FCFBF8">
 <p class="h" style="color:#2D5F8B">Application · CargarCliente · CargarClienteComando</p>
 <p class="c">public sealed class <span style="background:#F3DE7A;color:#1C2330;font-weight:600">CargarCliente</span>(IClienteRepositorio repo)</p>
@@ -33,6 +33,6 @@
 </div>
 <div class="pin caja blanco" style="left:700px;top:740px;width:1092px;height:88px;padding:8px 24px;justify-content:center;gap:2px;border:2px dashed #4B5565"><p class="t" style="font-size:24px;font-weight:700">En ningún lado del código</p><p class="t" style="font-size:24px">Es el valor: justifica la historia y su lugar en el backlog</p></div>
 <p class="ley">Mapa conceptual. Las flechas siguen la tabla de traslado de H1 (§3.5); el código, de §3.6, en extracto. Amarillo: la acción y los datos, en la historia y en el código. Hipotético.</p>
-<div class="pie"><p>AR-S61 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.24 · c6020be4344e</p></div>
+<div class="pie"><p>AR-S61 · §3.5 · §3.6</p><p>Análisis de arquitectura .NET · v0.27 · dfce45507989</p></div>
 <aside>La oración de la historia se parte y cada parte va a su lugar. «Quiero cargar un cliente nuevo» es el caso de uso CargarCliente, una clase de Application con su método EjecutarAsync. Los datos, el DNI, el nombre, el teléfono y el email, son los campos del comando CargarClienteComando y las propiedades de la entidad Cliente. El «para que pueda pedir por internet» no va al código: es el valor, que justifica la historia y su lugar en el backlog. La tabla de traslado no le da un destino propio a «Como persona de administración»: quién puede cargar lo dice la regla R6, que va al host. En el código, lo que importa son los nombres resaltados; el resto es la forma de C#: un constructor primario, un record y propiedades que sólo la entidad puede cambiar.</aside>
 </section>

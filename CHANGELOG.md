@@ -2,6 +2,31 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.25: cuando el relevamiento cambia, qué se agrega, qué se versiona y cómo queda la traza)
+
+El PO, mirando la encuesta Q01 en la presentación del capítulo 1: «la encuestas , las hojas de encuesta se versionan - o simplementen se van agregando hojas, [...] se inventarea la trazabilidad de estos cambios?», «es decir si rehice una encuesta , yeso cambio un caso de uso y/o historia queda una trazabilidad» y «podes resolver estos interrogantes en el documento principal y trasladarlo a las slice luego».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.7, «Cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza»:**
+  - **Tres reglas:** lo que registra lo que pasó (entrevistas, observaciones, encuestas) se agrega y no se corrige; lo que se deduce (el objetivo y el alcance, las historias, los casos de uso, las reglas) se versiona, y la versión anterior queda; el cambio entra por el registro de cambios (F18).
+  - **La traza en las dos direcciones,** con la cita de SWEBOK [101].
+  - **El caso del ejercicio con la encuesta en el medio:** E02 → Q01 → C1 → la versión 2 del objetivo y el alcance → H7.
+  - **Qué pasa si se rehace la encuesta después del *baseline*,** y la práctica de la industria. Las dos, marcadas como Opinión.
+  - Remite a §1.1 para las versiones y la cadena de números, sin repetirlas.
+- **Anexo D, dos formularios:**
+  - el registro de cambios (F18) suma la línea «Datos: hoja ____», para nombrar la encuesta u otra hoja que sostiene el cambio; en el ejemplo, la de C1 nombra la encuesta Q01, y así desde H7 se llega a la encuesta;
+  - la hoja de historia (F11) suma la línea de versión del objetivo y el alcance («Reemplaza a la hoja · Incorpora los cambios») y admite «Sale de: cambio C__».
+- **Presentación del capítulo 1, AR-R31 (lámina 37), «La encuesta no se corrige: el cambio se anota y deja su traza»:** la cadena del ejercicio en cinco tarjetas, con lo que se agrega en gris, el registro en ocre y lo que se versiona en azul, y qué pasa si se rehace la encuesta.
+
+#### Cambiado
+
+- **Versión:** el documento y el Anexo D pasan a la v0.25, y el Perfil suma la decisión D-66.
+- **El PDF del documento** se regeneró con la v0.25, y las láminas AR-S00 a AR-S15 se regeneraron con el hash nuevo en su rótulo.
+- **Verificación:** un verificador revisó el bloque nuevo contra §1.1, §1.5 y los formularios del Anexo D. Encontró 7 hallazgos para corregir y 5 menores, todos aplicados; los dos más importantes llevaron a los cambios en F18 y F11.
+
 ## 2026-12-30 (análisis de arquitectura .NET: dos fotos más del proyecto en la presentación del capítulo 1)
 
 El PO, mirando la lámina del proyecto el día del pedido: «me mostras como se ve el proyecto al iniciar, pero no al finalizar esa etapa, con los formularios de encuestas terminados», y sobre el árbol: «el 00-plan.md ? que seria?» y «si, suma».

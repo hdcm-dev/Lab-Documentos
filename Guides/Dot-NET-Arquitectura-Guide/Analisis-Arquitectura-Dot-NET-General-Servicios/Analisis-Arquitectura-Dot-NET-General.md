@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.24 · 29/12/2026 · el capítulo 3: del análisis a la arquitectura del código, las tres arquitecturas con el puerto y Clean con rebanadas verticales (D-65)
+> Borrador v0.25 · 30/12/2026 · cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza, en §1.7 (D-66)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -2583,6 +2583,39 @@ Validación (con cada stakeholder)
 | Cargar cada cliente una sola vez | E02 | Cargar un cliente nuevo (H1) | E1 a E4 | R1, R2, R3, R6 | `Cliente`, `CargarCliente`, sus pruebas |
 | Facturar cada mes | E01 y E03 | Planilla de contabilidad (H5) | El mapa de Example Mapping; el *quality scenario* | — | La exportación y la decisión de la cola (ADR) |
 | Emitir el comprobante con su impuesto | E01 | Recibo con impuesto (H8) | EF1 a EF4 | RF1 a RF6 | `ReciboCompra` y sus subtipos |
+
+
+**Cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza.** Si rehacés una encuesta y lo que encontrás cambia una historia o un caso de uso, ¿se corrige la encuesta vieja? ¿Queda rastro del cambio? §1.1 ya contó cómo se versiona el objetivo y el alcance, y cómo un cambio lleva un número (C1) que se recorre en las dos direcciones. Acá se juntan las reglas para toda la carpeta, con lo que dicen las hojas del Anexo D:
+
+- **Lo que registra lo que pasó no se versiona: se agrega.** Las entrevistas, las observaciones y las encuestas (E01, O01, Q01) cuentan lo que se dijo o se respondió en una fecha o en unos días. Son hojas que nacen y no cambian, un archivo cada una (**Opinión**, como el resto del repositorio en el Anexo D). Si algo quedó mal anotado, la corrección «se anota debajo, con su fecha, sin borrar lo anterior» (§1.1). Si rehacés la encuesta, es una hoja nueva, Q02, con su número en el índice, y Q01 queda «cerrada el 9/3, con resultado». El informe de cada encuesta ya está en su hoja: la segunda parte, el resultado, con el cruce contra lo que dijo una entrevista y lo que sigue (F29).
+- **Lo que se deduce de eso sí se versiona, y la versión anterior queda.** Cada hoja lo dice a su manera. El objetivo y el alcance, en su cabecera: «Reemplaza a la hoja: ____   Incorpora los cambios: C____» (F16). El mapa de interesados, con «Reemplaza a la hoja» (F5). Las reglas, con una fila nueva, porque «la fila no se borra: se agrega la versión nueva con su fecha» (§1.5). La historia, desde esta versión del documento, con la misma línea que el objetivo y el alcance (F11). En la carpeta de papel, la versión nueva es una hoja nueva, y el índice muestra la anterior como reemplazada. En el repositorio es el mismo archivo, y la anterior queda en el historial (§1.1, «Tres palabras para no confundirse»).
+- **El cambio entra por un solo canal: el registro de cambios del análisis (F18).** Cada C dice qué cambia, quién lo propone y en qué hoja, qué impacto tiene y qué se decidió. Desde el *baseline* (lo aprobado y fijado el 27/3, en el acta) es, además, el único canal para cambiar lo aprobado: lo cuenta, más abajo, «Después del *baseline*».
+
+**La traza queda en las dos direcciones.** Hacia atrás, por la línea «Sale de» de las fichas, las historias y las reglas, y por «Lo propone: … en la hoja» del registro: H7 sale del cambio C1, y C1, de la entrevista de la hoja 8. Para que también lleve a la encuesta que lo puso a prueba, el registro tiene desde esta versión una línea más, «Datos: hoja ____» (F18); en el ejemplo, la de C1 nombra la hoja 11. Hacia adelante, por la cadena del Diagrama 13 y la matriz de arriba, hasta el código y sus pruebas, que llevan la marca del criterio y de la regla: `// E2 → R3` es el criterio E2 de H1 y la regla R3 (con dos cifras, E02, sería una entrevista). Con esa marca, desde el código se vuelve a la hoja («El recorrido del código», capítulo 3). SWEBOK (§7.4) dice para qué sirve: *"Tracing is fundamental to performing impact analysis when requirements change."* («la trazabilidad es fundamental para analizar el impacto cuando los requisitos cambian.») [101].
+
+**El ejercicio ya tiene un caso completo, con una encuesta en el medio.** En la entrevista 2 (E02, hoja 8), administración propone que los clientes carguen ellos mismos la dirección de su comercio. La encuesta Q01 (hoja 11) lo pone a prueba con los clientes: «15 de 22 la cargarían · coincide → la propuesta sigue: es C1 en el registro (hoja 16)». La gerente aprueba C1 el 11/3, la versión 2 del objetivo y el alcance dice «incorpora el cambio C1» (§1.1), y C1 vuelve más adelante como la historia H7. **Opinión**, porque el ejercicio no tiene ese caso: si la encuesta hubiera dado lo contrario, el cruce decía «no coincide» y abría una pregunta (P) o llevaba ese dato al impacto de C1; decidía igual la gerente, y si lo rechazaba, C1 quedaba en el registro con su motivo y H7 no nacía.
+
+**Si rehacés la encuesta después del *baseline*** (ilustrativo; **Opinión**: es el recorrido de los formularios del Anexo D, aplicado a un caso que el ejercicio no tiene):
+
+```text
+Hoja nueva · Q02: los clientes, otra vez · cuestionario y resultado          (Q01 no se toca)
+  Cruce:  E02 dijo «cada vez que un cliente se muda, nos llama…» · la encuesta: __ de __
+          · no coincide → C__        (Q01, hoja 11, había dado 15 de 22)
+Registro de cambios (hoja 16)
+  C__    Qué cambia: [x] requisito: historia H7
+         Lo propone: el analista, en la hoja de Q02 · Datos: la hoja de Q02 y la hoja 11 (Q01)
+         Impacto: H7 y lo que ya salga de ella · Decide: la gerente
+         Si se aprueba → H7, versión 2
+Hoja de H7, versión 2
+  Reemplaza a la hoja: __ · Incorpora los cambios: C__ · Sale de: cambio C1 y cambio C__
+  → si H7 ya se refinó y se construyó, cambian sus criterios, sus pruebas y el código;
+    si todavía es un enunciado, cambia el enunciado
+  → el C aprobado entra a la lista de trabajo, con «Sale de: C__»
+```
+
+Leída de abajo hacia arriba, la misma cadena contesta la pregunta del análisis de impacto: si cambia esta prueba, ¿de qué criterio, de qué historia, de qué cambio y de qué encuesta viene?
+
+**En la industria** (**Opinión**): el reparto es el habitual. Los registros del relevamiento son evidencia con fecha, no documentos vivos; un estudio con muchas respuestas suele cerrar con un informe aparte, que acá es la segunda parte de la hoja de la encuesta. Lo que se mantiene, se aprueba y se cambia con control son los requisitos, y la traza se lleva de forma explícita cuando el proyecto la necesita: una matriz como la de arriba, o enlaces entre la herramienta del *backlog*, el repositorio y las pruebas. En un equipo chico alcanza con la línea «Sale de», el registro de cambios y el historial del repositorio, donde cada versión de una hoja queda con su fecha, su autor y su mensaje (`git log -- <la hoja>`).
 
 #### Los casos difíciles
 

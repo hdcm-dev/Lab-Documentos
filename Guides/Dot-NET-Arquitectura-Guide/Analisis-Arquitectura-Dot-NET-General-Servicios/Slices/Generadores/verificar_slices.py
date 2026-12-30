@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verificador de los slices (AR-Snn). Sale con código 1 si algo falla.
 
-Chequea lo que pide el LEEME de los slices (§2 y §5), sobre cada definición de Capitulo-1/:
+Chequea lo que pide el LEEME de los slices (§2 y §5), sobre cada definición de Capitulo-1/Laminas/:
 - tamaño 16:9: el SVG en 1920 x 1080 con viewBox 320 x 180, y el PNG en 1920 x 1080;
 - una sola familia tipográfica;
 - la sección de origen existe en el documento;

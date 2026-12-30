@@ -1,0 +1,94 @@
+{
+ "pieza": "AR-S06",
+ "titulo": "Un deseo no es un requisito",
+ "pregunta": "¿Qué le falta a «que no sea lento»?",
+ "seccion": "§1.2",
+ "documento": "../../../Analisis-Arquitectura-Dot-NET-General.md",
+ "version_documento": "0.24",
+ "nombre_corto": "Análisis de arquitectura .NET",
+ "fecha": "29/12/2026",
+ "elementos": [
+  {
+   "tipo": "caja",
+   "id": "deseo",
+   "n": 1,
+   "x": 10,
+   "y": 38,
+   "w": 100,
+   "h": 34,
+   "zona": "Z4",
+   "marca": "tachada",
+   "texto": "«que no sea lento»",
+   "tam": 6.0
+  },
+  {
+   "tipo": "texto",
+   "x": 60,
+   "y": 80,
+   "texto": "Falta la cifra",
+   "tam": 5.0,
+   "negrita": true,
+   "anchor": "middle",
+   "color": "ocre",
+   "fuente": "es un deseo: falta la cifra"
+  },
+  {
+   "tipo": "caja",
+   "id": "requisito",
+   "n": 2,
+   "x": 125,
+   "y": 38,
+   "w": 185,
+   "h": 34,
+   "zona": "Z3",
+   "marca": "resaltada",
+   "titulo": "Requisito (h)",
+   "texto": "«Hasta 50 000 filas en menos de 10 segundos; si son más, en segundo plano y con aviso»",
+   "fuente": "sí es un requisito (cifras hipotéticas)"
+  },
+  {
+   "tipo": "texto",
+   "x": 10,
+   "y": 89,
+   "w": 300,
+   "tam": 4.2,
+   "color": "gris",
+   "texto": "«los requisitos que no se pueden validar son, en realidad, sólo “deseos”.» [101]",
+   "fuente": "«los requisitos que no se pueden validar son, en realidad, sólo “deseos”.») [101]"
+  },
+  {
+   "tipo": "tabla",
+   "id": "plantilla",
+   "x": 10,
+   "y": 95,
+   "anchos": [
+    62,
+    238
+   ],
+   "alto": 12.2,
+   "columna_encabezado": true,
+   "filas": [
+    [
+     "Necesidad",
+     "quién necesita qué, y para qué"
+    ],
+    [
+     "Requisito",
+     "qué tiene que cumplir el sistema"
+    ],
+    [
+     "Conditions",
+     "en qué circunstancias se aplica"
+    ],
+    [
+     "Constraints",
+     "qué limitaciones vienen impuestas desde afuera"
+    ],
+    [
+     "Medida",
+     "cómo se verifica que se cumple"
+    ]
+   ]
+  }
+ ]
+}

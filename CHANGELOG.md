@@ -2,6 +2,27 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: `Slices/` ordenado por capítulo y las fuentes de las presentaciones en `Design-Canvas/`)
+
+El PO pidió ordenar la carpeta: «que mal estructurada las carpetas en [...] Slices te quedo Capitulo-1 y luego Presentacion-Captitulo-2 y Presentacion-Captitulo-4 Presentacion-Captitulo-5 podes ordenar eso un poquito?». El contenido no cambia: es una mudanza.
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/
+
+#### Cambiado
+
+- **Una carpeta por capítulo, `Capitulo-1/` a `Capitulo-5/`, y `Poster/`.** Cada una tiene la presentación del capítulo (`Presentacion-Capitulo-N.md`, `.pdf` y `.pptx`), sus `capturas/` y su `encabezado.md`. El capítulo 1 tiene además `Laminas/`, con AR-S00 a AR-S15, y `Capitulo-1-Analisis.md`. El póster tiene su diseño, su definición, su SVG y su JPG.
+- **Nombres parejos:** la presentación del capítulo 1 pasó de `Presentacion.md` y `Presentacion/` a `Capitulo-1/Presentacion-Capitulo-1.md` y `Capitulo-1/capturas/`.
+- **Los generadores leen las rutas nuevas:** `slices.py` busca las láminas en `Capitulo-1/Laminas/` y `arp00.py` trabaja en `Poster/`. Las definiciones de las láminas apuntan al documento desde su carpeta nueva. Regenerados, los SVG salen idénticos.
+- **Los enlaces de los encabezados funcionan donde están:** cada `encabezado.md` quedó al lado del `.md` que genera. Antes, guardados en `fuente/`, sus 48 enlaces relativos no llevaban a ningún lado.
+- **`LEEME.md`:** la sección «Cómo está ordenada esta carpeta» y los comandos para regenerar con las rutas nuevas.
+
+### Design-Canvas/analisis-dotnet/
+
+#### Añadido
+
+- **Las fuentes de las presentaciones** (`deck.json`, `deck.css` y una página HTML por lámina), mudadas desde `Slices/Presentacion*/fuente/` y `Slices/Poster/fuente/` a `presentaciones/capitulo-1` a `capitulo-5` y `presentaciones/poster`. Es el lugar común de lo que se hace con herramientas de Claude atadas a una cuenta, para poder importarlo desde cualquiera.
+- **`README.md` y `enlaces.json`:** el enlace y la versión de cada presentación en la cuenta A, y la huella sha256 de cada archivo. El 30/12 se compararon los 153 archivos con la copia de la cuenta A, y coinciden todos.
+
 ## 2026-12-29 (análisis de arquitectura .NET: las presentaciones, con el criterio de comprensión)
 
 El PO fijó cómo se mide una lámina: «no se trata de recortar en 40 palabras, se trata de que se entienda el concepto - es obvio que no puede 200 palabras, hay que afinar el criterio ahi».

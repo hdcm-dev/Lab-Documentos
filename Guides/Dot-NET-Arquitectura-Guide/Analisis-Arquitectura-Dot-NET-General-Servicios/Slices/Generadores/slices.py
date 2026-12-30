@@ -2,7 +2,7 @@
 """Compositor de los slices (AR-Snn): lee cada definición y escribe el SVG maestro y el PNG.
 
 Uso, desde Slices/:
-    python3 Generadores/slices.py                 # todas las definiciones de Capitulo-1/
+    python3 Generadores/slices.py                 # todas las definiciones de Capitulo-1/Laminas/
     python3 Generadores/slices.py AR-S04 AR-S05   # sólo esas
     python3 Generadores/slices.py --png           # además exporta el PNG de 1920 x 1080
 
@@ -30,7 +30,7 @@ from xml.sax.saxutils import escape
 
 AQUI = Path(__file__).resolve().parent
 SLICES = AQUI.parent
-CARPETA = SLICES / "Capitulo-1"
+CARPETA = SLICES / "Capitulo-1" / "Laminas"
 
 FAMILIA = "DejaVu Sans"
 FUENTES = {

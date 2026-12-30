@@ -319,11 +319,19 @@ La carpeta del análisis en el tiempo, del pedido del 2/3 al acta del 27/3. Cada
 
 La última foto del capítulo 1: la carpeta del análisis el 27/3, el día de la validación. Comparada con la del 2/3 (AR-R00), cada paso dejó sus hojas en su carpeta: las entrevistas, la observación y la encuesta en 01-escuchar; las fichas de requisito, el camino, las historias, las reglas, los requisitos que pesan en la arquitectura y el acta. El índice creció hasta 35 hojas, cada una con su fecha y su estado. A la derecha, una de esas hojas terminada: la encuesta a los clientes, con su cuestionario y su resultado. El cruce con lo que dijo administración en E02 coincide, así que la propuesta sigue; lo que la encuesta no explica (por qué 5 de 22 no cargarían la dirección) queda como pregunta abierta P12. Las respuestas de cada persona no entran al repositorio. Esta carpeta, aprobada en el acta, es lo que el análisis le entrega al capítulo 2.
 
+### 36. La encuesta no se corrige: el cambio se anota y deja su traza
+
+![AR-R31 · §1.7 · Anexo D](capturas/36-p10.png)
+
+*AR-R31 · §1.7 · Anexo D*
+
+Una encuesta, como una entrevista, registra algo que pasó un día: no se versiona ni se corrige. Si la rehacés, es una hoja nueva. Lo que se deduce de esas hojas sí se versiona: el objetivo y el alcance, las historias, los casos de uso y las reglas. Cada versión nueva dice a cuál reemplaza y qué cambios incorpora, y la anterior queda en la carpeta. El cambio entra siempre por el registro de cambios del análisis, con su número. El ejercicio tiene el caso completo: administración propone en E02 que los clientes carguen su dirección; la encuesta Q01 lo confirma con los clientes; la propuesta queda como C1 en el registro, que nombra la entrevista y, en «Datos», la encuesta; la gerente la aprueba el 11/3; la versión 2 del objetivo y el alcance la incorpora, y C1 vuelve como la historia H7. Hacia atrás se recorre por la línea «Sale de» de cada hoja; hacia adelante, H7 sigue a sus criterios, sus pruebas y su código. Si la encuesta se rehace y da otra cosa, es una hoja nueva, un C nuevo y una versión 2 de la historia: nada se borra y la traza queda.
+
 ## Del negocio al software: los cuatro documentos de la norma
 
-### 36. El mismo pedido, en cuatro niveles: del negocio al software
+### 37. El mismo pedido, en cuatro niveles: del negocio al software
 
-![AR-S15 · §1.8 · Diagrama 14](capturas/36-s15.png)
+![AR-S15 · §1.8 · Diagrama 14](capturas/37-s15.png)
 
 *AR-S15 · §1.8 · Diagrama 14*
 

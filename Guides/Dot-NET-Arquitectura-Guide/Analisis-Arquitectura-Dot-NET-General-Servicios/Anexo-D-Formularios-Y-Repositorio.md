@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.24 · 29/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.25 · 30/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -852,11 +852,12 @@ Qué la cambia:  si la gerente deja de revisar, o si el acuerdo pasa a cerrar el
 
 ```text
 HISTORIA H____                                          Hoja ____   Fecha: ________
+Versión: ____   Reemplaza a la hoja: ____   Incorpora los cambios: C____  (ej.: H7, versión 1: ninguna)
 
 Como:        ____________________________  (ej.: administrador)
 Quiero:      ____________________________  (ej.: cargar un cliente nuevo con su DNI, nombre, teléfono y email)
 Para:        ____________________________  (ej.: que pueda ingresar al portal)
-Sale de:     ficha de requisito n.º ____ / hoja ____
+Sale de:     ficha de requisito n.º ____ / hoja ____ / cambio C____  (ej.: H7 sale del cambio C1)
 Criterios:   Dado ______________ Cuando ______________ Entonces ______________
              (ej.: dado un DNI que ya existe, cuando lo cargo, entonces el sistema lo rechaza)
              Dado ______________ Cuando ______________ Entonces ______________
@@ -1095,6 +1096,8 @@ C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance
                       ____________________________________________________________
                       (ej.: que los clientes carguen ellos mismos su dirección)
        Lo propone: ______________ en la hoja ____   Por qué: «____________________»
+       Datos:      hoja ____, hoja ____
+                   (ej.: la encuesta que lo pone a prueba; un documento del negocio)
        Impacto:    ____________________________________________________________
                    (ej.: qué hojas, historias, reglas o plazos toca)
        Decide: ______________   [ ] aprobado  [ ] rechazado  [ ] pendiente   el ______
@@ -1103,6 +1106,7 @@ C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance
                    (ej.: el objetivo y el alcance; la ficha o la historia; el índice)
 C____  Fecha ______   Qué cambia: [ ] objetivo  [ ] alcance  [ ] requisito: ______________
        Lo propone: ______________ en la hoja ____   Por qué: «____________________»
+       Datos:      hoja ____
        Impacto:    ____________________________________________________________
        Decide: ______________   [ ] aprobado  [ ] rechazado  [ ] pendiente   el ______
        Al aprobarse se actualizan: hoja ____, hoja ____
@@ -1117,6 +1121,7 @@ Hoja 16 · abierta el 9/3      Registro de cambios del análisis
 
 C1   9/3   Alcance: que los clientes carguen ellos mismos la dirección de su comercio
            Lo propone: administración (hoja 8, entrevista 2, el 6/3): «cada vez que un cliente se muda, nos llama para que se la cambiemos»
+           Datos: hoja 11, la encuesta Q01, cerrada el 9/3: 15 de 22 la cargarían
            Impacto: una función más en el alcance; administración deja de cambiar direcciones a mano
            Decide: la gerente · aprobado el 11/3 → objetivo y alcance, versión 2
            Al aprobarse se actualizan: hoja 18 (objetivo y alcance, versión 2) e índice (hoja 2)

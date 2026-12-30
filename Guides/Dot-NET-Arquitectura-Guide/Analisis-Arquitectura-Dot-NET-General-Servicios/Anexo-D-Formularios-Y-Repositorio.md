@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.25 · 30/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.26 · 30/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 

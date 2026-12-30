@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.25 · 30/12/2026 · cuando el relevamiento cambia: qué se agrega, qué se versiona y cómo queda la traza, en §1.7 (D-66)
+> Borrador v0.26 · 30/12/2026 · el mismo proyecto por los tres caminos (§1.3) y, para quien viene de los casos de uso, cómo se lee una historia (§1.4) (D-67)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -1779,6 +1779,18 @@ Es la tabla de §I.3 con una columna por camino. Leída por filas, te dice en qu
 
 **Análisis: la bifurcación.** Mirá dónde estás parado (el mapa de §I.3): estás en la actividad de análisis, con necesidades y primeros requisitos en la mano. Lo que cambia según el camino es **la forma** de lo que vas a escribir y **cuándo** lo detallás. Lo que no cambia es la necesidad, las reglas, los requisitos de calidad y la validación.
 
+**El mismo proyecto por los tres caminos** (ilustrativo; **Opinión**: es la distribuidora, con sus fechas, recorrida por cada camino según lo que el documento cita de cada uno, completado con juicio propio donde no hay fuente). La tabla de «¿En qué momento se plantean los requisitos?» dice cuándo se escribe cada requisito; esta dice cómo avanzaría el proyecto entero, qué vería la gerente y qué carpeta quedaría:
+
+| | Cascada | Proceso Unificado | Scrum + XP (el camino del ejercicio) |
+|---|---|---|---|
+| **Cómo avanza** | Una etapa detrás de la otra: requisitos, análisis, diseño, codificación, prueba y operación [96]. Se entrega una vez, al final | Cuatro fases con hitos (*inception*, *elaboration*, *construction*, *transition*) e iteraciones planificadas, cada una un miniproyecto [66] | *Sprints* de dos semanas en el ejercicio (Scrum pide un mes o menos): en cada uno se analiza, se planifica, se construye y se revisa [61] |
+| **Marzo** | Se escribe todo el análisis antes de diseñar: los casos de uso y las reglas, R1 a R6 y RF1 a RF6, enteros | *Inception*: la visión y los casos de uso críticos, CU-01 entre ellos. Empieza *elaboration*: CU-01 con sus extensiones y la arquitectura | La carpeta del análisis hasta el *baseline* del 27/3: las historias enunciadas; H1, H5 y H8 con sus ejemplos; las reglas (R1 a R6 y RF1 a RF6) y los requisitos que pesan en la arquitectura (ASR, §1.6). H2 a H4, H6 y H7 se detallan en el refinamiento |
+| **Abril y mayo** | Diseño, después codificación, después prueba. La gerente no ve nada funcionando hasta el final | Sigue *elaboration*: la iteración 1 implementa CU-01 y el listado, y su hito es la carga de punta a punta, la línea base de la arquitectura (§2.5). Después, *construction*: una iteración detrás de otra, cada una con su plan, con el resto de los casos de uso | El ciclo 1, del 31/3 al 13/4, con H1 y H4. La gerente lo revisa el 13/4, y H5, la planilla, sube al primer lugar y entra al ciclo 2, del 14/4 al 27/4 |
+| **Si algo cambia** (la planilla de contabilidad) | Hay que reabrir el documento aprobado, y el cambio llega cuando ya se diseñó o se programó | Se replanifica la iteración siguiente y se refina el caso de uso | En la revisión se reordena el *backlog*: el 13/4, H5 sube al primer lugar (§2.3). Si cambia algo ya aprobado, es un C en el registro de cambios, y si la gerente lo aprueba, entra al *backlog* (§1.7) |
+| **La carpeta** (el marco documental) | Un documento de requisitos completo y aprobado antes de diseñar, el diseño y el plan de prueba | La visión, el modelo de casos de uso con sus especificaciones, la arquitectura, el plan de cada iteración y los casos de prueba que verifican los casos de uso | El *backlog* con sus historias y criterios, el plan de cada *sprint* (F22) y el acta de cada revisión (F23), dos formularios del Anexo D que se ven en §2.2 y §2.3, y la *Definition of Done* |
+
+**Opinión: lo que no cambia con el camino.** La carpeta del análisis de este capítulo (la carátula, las entrevistas, el mapa de interesados, las reglas, los requisitos que pesan en la arquitectura y el acta de validación) tiene sentido por los tres caminos, porque escuchar, separar y validar (AN1, AN2 y AN7) son actividades del análisis, no de un camino en particular (§I.3). Las reglas se enuncian aparte, las decisiones de arquitectura se registran (en este documento, en un ADR, §3.3) y el código llega a las mismas capas (capítulo 3). Lo que cambia es cuándo se escribe cada cosa, qué tan detallada nace y cada cuánto la ve el cliente.
+
 **Opinión: cuándo elegir cada camino.**
 
 | Situación | Camino | Por qué |
@@ -1985,6 +1997,21 @@ Extensiones
 ```
 
 **Opinión: cómo se relacionan.** La historia dice qué necesita quién y para qué; la conversación la completa; los criterios la vuelven verificable; el caso de uso ordena la interacción y sus extensiones. Más adelante, en el código (capítulo 3), cada caso de uso termina siendo una clase (`CargarCliente`) y cada criterio de aceptación, una prueba.
+
+**Si venís de los casos de uso: cómo se lee una historia** (**Opinión**: es una correspondencia para orientarse, no una regla). El salto es menor de lo que parece. El caso de uso cuenta la interacción entera en un solo texto, con su escenario principal y sus extensiones (en el Proceso Unificado, ese texto se refina de iteración en iteración). La historia escribe primero quién, qué y para qué, y deja el resto para la conversación y para los criterios, que se escriben con ejemplos justo antes de construir. Renglón por renglón, CU-01 y H1:
+
+| En el caso de uso (CU-01) | En la historia (H1) y sus criterios | Qué cambia |
+|---|---|---|
+| Actor principal: una persona de administración | «Como persona de administración» | Nada: es quién |
+| Objetivo: registrar un cliente para que pueda pedir por internet | «quiero cargar un cliente nuevo» y «para que pueda pedir por internet» | La historia separa la acción del valor |
+| Precondición: entró al sistema con su usuario | No va en la frase ni en los criterios: es la regla R6, que H1 cita en la lista de historias; los criterios la suponen (quien actúa, en el Cuando, es administración) | Se escribe como regla, no como precondición |
+| Escenario principal, pasos 1 a 5 | Los datos del paso 1 ya están en la frase de H1; el resto no se escribe de antemano: sale de la conversación y queda como ejemplo en E1, la carga que sale bien | El detalle llega justo antes de construir |
+| Extensión 2a: un dato no cumple una regla | E3 (un DNI con letras, por R1) y E4 (el nombre vacío, por R2) | Una extensión se vuelve uno o más ejemplos con datos, uno por regla |
+| Extensión 3a: el DNI ya está registrado | E2 (el DNI 30111222, repetido, por R3) | Ídem |
+| Las reglas R1 a R3, aparte | Las mismas reglas, aparte (§1.5) | Nada |
+| Un caso de uso cuenta toda la interacción | Una historia es la porción que se estima y se planifica; un caso de uso grande puede partirse en varias historias | El tamaño: la historia es para planificar |
+
+Por eso el documento usa las dos: H1 para planificar y construir de a porciones, y CU-01 donde la interacción es compleja, como dice la decisión del camino (§1.3, la formalización). En el código, las dos terminan en la misma clase de Application (§3.5).
 
 **Cómo se enriquece la conversación: Example Mapping.** Para la planilla de contabilidad (la historia H5 de la lista del final de esta sección), la conversación se puede ordenar con una técnica de tarjetas: Example Mapping (mapa de ejemplos).
 

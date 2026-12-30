@@ -2,6 +2,31 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET v0.26: el mismo proyecto por los tres caminos, y del caso de uso a la historia)
+
+El PO, sobre la lámina de AN3: «no me deja en la cabeza de como avanzaria el proyecto, como estructura, como marco documental [...] yo que conoci algo de procesado unificado me cuesta mucho entender ese concepto de historias, pero teniendo alguna idea de casos de usos, y siquiero partir de ahi para entender la linea del scrum+xp con sus historia no esta eso».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **§1.3, «El mismo proyecto por los tres caminos»:** una tabla con la distribuidora por cascada, Proceso Unificado y Scrum + XP. Las filas dicen cómo avanza, qué pasa en marzo y en abril y mayo, qué pasa si algo cambia, y qué carpeta arma cada camino. Debajo, lo que no cambia con el camino (Opinión).
+- **§1.4, «Si venís de los casos de uso: cómo se lee una historia»:** CU-01 y H1, renglón por renglón (Opinión):
+  - el actor pasa a ser el «Como»;
+  - el objetivo se separa en la acción y el valor;
+  - la precondición pasa a ser R6 y el Dado;
+  - el escenario principal sale de la conversación y queda como E1;
+  - las extensiones 2a y 3a pasan a ser E2 a E4.
+- **Presentación del capítulo 1, AR-S16 a AR-S18 (láminas 23 a 25), después de AR-S09:**
+  - el mismo proyecto avanzando por cada camino, en una línea de tiempo de marzo a mayo;
+  - la carpeta de cada camino y lo común a los tres;
+  - del caso de uso a la historia, renglón por renglón.
+
+#### Cambiado
+
+- **Versión:** el documento y el Anexo D pasan a la v0.26, y el Perfil suma la decisión D-67. Se regeneraron las láminas AR-S00 a AR-S15, por el hash en su rótulo, y el PDF del documento.
+- **Verificación:** un verificador revisó los dos bloques contra §1.3, §1.4, §2.2 a §2.5 y el Anexo D. Encontró 6 hallazgos para corregir y 6 menores, todos aplicados. Entre ellos: en el Proceso Unificado, la iteración 1 de *elaboration* ya implementa CU-01 de punta a punta (§2.5); al *baseline*, H1, H5 y H8 ya tienen sus ejemplos; y la precondición del caso de uso es la regla R6, no el Dado de los criterios.
+
 ## 2026-12-30 (análisis de arquitectura .NET: la primera reunión como escena, en la presentación del capítulo 1)
 
 El PO, sobre la lámina del paso AN1: «despues de esa slice, inmediantamente armaria [...] un relato como seria ese primer encuentro entre el analista y la gerenete, que dialgo y como sería las preguntas [...] lo interesante que sea un cuento breve [...] con eso el lector puede ver como se va formando la idea el analista de lo que quiere lagrenete - luego stakcholder , entonces ahí el lector empieza a formalizar con lo que sigue las deifniciones que formó al leer ese dialogo».

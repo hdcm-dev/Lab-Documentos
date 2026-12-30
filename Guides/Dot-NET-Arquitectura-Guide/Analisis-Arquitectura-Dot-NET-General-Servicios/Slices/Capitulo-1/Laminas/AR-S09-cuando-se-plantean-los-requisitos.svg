@@ -85,5 +85,5 @@
 <text xml:space="preserve" x="10.00" y="156.00" font-size="4.4" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-libre="1"><tspan>El camino decide cómo escribís los requisitos y cuándo los detallás.</tspan></text>
 <line x1="10.0" y1="163" x2="310.0" y2="163" stroke="#2b2b2b" stroke-width="0.2"/>
 <text xml:space="preserve" x="10.00" y="169.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-pie="1"><tspan>Esquemática. Ejemplos del ABM del ejercicio (ilustrativo). Punteadas: si los requisitos cambian. Fuente: §1.3, Diagrama 7 y «Ejemplo en el ABM».</tspan></text>
-<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 868183e258fc</tspan></text>
+<text xml:space="preserve" x="10.00" y="174.00" font-size="2.8" text-anchor="start" fill="#5a5a5a" data-rotulo="1"><tspan>AR-S09 · Análisis de arquitectura .NET · documento v0.24 · 29/12/2026 · sha256 f231c180281c</tspan></text>
 </svg>

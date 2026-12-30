@@ -2,6 +2,20 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: piloto del relato por lámina, capítulo 3)
+
+El PO pidió «armar e intercalar por cada slice, un relato que cuente y explique la slice - como guion y ayuda a entender», con «un ejemplo minimalista [...] izquierda caso de uso o historia, derecha clase en codigo», y «dale, arrancá con el piloto del capítulo 3».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/Slices/Capitulo-3/
+
+#### Añadido
+
+- **`Relato-Piloto.md`:** el relato de las láminas 26 a 30, el traslado (DI3).
+  - Por cada lámina, un relato de unas 200 palabras: qué se ve, qué significa, por qué aparece ahí y el puente a la siguiente.
+  - Las cinco llevan el ejemplo en dos columnas, siempre con H1, cargar un cliente: CU-01 y `CargarCliente`; E2 y su prueba; H1 y el comando; las reglas R1 a R3 en `EjecutarAsync`; R2, R4 y R5 en `Cliente`.
+  - Arranca con *Antes de empezar*, con las palabras y las piezas que vuelven en cada lámina.
+  - Las 34 citas y el código son textuales del documento. Lo revisaron un verificador y un lector en frío, y se corrigió con sus hallazgos.
+
 ## 2026-12-30 (análisis de arquitectura .NET: `Slices/` ordenado por capítulo y las fuentes de las presentaciones en `Design-Canvas/`)
 
 El PO pidió ordenar la carpeta: «que mal estructurada las carpetas en [...] Slices te quedo Capitulo-1 y luego Presentacion-Captitulo-2 y Presentacion-Captitulo-4 Presentacion-Captitulo-5 podes ordenar eso un poquito?». El contenido no cambia: es una mudanza.

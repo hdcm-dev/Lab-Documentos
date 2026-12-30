@@ -2,6 +2,28 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-30 (análisis de arquitectura .NET: dos fotos más del proyecto en la presentación del capítulo 1)
+
+El PO, mirando la lámina del proyecto el día del pedido: «me mostras como se ve el proyecto al iniciar, pero no al finalizar esa etapa, con los formularios de encuestas terminados», y sobre el árbol: «el 00-plan.md ? que seria?» y «si, suma».
+
+### Design-Canvas/analisis-dotnet/presentaciones/capitulo-1/ y Slices/Capitulo-1/
+
+#### Añadido
+
+- **AR-R29, «El plan dice qué tarea va primero y qué hoja deja cada una»**, después de AR-R00: el árbol con `00-plan.md` marcado y, al lado, el plan del análisis (F19) como diagrama de Gantt. Son las catorce tareas del 2/3 al 27/3, con el camino crítico, y la encuesta en ocre, porque se sumó después de E02.
+- **AR-R30, «Al cerrar el análisis, cada paso dejó sus hojas en la carpeta»**, después de AR-R28: la carpeta `docs/analisis/` completa al 27/3, con lo nuevo desde el pedido en azul, y al lado la encuesta Q01 (hoja 11, F29) terminada: el cuestionario, el resultado, el cruce con E02 y la pregunta que sigue.
+- Capturas, `Presentacion-Capitulo-1.md`, PDF y PowerPoint regenerados: 36 láminas. Las 34 que ya estaban salieron idénticas.
+
+## 2026-12-30 (análisis de arquitectura .NET: el documento principal en PDF)
+
+El PO pidió: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-General.md` asi tengo el markdown y el pdf».
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Añadido
+
+- **`Analisis-Arquitectura-Dot-NET-General.pdf`:** el documento v0.24 en A4, con 178 páginas. Tiene el índice y los 259 enlaces internos navegables, los 46 diagramas dibujados, y los enlaces a otros archivos del repositorio llevan a GitHub.
+- **`Slices/Generadores/exportar_documento_pdf.py`:** el generador que lo regenera en cada versión. Usa markdown-it-py, Mermaid 11.4.1 (versión fija, comprobada por huella) y chromium.
 ## 2026-12-30 (análisis de arquitectura .NET: piloto del relato por lámina, capítulo 3)
 
 El PO pidió «armar e intercalar por cada slice, un relato que cuente y explique la slice - como guion y ayuda a entender», con «un ejemplo minimalista [...] izquierda caso de uso o historia, derecha clase en codigo», y «dale, arrancá con el piloto del capítulo 3».

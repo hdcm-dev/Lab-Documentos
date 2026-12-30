@@ -130,6 +130,18 @@ El verificador falla si una cita entre «» no está textual en el documento o e
 
 La captura y el PDF no le piden nada a la red. Chromium, con `--virtual-time-budget`, espera cada pedido de red, y si la red no responde se cuelga sin error: pasó el 29/12 con una ruta IPv6 caída. Por eso las fuentes de Google se bajan con Python a una caché local ([`Generadores/fuentes_locales.py`](Generadores/fuentes_locales.py)) y chromium las recibe como archivos. Cada llamada usa sus propios perfiles de chromium y de LibreOffice y tiene un tiempo límite, así que varias capturas pueden correr a la vez.
 
+**El documento en PDF (desde el 30/12).** El PO pidió tener el documento principal también en PDF: «exportame a pdf este documento `Analisis-Arquitectura-Dot-NET-General.md` asi tengo el markdown y el pdf». [`Generadores/exportar_documento_pdf.py`](Generadores/exportar_documento_pdf.py) lo arma como lo muestra GitHub:
+- las anclas de los títulos son las de GitHub, así el índice y los enlaces internos andan dentro del PDF;
+- los 46 diagramas Mermaid se dibujan con una versión fija de Mermaid, que se baja una vez a una caché local y se comprueba por su huella;
+- los enlaces a otros archivos del repositorio pasan a su dirección en GitHub;
+- si un diagrama no se puede dibujar, el guion falla y no escribe el PDF.
+
+Se regenera con cada versión del documento, desde `Slices/`:
+
+```bash
+python3 Generadores/exportar_documento_pdf.py ../Analisis-Arquitectura-Dot-NET-General.md ../Analisis-Arquitectura-Dot-NET-General.pdf
+```
+
 ## 6. Estado
 
 | Archivo | Capítulos | Piezas | Estado |

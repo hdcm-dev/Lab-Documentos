@@ -245,9 +245,9 @@
         },
         "B": {
           "url": "https://claude.ai/artifact/65pAB7RWnG5yVRQd4Vxeci",
-          "version": "1798689043-1f2a",
+          "version": "1798741969-94bb",
           "bajado": null,
-          "subido": "2026-12-31T03:51:01Z"
+          "subido": "2026-12-31T18:33:19Z"
         }
       },
       "archivos": {
@@ -255,7 +255,7 @@
         "project/deck.json": "4bbaa68036f0f47505a13d5c098a5ffce83e617d06e01ae5e6202f4cc3ddb1f6",
         "project/slides/f17.html": "84c7bb3cd72a5cb7e8098f6186b7a3f7cc213c2bea3af3b94189995a572463a4",
         "project/slides/portada.html": "50dfcad99d78effb4bdeba1db437ad9a15aa8be3a1bc3325f5a1abc9265ca0d5",
-        "project/slides/r23.html": "ddd21295a918a3e4959a117866214c3b871cd56663007f08a0ec95d59b3423d1",
+        "project/slides/r23.html": "7ae9b9465c04d058a39488bd9da4f1d43d874c29195416c36a2455674aa26ed8",
         "project/slides/r24.html": "0395ba6de9dbb202725709c353754d876d1b1cc765811d7612b64354401197a9",
         "project/slides/r25.html": "913f9c09af364b54eb5eb3bb9b1b66ee2d91a04d433a7e8065b393c2bc0e36bc",
         "project/slides/s00.html": "1bad781c1620bff0c9f8131d54d6c74f9f5f963a7517f6c79d627dfbe2aa92a6",
@@ -270,7 +270,7 @@
         "project/slides/s57.html": "f95bd00ec57c06cf7cfe36284e1a7402d767c5e4425d53b0d3f8fc8aa5b5a151",
         "project/slides/s57b.html": "f1f1c6c1629e95e5f90a7477cc7190069ce5a180a1518b3f0eba2e8db7e245bb",
         "project/slides/s58.html": "1e88457f14d8153e012dd57c2617eea0f74f3958a90f484b1c09706a5060ac8f",
-        "project/slides/s59.html": "6e122f529df2df98cdb5287c77dd02dd6e181e502ed106ef35318123e31e2de6"
+        "project/slides/s59.html": "fb336a73bef6ef3e9ec91c070571cc963391cde190d1e3c9fbee2db554667e07"
       },
       "assets": {}
     },

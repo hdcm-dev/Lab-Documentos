@@ -2,6 +2,48 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-31 (análisis de arquitectura .NET v0.28: el ejemplo 2 de la migración, sobre un cambio que el ejercicio tiene)
+
+El pendiente 91 venció el 31/12 a las 14:00 sin objeción del PO, y rige la recomendación técnica (opción a).
+
+### Guides/Dot-NET-Arquitectura-Guide/Analisis-Arquitectura-Dot-NET-General-Servicios/
+
+#### Cambiado
+
+- **El ejemplo 2 de §5.9 (pendiente 91):**
+  - antes pasaba el teléfono de número a texto, pero la entidad `Cliente` del ciclo 1 (§3.6) ya lo tiene como texto, así que ese cambio no podía ocurrir;
+  - ahora es el tipo de cliente de H6, que se vuelve obligatorio. La tabla `Clientes` ya tiene datos desde el ciclo 1 y RF6 necesita el tipo para los recibos de H8. Agregar la columna obligatoria de una vez rompe las altas del Admin v1, o rellena un dato falso;
+  - va en los tres pasos de [9]:
+    - expandir: `AgregarTipoCliente`, con la columna que admite nulos;
+    - migrar: los hosts de a uno, y administración indica el tipo de los clientes que ya estaban;
+    - contraer: `TipoClienteObligatorio`;
+  - mientras haya clientes sin tipo, los recibos de H8 no se habilitan;
+  - la fecha sigue en el 10/5 (ciclo 3, hoja 43). No hace falta un cambio nuevo del registro.
+- **Lo que lo repite:** la hoja 43 (en el documento y en el Anexo D), la ficha F28 vacía y llena, «Cerrar la persistencia», la tabla de casos difíciles, el repaso y la pregunta 5 del capítulo 5, y las láminas AR-R23 y AR-S59.
+- **Tres pasos en todo el documento:** se fueron los «dos tiempos» que quedaban en varias copias. §4.5.1 define contraer también como dejar que la base acepte sólo lo nuevo. El póster AR-P00 dice «tres pasos».
+- **El punto de partida y el ejemplo 1 de §5.9** muestran el teléfono como texto, igual que la entidad.
+- **La ficha del ejemplo** supone dos aplicaciones sobre la base (esquema A), con el ADR-0004 todavía *proposed*. Va dicho antes de la ficha y rotulado **Opinión**.
+- **Versión:**
+  - el documento y el Anexo D pasan a la v0.28, y el Perfil suma la decisión D-71;
+  - la revisión de comprensión de las láminas suma una nota: sus filas sobre el teléfono son de la versión que se probó;
+  - se regeneraron s59 y r23 (pies v0.28), la presentación del capítulo 5 (md, PDF y pptx), AR-S00 a AR-S15, el póster y el PDF del documento.
+- **Verificación:**
+  - un autor en Opus y dos verificadores, uno del pendiente 91 y otro de regresión, cada uno con su refutador;
+  - el verificador del 91 confirmó en la fuente que [9] habla de tres fases: *expand*, *migrate* y *contract*;
+  - se confirmaron 7 hallazgos y se aplicaron los que tocan el repo: el orden del paso 2 frente a los recibos de H8, el póster, el supuesto fuera de la ficha, la definición de contraer y una remisión dentro de §5.9. Se descartaron 2.
+- **Quedan abiertos, fuera de la decisión:**
+  - el ejemplo 1 de §5.9 (el email), que la entidad del ciclo 1 ya trae;
+  - el ejemplo de la API de §4.5 y la lámina s43, que también parten de un teléfono numérico.
+
+### Design-Canvas/analisis-dotnet/
+
+#### Cambiado
+
+- **Cuenta B, capítulo 5:**
+  - se actualizó en el mismo lugar con la v0.28: se publicaron sólo s59 y r23;
+  - después se volvió a listar, y `diferencias` dio «SIN CAMBIOS»;
+  - `enlaces.json` anota la versión nueva, y el README lo dice.
+
 ## 2026-12-31 (análisis de arquitectura .NET: las presentaciones, subidas a la cuenta B)
 
 Pedido del PO del 30/12, a través de INFRA: subir todo a la cuenta B. La fuente es el repositorio, en la v0.27.

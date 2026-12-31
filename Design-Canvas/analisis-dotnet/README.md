@@ -19,7 +19,7 @@ Cómo se verifican y se regeneran, desde `Slices/`, está en su [LEEME](../../Gu
 ## Las cuentas
 
 - **Cuenta A:** las seis presentaciones, con los enlaces de [`enlaces.json`](enlaces.json), en la versión del 30/12 a la mañana (la v0.24 del documento). Ese día se compararon, archivo por archivo, contra estas carpetas: los 153 archivos tenían la misma huella sha256. La base de cada presentación no tiene notas ni piezas, el almacén no tiene imágenes y no hay comentarios: nada vive sólo en la nube. Desde entonces el repositorio avanzó, así que la copia de la cuenta A está atrás hasta que se vuelva a subir.
-- **Cuenta B:** las seis presentaciones, creadas el 31/12 desde el tipo Slides de esa cuenta con la v0.27 del documento, con los enlaces de [`enlaces.json`](enlaces.json). Después de subirlas se listaron, y los 164 archivos tienen la misma huella sha256 que estas carpetas.
+- **Cuenta B:** las seis presentaciones, creadas el 31/12 desde el tipo Slides de esa cuenta con la v0.27 del documento, con los enlaces de [`enlaces.json`](enlaces.json). Después de subirlas se listaron, y los 164 archivos tienen la misma huella sha256 que estas carpetas. El capítulo 5 se actualizó en el mismo lugar el 31/12 con la v0.28 (s59 y r23, el ejemplo 2 de la migración): se publicaron sólo esos dos archivos y el listado posterior volvió a coincidir con la carpeta.
 - **Cuando el repositorio avanza** (por ejemplo, la v0.25 del documento), la copia de la cuenta A queda atrás hasta que se vuelve a subir. Lo que decide si una copia está al día son las huellas, no la versión ni la fecha: la versión cambia también cuando se actualiza la herramienta.
 - El capítulo 3 tuvo un primer intento, incompleto, en otra presentación. Se borró el 30/12; la vigente es la de `enlaces.json`.
 

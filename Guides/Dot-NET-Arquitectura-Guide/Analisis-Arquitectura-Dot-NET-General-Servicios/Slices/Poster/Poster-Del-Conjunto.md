@@ -1,6 +1,6 @@
 # AR-P00 · El póster del conjunto — diseño
 
-Diseño v1, alineado con el documento v0.27 (las hojas de la carpeta, con la numeración del índice F2); la imagen v2 (§6) está alineada con el v0.22. Es la pieza que va antes de los pósteres de cada capítulo: quien la mire tiene que entender de un vistazo todo el recorrido y cómo se relacionan sus conceptos. La pidió el PO el 27/12: «construí, en base al análisis estructural de todo el documento, un póster de todo el conjunto; quien lo vea debería lograr una comprensión visual de todo el conjunto y de cómo se relaciona de forma conceptual». Las reglas, el lenguaje gráfico y el backstage son los del [LEEME](../LEEME.md). El 28/12 el PO pidió la imagen («dale con la imagen del póster»); está generada y espera su revisión (§5).
+Diseño v1, alineado con el documento v0.28 (las hojas de la carpeta, con la numeración del índice F2); la imagen v2 (§6) está alineada con el v0.22. Es la pieza que va antes de los pósteres de cada capítulo: quien la mire tiene que entender de un vistazo todo el recorrido y cómo se relacionan sus conceptos. La pidió el PO el 27/12: «construí, en base al análisis estructural de todo el documento, un póster de todo el conjunto; quien lo vea debería lograr una comprensión visual de todo el conjunto y de cómo se relaciona de forma conceptual». Las reglas, el lenguaje gráfico y el backstage son los del [LEEME](../LEEME.md). El 28/12 el PO pidió la imagen («dale con la imagen del póster»); está generada y espera su revisión (§5).
 
 ## 1. El análisis estructural del documento
 
@@ -85,7 +85,7 @@ flowchart TB
 
 - **Formato:** A3 vertical, como los pósteres de capítulo (LEEME, §1). Se lee de arriba hacia abajo y, adentro de cada zona, de izquierda a derecha.
 - **Encabezado:** «De la conversación al código: un viaje en cinco tramos». Debajo, en una línea: «El sistema es el del negocio; lo informático es un medio».
-- **Leyenda:** «Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: el documento, v0.27». Los tres trazos del LEEME: continuo, el flujo hacia adelante; a trazos, lo que gobierna (las ideas transversales); punteado, las vueltas atrás.
+- **Leyenda:** «Esquemática. Los ejemplos son del ejercicio, hipotético. Fuente: el documento, v0.28». Los tres trazos del LEEME: continuo, el flujo hacia adelante; a trazos, lo que gobierna (las ideas transversales); punteado, las vueltas atrás.
 
 | Zona | Qué muestra | Partes numeradas (máximo 25 palabras cada una) |
 |---|---|---|
@@ -93,7 +93,7 @@ flowchart TB
 | Z1, Análisis | La cadena de la necesidad al requisito y la validación | 3 Necesidad. 4 Requisito con condiciones («¿y si no?»). 5 Historias con criterios. 6 Reglas. 7 Requisitos que pesan en la arquitectura. 8 Validación: el *baseline* |
 | Z2, Proceso | Una lista, ciclos cortos y la revisión | 9 La lista de trabajo, una sola. 10 El ciclo, con su objetivo. 11 La revisión, con lo construido andando |
 | Z3, Diseño y código | De la decisión al núcleo probado | 12 El ADR. 13 El esqueleto. 14 El traslado, con la carpeta abierta. 15 Primero la prueba. 16 Dos aplicaciones, un núcleo |
-| Z4, Despliegue y persistencia | El contrato y la base | 17 ¿Qué contrato une a las aplicaciones: la base o la API? 18 Migraciones en dos tiempos, con respaldo |
+| Z4, Despliegue y persistencia | El contrato y la base | 17 ¿Qué contrato une a las aplicaciones: la base o la API? 18 Migraciones en tres pasos, con respaldo |
 | Z5, la columna lateral | La carpeta, de punta a punta | 19 Las hojas, de la carátula (2/3) a la ficha de migración (10/5), cada una al lado de la zona donde nace |
 | Z6, la banda inferior | Las ideas que sostienen todo, a trazos sobre todas las zonas | 20 Usuario no es cliente. 21 Lo que no se sabe se pregunta. 22 Cada excepción tiene quien decide. 23 El clavo ardiente: iterar sin conversación |
 

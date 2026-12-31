@@ -204,7 +204,7 @@
 <text x="91.60" y="328.05" font-size="2.95" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-en="18">modelo</text>
 <text x="91.60" y="331.70" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">Mapeo explícito y migraciones</text>
 <text x="91.60" y="334.65" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">versionadas. Un cambio que rompe se</text>
-<text x="91.60" y="337.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">hace en dos tiempos: expand/contract.</text>
+<text x="91.60" y="337.60" font-size="2.4" text-anchor="start" fill="#3a3a3a" data-en="18">hace en tres pasos: expand/contract.</text>
 <text x="139.80" y="347.30" font-size="1.8" text-anchor="end" fill="#6a6a6a" data-en="18" data-sec="18">§5.9</text>
 <rect x="238.50" y="30.00" width="50.50" height="28.0" rx="1" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.35" data-part="19"/>
 <circle cx="241.60" cy="33.10" r="2.3" fill="#2b2b2b"/>
@@ -390,9 +390,9 @@
 <text x="22.00" y="409.70" font-size="2.0" text-anchor="start" fill="#2b2b2b" data-leyenda="1">punteado: las vueltas atrás</text>
 <rect x="112.00" y="400.70" width="123.00" height="12.30" fill="#ffffff" stroke="#2b2b2b" stroke-width="0.4" data-rol="rotulo"/>
 <text x="113.00" y="403.60" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Pieza</text>
-<text x="132.00" y="403.60" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">AR-P00 · El póster del conjunto · v1 · 30/12/2026</text>
+<text x="132.00" y="403.60" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">AR-P00 · El póster del conjunto · v1 · 31/12/2026</text>
 <text x="113.00" y="406.90" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Fuente</text>
-<text x="132.00" y="406.90" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Analisis-Arquitectura-Dot-NET-General.md, v0.27 · sha256 dfce45507989</text>
+<text x="132.00" y="406.90" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Analisis-Arquitectura-Dot-NET-General.md, v0.28 · sha256 32f7d4169833</text>
 <text x="113.00" y="410.20" font-size="1.9" font-weight="bold" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Conocimiento</text>
 <text x="132.00" y="410.20" font-size="1.9" text-anchor="start" fill="#2b2b2b" data-rotulo="1">Knowledge-Estilo-ilustracion-Lamina.md, tipo LD (apartamientos en el LEEME)</text>
 </svg>

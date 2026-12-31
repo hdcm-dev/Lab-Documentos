@@ -2,6 +2,18 @@
 
 Cambios relevantes de las guías del repositorio. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## 2026-12-31 (análisis de arquitectura .NET: las presentaciones, subidas a la cuenta B)
+
+Pedido del PO del 30/12, a través de INFRA: subir todo a la cuenta B. La fuente es el repositorio, en la v0.27.
+
+### Design-Canvas/analisis-dotnet/
+
+#### Cambiado
+
+- **`enlaces.json`:** cada una de las seis presentaciones (capítulos 1 a 5 y el póster) suma la cuenta B, con su enlace, su versión y la fecha de subida. Las huellas de `archivos` pasan a ser las de la v0.27: el capítulo 1 tiene ahora 47 archivos (antes 36). La cuenta A queda como estaba.
+- **README:** «Las cuentas» dice que la cuenta B tiene las seis presentaciones en la v0.27 y que la copia de la cuenta A, de la v0.24, está atrás hasta que se vuelva a subir.
+- **Verificación:** después de subirlas, se listó cada presentación y `design-canvas.py barrido --verificar --cuenta B` dio «SIN CAMBIOS» en las seis: los 164 archivos tienen la misma huella que el repositorio.
+
 ## 2026-12-30 (análisis de arquitectura .NET v0.27: el plazo del objetivo lo detecta el análisis, y los remanentes)
 
 El pendiente 90, respondido por el PO el 30/12 (aprueba la opción b). El 91, el ejemplo 2 de la migración, queda para la v0.28.

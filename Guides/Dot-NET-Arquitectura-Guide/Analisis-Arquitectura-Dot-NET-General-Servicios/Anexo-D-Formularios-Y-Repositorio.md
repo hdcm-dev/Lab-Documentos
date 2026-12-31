@@ -1,6 +1,6 @@
 # Anexo D. Formularios y repositorio de la carpeta del análisis
 
-> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.27 · 30/12/2026.
+> Parte de [De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET](Analisis-Arquitectura-Dot-NET-General.md). Borrador v0.28 · 31/12/2026.
 
 Estos son los formularios de la carpeta del análisis, listos para imprimir: los del paso de escuchar (§1.1), para armar la carpeta antes de ir a la organización, y las hojas de los pasos 2 a 7 (§1.2 a §1.7). Cada uno lleva un código (F0 a F29; F, de formulario) y trae ejemplos guía del ejercicio: van entre paréntesis, después de «ej.:». Debajo de cada formulario va, además, un ejemplo lleno: el mismo del capítulo, cuando el capítulo lo tiene, para verlos juntos al imprimir. Al imprimir, se leen como ayuda y se escribe al lado. Dónde se explica cada formulario está en su título (**Opinión**: los formularios son una propuesta, armada con lo que se explica en cada sección).
 
@@ -1442,10 +1442,10 @@ Estado del ADR-0004: proposed; con estas respuestas, la opción C gana terreno
 
 ```text
 FICHA DE MIGRACIÓN: ______________________               Hoja ____   Fecha: ________
-Migración:      ______________________________   (ej.: AgregarTelefonoTexto)
+Migración:      ______________________________   (ej.: AgregarTipoCliente)
 Qué cambia:     _____________________________________________________________________
-¿Rompe?:        [ ] no  [ ] sí: ________________   (ej.: las aplicaciones v1 leen un número)
-Cómo:           [ ] directo  [ ] en dos tiempos (expand/contract): ___________________
+¿Rompe?:        [ ] no  [ ] sí: ________________   (ej.: el Admin v1 da de alta sin Tipo)
+Cómo:           [ ] directo  [ ] en tres pasos (expand/contract): ____________________
 Script:         [ ] generado  [ ] revisado por: ______________
 Respaldo:       ______________________________   [ ] comprobado
 Ventana:        ______________________________   (ej.: domingo a la mañana)
@@ -1453,18 +1453,18 @@ Volver atrás:   ______________________________   [ ] probado en una copia
 La aplicó:      ______________   Verificada: [ ] sí, el ________
 ```
 
-**Ejemplo lleno** (hipotético; es el del capítulo 5, «Cerrar la persistencia»):
+**Ejemplo lleno** (hipotético; es el del capítulo 5, «Cerrar la persistencia»). Supone el Portal y el Admin como dos aplicaciones sobre la base (el esquema A de §4.3 del documento), con el ADR-0004 todavía proposed en la hoja 41 (**Opinión**):
 
 ```text
-Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
+Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el tipo de cliente
 
-Migración:       AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono
-                 y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen
-Qué cambia:      la columna Telefono de Clientes pasa de número a texto
-¿Rompe?:         sí: las aplicaciones v1 leen un número
-Cómo:            expand/contract en dos tiempos: primero se agrega TelefonoTexto y se
-                 copian los datos; la columna vieja se quita cuando no quede ningún host v2
-                 (paso 3b de §5.9)
+Migración:       AgregarTipoCliente (§5.9, ejemplo 2, paso 1: expandir); TipoClienteObligatorio
+                 (paso 3: contraer) lleva su propia ficha cuando se aplique
+Qué cambia:      Clientes suma la columna Tipo (minorista o mayorista, H6), que admite nulos
+¿Rompe?:         así, no; obligatoria de una vez, sí: el Admin v1 da de alta sin Tipo
+Cómo:            expand/contract en tres pasos: expandir (esta migración); migrar (los hosts
+                 pasan a v2 y administración indica el tipo de los clientes que ya estaban);
+                 contraer (Tipo obligatorio, cuando no quede ningún host v1 ni cliente sin tipo)
 Script:          generado con EF Core y revisado por el equipo antes de aplicar
 Respaldo:        el de la noche anterior, comprobado (quien mantiene el servidor)
 Ventana:         domingo 10/5, a la mañana

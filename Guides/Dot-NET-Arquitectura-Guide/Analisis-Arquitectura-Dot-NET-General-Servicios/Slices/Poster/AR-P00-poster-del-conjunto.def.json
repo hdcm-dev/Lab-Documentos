@@ -4,7 +4,7 @@
   "subtitulo": "El sistema es el del negocio; lo informático es un medio. Un solo ejercicio: el portal de una distribuidora.",
   "subtitulo_fuente": "§I.2",
   "documento": "../Analisis-Arquitectura-Dot-NET-General.md",
-  "version_documento": "0.27",
+  "version_documento": "0.28",
   "zonas": [
     {"id": "Z0", "nombre": "El viaje", "filas": [[[1, 0], [2, 1, 2]]]},
     {"id": "Z1", "nombre": "1 · Análisis: escuchar y escribir", "capitulo": "Capítulo 1",
@@ -52,7 +52,7 @@
     {"n": 17, "nombre": "¿Qué contrato une a las aplicaciones?", "seccion": "cap. 4",
      "nota": "Con el núcleo en cada una, la base; con un servidor con API, la API, que se versiona."},
     {"n": 18, "nombre": "La base, al día con el modelo", "seccion": "§5.9",
-     "nota": "Mapeo explícito y migraciones versionadas. Un cambio que rompe se hace en dos tiempos: expand/contract."},
+     "nota": "Mapeo explícito y migraciones versionadas. Un cambio que rompe se hace en tres pasos: expand/contract."},
     {"n": 19, "nombre": "La carpeta del analista", "seccion": "§1.1",
      "nota": "Toda hoja lleva número y fecha; nada se borra; el índice manda. En el repositorio, la carpeta es docs/."},
     {"n": 20, "nombre": "Usuario no es cliente", "seccion": "§1.2",
@@ -123,7 +123,7 @@
     "pieza": "AR-P00",
     "nombre": "El póster del conjunto",
     "version": "1",
-    "fecha": "30/12/2026",
+    "fecha": "31/12/2026",
     "conocimiento": "Knowledge-Estilo-ilustracion-Lamina.md, tipo LD (apartamientos en el LEEME)"
   }
 }

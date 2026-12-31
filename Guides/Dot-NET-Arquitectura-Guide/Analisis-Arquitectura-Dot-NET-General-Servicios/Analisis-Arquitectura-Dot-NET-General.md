@@ -1,6 +1,6 @@
 # De la conversación con el cliente al código: análisis, proceso y arquitectura en .NET
 
-> Borrador v0.27 · 30/12/2026 · el plazo del objetivo lo detecta el análisis y lo corre el cambio C3 (§1.1, D-70); H1 con el mismo nombre en tres lugares (§3.9); *sticky sessions* y *backplane* definidos (§4.5.3)
+> Borrador v0.28 · 31/12/2026 · el ejemplo 2 de la migración, sobre un cambio que el ejercicio tiene: el tipo de cliente pasa a obligatorio en tres pasos (§5.9, D-71); *expand/contract* con los tres pasos en todo el documento (§4.5.1)
 > Un recorrido con un solo ejercicio, el portal de una distribuidora: desde lo que cuenta el cliente hasta el código, con Clean Architecture y Entity Framework Core.
 
 ## Índice
@@ -5722,7 +5722,7 @@ Referencia concreta de Microsoft: **eShopOnWeb** [7]. El repositorio está archi
 - **No todo cambio rompe.** El patrón *parallel change*, también llamado *expand and contract*, tiene tres pasos [9]:
   1. **Expandir:** agregar lo nuevo sin quitar lo viejo, por ejemplo una columna que admite nulos o una tabla nueva.
   2. **Migrar:** desplegar los hosts de a uno.
-  3. **Contraer:** quitar lo viejo cuando ya nadie lo usa.
+  3. **Contraer:** quitar lo viejo, o dejar que la base acepte sólo lo nuevo (por ejemplo, una columna que pasa a obligatoria), cuando ya nadie usa lo viejo.
 
   El diseño evolutivo de bases de datos desarrolla esta idea con detalle [8]. Con este patrón, los hosts no tienen que desplegarse en el mismo instante.
 
@@ -5748,7 +5748,7 @@ sequenceDiagram
 - **Opinión:** en A, lo caro no es «desplegar tres veces», porque un pipeline lo hace solo desde el mismo commit. Lo caro es el **desfase de versiones**: un host que quedó con la DLL vieja mantiene el modelo y las reglas viejas. Si siempre se despliegan juntos desde el mismo commit, el riesgo baja, pero se pierde la independencia que justificaba separarlos. Eso es justamente un monolito distribuido [5].
 - En B el problema no desaparece: se muda a la API. La diferencia es que para las API sí hay prácticas maduras (§4.5.2).
 
-La mecánica de las migraciones de EF Core, con los ejemplos del email y del teléfono, está en §5.9.
+La mecánica de las migraciones de EF Core, con los ejemplos del email y del tipo de cliente, está en §5.9.
 
 #### 4.5.2 Versionado de la API (esquema B)
 
@@ -5822,7 +5822,7 @@ v2.MapGet("/{id:int}", async (int id, AppDbContext db) =>
 
 Para que se vea sólo el versionado, los endpoints leen la base directamente. En el ejercicio, la lectura iría por un caso de uso de Application, y el host conocería a Infrastructure sólo en el composition root (§3.4 y §3.7).
 
-Los dos grupos leen la misma entidad, la versión 3 del ejemplo 2. La diferencia está sólo en la forma del JSON. `Asp.Versioning` [12] formaliza esto: declara las versiones y permite marcar las obsoletas.
+Los dos grupos leen la misma entidad, la de §3.6, con el teléfono como texto. La diferencia está sólo en la forma del JSON. `Asp.Versioning` [12] formaliza esto: declara las versiones y permite marcar las obsoletas.
 
 **Con SignalR pasa lo mismo:** agregarle `Email` al objeto que viaja en un mensaje del hub no rompe [17]. Cambiarle el tipo al teléfono sí rompe, por la misma razón que en el JSON.
 
@@ -5925,7 +5925,7 @@ flowchart LR
 | «El segundo abre posibilidades para otras vistas» | **De acuerdo.** Cualquier cliente que no corra dentro del proceso .NET necesita una API: una app móvil, una integración. En A, el primer cliente así obliga a construir esa API igual, y el resultado es un híbrido como eShopOnWeb [7]. |
 | «El primero me obliga a construir un servicio nuevo por aplicación» | **Parcial.** Un host nuevo que reutiliza las DLL es barato de crear. Lo caro es que cada host nuevo es una aplicación más usando el mismo esquema. |
 | «En B un cambio del backend obliga a todos» | **Sólo si el cambio rompe el contrato** (§4.5.2, Diagrama 35 y el ejemplo en la API). Con cambios aditivos y lectores tolerantes, el backend se despliega solo. |
-| «En A un cambio de esquema obliga a desplegar todo» | **Sólo si el cambio rompe.** Con expand/contract no hace falta desplegar todo a la vez (§4.5.1, Diagrama 34 y los ejemplos del email y del teléfono de §5.9). El desfase de reglas de negocio entre hosts sigue siendo un riesgo. |
+| «En A un cambio de esquema obliga a desplegar todo» | **Sólo si el cambio rompe.** Con expand/contract no hace falta desplegar todo a la vez (§4.5.1, Diagrama 34 y los ejemplos del email y del tipo de cliente de §5.9). El desfase de reglas de negocio entre hosts sigue siendo un riesgo. |
 
 ---
 
@@ -6819,7 +6819,7 @@ flowchart LR
 
 3. **Revisar la migración antes del commit.**
    - EF no adivina intenciones: *"EF Core is generally unable to know when the intention is to drop a column and create a new one (two separate changes), and when a column should be renamed."* («en general, EF Core no puede saber cuándo la intención es borrar una columna y crear otra nueva (dos cambios separados) y cuándo hay que renombrarla.») Si se renombra una propiedad y la migración se aplica tal cual, *"all your customer names will be lost"* («se van a perder todos los nombres de tus clientes») [39].
-   - Las copias de datos tampoco las genera: se agregan a mano con `migrationBuilder.Sql(...)`, como en el ejemplo 2.
+   - Los cambios de datos, como copiar o rellenar una columna, tampoco los genera: se agregan a mano con `migrationBuilder.Sql(...)`, como el relleno del paso 3 del ejemplo 1.
    - Si la migración todavía no se aplicó en ninguna base compartida, se deshace con `dotnet ef migrations remove`. Microsoft advierte: *"Avoid removing any migrations which have already been applied to production databases."* («evitá quitar *migrations* que ya se aplicaron en bases de producción.») [39]
 
 4. **Controlar en CI** que nadie cambió el modelo sin generar su migración: `dotnet ef migrations has-pending-model-changes`, disponible desde EF Core 8.0 [39].
@@ -6851,7 +6851,7 @@ flowchart LR
 
 #### Ejemplo con la entidad Cliente
 
-*Ejemplo ilustrativo para el esquema A: el Portal y el Admin comparten la entidad y la base.* Se parte de una versión anterior de la entidad del §3: todavía sin email, con el teléfono como entero y sin las reglas, para que se vea sólo el cambio de esquema.
+*Ejemplo ilustrativo para el esquema A: el Portal y el Admin comparten la entidad y la base.* Se parte de una versión anterior de la entidad del §3: todavía sin email ni tipo de cliente, y sin las reglas, para que se vea sólo el cambio de esquema.
 
 - El código es EF Core estándar.
 - El SQL de relleno está escrito para SQL Server; en otro motor cambia la sintaxis.
@@ -6866,7 +6866,7 @@ public class Cliente
     public int Id { get; set; }
     public string Dni { get; set; } = "";
     public string Nombre { get; set; } = "";
-    public int Telefono { get; set; }
+    public string? Telefono { get; set; }
 }
 ```
 
@@ -6890,7 +6890,7 @@ public class Cliente
     public int Id { get; set; }
     public string Dni { get; set; } = "";
     public string Nombre { get; set; } = "";
-    public int Telefono { get; set; }
+    public string? Telefono { get; set; }
     public string? Email { get; set; }   // nueva y opcional
 }
 ```
@@ -6966,16 +6966,18 @@ dotnet ef migrations script AgregarEmail EmailObligatorio -o email-obligatorio.s
 | 2. Migrar | igual | — | v2: escribe `Email` | v1, después v2 |
 | 3. Contraer (sólo si pasa a obligatorio) | `Email` no admite nulos | `EmailObligatorio` | v2 | v2 |
 
-#### Ejemplo 2: el teléfono pasa de entero a texto (cambio que rompe)
+#### Ejemplo 2: el tipo de cliente se vuelve obligatorio (cambio que rompe)
 
-**Por qué el entero era un problema:**
+**De dónde sale.** De H6 (§1.4): «Como persona de administración, quiero indicar si un cliente es minorista o mayorista, para habilitar lo que puede comprar». RF6 lo usa: «Sólo a un cliente mayorista se le emiten recibos mayoristas» (§1.5). En la lista del 30/3, H6 va antes que H8, y H8 se construye en el ciclo 3 (hoja 42). Cuando llega H6, la tabla `Clientes` ya tiene en producción los clientes que cargó administración, y ninguno trae su tipo. El modelo del capítulo 5 termina con `Tipo` obligatorio (§5.2).
 
-- `int` llega hasta 2.147.483.647. Un número de 10 dígitos que empiece con 3, como 3515551234, ya no entra.
-- Un entero pierde el 0 inicial, el `+54`, los espacios y los guiones.
+**Lo que rompe: agregarlo obligatorio de una vez.** Supongamos que se agrega `public TipoCliente Tipo` y se aplica la migración que genera EF:
 
-**Lo que rompe: cambiar el tipo en el lugar.** Supongamos que se cambia `int Telefono` por `string Telefono` y se aplica la migración que genera EF, un `AlterColumn` de entero a texto. El Admin que sigue en v1 se cae al leer clientes: espera un entero y la columna ahora es texto (en SQL Server, `InvalidCastException`). Ése es exactamente el «tengo que desplegar todo junto».
+- EF puede escribir la columna con `defaultValue: 0` («Ojo con las migraciones generadas», más arriba). El 0 es `Minorista`: todos los clientes que ya estaban, y los que dé de alta un host v1, quedan como minoristas. Nada se cae, pero RF6 les niega el recibo mayorista a los mayoristas.
+- Sin ese valor por defecto, el `ALTER` falla sobre las filas que ya existen. Y aunque pasara, el Admin v1 no manda `Tipo` en sus `INSERT`: cada alta de un cliente fallaría.
 
-**1. Expandir.** Se agrega una columna nueva y se afloja la vieja, sin tocar nada de lo que usan los hosts v1.
+El dato que falta no lo puede inventar una migración: lo sabe administración, cliente por cliente.
+
+**1. Expandir.** Se agrega la columna admitiendo nulos. Los hosts v1 no la notan.
 
 Versión 2 del núcleo:
 
@@ -6985,111 +6987,88 @@ public class Cliente
     public int Id { get; set; }
     public string Dni { get; set; } = "";
     public string Nombre { get; set; } = "";
+    public string? Telefono { get; set; }
     public string? Email { get; set; }
 
-    public int? Telefono { get; set; }          // vieja: se sigue escribiendo mientras queden hosts v1
-    public string? TelefonoTexto { get; set; }  // nueva
+    public TipoCliente? Tipo { get; set; }   // nueva: NULL mientras nadie indique el tipo
 
-    // Se lee la nueva; si la fila la escribió un host v1, se cae a la vieja.
-    [NotMapped]
-    public string TelefonoVigente => TelefonoTexto ?? Telefono?.ToString() ?? "";
+    public bool EsMayorista => Tipo == TipoCliente.Mayorista;   // RF6
 }
+
+public enum TipoCliente { Minorista, Mayorista }
 ```
 
-La migración se genera con `dotnet ef migrations add AgregarTelefonoTexto`. EF escribe a) y b) comparando el modelo con el snapshot. La copia de datos, c), se agrega a mano con `migrationBuilder.Sql`, porque EF sólo genera cambios de esquema:
+La migración del paso 1 se genera con `dotnet ef migrations add AgregarTipoCliente`. EF guarda el `enum` como entero:
 
 ```csharp
-public partial class AgregarTelefonoTexto : Migration
+public partial class AgregarTipoCliente : Migration
 {
     protected override void Up(MigrationBuilder migrationBuilder)
     {
-        // a) columna nueva, admite nulos
-        migrationBuilder.AddColumn<string>(
-            name: "TelefonoTexto",
+        // admite nulos: los hosts v1 insertan sin Tipo, y las filas viejas no lo tienen
+        migrationBuilder.AddColumn<int>(
+            name: "Tipo",
             table: "Clientes",
             nullable: true);
-
-        // b) la vieja pasa a admitir nulos; los hosts v1 no lo notan porque siempre escriben un valor
-        migrationBuilder.AlterColumn<int>(
-            name: "Telefono",
-            table: "Clientes",
-            nullable: true,
-            oldClrType: typeof(int),
-            oldNullable: false);
-
-        // c) copiar lo que ya existe
-        migrationBuilder.Sql(
-            "UPDATE Clientes SET TelefonoTexto = CAST(Telefono AS nvarchar(20)) WHERE TelefonoTexto IS NULL");
     }
 
-    // Down: lo inverso (omitido)
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.DropColumn(name: "Tipo", table: "Clientes");
+    }
 }
 ```
 
 Se aplica antes de desplegar cualquier host v2. Se supone que la última migración aplicada es `AgregarEmail`:
 
 ```bash
-dotnet ef migrations script AgregarEmail AgregarTelefonoTexto -o telefono-texto.sql
+dotnet ef migrations script AgregarEmail AgregarTipoCliente -o agregar-tipo.sql
 ```
 
-**2. Migrar.** Los hosts pasan a v2 de a uno. Mientras quede alguno en v1, v2 **escribe las dos columnas**:
+**2. Migrar.** Se mueven dos cosas: los hosts y los datos.
+
+- **Los hosts,** de a uno. Primero el Portal v2, que emite los recibos de H8 y lee el tipo; el Admin sigue en v1 unos días y da de alta clientes sin `Tipo`, que queda en `NULL`. Después, el Admin v2, que pide el tipo en cada alta.
+- **Los datos.** Administración indica, desde el Admin v2, el tipo de cada cliente que quedó sin él: es H6 misma. Este paso no tiene migración, porque el dato no está en ninguna columna para copiarlo.
+- **Al terminar,** no tiene que quedar ningún cliente sin tipo. Se comprueba con `SELECT COUNT(*) FROM Clientes WHERE Tipo IS NULL`, que tiene que dar 0.
+- **Ojo:** mientras un cliente no tenga tipo, `EsMayorista` da `false` y el cliente recibiría un recibo minorista. Hay dos defensas: no habilitar los recibos de H8 en el Portal v2 hasta que administración haya indicado, desde el Admin v2, el tipo de todos los clientes, o que el caso de uso rechace a un cliente sin tipo.
+
+**3. Contraer.** Cuando ya no queda ningún host v1 ni ningún cliente sin tipo, `Tipo` pasa a obligatorio. En la versión 3 del núcleo, la propiedad pierde el `?`:
 
 ```csharp
-// Servicio de aplicación v2, al crear o editar un cliente
-cliente.TelefonoTexto = telefono;   // por ejemplo "+54 351 555-1234"
-
-// Columna vieja, para los hosts v1 que quedan. v1 no tolera NULL: si no entra en un int, va 0.
-cliente.Telefono = int.TryParse(telefono, out var n) ? n : 0;
+public TipoCliente Tipo { get; set; }   // obligatorio, como en el modelo del capítulo 5
 ```
 
-- **Al terminar,** cuando el último host pasa a v2, hay que repetir la copia, para cubrir los clientes que crearon los hosts v1 durante la transición. Como cada migración se aplica una sola vez por base, la copia final va en una migración nueva: `dotnet ef migrations add CopiaFinalTelefono` genera una migración vacía, porque el modelo no cambió, y en su `Up` se pone el mismo `UPDATE`.
-- **Ojo:** si un host v1 *edita* el teléfono de un cliente que ya tenía `TelefonoTexto`, la columna nueva queda desactualizada, y el `UPDATE` de copia no lo arregla porque sólo completa los `NULL`. Hay dos defensas: que la transición dure poco, o que la base copie el valor con un trigger mientras dure.
-
-**3. Contraer.** Son dos pasos, en este orden.
-
-*3a. Desplegar los hosts en v3.* La versión 3 ya no conoce la columna vieja. Para que la propiedad recupere el nombre `Telefono`, se la apunta a la columna nueva con `HasColumnName`; así no hace falta otro ciclo para renombrar la columna en la base.
+La migración del paso 3 se genera con `dotnet ef migrations add TipoClienteObligatorio`. EF escribe el `AlterColumn`. Si además agregó un `defaultValue: 0`, hay que sacarlo: completaría como minoristas a los que hayan quedado sin tipo, que es justo lo que este ejemplo evita.
 
 ```csharp
-public class Cliente
+protected override void Up(MigrationBuilder migrationBuilder)
 {
-    public int Id { get; set; }
-    public string Dni { get; set; } = "";
-    public string Nombre { get; set; } = "";
-    public string? Email { get; set; }
-    public string? Telefono { get; set; }
+    // sin defaultValue: si quedó algún NULL, el ALTER falla y avisa que faltó indicar un tipo
+    migrationBuilder.AlterColumn<int>(
+        name: "Tipo",
+        table: "Clientes",
+        nullable: false,
+        oldClrType: typeof(int),
+        oldNullable: true);
 }
-
-// En OnModelCreating
-modelBuilder.Entity<Cliente>()
-    .Property(u => u.Telefono)
-    .HasColumnName("TelefonoTexto");
 ```
 
-Los hosts v3 insertan sin la columna vieja, y la base guarda `NULL` ahí. Eso funciona porque en el paso 1 esa columna pasó a admitir nulos. Por la misma razón, a esta altura no puede quedar ningún host v1: v1 no sabe leer un `NULL` en un `int`.
-
-*3b. Borrar la columna vieja,* cuando ya no queda ningún host v2, que todavía la lee:
-
-```csharp
-migrationBuilder.DropColumn(name: "Telefono", table: "Clientes");
-```
-
-La migración se genera en el paso 3a, junto con el código v3: `dotnet ef migrations add BorrarTelefonoViejo`. Hay que revisar que contenga sólo ese `DropColumn`. Pero se **aplica** recién en el 3b, cuando ya no queda ningún host v2:
+Se aplica antes de desplegar los hosts v3, que ya no saben leer un `NULL` en `Tipo`. Los hosts v2 la toleran: leen el tipo como opcional y lo mandan en cada alta.
 
 ```bash
-dotnet ef migrations script CopiaFinalTelefono BorrarTelefonoViejo -o borrar-telefono.sql
+dotnet ef migrations script AgregarTipoCliente TipoClienteObligatorio -o tipo-obligatorio.sql
 ```
 
-Por eso los hosts no deben aplicar migraciones al arrancar: el primer host v3 que arrancara borraría la columna con hosts v2 todavía vivos.
+Por eso los hosts no deben aplicar migraciones al arrancar: un host v3 que arrancara con un Admin v1 todavía vivo aplicaría `TipoClienteObligatorio`, y cada alta del Admin v1 fallaría.
 
 | Paso | Base | Migración | Hosts vivos | Condición para dar el paso |
 |---|---|---|---|---|
-| Inicio | `Telefono` entero, obligatorio | — | v1 | — |
-| 1. Expandir | se agrega `TelefonoTexto`, `Telefono` admite nulos, se copian los datos | `AgregarTelefonoTexto` | v1 | ninguna: v1 no nota el cambio |
-| 2. Migrar | igual, más una copia final | `CopiaFinalTelefono`, al terminar | v1 y v2 conviven; v2 escribe las dos columnas | — |
-| 3a. Contraer | igual | se genera `BorrarTelefonoViejo`, pero no se aplica | v2 y v3 conviven; v3 escribe sólo `TelefonoTexto` | no queda ningún v1 |
-| 3b. Contraer | se borra `Telefono` | se aplica `BorrarTelefonoViejo` | v3 | no queda ningún v2 |
+| Inicio | `Clientes` con datos, sin `Tipo` | `AgregarEmail`, ya aplicada | v1 | — |
+| 1. Expandir | se agrega `Tipo`, admite nulos | `AgregarTipoCliente` | v1 | ninguna: v1 no nota el cambio |
+| 2. Migrar | igual; administración indica el tipo de los clientes que ya estaban | — | v1 y v2 conviven; v2 pide el tipo en cada alta | — |
+| 3. Contraer | `Tipo` no admite nulos | se aplica `TipoClienteObligatorio`; después, los hosts v3 | v2, después v3 | no queda ningún v1 ni ningún cliente sin tipo |
 
-**La regla que se repite en los dos ejemplos:** nunca cambiar ni quitar algo que todavía lee un host vivo. *Expandir* agrega lo nuevo y afloja lo viejo; *migrar* mueve los hosts de a uno; *contraer* quita lo viejo cuando ya nadie lo usa.
+**La regla que se repite en los dos ejemplos:** nunca exigir, cambiar ni quitar algo que todavía necesita un host vivo. *Expandir* agrega lo nuevo sin exigirlo; *migrar* mueve los hosts de a uno y completa los datos; *contraer* exige lo nuevo o quita lo viejo cuando ya nadie lo necesita.
 
 
 ### Cerrar la persistencia (paso de implementación IM3)
@@ -7100,7 +7079,7 @@ Por eso los hosts no deben aplicar migraciones al arrancar: el primer host v3 qu
 
 | Qué pasa | Qué hacés | Quién decide |
 |---|---|---|
-| Una migración rompe a una aplicación que todavía no se actualizó (el teléfono pasa de número a texto) | Se hace en dos tiempos, *expand/contract* (§5.9 y §4.5.1): primero se agrega lo nuevo sin quitar lo viejo, y se quita recién cuando todas las aplicaciones se actualizaron | El equipo, coordinado con el despliegue (ADR-0004) |
+| Una migración rompe a una aplicación que todavía no se actualizó (el tipo de cliente pasa a obligatorio) | Se hace en tres pasos, *expand/contract* (§5.9 y §4.5.1): expandir, que agrega lo nuevo sin exigirlo; migrar, que actualiza las aplicaciones y completa los datos; y contraer, que exige lo nuevo o quita lo viejo recién cuando todas las aplicaciones se actualizaron | El equipo, coordinado con el despliegue (ADR-0004) |
 | La migración puede perder datos | No se aplica sin respaldo y sin un camino para volver atrás, escritos en la ficha | Quien mantiene el servidor hace el respaldo; el equipo no aplica sin él |
 | Alguien quiere borrar clientes «viejos» de la base | No se borran: la baja es lógica (R4), y un recibo fiscal no se borra nunca | La regla R4 y la gerente |
 | Un cambio del modelo pide un dato que el negocio no definió (¿el email es obligatorio?) | No se decide en la migración: vuelve al análisis como pregunta | Quien sabe del negocio |
@@ -7113,18 +7092,18 @@ Este paso ocurre en el repositorio, donde se generan y se revisan las migracione
 
 **Qué preguntás:** «¿este cambio rompe a alguna aplicación que no se actualiza ya?», «¿qué SQL va a correr?», «¿hay respaldo y cómo se vuelve atrás?», «¿quién la aplica y cuándo?».
 
-**Cómo ordenás lo que juntás.** Una ficha por migración que se aplica en producción (hipotética):
+**Cómo ordenás lo que juntás.** Una ficha por migración que se aplica en producción (hipotética). Esta supone el Portal y el Admin como dos aplicaciones sobre la base (el esquema A de §4.3), con el ADR-0004 todavía proposed en la hoja 41 (**Opinión**):
 
 ```text
-Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el teléfono pasa a texto
+Hoja 43 · 10/5 (ciclo 3)       Ficha de migración: el tipo de cliente
 
-Migración:       AgregarTelefonoTexto (§5.9, ejemplo 2, paso 1: expandir); CopiaFinalTelefono
-                 y BorrarTelefonoViejo llevan su propia ficha cuando se apliquen
-Qué cambia:      la columna Telefono de Clientes pasa de número a texto
-¿Rompe?:         sí: las aplicaciones v1 leen un número
-Cómo:            expand/contract en dos tiempos: primero se agrega TelefonoTexto y se
-                 copian los datos; la columna vieja se quita cuando no quede ningún host v2
-                 (paso 3b de §5.9)
+Migración:       AgregarTipoCliente (§5.9, ejemplo 2, paso 1: expandir); TipoClienteObligatorio
+                 (paso 3: contraer) lleva su propia ficha cuando se aplique
+Qué cambia:      Clientes suma la columna Tipo (minorista o mayorista, H6), que admite nulos
+¿Rompe?:         así, no; obligatoria de una vez, sí: el Admin v1 da de alta sin Tipo
+Cómo:            expand/contract en tres pasos: expandir (esta migración); migrar (los hosts
+                 pasan a v2 y administración indica el tipo de los clientes que ya estaban);
+                 contraer (Tipo obligatorio, cuando no quede ningún host v1 ni cliente sin tipo)
 Script:          generado con EF Core y revisado por el equipo antes de aplicar
 Respaldo:        el de la noche anterior, comprobado (quien mantiene el servidor)
 Ventana:         domingo 10/5, a la mañana
@@ -7143,7 +7122,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 1. Sabés que un cliente no es un usuario: el usuario es la cuenta, y en el modelo son dos entidades. → [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
 2. Mapeaste las relaciones de uno a uno, de uno a muchos y de muchos a muchos. → [Lo esencial](#lo-esencial-21) y [§5.2](#52-relaciones-uno-a-uno-uno-a-muchos-y-muchos-a-muchos)
 3. Elegiste cómo se guarda la herencia de los recibos (TPH, TPT o TPC) y lo dejaste en un ADR. → [§5.4](#54-estrategias-de-mapeo-de-la-herencia-tph-tpt-y-tpc)
-4. Sabés cuándo un cambio rompe y cómo se hace en dos tiempos. → [§5.9](#59-migraciones-cómo-evoluciona-la-base) y [Los casos difíciles](#los-casos-difíciles-16)
+4. Sabés cuándo un cambio rompe y cómo se hace en tres pasos. → [§5.9](#59-migraciones-cómo-evoluciona-la-base) y [Los casos difíciles](#los-casos-difíciles-16)
 5. Ninguna migración se aplica sin script revisado, respaldo y camino de vuelta. → [En el campo](#en-el-campo-aplicar-una-migración-en-producción)
 
 ### Qué entregás
@@ -7158,7 +7137,7 @@ Al terminar tenés que poder decir que sí a cada punto. Si alguno no te suena, 
 2. **¿Cuándo conviene TPH?** Cuando los subtipos comparten casi todos los datos y la consulta más común los mezcla (§5.4).
 3. **¿El domicilio es herencia o composición?** Composición: el domicilio no existe sin el cliente (§5.5).
 4. **¿Dónde se ve el versionado de las migraciones?** En la carpeta de migraciones del proyecto y en la tabla de historial de la base (§5.9).
-5. **Un cambio de tipo de columna, ¿se aplica de una vez?** Si rompe, conviene hacerlo en pasos, con *expand and contract* (§4.5.1 y §5.9).
+5. **Un cambio que rompe, como una columna que pasa a obligatoria, ¿se aplica de una vez?** No: conviene hacerlo en tres pasos, con *expand and contract* (§4.5.1 y §5.9).
 
 ## Anexo A. Referencias
 
